@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-11-25
+**Updated:** 2026-11-30
 
 **Canonical public identity:** https://www.joenasr.me/
 
@@ -21,7 +21,7 @@ Joe Nasr (Joseph Ribal Nasr) maintains a canonical identity and work archive lin
 
 ## Website directory
 
-The canonical Signals website contains eight indexable pages. The route inventory was checked against the production domain on 24 November 2026; all eight returned HTTP 200.
+The canonical Signals website contains eight indexable pages. The route inventory was checked against the production domain on 30 November 2026; all eight returned HTTP 200.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
@@ -40,14 +40,14 @@ The catalogue counts reflect the repository data. Historical itch.io listings ar
 
 | Canonical URL | Source lastmod |
 | --- | --- |
-| https://www.joenasr.me/ | 2026-11-25 |
-| https://www.joenasr.me/training-workshops-lectures/ | 2026-11-25 |
-| https://www.joenasr.me/publications/ | 2026-11-25 |
-| https://www.joenasr.me/certifications/ | 2026-11-25 |
-| https://www.joenasr.me/interactive-projects/ | 2026-11-25 |
-| https://www.joenasr.me/video-campaigns/ | 2026-11-25 |
-| https://www.joenasr.me/music/ | 2026-11-25 |
-| https://www.joenasr.me/tools-technologies/ | 2026-11-25 |
+| https://www.joenasr.me/ | 2026-11-30 |
+| https://www.joenasr.me/training-workshops-lectures/ | 2026-11-30 |
+| https://www.joenasr.me/publications/ | 2026-11-30 |
+| https://www.joenasr.me/certifications/ | 2026-11-30 |
+| https://www.joenasr.me/interactive-projects/ | 2026-11-30 |
+| https://www.joenasr.me/video-campaigns/ | 2026-11-30 |
+| https://www.joenasr.me/music/ | 2026-11-30 |
+| https://www.joenasr.me/tools-technologies/ | 2026-11-30 |
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
@@ -78,3 +78,7 @@ Confirm the saved source, CI results, deployment and live production response as
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
 
 Publications display sequence: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI; Tongue as Trackpad.
+
+## Canonical domain and discovery maintenance – 2026-11-30
+
+The canonical origin is https://www.joenasr.me/. Existing public links using https://joenasr.me/ or the legacy Vercel domain remain supported by permanent redirects. Google Change of Address was initiated, Google and Bing sitemaps submitted, and IndexNow submission verified. The homepage evidence Dataset has a descriptive name and description; the external Harvard Dataverse DOI remains a CreativeWork reference. Social sharing metadata uses the existing public profile image; no new visual assets are required. Canonical page metadata and sitemap dates are maintained together. Detailed release evidence is recorded in the ONEJOE living register.

@@ -25,7 +25,7 @@ Person ID:
 
 ## Website directory
 
-The canonical Signals website contains eight indexable pages. The route inventory was checked against the production domain on 24 November 2026; all eight returned HTTP 200.
+The canonical Signals website contains eight indexable pages. The route inventory was checked against the production domain on 30 November 2026; all eight returned HTTP 200.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
@@ -251,3 +251,7 @@ The [Tools & Technologies catalogue](https://www.joenasr.me/tools-technologies/)
 ### Browser navigation regression
 
 Run `python -m pip install playwright==1.51.0`, then `python -m playwright install chromium`. Start `python -m http.server 8765` from the repository root and run `python scripts/test_navigation_browser.py` in another terminal. The Navigation regression GitHub Actions workflow runs the repository validators, unit tests and browser checks on pull requests. Optional `SIGNALS_TEST_URL` points the browser checks at a different test server.
+
+## Canonical domain and discovery maintenance – 2026-11-30
+
+The canonical origin is https://www.joenasr.me/. Existing public links using https://joenasr.me/ or the legacy Vercel domain remain supported by permanent redirects. Google Change of Address was initiated, Google and Bing sitemaps submitted, and IndexNow submission verified. The homepage evidence Dataset has a descriptive name and description; the external Harvard Dataverse DOI remains a CreativeWork reference. Social sharing metadata uses the existing public profile image; no new visual assets are required. Canonical page metadata and sitemap dates are maintained together. Detailed release evidence is recorded in the ONEJOE living register.

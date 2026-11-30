@@ -13,6 +13,11 @@
       "permanent": true
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/AI_HANDOFF_CURRENT.md",
       "destination": "/",
       "permanent": false

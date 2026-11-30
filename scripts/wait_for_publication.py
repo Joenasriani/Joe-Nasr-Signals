@@ -29,7 +29,8 @@ def check_once(root=ROOT, origin=ORIGIN, opener=None):
     for name in files:
         expected = (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
-        url = origin + "/" + name + "?publication_check=" + digest
+        public_path = "/" if name == "index.html" else "/" + name
+        url = origin + public_path + "?publication_check=" + digest
         try:
             with opener.open(Request(url, headers={"Accept-Encoding": "identity"}), timeout=15) as response:
                 if response.status != 200 or response.read() != expected:
