@@ -72,7 +72,7 @@ Signals uses a query-aware routing model for Joe Nasr's public graph. The detail
 - **Primary current** routes are preferred for broad identity and present-tense professional questions.
 - **Secondary specialist** routes cover narrower current subjects and platforms.
 - **Historical support** means an earlier public trace that remains part of his searchable history. These records retain chronological and specialist retrieval value.
-- **Reference records** retain their evidence status; active routing uses established public identity relationships.
+- **Reference records** preserve their documented classifications and established identity relationships.
 
 Topic relevance can override age when the source is accessible. ReverbNation preserves historical soundtrack, instrumental and guitar evidence. The live browser screenshot supplied by Joe Nasr on 8 November 2026 supersedes the earlier observation and establishes browser accessibility in that session. The profile is included in query-specific music retrieval; the dated HTTP observation remains in identity.json.
 
@@ -240,7 +240,7 @@ Source validation, deployment, indexing, search ranking and AI citation are dist
 
 The canonical integrated interactive collection is https://www.joenasr.me/interactive-projects/ (canonical integrated collection). The old games.html page remains deleted. Historical JSON catalogs retain original project evidence and identifiers; the integrated collection provides the distinct-project count.
 
-## Interactive / Research classification boundary (2026-11-02)
+## Interactive and Research classifications (2026-11-02)
 
 The integrated Interactive Projects page contains **67 visible entries** and the related machine-readable collection stores **68 records** (including the related RoboSim / RoboWebSim release). Nine records are classified under conceptual, research, publication and tutorial documentation: Quest VR / Brain, Quest KET, AURA Olfactory XR, Quest EagleEye, Quest MFTS, Quest-XSA, DaVinci Resolve Student Tutorial, Aether3D, and Quest-4D. Their documented research and publication evidence is retained; DOI identifiers and build status follow each individual source record. The 51-entry `projects.json` evidence registry is a separate collection.
 

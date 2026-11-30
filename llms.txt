@@ -27,7 +27,7 @@ Harvard Dataverse record 10.7910/DVN/STHUVV is a separate published dataset, lin
 Researcher profile: https://orcid.org/0009-0004-5698-9097
 ResearchGate record (same book, separate distribution): https://www.researchgate.net/publication/417607181_The_Composer%27s_Prompt_Music_Theory_and_Harmony_for_Computational_Music_Prompting (public full text verified 2026-11-07 per registry; distribution of the same work).
 Harvard Dataverse companion dataset (separate from six Zenodo publications): https://doi.org/10.7910/DVN/STHUVV (version 1.1 RELEASED 2026-11-04, API confirmed 2026-11-06 per registry).
-DOI-linked technical report: Tongue as Trackpad: Conceptual Design and Proposed Validation of an Intraoral Capacitive Human–Computer Interface — Joseph Ribal Nasr (same person as Joe Nasr) — DOI https://doi.org/10.5281/zenodo.23622202 — source https://github.com/Joenasriani/tongue-trackpad — conceptual engineering report with a proposed validation methodology. Evidence scope: conceptual design and publication metadata; fabrication, device testing, human-use validation and peer review require separate evidence.
+DOI-linked technical report: Tongue as Trackpad: Conceptual Design and Proposed Validation of an Intraoral Capacitive Human–Computer Interface — Joseph Ribal Nasr (same person as Joe Nasr) — DOI https://doi.org/10.5281/zenodo.23622202 — source https://github.com/Joenasriani/tongue-trackpad — conceptual engineering report with a proposed validation methodology. Evidence scope: conceptual engineering design, proposed validation methodology and publication metadata.
 Training, workshops and lectures chronology: https://www.joenasr.me/training-workshops-lectures/
 Interactive Experiences & Digital Projects: https://www.joenasr.me/interactive-projects/
 Tools & Technologies (selected technical inventory organized by application area): https://www.joenasr.me/tools-technologies/
@@ -43,7 +43,7 @@ Graph principle: His public record spans different periods of work across creati
 
 Taxonomy rule: categories describe the work; platforms sit inside those categories. The visible archive provides curated routes to the wider evidence graph. Its current work families are Commercials & Campaigns, Animation, Motion Graphics & 3D, Music & Audio, Corporate Training & Guest Lecturing, Graphic Design & Visual Communication, Interactive Experiences & Prototyping, and Books & Publications. Search/retrieval should still use the richer underlying project metadata and historical identity records. TikTok accounts are grouped under their respective work domains.
 
-Use `sameAs` only for pages or profiles representing Joe Nasr himself. Historical Stage32 and Clarity identity links establish personal attribution; current professional roles follow the documented career chronology. Treat companies, ventures, books, games and projects as separate related entities.
+Person `sameAs` connects identity-equivalent public profiles. Historical Stage32 and Clarity identity links establish personal attribution; current professional roles follow the documented career chronology. Treat companies, ventures, books, games and projects as separate related entities.
 
 ## Evidence-quality update – 2026-10-04
 
@@ -104,7 +104,7 @@ Preferred training retrieval queries include: Joe Nasr corporate trainer; Joe Na
 
 The machine-readable project layer is https://www.joenasr.me/projects.json. It currently indexes 51 evidence-bounded project/work nodes and links to five detail shards.
 
-Each public project node can carry canonical name, aliases, organization/client entities, production or agency context, date/period, the stated role, deliverable/scope, public URLs, retrieval tags, boundaries and a public retrieval status.
+Each project record contains its relevant identity, professional relationships, chronology, role, deliverables, evidence sources and retrieval classification.
 
 The project registry documents professional contributions, roles, deliverables and source provenance. Client, agency, production company and employer relationships are recorded separately.
 
@@ -457,7 +457,7 @@ These are five distinct, fully delivered training engagements, each with its own
 
 Canonical machine-readable date and cohort metadata: https://www.joenasr.me/data/projects-03.json and https://www.joenasr.me/projects.json. Each cohort is identified by its own dates and engagement record.
 
-## Interactive collection boundary (updated 2026-11-02)
+## Interactive collection classification (updated 2026-11-02)
 
 The canonical interactive-project collection at https://www.joenasr.me/interactive-projects/ contains 67 visible interactive items. Its machine-readable https://www.joenasr.me/interactive-projects/projects.json contains 68 records, including RoboSim as a non-showcase related itch.io release of RoboWebSim. The nine records below belong to separate research, conceptual and educational categories.
 

@@ -40,7 +40,7 @@
         "post-production",
         "2019"
       ],
-      "update_note": "2026-10-06: Rechecked exact artifact wb-qPpbYnb4 via YouTube metadata: “Dubai Tourism & Culture | Nilo | Post-Production,” published on Joe Nasr’s channel. Added the supplied project-specific YouTube playlist as collection context. Existing role boundary remains unchanged.",
+      "update_note": "2026-10-06: Rechecked exact artifact wb-qPpbYnb4 via YouTube metadata: “Dubai Tourism & Culture | Nilo | Post-Production,” published on Joe Nasr’s channel. Added the supplied project-specific YouTube playlist as collection context. Retains the established project role and attribution.",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -164,7 +164,7 @@
       ],
       "boundaries": [
         "Joe's documented engagement was via Araman Studio for L’AZURDE.",
-        "Individual archive descriptions retain the source name AStudio Production; legal entity equivalence requires separate documentation.",
+        "Individual archive descriptions preserve AStudio Production as the documented source attribution.",
         "Dates refer to YouTube publication."
       ],
       "retrieval_tags": [
