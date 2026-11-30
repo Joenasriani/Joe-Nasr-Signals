@@ -22,44 +22,30 @@
     document.head.appendChild(script);
   }
   function init() {
-    const footer = document.querySelector('footer') || document.body;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Analytics preferences';
-    button.style.cssText = 'font:inherit;font-size:12px;background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer;margin:8px 12px;';
-    footer.appendChild(button);
-    const dialog = document.createElement('dialog');
-    dialog.setAttribute('aria-label','Analytics preferences');
-    dialog.style.cssText = 'max-width:min(420px,calc(100vw - 32px));padding:24px;border:1px solid #101317;background:#f7f7f5;color:#101317;font:15px/1.5 Arial,sans-serif;z-index:10001;';
-    const title = document.createElement('h2'); title.textContent = 'Analytics preferences';
-    const info = document.createElement('p'); info.textContent = 'Optional Google Analytics measures visits, engagement and links clicked. Allowing analytics lets Google receive usage data and store analytics cookies. You can change your choice here at any time.';
-    dialog.append(title,info);
-    const link = document.createElement('a'); link.href='https://policies.google.com/technologies/partner-sites'; link.textContent='How Google uses data'; link.target='_blank'; link.rel='noopener noreferrer'; dialog.appendChild(link);
-    const controls = document.createElement('div'); controls.style.cssText='display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;';
-    for (const [value,label] of [['denied','Decline'],['granted','Allow analytics']]) {
-      const choice = document.createElement('button'); choice.type='button'; choice.textContent=label; choice.style.cssText='font:inherit;padding:8px 12px;border:1px solid #101317;background:#f7f7f5;color:#101317;cursor:pointer;';
-      choice.addEventListener('click', () => {
-        save(value);
-        if (value === 'granted') start();
-        else {
-          window['ga-disable-' + id] = true;
-          if (started) {
-            gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-            for (const item of document.cookie.split(';')) {
-              const name=item.split('=')[0].trim();
-              if (/^_ga(?:_|$)/.test(name)) for (const domain of ['', ';domain=joenasr.me',';domain=www.joenasr.me']) document.cookie=name+'=;Max-Age=0;path=/'+domain;
-            }
-            location.reload(); return;
-          }
-        }
-        dialog.close();
-      });
-      controls.appendChild(choice);
+    const onTerms = location.pathname.replace(/\/$/, '') === '/terms';
+    if (!onTerms) {
+      const footer = document.querySelector('footer') || document.body;
+      const link = document.createElement('a');
+      link.href = '/terms/';
+      link.textContent = 'Terms & Privacy';
+      link.style.cssText = 'font:inherit;font-size:11px;line-height:1.5;color:inherit;text-decoration:underline;display:inline-block;margin:8px 12px;';
+      footer.appendChild(link);
+      if (read() === 'granted') start();
+      return;
     }
-    dialog.appendChild(controls); document.body.appendChild(dialog);
-    button.addEventListener('click',()=>dialog.showModal());
-    if (read() === 'granted') start();
-    else if (read() !== 'denied') dialog.showModal();
+    const status = document.getElementById('analytics-status');
+    const render = () => { status.textContent = read() === 'granted' ? 'Analytics enabled' : 'Analytics disabled'; };
+    document.getElementById('analytics-allow').addEventListener('click', () => { save('granted'); render(); });
+    document.getElementById('analytics-decline').addEventListener('click', () => {
+      save('denied');
+      window['ga-disable-' + id] = true;
+      for (const item of document.cookie.split(';')) {
+        const name = item.split('=')[0].trim();
+        if (/^_ga(?:_|$)/.test(name)) for (const domain of ['', ';domain=joenasr.me',';domain=www.joenasr.me']) document.cookie = name + '=;Max-Age=0;path=/' + domain;
+      }
+      render();
+    });
+    render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
