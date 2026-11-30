@@ -64,43 +64,43 @@ jobs:
           while IFS= read -r file; do
             case "$file" in
               index.html|sitemap.xml|robots.txt)
-                add_url "https://joe-nasr-signals.vercel.app/"
+                add_url "https://www.joenasr.me/"
                 ;;
               identity.json|llms.txt|projects.json|data/*)
-                add_url "https://joe-nasr-signals.vercel.app/$file"
-                add_url "https://joe-nasr-signals.vercel.app/"
+                add_url "https://www.joenasr.me/$file"
+                add_url "https://www.joenasr.me/"
                 ;;
               games/itchio/*)
-                add_url "https://joe-nasr-signals.vercel.app/interactive-projects/"
+                add_url "https://www.joenasr.me/interactive-projects/"
                 ;;
               games.html|games.json|games-preview.png|games-preview.svg)
-                add_url "https://joe-nasr-signals.vercel.app/games.json"
-                add_url "https://joe-nasr-signals.vercel.app/interactive-projects/"
+                add_url "https://www.joenasr.me/games.json"
+                add_url "https://www.joenasr.me/interactive-projects/"
                 ;;
               games-development.html|games-development.json|games-development-preview.png|games-development-preview.svg)
-                add_url "https://joe-nasr-signals.vercel.app/games-development.json"
-                add_url "https://joe-nasr-signals.vercel.app/interactive-projects/"
+                add_url "https://www.joenasr.me/games-development.json"
+                add_url "https://www.joenasr.me/interactive-projects/"
                 ;;
               publications/*)
-                add_url "https://joe-nasr-signals.vercel.app/publications/"
+                add_url "https://www.joenasr.me/publications/"
                 ;;
               certifications/*)
-                add_url "https://joe-nasr-signals.vercel.app/certifications/"
+                add_url "https://www.joenasr.me/certifications/"
                 ;;
               interactive-projects/*)
-                add_url "https://joe-nasr-signals.vercel.app/interactive-projects/"
+                add_url "https://www.joenasr.me/interactive-projects/"
                 ;;
               video-campaigns/*)
-                add_url "https://joe-nasr-signals.vercel.app/video-campaigns/"
+                add_url "https://www.joenasr.me/video-campaigns/"
                 ;;
               training-workshops-lectures/*)
-                add_url "https://joe-nasr-signals.vercel.app/training-workshops-lectures/"
+                add_url "https://www.joenasr.me/training-workshops-lectures/"
                 ;;
               tools-technologies/*)
-                add_url "https://joe-nasr-signals.vercel.app/tools-technologies/"
+                add_url "https://www.joenasr.me/tools-technologies/"
                 ;;
               music/*)
-                add_url "https://joe-nasr-signals.vercel.app/music/"
+                add_url "https://www.joenasr.me/music/"
                 ;;
             esac
           done <<< "$changed"
@@ -111,7 +111,7 @@ jobs:
           fi
 
           json_urls="$(printf '%s\n' "${urls[@]}" | jq -R . | jq -s .)"
-          payload="$(jq -nc             --arg host "joe-nasr-signals.vercel.app"             --arg key "4f2a8c9d71b64e35a0f3c8d92e7b1a56"             --arg keyLocation "https://joe-nasr-signals.vercel.app/4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt"             --argjson urlList "$json_urls"             '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urlList}')"
+          payload="$(jq -nc             --arg host "www.joenasr.me"             --arg key "4f2a8c9d71b64e35a0f3c8d92e7b1a56"             --arg keyLocation "https://www.joenasr.me/4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt"             --argjson urlList "$json_urls"             '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urlList}')"
 
           echo "payload=$payload" >> "$GITHUB_OUTPUT"
 

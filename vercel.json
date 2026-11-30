@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "joe-nasr-signals.vercel.app"
+        }
+      ],
+      "destination": "https://www.joenasr.me/:path*",
+      "permanent": true
+    },
+    {
       "source": "/AI_HANDOFF_CURRENT.md",
       "destination": "/",
       "permanent": false

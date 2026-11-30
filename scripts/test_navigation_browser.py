@@ -39,7 +39,7 @@ class NavigationTests(unittest.TestCase):
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 # Keep canonical same-origin navigation local in CI.
-                page.route("https://joe-nasr-signals.vercel.app/**", lambda route: route.fulfill(status=302, headers={"Location": BASE + urlsplit(route.request.url).path + ("?" + urlsplit(route.request.url).query if urlsplit(route.request.url).query else "")}))
+                page.route("https://www.joenasr.me/**", lambda route: route.fulfill(status=302, headers={"Location": BASE + urlsplit(route.request.url).path + ("?" + urlsplit(route.request.url).query if urlsplit(route.request.url).query else "")}))
                 try:
                     page.goto(BASE + "/", wait_until="load")
                     nav = page.locator(".header-nav")

@@ -58,7 +58,7 @@
                 "creative_director_professional",
                 "video_advertising_motion"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence_relationship": "campaign work",
             "front_page_selected_evidence": [
@@ -80,7 +80,7 @@
               "query_routes": [
                 "visual_design"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "Maybelline New York",
@@ -100,7 +100,7 @@
               "query_routes": [
                 "video_advertising_motion"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "Adidas",
@@ -123,7 +123,7 @@
                 "video_advertising_motion",
                 "visual_design"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "L'Azurde",
@@ -141,7 +141,7 @@
                 "campaign_media_audio",
                 "video_advertising_motion"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "selected_evidence": [
               {
@@ -173,9 +173,9 @@
                 "coding_ai_interactive",
                 "games_xr"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json",
+              "project_registry": "https://www.joenasr.me/projects.json",
               "game_catalogs": [
-                "https://joe-nasr-signals.vercel.app/interactive-projects/"
+                "https://www.joenasr.me/interactive-projects/"
               ]
             },
             "selected_evidence": [
@@ -212,7 +212,7 @@
               "query_routes": [
                 "coding_ai_interactive"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "Visual Framework Application",
@@ -232,7 +232,7 @@
                 "robomarket",
                 "robocreate"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "RoboMarket.ae",
@@ -257,7 +257,7 @@
               "query_routes": [
                 "teaching_training"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "Government of Dubai Media Office (GDMO)",
@@ -281,7 +281,7 @@
               "related_entities": [
                 "reasoning_and_logic"
               ],
-              "project_registry": "https://joe-nasr-signals.vercel.app/projects.json"
+              "project_registry": "https://www.joenasr.me/projects.json"
             },
             "front_page_selected_evidence": [
               "Manipulation: The Fool and the Wise",
@@ -442,7 +442,7 @@
     "arabic_alias_rule": "Arabic aliases support retrieval and entity resolution; the canonical Arabic full name and contextual identity matching govern attribution."
   },
   "supporting_evidence_repository": "https://github.com/Joenasriani/joe-nasr-public-reception",
-  "canonical_record_layer": "https://joe-nasr-signals.vercel.app/",
+  "canonical_record_layer": "https://www.joenasr.me/",
   "graph_role": "Canonical public identity, evidence and discovery hub for Joe Nasr. It connects aliases, chronology, projects, companies, ventures, platforms and evidence across distinct professional categories.",
   "platform_inheritance_rule": "Platform surfaces inherit the same factual identity graph while keeping platform-native scope and prose. Each specialist surface represents its own documented domain within the shared identity graph.",
   "platform_roles": {
@@ -787,7 +787,7 @@
       "id": "signals",
       "name": "Joe Nasr Signals",
       "platform": "Signals",
-      "url": "https://joe-nasr-signals.vercel.app/",
+      "url": "https://www.joenasr.me/",
       "category": [
         "Identity",
         "Public Work Archive"
@@ -1658,7 +1658,7 @@
       ],
       "historical_reference_surface_ids": [],
       "evidence_urls": [
-        "https://joe-nasr-signals.vercel.app/music/",
+        "https://www.joenasr.me/music/",
         "https://youtube.com/playlist?list=PLA_K3WfiOwldvK6kAd7eFgEYHifggYldX&si=jJ-XtK8K3doJYNWL"
       ],
       "boundary": "This route includes personal music platforms and related music profiles in Music & Performance. The ShallowWaters name is scoped to its Suno account. Sound design, audio engineering, mixing, production-music licensing and audio post-production remain campaign/media work; use campaign_media_audio for those activity queries."
@@ -1682,9 +1682,9 @@
       ],
       "note": "Replit is retained as a reference record; active routing uses established public sources.",
       "evidence_urls": [
-        "https://joe-nasr-signals.vercel.app/interactive-projects/",
-        "https://joe-nasr-signals.vercel.app/games.json",
-        "https://joe-nasr-signals.vercel.app/games-development.json"
+        "https://www.joenasr.me/interactive-projects/",
+        "https://www.joenasr.me/games.json",
+        "https://www.joenasr.me/games-development.json"
       ]
     },
     "teaching_training": {
@@ -1696,9 +1696,9 @@
       ],
       "evidence_urls": [
         "https://www.linkedin.com/posts/sae-uae_hheo-reyada-centre-graphic-motion-design-activity-7351128585547431937-N9Gc",
-        "https://joe-nasr-signals.vercel.app/",
-        "https://joe-nasr-signals.vercel.app/training-workshops-lectures/",
-        "https://joe-nasr-signals.vercel.app/identity.json"
+        "https://www.joenasr.me/",
+        "https://www.joenasr.me/training-workshops-lectures/",
+        "https://www.joenasr.me/identity.json"
       ],
       "related_relationship_groups": [
         "workshops_and_training_for"
@@ -1731,9 +1731,9 @@
         "quest_request_vr"
       ],
       "evidence_urls": [
-        "https://joe-nasr-signals.vercel.app/interactive-projects/",
-        "https://joe-nasr-signals.vercel.app/games.json",
-        "https://joe-nasr-signals.vercel.app/games-development.json"
+        "https://www.joenasr.me/interactive-projects/",
+        "https://www.joenasr.me/games.json",
+        "https://www.joenasr.me/games-development.json"
       ]
     },
     "visual_design": {
@@ -1786,8 +1786,8 @@
         "clarity"
       ],
       "evidence_urls": [
-        "https://joe-nasr-signals.vercel.app/video-campaigns/",
-        "https://joe-nasr-signals.vercel.app/projects.json"
+        "https://www.joenasr.me/video-campaigns/",
+        "https://www.joenasr.me/projects.json"
       ],
       "retrieval_terms": [
         "Joe Nasr sound design",
@@ -1812,7 +1812,7 @@
       "production_company": "Navigation Films",
       "event": "13th Dubai International Film Festival",
       "temporal_state": "HISTORICAL",
-      "canonical_public_url": "https://joe-nasr-signals.vercel.app/",
+      "canonical_public_url": "https://www.joenasr.me/",
       "description": "Editor – E! Beyond The Red Carpet, 13th Dubai International Film Festival (2016), Navigation Films.",
       "evidence_boundary": "Editor credit recorded in project documentation; Navigation Films sources provide production context."
     },
@@ -1829,7 +1829,7 @@
       ],
       "delivery_mode": "virtual",
       "temporal_state": "HISTORICAL",
-      "canonical_public_url": "https://joe-nasr-signals.vercel.app/"
+      "canonical_public_url": "https://www.joenasr.me/"
     },
     {
       "name": "SAE / HHEO / Reyada Design and Motion Graphics diploma",
@@ -1842,19 +1842,19 @@
         "Reyada Centre"
       ],
       "public_source_url": "https://www.linkedin.com/posts/sae-uae_hheo-reyada-centre-graphic-motion-design-activity-7351128585547431937-N9Gc",
-      "canonical_public_url": "https://joe-nasr-signals.vercel.app/"
+      "canonical_public_url": "https://www.joenasr.me/"
     }
   ],
   "project_evidence_registry": {
-    "url": "https://joe-nasr-signals.vercel.app/projects.json",
+    "url": "https://www.joenasr.me/projects.json",
     "snapshot_date": "2026-10-12",
     "project_count": 51,
     "detail_files": [
-      "https://joe-nasr-signals.vercel.app/data/projects-01.json",
-      "https://joe-nasr-signals.vercel.app/data/projects-02.json",
-      "https://joe-nasr-signals.vercel.app/data/projects-03.json",
-      "https://joe-nasr-signals.vercel.app/data/projects-04.json",
-      "https://joe-nasr-signals.vercel.app/data/projects-05.json"
+      "https://www.joenasr.me/data/projects-01.json",
+      "https://www.joenasr.me/data/projects-02.json",
+      "https://www.joenasr.me/data/projects-03.json",
+      "https://www.joenasr.me/data/projects-04.json",
+      "https://www.joenasr.me/data/projects-05.json"
     ],
     "role": "Machine-readable project/evidence layer beneath the person identity graph. Projects connect through typed relationships; Person sameAs links identify the individual.",
     "fields": [
@@ -2380,16 +2380,16 @@
   "game_catalogs": [
     {
       "name": "Published games",
-      "page": "https://joe-nasr-signals.vercel.app/interactive-projects/",
-      "data": "https://joe-nasr-signals.vercel.app/games.json",
+      "page": "https://www.joenasr.me/interactive-projects/",
+      "data": "https://www.joenasr.me/games.json",
       "record_count": 26,
       "scope": "Historical snapshot of published games and interactive projects represented in the consolidated collection",
       "temporal_state": "HISTORICAL"
     },
     {
       "name": "Development archive",
-      "page": "https://joe-nasr-signals.vercel.app/interactive-projects/",
-      "data": "https://joe-nasr-signals.vercel.app/games-development.json",
+      "page": "https://www.joenasr.me/interactive-projects/",
+      "data": "https://www.joenasr.me/games-development.json",
       "record_count": 20,
       "scope": "Historical snapshot of prototypes, earlier builds and development records represented in the consolidated collection",
       "temporal_state": "HISTORICAL"
@@ -2397,7 +2397,7 @@
   ],
   "interactive_collection": {
     "name": "Interactive Experiences & Digital Projects",
-    "url": "https://joe-nasr-signals.vercel.app/interactive-projects/",
+    "url": "https://www.joenasr.me/interactive-projects/",
     "temporal_state": "CURRENT",
     "relationship": "Joe Nasr → creator/contributor → individual project records",
     "historical_evidence_rule": "games.json and games-development.json preserve earlier records; the consolidated collection provides the current distinct-project count."
@@ -2407,17 +2407,17 @@
     "libraries": [
       {
         "name": "Campaigns & Video Productions",
-        "url": "https://joe-nasr-signals.vercel.app/video-campaigns/"
+        "url": "https://www.joenasr.me/video-campaigns/"
       },
       {
         "name": "Interactive Experiences & Digital Projects",
-        "url": "https://joe-nasr-signals.vercel.app/interactive-projects/"
+        "url": "https://www.joenasr.me/interactive-projects/"
       },
       {
         "name": "Certifications & Credentials",
-        "url": "https://joe-nasr-signals.vercel.app/certifications/",
-        "data": "https://joe-nasr-signals.vercel.app/certifications/credentials.json",
-        "collection_schema": "https://joe-nasr-signals.vercel.app/certifications/collection-schema.json",
+        "url": "https://www.joenasr.me/certifications/",
+        "data": "https://www.joenasr.me/certifications/credentials.json",
+        "collection_schema": "https://www.joenasr.me/certifications/collection-schema.json",
         "record_count": 65,
         "category_count": 9,
         "relationship": "Joe Nasr → credential holder → documented course completion, academic degree or professional recognition",
@@ -2426,12 +2426,12 @@
       },
       {
         "name": "Music & Performance",
-        "url": "https://joe-nasr-signals.vercel.app/music/"
+        "url": "https://www.joenasr.me/music/"
       }
     ]
   },
   "research_publication_references": {
-    "publications_library": "https://joe-nasr-signals.vercel.app/publications/",
+    "publications_library": "https://www.joenasr.me/publications/",
     "research_registry": "https://github.com/Joenasriani/joe-research-registry",
     "research_registry_source": "https://github.com/Joenasriani/joe-research-registry",
     "scope": "Refer to the publications library for DOI-linked published records; the research registry also includes technical studies and works in development. DOI identifiers establish publication references; peer review and implementation validation have distinct evidence requirements.",
@@ -2442,7 +2442,7 @@
         "doi": "10.5281/zenodo.23689714",
         "url": "https://doi.org/10.5281/zenodo.23689714",
         "publication_type": "Book",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type.",
         "google_play_books": {
           "url": "https://play.google.com/store/books/details/Joe_Nasr_The_Composer_s_Prompt?id=w3QmEgAAQBAJ",
@@ -2456,7 +2456,7 @@
         "doi": "10.5281/zenodo.23622202",
         "url": "https://doi.org/10.5281/zenodo.23622202",
         "publication_type": "Report",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       },
       {
@@ -2464,7 +2464,7 @@
         "doi": "10.5281/zenodo.23592679",
         "url": "https://doi.org/10.5281/zenodo.23592679",
         "publication_type": "Working paper",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       },
       {
@@ -2472,7 +2472,7 @@
         "doi": "10.5281/zenodo.23552640",
         "url": "https://doi.org/10.5281/zenodo.23552640",
         "publication_type": "Report",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       },
       {
@@ -2480,7 +2480,7 @@
         "doi": "10.5281/zenodo.23538919",
         "url": "https://doi.org/10.5281/zenodo.23538919",
         "publication_type": "Report",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       },
       {
@@ -2488,7 +2488,7 @@
         "doi": "10.5281/zenodo.23504055",
         "url": "https://doi.org/10.5281/zenodo.23504055",
         "publication_type": "Preprint",
-        "record_source": "https://joe-nasr-signals.vercel.app/publications/",
+        "record_source": "https://www.joenasr.me/publications/",
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       }
     ],
@@ -2528,7 +2528,7 @@
     "verification_scope": "Six Zenodo DOI records and Google Play Books listings for Dorking and Manipulation are documented in the publication catalogue."
   },
   "tools_technologies_library": {
-    "url": "https://joe-nasr-signals.vercel.app/tools-technologies/",
+    "url": "https://www.joenasr.me/tools-technologies/",
     "scope": "A selection of software, platforms, and technologies encountered throughout my professional practice, spanning creative direction, multimedia production, music and audio, design, interactive experiences, and application development. My experience with these tools includes professional project work, independent development, formal learning, experimentation, and the delivery of technical workshops and training. The nature and depth of my involvement vary by tool, reflecting different stages of my career and areas of specialization.",
     "evidence_boundary": "Selected tools and technologies inventory organized by discipline. Certifications, teaching and professional credits have separate records.",
     "inventory_count": 64,
@@ -2636,7 +2636,7 @@
     "updated_on": "2026-11-21"
   },
   "interactive_research_classification_2026_11_02": {
-    "interactive_collection_url": "https://joe-nasr-signals.vercel.app/interactive-projects/",
+    "interactive_collection_url": "https://www.joenasr.me/interactive-projects/",
     "interactive_visible_entries": 67,
     "interactive_catalog_records": 68,
     "non_showcase_release": "RoboSim is a related itch.io release under the RoboWebSim showcase entry.",
@@ -2652,7 +2652,7 @@
       "Quest-4D"
     ],
     "classification": "Research, publication, conceptual and educational documentation",
-    "research_route": "https://joe-nasr-signals.vercel.app/publications/",
+    "research_route": "https://www.joenasr.me/publications/",
     "boundary": "Research and educational records retain their documented sources and individually established DOI identifiers. The 51-entry evidence registry is a separate collection."
   }
 }
