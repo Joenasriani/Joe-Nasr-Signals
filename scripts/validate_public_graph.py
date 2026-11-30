@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 from sync_archive import render
 
@@ -127,12 +127,17 @@ def validate(root=ROOT):
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     assert ORIGIN in {x.text for x in sitemap.findall('s:url/s:loc', ns)}
     assert not {ORIGIN+'games.html', ORIGIN+'games-development.html'} & {x.text for x in sitemap.findall('s:url/s:loc', ns)}, 'Retired collection in sitemap'
-    # First-party machine links must resolve to files in the publication.
-    for name in ['index.html', 'identity.json', 'llms.txt', 'projects.json', 'games-development.html']:
-        text = (root / name).read_text()
-        for url in re.findall(r'https://joe-nasr-signals\.vercel\.app/[^\s<>"\']*', text):
-            path = urlsplit(url.rstrip('.,;:)')).path.lstrip('/') or 'index.html'
-            assert (root / path).exists() or ('/' + path) in {r['source'] for r in json.loads((root / 'vercel.json').read_text())['redirects']}, 'Missing internal target: ' + path
+    # First-party machine links must resolve to files or configured routes.
+    hosts = r'(?:www\.joenasr\.me|joenasr\.me|joe-nasr-signals\.vercel\.app)'
+    pattern = re.compile(r'https://' + hosts + r'(?=/|[?#\s<>"\x27]|$)[^\s<>"\x27]*')
+    redirects = {r['source'] for r in read('vercel.json')['redirects'] if not r.get('has')}
+    sources = ['index.html', 'identity.json', 'llms.txt', 'projects.json', 'games-development.html']
+    sources += [str(p.relative_to(root)) for p in sorted((root / 'data').glob('projects-*.json'))]
+    for name in sources:
+        for url in pattern.findall((root / name).read_text()):
+            path = unquote(urlsplit(url.rstrip('.,;:)')).path) or '/'
+            target = root / path.lstrip('/')
+            assert target.is_file() or (target / 'index.html').is_file() or path in redirects, 'Missing internal target: ' + path + ' in ' + name
     print('Direct discovery, 51 evidence records, historical snapshot and public boundaries pass.')
 
 

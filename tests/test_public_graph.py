@@ -36,6 +36,19 @@ class PublicGraphChecks(unittest.TestCase):
     def test_current_graph(self):
         self.check()
 
+    def test_missing_internal_target_on_supported_hosts(self):
+        path = self.root / 'llms.txt'
+        original = path.read_text()
+        for host in ('www.joenasr.me', 'joenasr.me', 'joe-nasr-signals.vercel.app'):
+            with self.subTest(host=host):
+                path.write_text(original + '\nhttps://' + host + '/nonexistent-validation-target/\n')
+                self.check('Missing internal target: /nonexistent-validation-target/')
+
+    def test_internal_directory_query_and_redirect(self):
+        path = self.root / 'llms.txt'
+        path.write_text(path.read_text() + '\nhttps://www.joenasr.me/publications/?check=1#page\nhttps://joenasr.me/games.html\n')
+        self.check()
+
     def test_removed_editorial_audit_stays_private(self):
         self.change_json('identity.json', lambda d: d['public_evidence_update_2026_10_04'].update(editorial_notability_status='audit only'))
         self.check('Internal editorial audit status')
