@@ -82,3 +82,9 @@ Publications display sequence: The Composer's Prompt; Manipulation: The Fool & T
 ## Canonical domain and discovery maintenance – 2026-11-30
 
 The canonical origin is https://www.joenasr.me/. Existing public links using https://joenasr.me/ or the legacy Vercel domain remain supported by permanent redirects. Google Change of Address was initiated, Google and Bing sitemaps submitted, and IndexNow submission verified. The homepage evidence Dataset has a descriptive name and description; the external Harvard Dataverse DOI remains a CreativeWork reference. Social sharing metadata uses the existing public profile image; no new visual assets are required. Canonical page metadata and sitemap dates are maintained together. Detailed release evidence is recorded in the ONEJOE living register.
+
+## Website analytics – 2026-11-30
+
+Google Analytics 4 is deployed on all eight canonical pages at https://www.joenasr.me/. The shared `signals-analytics.js` script uses measurement ID `G-PRKKDNTL93` and loads Google Analytics only after visitor opt-in on the canonical host. Visitors can manage their choice through Analytics preferences; advertising personalization signals are disabled. Maintain one shared script reference per canonical page and preserve the existing identity graph and discovery metadata.
+
+Implementation PR #101 merged as `11f40bca5011e81eb247f0cce8816b0ad0a87466`. Canonical, training and navigation CI checks passed; the matching production deployment was READY and all eight pages and the shared script returned HTTP 200. Browser consent behavior and GA4 Realtime event receipt remain separate verification steps. Detailed evidence is maintained in the ONEJOE living register.
