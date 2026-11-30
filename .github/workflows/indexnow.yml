@@ -49,94 +49,15 @@ jobs:
           set -euo pipefail
           before="${{ github.event.before }}"
           current="${{ github.sha }}"
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" || -z "$before" ]] || git diff --name-only "$before" "$current" | grep -Eq '^(scripts/wait_for_publication.py|.github/workflows/indexnow.yml)
-            changed="$(git show --pretty='' --name-only "$current")"
-          else
-            changed="$(git diff --name-only "$before" "$current")"
-          fi
-
-          urls=()
-          add_url() {
-            local u="$1"
-            for existing in "${urls[@]:-}"; do
-              [[ "$existing" == "$u" ]] && return
-            done
-            urls+=("$u")
-          }
-
-          while IFS= read -r file; do
-            case "$file" in
-              index.html|sitemap.xml|robots.txt)
-                add_url "https://www.joenasr.me/"
-                ;;
-              identity.json|llms.txt|projects.json|data/*)
-                add_url "https://www.joenasr.me/$file"
-                add_url "https://www.joenasr.me/"
-                ;;
-              games/itchio/*)
-                add_url "https://www.joenasr.me/interactive-projects/"
-                ;;
-              games.html|games.json|games-preview.png|games-preview.svg)
-                add_url "https://www.joenasr.me/games.json"
-                add_url "https://www.joenasr.me/interactive-projects/"
-                ;;
-              games-development.html|games-development.json|games-development-preview.png|games-development-preview.svg)
-                add_url "https://www.joenasr.me/games-development.json"
-                add_url "https://www.joenasr.me/interactive-projects/"
-                ;;
-              publications/*)
-                add_url "https://www.joenasr.me/publications/"
-                ;;
-              certifications/*)
-                add_url "https://www.joenasr.me/certifications/"
-                ;;
-              interactive-projects/*)
-                add_url "https://www.joenasr.me/interactive-projects/"
-                ;;
-              video-campaigns/*)
-                add_url "https://www.joenasr.me/video-campaigns/"
-                ;;
-              training-workshops-lectures/*)
-                add_url "https://www.joenasr.me/training-workshops-lectures/"
-                ;;
-              tools-technologies/*)
-                add_url "https://www.joenasr.me/tools-technologies/"
-                ;;
-              music/*)
-                add_url "https://www.joenasr.me/music/"
-                ;;
-            esac
-          done <<< "$changed"
-
-          if [[ ${#urls[@]} -eq 0 ]]; then
-            echo "payload=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          json_urls="$(printf '%s\n' "${urls[@]}" | jq -R . | jq -s .)"
-          payload="$(jq -nc             --arg host "www.joenasr.me"             --arg key "4f2a8c9d71b64e35a0f3c8d92e7b1a56"             --arg keyLocation "https://www.joenasr.me/4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt"             --argjson urlList "$json_urls"             '{host:$host,key:$key,keyLocation:$keyLocation,urlList:$urlList}')"
-
-          echo "payload=$payload" >> "$GITHUB_OUTPUT"
-
-      - name: Wait for this publication and permanent routes
-        if: steps.urls.outputs.payload != ''
-        run: python scripts/wait_for_publication.py
-
-      - name: Submit changed URLs to IndexNow
-        if: steps.urls.outputs.payload != ''
-        env:
-          PAYLOAD: ${{ steps.urls.outputs.payload }}
-        run: |
-          curl --fail-with-body --retry 3 \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d "$PAYLOAD" \
-            "https://api.indexnow.org/indexnow"
-; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" || -z "$before" ]]; then
             changed="$(git ls-files)"
           elif [[ "$before" =~ ^0+$ ]]; then
-            changed="$(git show --pretty='' --name-only "$current")"
+            changed="$(git ls-files)"
           else
             changed="$(git diff --name-only "$before" "$current")"
+            if grep -Fxq -e "scripts/wait_for_publication.py" -e ".github/workflows/indexnow.yml" <<< "$changed"; then
+              changed="$(git ls-files)"
+            fi
           fi
 
           urls=()
