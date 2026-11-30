@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from sync_archive import render
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = 'https://joe-nasr-signals.vercel.app/'
+ORIGIN = 'https://www.joenasr.me/'
 
 
 def validate(root=ROOT):

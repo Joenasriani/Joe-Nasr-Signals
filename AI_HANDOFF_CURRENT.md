@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-25
 
-**Canonical public identity:** https://joe-nasr-signals.vercel.app/
+**Canonical public identity:** https://www.joenasr.me/
 
 **Professional positioning:** Creative Director | Digital Experiences | Interactive Prototyping
 
@@ -25,29 +25,29 @@ The canonical Signals website contains eight indexable pages. The route inventor
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
-| Signals | https://joe-nasr-signals.vercel.app/ | Professional identity, practice domains, selected references and FAQ |
-| Training, Workshops & Lectures | https://joe-nasr-signals.vercel.app/training-workshops-lectures/ | Training and teaching engagements |
-| Research & Publications | https://joe-nasr-signals.vercel.app/publications/ | Eight publication entries: six Zenodo works and two retail books |
-| Certifications & Credentials | https://joe-nasr-signals.vercel.app/certifications/ | 65 documented credential records across nine disciplines |
-| Interactive Experiences & Digital Projects | https://joe-nasr-signals.vercel.app/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://joe-nasr-signals.vercel.app/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
-| Music & Performance | https://joe-nasr-signals.vercel.app/music/ | 82 video records and music platform routes |
-| Tools & Technologies | https://joe-nasr-signals.vercel.app/tools-technologies/ | 64 tools across seven categories |
+| Signals | https://www.joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
+| Training, Workshops & Lectures | https://www.joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
+| Research & Publications | https://www.joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
+| Certifications & Credentials | https://www.joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
+| Interactive Experiences & Digital Projects | https://www.joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
+| Campaigns & Video Productions | https://www.joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
+| Music & Performance | https://www.joenasr.me/music/ | 82 video records and music platform routes |
+| Tools & Technologies | https://www.joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joe-nasr-signals.vercel.app/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://www.joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
 | Canonical URL | Source lastmod |
 | --- | --- |
-| https://joe-nasr-signals.vercel.app/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/training-workshops-lectures/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/publications/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/certifications/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/interactive-projects/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/video-campaigns/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/music/ | 2026-11-25 |
-| https://joe-nasr-signals.vercel.app/tools-technologies/ | 2026-11-25 |
+| https://www.joenasr.me/ | 2026-11-25 |
+| https://www.joenasr.me/training-workshops-lectures/ | 2026-11-25 |
+| https://www.joenasr.me/publications/ | 2026-11-25 |
+| https://www.joenasr.me/certifications/ | 2026-11-25 |
+| https://www.joenasr.me/interactive-projects/ | 2026-11-25 |
+| https://www.joenasr.me/video-campaigns/ | 2026-11-25 |
+| https://www.joenasr.me/music/ | 2026-11-25 |
+| https://www.joenasr.me/tools-technologies/ | 2026-11-25 |
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 

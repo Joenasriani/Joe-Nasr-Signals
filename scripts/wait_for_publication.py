@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = "https://joe-nasr-signals.vercel.app"
+ORIGIN = "https://www.joenasr.me"
 PUBLIC_FILES = ["index.html", "publications/index.html", "certifications/index.html", "interactive-projects/index.html", "video-campaigns/index.html", "music/index.html", "identity.json", "projects.json", "llms.txt", "sitemap.xml", "robots.txt", "games/itchio/index.html", "games/itchio/catalog.json",
                 "games.json", "games-development.json",
                 "games-preview.png", "games-preview.svg", "games-development-preview.png",

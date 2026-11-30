@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://joe-nasr-signals.vercel.app/</loc>
+    <loc>https://www.joenasr.me/</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
   <url>
-    <loc>https://joe-nasr-signals.vercel.app/training-workshops-lectures/</loc>
+    <loc>https://www.joenasr.me/training-workshops-lectures/</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
-  <url><loc>https://joe-nasr-signals.vercel.app/publications/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://joe-nasr-signals.vercel.app/certifications/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://joe-nasr-signals.vercel.app/interactive-projects/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://joe-nasr-signals.vercel.app/video-campaigns/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://joe-nasr-signals.vercel.app/music/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://joe-nasr-signals.vercel.app/tools-technologies/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/publications/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/certifications/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/interactive-projects/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/video-campaigns/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/music/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://www.joenasr.me/tools-technologies/</loc><lastmod>2026-11-25</lastmod></url>
 </urlset>

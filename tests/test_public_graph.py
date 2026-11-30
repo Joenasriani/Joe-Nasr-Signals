@@ -67,7 +67,7 @@ class PublicGraphChecks(unittest.TestCase):
 
     def test_missing_catalog_discovery(self):
         path = self.root / 'llms.txt'
-        path.write_text(path.read_text().replace('https://joe-nasr-signals.vercel.app/games.json', ''))
+        path.write_text(path.read_text().replace('https://www.joenasr.me/games.json', ''))
         self.check('Missing direct catalog route')
 
     def test_initial_html_drift(self):

@@ -1,6 +1,6 @@
 # Joe Nasr - Public Work & References
 
-**Canonical public identity:** https://joe-nasr-signals.vercel.app/
+**Canonical public identity:** https://www.joenasr.me/
 
 **Creative Director | Digital Experiences | Interactive Prototyping**
 
@@ -13,7 +13,7 @@ This repository indexes public references to **Joe Nasr / Joe Ribal Nasr / Josep
 
 ## Canonical public identity / evidence graph
 
-https://joe-nasr-signals.vercel.app/
+https://www.joenasr.me/
 
 Public archive for Joe Nasr / Joseph Ribal Nasr covering professional work, interactive projects, technical implementation, education, music, writing, ventures and historical references.
 
@@ -21,7 +21,7 @@ Includes current profiles, project repositories, professional credits, selected 
 
 Person ID:
 
-`https://joe-nasr-signals.vercel.app/#joe-nasr`
+`https://www.joenasr.me/#joe-nasr`
 
 ## Website directory
 
@@ -29,20 +29,20 @@ The canonical Signals website contains eight indexable pages. The route inventor
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
-| Signals | https://joe-nasr-signals.vercel.app/ | Professional identity, practice domains, selected references and FAQ |
-| Training, Workshops & Lectures | https://joe-nasr-signals.vercel.app/training-workshops-lectures/ | Training and teaching engagements |
-| Research & Publications | https://joe-nasr-signals.vercel.app/publications/ | Eight publication entries: six Zenodo works and two retail books |
-| Certifications & Credentials | https://joe-nasr-signals.vercel.app/certifications/ | 65 documented credential records across nine disciplines |
-| Interactive Experiences & Digital Projects | https://joe-nasr-signals.vercel.app/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://joe-nasr-signals.vercel.app/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
-| Music & Performance | https://joe-nasr-signals.vercel.app/music/ | 82 video records and music platform routes |
-| Tools & Technologies | https://joe-nasr-signals.vercel.app/tools-technologies/ | 64 tools across seven categories |
+| Signals | https://www.joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
+| Training, Workshops & Lectures | https://www.joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
+| Research & Publications | https://www.joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
+| Certifications & Credentials | https://www.joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
+| Interactive Experiences & Digital Projects | https://www.joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
+| Campaigns & Video Productions | https://www.joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
+| Music & Performance | https://www.joenasr.me/music/ | 82 video records and music platform routes |
+| Tools & Technologies | https://www.joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joe-nasr-signals.vercel.app/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://www.joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
-Credential catalog: https://joe-nasr-signals.vercel.app/certifications/credentials.json
+Credential catalog: https://www.joenasr.me/certifications/credentials.json
 
-Collection structured data: https://joe-nasr-signals.vercel.app/certifications/collection-schema.json.
+Collection structured data: https://www.joenasr.me/certifications/collection-schema.json.
 
 ## Graph role
 
@@ -109,7 +109,7 @@ Updated from the LinkedIn structure as of 2026-09-30. The 2021–2023 contract r
 - GitHub: https://github.com/Joenasriani
 - Interactive work / games: https://joenasr.itch.io/
 - Research / DOI Registry (GitHub README): https://github.com/Joenasriani/joe-research-registry
-- Current Research & Publications page (eight entries, including six Zenodo works and two retail books, with related ResearchGate and Dataverse evidence): https://joe-nasr-signals.vercel.app/publications/
+- Current Research & Publications page (eight entries, including six Zenodo works and two retail books, with related ResearchGate and Dataverse evidence): https://www.joenasr.me/publications/
 - Research source records for Quest-XSA and Quest-MFTS: https://github.com/Joenasriani/joe-research-registry/blob/main/registry.json
 - YouTube / audiovisual work archive: https://youtube.com/@joenasr
 
@@ -132,7 +132,7 @@ The ResearchGate full-text book listing is a **distribution of the same book**, 
 
 The Publications page links the Harvard Dataverse dataset from the *Composer’s Prompt* action row as a navigational convenience. It remains a **separately published dataset** linked for navigation. The precise dataset-to-book relationship requires separate evidence; structured data identifies the dataset as its own publication. The Reasoning & Logic catalogue inventory elsewhere in this README preserves the dated source snapshot and its original titles and links.
 
-Current researcher routing: [ORCID](https://orcid.org/0009-0004-5698-9097) · [Zenodo publications](https://joe-nasr-signals.vercel.app/publications/) · [Google Scholar](https://scholar.google.com/citations?user=V_8fZGQAAAAJ) · [ResearchGate](https://www.researchgate.net/profile/Joseph-Nasr-9) · [Harvard Dataverse](https://doi.org/10.7910/DVN/STHUVV). Treat each source's relationship as distinct; preserve original dates, authorship and provenance.
+Current researcher routing: [ORCID](https://orcid.org/0009-0004-5698-9097) · [Zenodo publications](https://www.joenasr.me/publications/) · [Google Scholar](https://scholar.google.com/citations?user=V_8fZGQAAAAJ) · [ResearchGate](https://www.researchgate.net/profile/Joseph-Nasr-9) · [Harvard Dataverse](https://doi.org/10.7910/DVN/STHUVV). Treat each source's relationship as distinct; preserve original dates, authorship and provenance.
 
 ## Public audience signal
 
@@ -208,11 +208,11 @@ Joe Nasr (Joseph Ribal Nasr) is a Lebanese Creative Director professionally base
 - Historical material is retained for chronology and context.
 - Repository authorship follows contribution provenance; forks, mirrors and upstream projects retain their original attribution.
 - Identity associations for generic name searches are established through contextual source evidence.
-- Linktree remains an active supporting routing node in the public graph. It is useful for connecting multiple platform threads and routing them back into the wider identity structure, and complements the canonical identity hub. The canonical public identity/evidence graph is https://joe-nasr-signals.vercel.app/
+- Linktree remains an active supporting routing node in the public graph. It is useful for connecting multiple platform threads and routing them back into the wider identity structure, and complements the canonical identity hub. The canonical public identity/evidence graph is https://www.joenasr.me/
 
 ## Public archive
 
-https://joe-nasr-signals.vercel.app/
+https://www.joenasr.me/
 
 ## Public data
 
@@ -220,9 +220,9 @@ https://joe-nasr-signals.vercel.app/
 
 ## Canonical games routes
 
-- Interactive Experiences & Digital Projects: https://joe-nasr-signals.vercel.app/interactive-projects/ (canonical integrated collection)
-- Historical development evidence: https://joe-nasr-signals.vercel.app/games-development.json
-- Historical game records (preserved): https://joe-nasr-signals.vercel.app/games.json
+- Interactive Experiences & Digital Projects: https://www.joenasr.me/interactive-projects/ (canonical integrated collection)
+- Historical development evidence: https://www.joenasr.me/games-development.json
+- Historical game records (preserved): https://www.joenasr.me/games.json
 
 Current public identity, game evidence catalogues, and preview assets are maintained at their canonical root paths. Older game HTML entry points are directed to the integrated Interactive Projects collection. Canonical validation checks use the active root records and routes.
 
@@ -238,7 +238,7 @@ The project index and detail shards share names, aliases, evidence classes and r
 
 Source validation, deployment, indexing, search ranking and AI citation are distinct verification stages.
 
-The canonical integrated interactive collection is https://joe-nasr-signals.vercel.app/interactive-projects/ (canonical integrated collection). The old games.html page remains deleted. Historical JSON catalogs retain original project evidence and identifiers; the integrated collection provides the distinct-project count.
+The canonical integrated interactive collection is https://www.joenasr.me/interactive-projects/ (canonical integrated collection). The old games.html page remains deleted. Historical JSON catalogs retain original project evidence and identifiers; the integrated collection provides the distinct-project count.
 
 ## Interactive / Research classification boundary (2026-11-02)
 
@@ -246,7 +246,7 @@ The integrated Interactive Projects page contains **67 visible entries** and the
 
 ### Tools & Technologies inventory consistency
 
-The [Tools & Technologies catalogue](https://joe-nasr-signals.vercel.app/tools-technologies/) includes 64 selected tools in seven categories. Adobe Dreamweaver belongs under **Web & Application Development**. Keep the visible catalogue, embedded JSON-LD ItemList, `identity.json` (`tools_technologies_library`), and `llms.txt` synchronized. `sitemap.xml` and `robots.txt` expose the canonical route. The inventory is organized by application area.
+The [Tools & Technologies catalogue](https://www.joenasr.me/tools-technologies/) includes 64 selected tools in seven categories. Adobe Dreamweaver belongs under **Web & Application Development**. Keep the visible catalogue, embedded JSON-LD ItemList, `identity.json` (`tools_technologies_library`), and `llms.txt` synchronized. `sitemap.xml` and `robots.txt` expose the canonical route. The inventory is organized by application area.
 
 ### Browser navigation regression
 

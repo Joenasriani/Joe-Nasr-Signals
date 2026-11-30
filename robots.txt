@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://joe-nasr-signals.vercel.app/sitemap.xml
+Sitemap: https://www.joenasr.me/sitemap.xml
