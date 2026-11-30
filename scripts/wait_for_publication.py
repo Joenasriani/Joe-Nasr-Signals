@@ -38,17 +38,24 @@ def check_once(root=ROOT, origin=ORIGIN, opener=None):
             failures.append(name + ": " + str(error))
     for rule in json.loads((root / "vercel.json").read_text())["redirects"]:
         query = "?publication_check=1&value=a%2Bb"
-        url = origin + rule["source"] + query
-        try:
-            with opener.open(Request(url), timeout=15) as response:
-                status, location = response.status, response.headers.get("Location", "")
-        except HTTPError as error:
-            status, location = error.code, error.headers.get("Location", "")
-        except (URLError, TimeoutError, OSError) as error:
-            failures.append(rule["source"] + ": " + str(error))
-            continue
-        if status != (308 if rule.get("permanent", False) else 307) or urljoin(url, location) != urljoin(origin + "/", rule["destination"]) + query:
-            failures.append(rule["source"] + ": configured redirect target or query preservation differs")
+        hosts = [condition["value"] for condition in rule.get("has", [])
+                 if condition.get("type") == "host"]
+        source_origin = "https://" + hosts[0] if hosts else origin
+        paths = ["/", "/publications/"] if rule["source"] == "/:path*" else [rule["source"]]
+        for path in paths:
+            url = source_origin + path + query
+            destination = rule["destination"].replace("/:path*", path)
+            expected = urljoin(origin + "/", destination) + query
+            try:
+                with opener.open(Request(url), timeout=15) as response:
+                    status, location = response.status, response.headers.get("Location", "")
+            except HTTPError as error:
+                status, location = error.code, error.headers.get("Location", "")
+            except (URLError, TimeoutError, OSError) as error:
+                failures.append(url + ": " + str(error))
+                continue
+            if status != (308 if rule.get("permanent", False) else 307) or urljoin(url, location) != expected:
+                failures.append(url + ": configured redirect target or query preservation differs")
     return failures
 
 
