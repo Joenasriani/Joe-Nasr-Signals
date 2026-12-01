@@ -22,7 +22,10 @@ const STATIONS = [
   { id: "questions",   x: 3000, name: "Burj Khalifa",         ar: "برج خليفة",            color: 0xffe2b8, css: "#ffe2b8" },
   { id: "client-bank", x: 4000, name: "Dubai Marina",         ar: "مرسى دبي",             color: 0xff9f7a, css: "#ff9f7a" },
   { id: "method",      x: 5000, name: "Burj Al Arab",         ar: "برج العرب",            color: 0x8fd4c1, css: "#8fd4c1" },
+  { id: "finale",      x: 9400, name: "Abu Dhabi",            ar: "أبوظبي",               color: 0xf4efe6, css: "#f4efe6" },
 ];
+// Sights announced as the flight passes them (transit only).
+const SIGHTS = [];
 const TRACK_Y = 10, EYE = 14;
 const zc = x => 30 * Math.sin(x / 640);            // gentle S-curves in the guideway
 const dzc = x => (30 / 640) * Math.cos(x / 640);
@@ -31,6 +34,7 @@ const dzc = x => (30 / 640) * Math.cos(x / 640);
    DOM layer: works with or without WebGL
    ====================================================================== */
 const ride = { speed: 0, alt: 0, site: 0, dwell: true };
+window.__RIDE = ride;
 
 // Departure board: split-flap destination + live Dubai time.
 (() => {
@@ -110,6 +114,19 @@ const ride = { speed: 0, alt: 0, site: 0, dwell: true };
   };
 })();
 
+// "Now passing" caption.
+(() => {
+  const el = document.querySelector(".sight-caption"); if (!el) return;
+  const en = el.querySelector("[data-sight-en]"), ar = el.querySelector("[data-sight-ar]");
+  let cur = null;
+  ride.caption = sg => {
+    if (sg === cur) return; cur = sg;
+    if (!sg) { el.classList.remove("is-on"); return; }
+    el.classList.remove("is-on"); void el.offsetWidth;
+    en.textContent = sg.en; ar.textContent = sg.ar; el.classList.add("is-on");
+  };
+})();
+
 // Scroll reveals (opt-in, never hides content without JS / for reduced motion).
 (() => {
   if (RM || !("IntersectionObserver" in window)) return;
@@ -148,7 +165,8 @@ function buildKeys() {
   push(transits[0] ? Y(transits[0]) - vh * 0.45 : vh);                // hero dwell ends
   STATIONS.slice(1).forEach((st, i) => {
     const el = document.getElementById(st.id);
-    push(el ? Y(el) - vh * 0.32 : b[b.length - 1] + vh);               // arrive (end of transit)
+    const arr = el ? Y(el) - vh * 0.32 : b[b.length - 1] + vh;
+    push(st.id === "finale" ? Math.min(arr, max - vh * 0.6) : arr);     // arrive (end of transit)
     const next = transits[i + 1];
     push(next ? Y(next) - vh * 0.2 : max);                             // leave once the section has scrolled away
   });
@@ -249,7 +267,7 @@ async function init() {
   for (let z = -1400; z <= 1400; z += 50) seg(grid, [-800, 0, z], [5800, 0, z]);
 
   // Platform edges at each station (no canopy: overhead ribs slice across the view).
-  STATIONS.forEach((s) => {
+  STATIONS.slice(0, 6).forEach((s) => {
     const x0 = s.x - 70, x1 = s.x + 70;
     // platform edges
     [-6.5, 6.5].forEach(o => { const pts = []; for (let x = x0; x <= x1; x += 7) pts.push([x, TRACK_Y, zc(x) + o]); poly(gw, pts); });
@@ -275,6 +293,7 @@ async function init() {
   };
   water(-700, 820, 70, 640, 14, 0x6f9fc4, 0.32);       // the Creek
   water(3500, 5800, 300, 1500, 22, 0x6f9fc4, 0.26);    // the Gulf
+  water(5800, 9900, 380, 1400, 32, 0x6f9fc4, 0.24);    // the Gulf towards Abu Dhabi
   const dhows = [];
   const dhow = (x, z, len, rot) => {
     const a = [], h = len * 0.16, pts = [];
@@ -440,13 +459,15 @@ async function init() {
   }
 
   // Sheikh Zayed Road towers between stations
-  const nearStation = x => STATIONS.some(s => Math.abs(x - s.x) < 170);
+  const nearStation = x => STATIONS.some(s => Math.abs(x - s.x) < 250);
+  const NOFILL = [[880, 1520, 40, 700], [1880, 2520, 40, 700], [2640, 3440, 120, 900]]; // flight loops & the Burj spiral
   for (let x = 700; x < 4900; x += 34) {
     if (nearStation(x)) continue;
     [-1, 1].forEach(side => {
       if (side > 0 && x > 3550) return;              // the Gulf side near the Marina
       if (rnd() < 0.18) return;
       const z = zc(x) + side * (70 + rnd() * 70) + (side * rnd() * 300 * (rnd() < 0.4 ? 1 : 0));
+      if (NOFILL.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1)) return;
       const zone = x < 1500 ? 0.45 : x < 2600 ? 0.8 : x < 3400 ? 1 : 0.85, h = (60 + rnd() * 260) * zone + 30, kind = Math.floor(rnd() * 4);
       const city = L("city"), cityF = L("cityF");
       if (kind === 0) { prism(city, cityF, rect(x, z, 11 + rnd() * 6, 11 + rnd() * 6), 0, h * 0.65, { floor: 6, win: 0.33 }); prism(city, cityF, rect(x, z, 8, 8), h * 0.65, h, { floor: 6, win: 0.2 }); seg(city, [x, h, z], [x, h + 24, z]); addWin([x, h + 24, z], [1, 0.3, 0.25]); }
@@ -468,9 +489,145 @@ async function init() {
     for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, zz = pz + 220 + Math.floor(i / 2) * 82, pts = []; for (let k = 0; k <= 12; k++) { const t = k / 12; pts.push([px + side * (14 + t * 330), 0.6, zz + Math.sin(t * Math.PI * 0.5) * 120]); } poly(pd, pts); }
     const cr = []; for (let k = 0; k <= 60; k++) { const a = Math.PI * (0.05 + 0.9 * k / 60); cr.push([px - Math.cos(a) * 560, 0.6, pz + 820 + Math.sin(a) * 420]); } poly(pd, cr);
     for (let i = 0; i < 70; i++) addWin([px + (rnd() - 0.5) * 640, 2, pz + 240 + rnd() * 640], [1, 0.82, 0.55]); }
+  /* ---------- more Dubai sights ---------- */
+  const sight = (en, ar, x, y, z, r = 260) => SIGHTS.push({ en, ar, p: [x, y, z], r });
+  const dx = L("dubaiX"), dxd = L("dubaiXd");
+  const dome = (a, c, R, H, n = 14, rings = 5, onion = 0) => {   // dome of revolution (onion > 0 → pointed bulb)
+    const prof = t => { const s0 = Math.sin(Math.PI / 2 * (1 - t)); return R * (s0 + onion * Math.sin(Math.PI * t) * 0.6) * (1 - t * onion * 0.3); };
+    for (let i = 0; i <= rings; i++) { const t = i / (rings + 1); ringV(a, [c[0], c[1] + H * t, c[2]], Math.max(0.3, prof(t)), n); }
+    for (let k = 0; k < n; k += 2) { const ang = k / n * Math.PI * 2, pts = []; for (let i = 0; i <= 8; i++) { const t = i / 8, r = prof(t); pts.push([c[0] + Math.cos(ang) * r, c[1] + H * t, c[2] + Math.sin(ang) * r]); } poly(a, pts); }
+    seg(a, [c[0], c[1] + H, c[2]], [c[0], c[1] + H + R * 0.5, c[2]]);
+  };
+  { // Address Sky View: twin towers with a sky bridge, Downtown
+    const bx = STATIONS[3].x + 300, bz = zc(STATIONS[3].x) + 330;
+    prism(dx, dxd, rect(bx - 22, bz, 12, 12, 0.2), 0, 237, { floor: 6, win: 0.35 }); prism(dx, dxd, rect(bx + 26, bz + 8, 11, 11, 0.2), 0, 220, { floor: 6, win: 0.35 });
+    prism(dx, dxd, rect(bx + 2, bz + 4, 26, 6, 0.2), 200, 212, { floor: 4 });
+    sight("Address Sky View", "العنوان سكاي فيو", bx, 150, bz);
+    // Dubai Opera: dhow-shaped hull, prow up
+    const ox = STATIONS[3].x - 230, oz = zc(STATIONS[3].x) + 300;
+    for (let i = 0; i <= 12; i++) { const t = i / 12, x = ox - 60 + t * 120, h = 14 + 34 * Math.pow(t, 3), w = 26 * Math.sin(Math.PI * (0.15 + 0.85 * t)) + 4; poly(dx, [[x, 0, oz - w], [x, h, oz - w * 0.8], [x, h, oz + w * 0.8], [x, 0, oz + w]]); }
+    const keel = []; for (let i = 0; i <= 12; i++) { const t = i / 12; keel.push([ox - 60 + t * 120, 14 + 34 * Math.pow(t, 3), oz]); } poly(dx, keel);
+    sight("Dubai Opera", "دبي أوبرا", ox, 30, oz);
+  }
+  { // Atlantis The Palm on the crescent
+    const ax = 4420, az = zc(4420) + 330 + 1230;
+    [-62, 62].forEach(o => prism(dx, dxd, rect(ax + o, az, 24, 14), 0, 100, { floor: 5, win: 0.4 }));
+    prism(dx, dxd, rect(ax, az, 40, 12), 72, 100, { floor: 4, win: 0.4 });
+    const arch = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * i / 16; arch.push([ax - Math.cos(t) * 38, 40 + Math.sin(t) * 30, az - 12]); } poly(dx, arch);
+    poly(dx, [[ax - 20, 100, az - 12], [ax, 118, az - 12], [ax + 20, 100, az - 12]]);
+    sight("Atlantis The Palm", "أتلانتس النخلة", ax, 60, az, 700);
+    sight("Palm Jumeirah", "نخلة جميرا", 4420, 10, zc(4420) + 700, 420);
+  }
+  { // Jumeirah Beach Hotel wave beside Burj Al Arab
+    const jx = STATIONS[5].x - 440, jz = zc(STATIONS[5].x) + 210;
+    for (let i = 0; i <= 18; i++) { const t = i / 18, x = jx - 90 + t * 180, h = 104 * Math.max(0.12, 1 - Math.pow((t - 0.62) / 0.62, 2)), d = 16 * Math.sin(Math.PI * t) + 6; poly(i % 3 ? dxd : dx, [[x, 0, jz - d], [x, h, jz - d * 0.4], [x, h, jz + d * 0.4], [x, 0, jz + d]]); }
+    const crest = []; for (let i = 0; i <= 18; i++) { const t = i / 18; crest.push([jx - 90 + t * 180, 104 * Math.max(0.12, 1 - Math.pow((t - 0.62) / 0.62, 2)), jz]); } poly(dx, crest);
+    sight("Jumeirah Beach Hotel", "فندق جميرا بيتش", jx, 60, jz);
+  }
+  sight("Al Fahidi wind towers", "البستكية · الفهيدي", 150, 12, -200, 380);
+  sight("Dubai Frame", "إطار دبي", STATIONS[1].x, 80, zc(STATIONS[1].x) + 240);
+  sight("Museum of the Future", "متحف المستقبل", STATIONS[2].x, 58, zc(STATIONS[2].x) + 210);
+  sight("Emirates Towers", "أبراج الإمارات", STATIONS[2].x, 200, zc(STATIONS[2].x) - 240, 420);
+  sight("Burj Khalifa", "برج خليفة", STATIONS[3].x + 40, 400, zc(STATIONS[3].x) + 520, 520);
+  sight("Dubai Fountain", "نافورة دبي", STATIONS[3].x, 20, zc(STATIONS[3].x) + 270);
+  sight("Cayan Tower", "برج كيان", STATIONS[4].x - 30, 150, zc(STATIONS[4].x) - 250);
+  sight("Dubai Marina", "مرسى دبي", STATIONS[4].x - 100, 120, zc(STATIONS[4].x) - 380, 420);
+  sight("Ain Dubai", "عين دبي", STATIONS[4].x + 60, 140, zc(STATIONS[4].x) + 620, 360);
+  sight("Burj Al Arab", "برج العرب", STATIONS[5].x + 40, 150, zc(STATIONS[5].x) + 560, 380);
+
+  /* ---------- Abu Dhabi ---------- */
+  const ad = L("ad"), adD = L("adD");
+  // E11 coastal highway and desert between the cities
+  for (let x = 5600; x < 9800; x += 20) { [-34, -24, -16, 16, 24, 34].forEach(o => seg(L("road"), [x, 0.05, o], [x + 20, 0.05, o])); if (x % 120 === 0) { palm(L("detail"), x, -10); palm(L("detail"), x + 60, 10); } }
+  { // Louvre Abu Dhabi: floating lattice dome over the water, museum city beneath
+    const lx = 7400, lz = 320, R = 92, rim = 24, rise = 16, yAt = r => rim + rise * (1 - (r / R) * (r / R));
+    for (let i = 1; i <= 10; i++) { const r = R * i / 10; ringV(i % 2 ? adD : ad, [lx, yAt(r), lz], r, 72); }
+    for (let k = 0; k < 48; k++) { const a0 = k / 48 * Math.PI * 2, pts = []; for (let i = 0; i <= 10; i++) { const r = R * i / 10; pts.push([lx + Math.cos(a0) * r, yAt(r), lz + Math.sin(a0) * r]); } poly(k % 2 ? adD : ad, pts); }
+    for (let layer = 0; layer < 3; layer++) for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2 + layer * 0.29, r1 = R * (0.25 + 0.22 * layer), r2 = R * (0.55 + 0.15 * layer); seg(adD, [lx + Math.cos(a) * r1, yAt(r1) - 0.6, lz + Math.sin(a) * r1], [lx + Math.cos(a + 0.5) * r2, yAt(r2) - 0.6, lz + Math.sin(a + 0.5) * r2]); }
+    for (let k = 0; k < 140; k++) { const a = rnd() * Math.PI * 2, r = rnd() * R * 0.95; addWin([lx + Math.cos(a) * r, yAt(r) - 1, lz + Math.sin(a) * r], [0.85, 0.94, 1]); } // rain of light
+    [0, 1, 2, 3].forEach(k => { const a = k * Math.PI / 2 + 0.4; seg(ad, [lx + Math.cos(a) * 62, 0, lz + Math.sin(a) * 62], [lx + Math.cos(a) * 62, yAt(62), lz + Math.sin(a) * 62]); });
+    for (let i = 0; i < 26; i++) { const a = rnd() * Math.PI * 2, r = 18 + rnd() * 56; prism(adD, adD, rect(lx + Math.cos(a) * r, lz + Math.sin(a) * r, 4 + rnd() * 5, 4 + rnd() * 5), 0, 5 + rnd() * 9, {}); }
+    sight("Louvre Abu Dhabi", "متحف اللوفر أبوظبي", lx, 25, lz, 300);
+  }
+  { // Etihad Towers: five bulging towers
+    const ex = 7920, ez = -230;
+    [[0, 0, 305], [46, 30, 277], [-44, 34, 260], [24, -46, 234], [-28, -50, 218]].forEach(([ox, oz, h], ti) => {
+      const r0 = 15 - ti, rings = [];
+      for (let y = 0; y <= h; y += 8) { const k = 1 + 0.28 * Math.sin(Math.PI * y / h), lean = (y / h) * (y / h) * 8; rings.push(ngon(ex + ox + lean, ez + oz, r0 * k, 16).map(p => [p[0], y, p[1]])); }
+      rings.forEach((r, i) => poly(i % 4 ? adD : ad, r, true));
+      for (let v = 0; v < 16; v += 2) poly(ad, rings.map(r => r[v]));
+      rings.forEach((r, i) => { if (i % 2 === 0) r.forEach((q, j) => { if (rnd() < 0.3) addWin(q, [1, 0.88, 0.7]); }); });
+    });
+    sight("Etihad Towers", "أبراج الاتحاد", ex, 160, ez, 380);
+  }
+  { // Emirates Palace: long palace, grand central dome and rows of small domes
+    const px = 8160, pz = 330;
+    prism(ad, adD, rect(px, pz, 150, 26), 0, 24, { floor: 8, win: 0.4, winStep: 5 });
+    [-1, 1].forEach(k => prism(ad, adD, rect(px + k * 150, pz + 40, 22, 60), 0, 22, { floor: 8, win: 0.4 }));
+    dome(ad, [px, 24, pz], 26, 34, 24, 6); ringV(ad, [px, 24, pz], 28, 24);
+    for (let x = px - 130; x <= px + 130; x += 26) if (Math.abs(x - px) > 40) dome(adD, [x, 24, pz], 6, 7, 10, 2);
+    sight("Emirates Palace", "قصر الإمارات", px, 40, pz, 340);
+  }
+  { // Aldar HQ: the vertical coin, facing the approach (disc in the y–z plane)
+    const ax = 8520, az = -170, R = 60, cy = 62;
+    [-9, 9].forEach(o => { for (let r = 12; r <= R; r += 12) ringV(r === R ? ad : adD, [ax + o, cy, az], r, 56, "x"); });
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; seg(ad, [ax - 9, cy + Math.sin(a) * R, az + Math.cos(a) * R], [ax + 9, cy + Math.sin(a) * R, az + Math.cos(a) * R]); }
+    for (let fam = -1; fam <= 1; fam += 2) for (let c = -R; c <= R; c += 10) {
+      const dir = [Math.cos(fam * Math.PI / 3), Math.sin(fam * Math.PI / 3)], n = [-dir[1], dir[0]], dd = R * R - c * c; if (dd <= 0) continue; const h = Math.sqrt(dd);
+      seg(adD, [ax - 9.2, cy + n[1] * c - dir[1] * h, az + n[0] * c - dir[0] * h], [ax - 9.2, cy + n[1] * c + dir[1] * h, az + n[0] * c + dir[0] * h]);
+    }
+    for (let k = 0; k < 90; k++) { const a = rnd() * Math.PI * 2, r = rnd() * R; addWin([ax - 9.5, cy + Math.sin(a) * r, az + Math.cos(a) * r], [1, 0.88, 0.66]); }
+    sight("Aldar HQ", "مقر الدار", ax, 62, az, 340);
+  }
+  { // Yas Island: hotel towers under a flowing gridshell canopy
+    const yx = 6560, yz = -260;
+    [-40, 40].forEach(o => prism(ad, adD, rect(yx + o, yz, 26, 16), 0, 48, { floor: 4, win: 0.4 }));
+    for (let i = 0; i <= 22; i++) { const t = i / 22, x = yx - 110 + t * 220, h = 54 + 18 * Math.sin(Math.PI * t), w = 34 + 12 * Math.sin(Math.PI * t * 2), arc = []; for (let j = 0; j <= 10; j++) { const u = Math.PI * j / 10; arc.push([x, 4 + Math.sin(u) * h, yz - Math.cos(u) * w]); } poly(i % 2 ? adD : ad, arc); }
+    for (let j = 1; j < 10; j += 2) { const pts = []; for (let i = 0; i <= 22; i++) { const t = i / 22, x = yx - 110 + t * 220, h = 54 + 18 * Math.sin(Math.PI * t), w = 34 + 12 * Math.sin(Math.PI * t * 2), u = Math.PI * j / 10; pts.push([x, 4 + Math.sin(u) * h, yz - Math.cos(u) * w]); } poly(adD, pts); }
+    for (let k = 0; k < 160; k++) addWin([yx - 110 + rnd() * 220, 6 + rnd() * 60, yz - 30 + rnd() * 60], [0.7, 0.85, 1]);
+    sight("Yas Island", "جزيرة ياس", yx, 40, yz, 420);
+  }
+  { // Capital Gate: the leaning tower
+    const cx0 = 8720, cz0 = 190, H = 160, ox = y => -0.34 * y * (y / H);
+    const rings = []; for (let y = 0; y <= H; y += 5) rings.push(rect(cx0 + ox(y), cz0, 14, 14, 0.15).map(p => [p[0], y, p[1]]));
+    rings.forEach((r, i) => poly(i % 4 ? adD : ad, r, true));
+    for (let c = 0; c < 4; c++) poly(ad, rings.map(r => r[c]));
+    for (let i = 0; i < rings.length - 4; i += 4) for (let c = 0; c < 4; c++) { seg(adD, rings[i][c], rings[i + 4][(c + 1) % 4]); seg(adD, rings[i][(c + 1) % 4], rings[i + 4][c]); }
+    sight("Capital Gate", "بوابة العاصمة", cx0, 80, cz0, 300);
+  }
+  { // Sheikh Zayed Grand Mosque: courtyard, arcades, domes, four minarets, reflecting pools
+    const m = LM[6].main, md = LM[6].detail, mx = 9400, mz = 0, HW = 175, HD = 125;
+    prism(m, md, rect(mx, mz, HW, HD), 0, 12, {});
+    prism(md, md, rect(mx + 20, mz, HW - 40, HD - 22), 0, 10, {});
+    for (let x = mx - HW + 30; x <= mx + HW - 10; x += 10) [mz - HD + 22, mz + HD - 22].forEach(z => { seg(md, [x, 0, z], [x, 8, z]); const arc = []; for (let i = 0; i <= 6; i++) { const t = Math.PI * i / 6; arc.push([x + 5 - Math.cos(t) * 5, 8 + Math.sin(t) * 2.6, z]); } poly(md, arc); });
+    for (let x = mx - HW + 20; x <= mx + HW - 10; x += 26) [mz - HD + 11, mz + HD - 11].forEach(z => dome(md, [x, 12, z], 5, 6, 10, 2, 0.5));
+    // prayer hall at the west end with the grand dome
+    prism(m, md, rect(mx - HW + 40, mz, 40, HD - 8), 0, 24, { floor: 8 });
+    dome(m, [mx - HW + 40, 24, mz], 19, 34, 24, 7, 0.6); ringV(m, [mx - HW + 40, 24, mz], 20, 24);
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => dome(md, [mx - HW + 40 + a * 26, 24, mz + b * 60], 10, 17, 16, 4, 0.6));
+    for (let z = -90; z <= 90; z += 30) if (Math.abs(z) > 70 || Math.abs(z) < 20) dome(md, [mx - HW + 60, 24, mz + z], 6, 9, 12, 2, 0.6);
+    // minarets
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => {
+      const x = mx + a * (HW + 6), z = mz + b * (HD + 6);
+      prism(m, md, rect(x, z, 5, 5), 0, 34, { floor: 8 });
+      prism(m, md, ngon(x, z, 4.2, 8), 34, 74, { floor: 10 });
+      prism(m, md, ngon(x, z, 3.2, 12), 74, 96, { floor: 11 });
+      ringV(m, [x, 74, z], 6, 12); ringV(m, [x, 96, z], 4.4, 12);
+      dome(m, [x, 96, z], 3.2, 6, 10, 2, 0.6); addWin([x, 106, z], [1, 0.92, 0.75]);
+    });
+    // reflecting pools
+    [[-1], [1]].forEach(([b]) => { const z = mz + b * (HD + 34); poly(md, rect(mx + 10, z, HW - 20, 12).map(p => [p[0], 0.5, p[1]]), true); for (let x = mx - HW + 40; x < mx + HW - 20; x += 12) addWin([x, 0.6, z], [0.7, 0.85, 1]); });
+    for (let x = mx - HW; x <= mx + HW; x += 5) [mz - HD, mz + HD, mz - HD + 22, mz + HD - 22].forEach(z => addWin([x, 6 + rnd() * 4, z], [1, 0.9, 0.72]));
+    for (let z = mz - HD; z <= mz + HD; z += 5) [mx - HW, mx + HW].forEach(x => addWin([x, 6 + rnd() * 4, z], [1, 0.9, 0.72]));
+    for (let i = 0; i < 60; i++) { const a = rnd() * Math.PI * 2, r = rnd() * 19; addWin([mx - HW + 40 + Math.cos(a) * r, 26 + rnd() * 30, mz + Math.sin(a) * r], [0.85, 0.92, 1]); }
+    sight("Sheikh Zayed Grand Mosque", "جامع الشيخ زايد الكبير", mx, 40, mz, 600);
+  }
+  // Abu Dhabi skyline behind the landmarks (Corniche)
+  for (let i = 0; i < 40; i++) { const x = 7300 + rnd() * 2400, z = -380 - rnd() * 520, h = 60 + rnd() * 200; if (Math.hypot(x - 7920, z + 230) < 120) continue; prism(L("city"), L("cityF"), rnd() < 0.5 ? rect(x, z, 10 + rnd() * 6, 10 + rnd() * 6, rnd()) : ngon(x, z, 10 + rnd() * 5, 14), 0, h, { floor: 6, win: 0.32 }); }
+
   // Desert dunes on the horizon
   const dunes = L("dune");
-  for (let r = 0; r < 4; r++) { const pts = []; for (let x = -1500; x <= 6600; x += 40) pts.push([x, 30 + r * 18 + 22 * Math.sin(x / 210 + r) + 12 * Math.sin(x / 77 + r * 2), -1900 - r * 140]); poly(dunes, pts); }
+  for (let r = 0; r < 4; r++) { const pts = []; for (let x = -1500; x <= 10600; x += 40) pts.push([x, 30 + r * 18 + 22 * Math.sin(x / 210 + r) + 12 * Math.sin(x / 77 + r * 2), -1900 - r * 140]); poly(dunes, pts); }
 
   /* ---------- materials & meshes ---------- */
   const lineMesh = (arr, color, opacity, fog = true) => {
@@ -490,6 +647,10 @@ async function init() {
   lineMesh(layers.calli, 0xdff0ff, 0.95);
   lineMesh(layers.dune, AMB, 0.14, false);
   lineMesh(layers.palm, 0x8fd4c1, 0.34);
+  lineMesh(layers.dubaiX, AMB, 0.62);
+  lineMesh(layers.dubaiXd, AMB, 0.2);
+  lineMesh(layers.ad, 0xdfe9f5, 0.75);
+  lineMesh(layers.adD, 0xdfe9f5, 0.26);
   // The Burj Khalifa ignores fog so it reads as the destination from the very first frame.
   const lmMain = LM.map((l, i) => lineMesh(l.main, STATIONS[i].color, 0.9, i !== 3));
   LM.forEach((l, i) => lineMesh(l.detail, STATIONS[i].color, i === 3 ? 0.16 : 0.32, i !== 3));
@@ -545,7 +706,7 @@ async function init() {
     const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, opacity: 0.92, depthWrite: false, fog: true }));
     sp.scale.set(17, 17 * 220 / 1024, 1); sp.position.set(s.x + 46, EYE + 2.6, zc(s.x + 46) + 7.6); scene.add(sp);
   };
-  STATIONS.forEach((_, i) => { if (i) sign(i); }); // the hero carries its own station tag
+  STATIONS.forEach((_, i) => { if (i && i < 6) sign(i); }); // the hero carries its own station tag
 
   /* ---------- post-processing ---------- */
   let composer = null;
@@ -561,114 +722,153 @@ async function init() {
     } catch (e) { composer = null; }
   }
 
-  /* ---------- flight path ---------- */
-  // Waypoints: p = camera position, l = look target (null → look along the flight), a = how much to hold the look target.
+  /* ---------- flight path ----------
+     Long sweeping arcs only. Every orbit is entered and left along its own tangent, so
+     the camera never kinks; there are no zig-zags. Look targets come from the smoothed
+     path tangent where none is authored. */
   const WP = [], PH = [0];
   const V = (x, y, z) => new T.Vector3(x, y, z);
-  const add = (p, l, a) => WP.push({ p: V(...p), l: l ? V(...l) : null, a });
+  const add = (p, l = null, a = 0) => WP.push({ p: V(...p), l: l ? V(...l) : null, a });
   const endPhase = () => PH.push(WP.length - 1);
-  const orbit = (c, r, a0, a1, y0, y1, ly, n, la = 1) => { for (let i = 0; i <= n; i++) { const t = i / n, ang = (a0 + (a1 - a0) * t) * Math.PI / 180, y = lerp(y0, y1, t); add([c[0] + Math.cos(ang) * r, y, c[2] + Math.sin(ang) * r], [c[0], y + ly, c[2]], la); } };
-  const Zc = x => zc(x);
-  const FR = [STATIONS[1].x, 0, Zc(STATIONS[1].x) + 240];                 // Dubai Frame centre (opening at y 0–125)
-  const MU = [STATIONS[2].x, 58, Zc(STATIONS[2].x) + 210];                // Museum of the Future torus hole
-  const BK = [STATIONS[3].x + 40, 0, Zc(STATIONS[3].x) + 520];            // Burj Khalifa
-  const CY = [STATIONS[4].x - 30, 0, Zc(STATIONS[4].x) - 250];            // Cayan Tower
-  const BA = [STATIONS[5].x + 40, 0, Zc(STATIONS[5].x) + 560];            // Burj Al Arab
-  const SKY = [1500, 110, 240];                                          // towards Downtown on the horizon
+  // orbit around c (dir +1 = counter-clockwise in x/z), returns nothing; adds n+1 points
+  const orbit = (c, r, a0, a1, y0, y1, ly, n) => { for (let i = 0; i <= n; i++) { const t = i / n, ang = (a0 + (a1 - a0) * t) * Math.PI / 180, y = lerp(y0, y1, ss(t) * 0.7 + t * 0.3); add([c[0] + Math.cos(ang) * r, y, c[2] + Math.sin(ang) * r], [c[0], y + ly, c[2]], 1); } };
+  const FR = [STATIONS[1].x, 0, zc(STATIONS[1].x) + 240];
+  const MU = [STATIONS[2].x, 58, zc(STATIONS[2].x) + 210];
+  const BK = [STATIONS[3].x + 40, 0, zc(STATIONS[3].x) + 520];
+  const CY = [STATIONS[4].x - 30, 0, zc(STATIONS[4].x) - 250];
+  const BA = [STATIONS[5].x + 40, 0, zc(STATIONS[5].x) + 560];
+  const MQ = [9400, 0, 0];
+  const SKY = [1500, 110, 240];
 
-  // 00 · Creek: low over the water, the skyline and Burj Khalifa ahead.
-  add([-70, 22, -12], SKY, 1); add([60, 25, 6], SKY, 1); add([200, 30, 34], SKY, 1); endPhase();
-  // T1 · rise over the old town and line up on the Frame.
-  add([380, 44, 30], null, 0); add([580, 62, -8], null, 0); add([780, 72, -18], [FR[0], 80, FR[2]], 0.5); add([FR[0] - 64, 72, 22], [FR[0], 76, FR[2]], 1); endPhase();
-  // D1 · Dubai Frame: drift in towards the opening.
-  add([FR[0] - 34, 69, 70], [FR[0], 72, FR[2]], 1); add([FR[0] - 10, 66, 120], [FR[0], 68, FR[2]], 1); add([FR[0], 64, 158], [FR[0], 64, FR[2]], 1); endPhase();
-  // T2 · through the Frame, bank back down onto Sheikh Zayed Road, weave between the towers.
-  add([FR[0], 63, FR[2]], null, 0); add([FR[0] + 22, 60, FR[2] + 58], null, 0); add([FR[0] + 92, 55, FR[2] + 46], null, 0);
-  add([FR[0] + 140, 49, FR[2] - 70], null, 0); add([FR[0] + 168, 44, 100], null, 0);
-  for (let x = 1260; x <= 1780; x += 130) add([x, 36 + 6 * Math.sin(x / 90), Zc(x) + (x % 260 ? 16 : -16)], null, 0);
-  add([MU[0] - 120, 54, 34], [MU[0], MU[1], MU[2]], 0.5); add([MU[0] - 50, 60, 72], MU, 1); endPhase();
-  // D2 · Museum of the Future: settle in front of the torus.
-  add([MU[0] - 24, 59, 108], MU, 1); add([MU[0] - 6, 58, 136], MU, 1); add([MU[0], 58, 152], MU, 1); endPhase();
-  // T3 · through the torus, back to the road, onwards to Downtown.
-  add([MU[0], 58, MU[2]], null, 0); add([MU[0] + 20, 58, MU[2] + 55], null, 0); add([MU[0] + 90, 57, MU[2] + 40], null, 0);
-  add([MU[0] + 140, 52, MU[2] - 72], null, 0); add([MU[0] + 160, 48, 56], null, 0);
-  for (let x = 2240; x <= 2720; x += 120) add([x, 40 + 8 * Math.sin(x / 70), Zc(x) + (x % 240 ? -18 : 18)], null, 0);
-  add([2846, 82, 96], [BK[0], 160, BK[2]], 0.5);
-  // D3 · Burj Khalifa: spiral climb around the tower.
-  endPhase();
-  orbit(BK, 300, -110, 100, 92, 560, 50, 14);
-  endPhase();
-  // T4 · dive from the top of Downtown back into the Marina canyon.
-  add([BK[0] + 300, 430, BK[2] + 150], null, 0); add([3480, 310, 300], null, 0); add([3640, 150, 30], null, 0);
-  add([3770, 78, Zc(3770) - 8], null, 0); add([3850, 96, -68], [CY[0], 150, CY[2]], 0.5); endPhase();
-  // D4 · Cayan Tower: climb around the twist, Ain Dubai turning behind.
-  orbit(CY, 140, 150, -20, 110, 300, 24, 10);
-  endPhase();
-  // T5 · out over the water, past Ain Dubai and the Palm.
-  add([CY[0] + 250, 250, -80], null, 0); add([4290, 190, 240], null, 0); add([4250, 150, 540], null, 0);
-  add([4400, 120, 700], null, 0); add([4620, 104, 690], [BA[0], 140, BA[2]], 0.5); endPhase();
-  // D5 · Burj Al Arab: orbit the sail, then pull up and back over the coast.
-  orbit(BA, 240, 160, 300, 92, 170, 40, 10);
-  add([BA[0] + 40, 300, BA[2] - 420], [BA[0] - 300, 90, BA[2]], 1); add([BA[0] - 120, 440, BA[2] - 620], [BA[0] - 900, 80, 300], 1);
-  endPhase();
+  // 00 · Creek: glide low over the water towards the skyline.
+  add([-80, 22, -14], SKY, 1); add([90, 25, 4], SKY, 1); add([240, 30, 20], SKY, 0.8); endPhase();
+  // T1 · rise over the old town, one wide right-hand arc onto the Frame's axis.
+  add([480, 46, 10]); add([720, 64, -6]); add([890, 70, 30], [FR[0], 74, FR[2]], 0.5); endPhase();
+  // D1 · drift towards the Frame's opening.
+  const FT = [FR[0] + 6, 62, FR[2] + 220];   // look through the opening
+  add([960, 69, 92], [FR[0], 70, FR[2]], 1); add([990, 66, 140], [FR[0] + 3, 66, FR[2] + 110], 1); add([1000, 64, 182], FT, 1); endPhase();
+  // T2 · straight through the Frame, a wide loop back onto Sheikh Zayed Road, cruise to the Museum.
+  add([1002, 63, FR[2]]); add([1022, 61, FR[2] + 130]); add([1150, 57, FR[2] + 230]); add([1330, 52, FR[2] + 150]);
+  add([1420, 47, 140]); add([1520, 43, zc(1520) + 6]); add([1680, 46, zc(1680)]); add([1840, 52, 30], [MU[0], MU[1], MU[2]], 0.4); add([1945, 58, 86], MU, 0.9); endPhase();
+  const MT = [MU[0] + 6, 58, MU[2] + 220];
+  // D2 · settle in front of the torus.
+  add([1980, 58, 122], MU, 1); add([1996, 58, 148], [MU[0] + 3, 58, MU[2] + 110], 1); add([2000, 58, 168], MT, 1); endPhase();
+  // T3 · through the torus, loop back to the road, cruise to Downtown and slide onto the Burj spiral.
+  add([2001, 58, MU[2]]); add([2022, 58, MU[2] + 130]); add([2150, 57, MU[2] + 230]); add([2330, 52, MU[2] + 150]);
+  add([2420, 47, 130]); add([2520, 46, zc(2520) + 6]); add([2700, 64, 80]); add([2900, 84, BK[2] - 300]); endPhase();
+  // D3 · Burj Khalifa: a 340° climbing spiral (enters and exits heading east).
+  orbit(BK, 300, -90, 170, 92, 540, 50, 18); endPhase();
+  // T4 · long dive from the top of Downtown into the Marina, sliding onto the Cayan orbit.
+  add([2790, 470, 250]); add([3020, 380, 70]); add([3420, 300, 10]); add([3720, 190, -40]); add([3920, 138, -95]); endPhase();
+  // D4 · Cayan Tower: a 305° climbing orbit, exit heading out to sea.
+  orbit(CY, 140, 60, -120, 120, 300, 24, 12); endPhase();   // clockwise: the turn keeps one direction
+  // T5 · out over the water, past Ain Dubai and the Palm, onto the Burj Al Arab orbit.
+  add([3790, 275, -250]); add([3750, 225, 20]); add([3800, 175, 300]); add([3860, 150, 560]); add([3910, 138, 730]); add([4220, 122, 780]); add([4600, 108, 470]); add([4840, 98, BA[2] - 238]); endPhase();
+  // D5 · Burj Al Arab: orbit the sail from the shore side round to the sea.
+  orbit(BA, 240, -90, 40, 92, 180, 40, 10); endPhase();
+  // T6 · down the coast to Abu Dhabi: under the Louvre dome, past Etihad Towers, Emirates
+  //      Palace, Aldar HQ and Capital Gate, onto the Grand Mosque.
+  add([5420, 228, 820]); add([6120, 220, 650]); add([6720, 150, 430]); add([7060, 78, 342]); add([7240, 22, 322]);
+  add([7400, 15, 320]); add([7570, 22, 318]); add([7800, 70, 250]); add([8050, 104, 160]); add([8350, 110, 70]);
+  add([8650, 90, 0]); add([8930, 74, -62]); endPhase();
+  // D6 · Sheikh Zayed Grand Mosque: the finale orbit behind the footer.
+  orbit(MQ, 310, -165, 30, 70, 150, 24, 12); endPhase();
 
   const curve = new T.CatmullRomCurve3(WP.map(w => w.p), false, "centripetal");
-  // Look targets: authored where given, otherwise a point further along the flight path.
   const N = WP.length;
-  WP.forEach((w, i) => { if (!w.l) { const j = Math.min(N - 1, i + 2); w.l = WP[j].p.clone().add(WP[j].p.clone().sub(w.p).setLength(80)); } });
+  WP.forEach((w, i) => {
+    if (w.l) return;
+    const ti = i / (N - 1), d = curve.getPoint(Math.min(1, ti + 0.012)).sub(curve.getPoint(Math.max(0, ti - 0.006))).normalize();
+    w.l = w.p.clone().add(d.multiplyScalar(160)); w.l.y -= 10;
+  });
   const lookCurve = new T.CatmullRomCurve3(WP.map(w => w.l), false, "centripetal");
-  // Arc-length table so speed follows scroll, not waypoint spacing.
-  const S = 6000, LEN = new Float32Array(S + 1); { let prev = curve.getPoint(0), acc = 0; for (let i = 1; i <= S; i++) { const q = curve.getPoint(i / S); acc += q.distanceTo(prev); LEN[i] = acc; prev = q; } }
+  const S = 8000, LEN = new Float32Array(S + 1); { let prev = curve.getPoint(0), acc = 0; for (let i = 1; i <= S; i++) { const q = curve.getPoint(i / S); acc += q.distanceTo(prev); LEN[i] = acc; prev = q; } }
   const lenAtT = t => { const f = t * S, i = Math.floor(f); return i >= S ? LEN[S] : lerp(LEN[i], LEN[i + 1], f - i); };
-  const tAtLen = L => { let lo = 0, hi = S; while (lo < hi) { const m = (lo + hi) >> 1; if (LEN[m] < L) lo = m + 1; else hi = m; } const i = Math.max(1, lo); return (i - 1 + (L - LEN[i - 1]) / Math.max(1e-6, LEN[i] - LEN[i - 1])) / S; };
+  const tAtLen = Lq => { let lo = 0, hi = S; while (lo < hi) { const m = (lo + hi) >> 1; if (LEN[m] < Lq) lo = m + 1; else hi = m; } const i = Math.max(1, lo); return clamp((i - 1 + (Lq - LEN[i - 1]) / Math.max(1e-6, LEN[i] - LEN[i - 1])) / S); };
   const PL = PH.map(i => lenAtT(i / (N - 1)));
-  const aAt = t => { const f = t * (N - 1), i = Math.min(N - 2, Math.floor(f)), u = f - i; return lerp(WP[i].a, WP[i + 1].a, ss(u)); };
 
-  const look = new T.Vector3(), lookT = new T.Vector3(), tmp = new T.Vector3(), fwd = new T.Vector3(), fwd2 = new T.Vector3();
-  let mx = 0, my = 0, smx = 0, smy = 0, curL = 0, lastP = null, v = 0, roll = 0, t0 = performance.now(), lt = t0;
+  // Scroll → distance: monotone cubic (Fritsch–Carlson) through the phase knots, so speed is
+  // continuous everywhere: slow at the sites, faster between them, never a sudden change.
+  let KX = [0, 1], KY = [0, 1], KM = [0, 0];
+  function buildSpeed() {
+    if (!BOUNDS) return;
+    KX = BOUNDS.slice(0, PL.length); KY = PL.slice(0, KX.length);
+    const n = KX.length, dk = [], m = new Array(n).fill(0);
+    for (let i = 0; i < n - 1; i++) dk.push((KY[i + 1] - KY[i]) / Math.max(1, KX[i + 1] - KX[i]));
+    m[0] = dk[0]; m[n - 1] = dk[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = dk[i - 1] * dk[i] <= 0 ? 0 : (dk[i - 1] + dk[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (dk[i] === 0) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / dk[i], b = m[i + 1] / dk[i], h = a * a + b * b; if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * dk[i]; m[i + 1] = t * b * dk[i]; } }
+    KM = m;
+  }
+  function distAt(y) {
+    const n = KX.length; if (y <= KX[0]) return KY[0]; if (y >= KX[n - 1]) return KY[n - 1];
+    let i = 0; while (i < n - 2 && y > KX[i + 1]) i++;
+    const h = KX[i + 1] - KX[i], t = (y - KX[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * KY[i] + (t3 - 2 * t2 + t) * h * KM[i] + (-2 * t3 + 3 * t2) * KY[i + 1] + (t3 - t2) * h * KM[i + 1];
+  }
+  // Critically damped spring (no overshoot): the camera carries momentum instead of snapping.
+  const damp = (cur, target, vel, smooth, dt) => { const o = 2 / smooth, x = o * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), ch = cur - target, tmpv = (vel + o * ch) * dt; const nv = (vel - o * tmpv) * e; return [target + (ch + tmpv) * e, nv]; };
+
+  const look = new T.Vector3(), lookT = new T.Vector3(), tmp = new T.Vector3(), ldir = new T.Vector3();
+  let mx = 0, my = 0, smx = 0, smy = 0, curL = 0, velL = 0, lastP = null, v = 0, roll = 0, yawPrev = null, t0 = performance.now(), lt = t0;
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   function resize() {
     R.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
     if (composer) composer.setSize(innerWidth, innerHeight);
-    buildKeys();
+    buildKeys(); buildSpeed();
   }
   resize(); addEventListener("resize", resize, { passive: true });
-  new ResizeObserver(() => buildKeys()).observe(document.querySelector("main"));
+  new ResizeObserver(() => { buildKeys(); buildSpeed(); }).observe(document.querySelector("main"));
 
+  ride.sim = (pxPerMs = 1.6, dtMs = 1000 / 60) => {
+    const max = document.documentElement.scrollHeight - innerHeight, out = []; let y = 0, L = distAt(0), vL = 0, lk = null, rl = 0, yp = null;
+    while (y < max) { y = Math.min(max, y + pxPerMs * dtMs); const dt = dtMs / 1000; [L, vL] = damp(L, distAt(y), vL, 0.55, dt);
+      const tq = tAtLen(L), ps = curve.getPoint(tq), td = lookCurve.getPoint(tq).sub(ps).normalize(); lk = lk ? lk.lerp(td, 1 - Math.exp(-dt / 0.5)).normalize() : td.clone();
+      const yaw = Math.atan2(lk.z, lk.x); let yr = 0; if (yp !== null) { let d = yaw - yp; d = Math.atan2(Math.sin(d), Math.cos(d)); yr = d / dt; } yp = yaw; rl = lerp(rl, clamp(-yr * 0.09, -0.12, 0.12), 1 - Math.exp(-dt / 0.7));
+      out.push([y, ps.x, ps.y, ps.z, ps.x + lk.x * 100, ps.y + lk.y * 100, ps.z + lk.z * 100, rl]); }
+    return out;
+  };
   let wi = 0, w = 0;
   function frame(now) {
-    const dt = Math.min(64, now - lt) / 1000; lt = now;
+    const dt = Math.max(1e-3, Math.min(64, now - lt) / 1000); lt = now;
     const t = (now - t0) / 1000;
     const { k, p } = phaseAt(scrollY);
     const dwell = k % 2 === 0;
-    // Dwells move at a calm constant pace; transits accelerate out and brake into the next site.
-    const pe = dwell ? p : 0.18 * p + 0.82 * ss(p);
-    const targetL = lerp(PL[k], PL[k + 1], pe);
-    curL = RM || !lastP ? targetL : lerp(curL, targetL, 1 - Math.pow(0.02, dt));
+    const targetL = distAt(scrollY);
+    if (RM || lastP === null) { curL = targetL; velL = 0; } else { [curL, velL] = damp(curL, targetL, velL, 0.55, dt); }
     const tt = tAtLen(curL);
     const pos = curve.getPoint(tt);
-    lookCurve.getPoint(Math.min(1, tt), lookT);
-    // Hero intro: settle in from higher and further back.
-    const intro = RM ? 1 : 1 - Math.pow(1 - clamp(t / 4.2), 3);
+    lookCurve.getPoint(tt, lookT);
+    const intro = RM ? 1 : 1 - Math.pow(1 - clamp(t / 4.5), 3);
     pos.add(tmp.set(-120, 46, -30).multiplyScalar(1 - intro));
-    if (lastP) { v = lerp(v, pos.distanceTo(lastP) / Math.max(dt, 1e-3), 0.08); } lastP = (lastP || new T.Vector3()).copy(pos);
-    smx = lerp(smx, RM ? 0 : mx, 0.04); smy = lerp(smy, RM ? 0 : my, 0.04);
-    cam.position.copy(pos); cam.position.y += -smy * 3;
-    lookT.x += smx * 30; lookT.y -= smy * 20;
-    if (!look.lengthSq()) look.copy(lookT); else look.lerp(lookT, RM ? 1 : 1 - Math.pow(0.03, dt));
+    if (lastP) v = lerp(v, Math.abs(velL), 1 - Math.exp(-dt / 0.4)); lastP = (lastP || new T.Vector3()).copy(pos);
+    smx = lerp(smx, RM ? 0 : mx, 1 - Math.exp(-dt / 1.2)); smy = lerp(smy, RM ? 0 : my, 1 - Math.exp(-dt / 1.2));
+    cam.position.copy(pos);
+    lookT.x += smx * 18; lookT.y -= smy * 12;
+    // Smooth the view *direction* (not the target point), so it can never whip round.
+    const tdir = tmp.copy(lookT).sub(pos).normalize();
+    if (!ldir.lengthSq()) ldir.copy(tdir); else ldir.lerp(tdir, RM ? 1 : 1 - Math.exp(-dt / 0.5)).normalize();
+    look.copy(pos).addScaledVector(ldir, 100);
     cam.up.set(0, 1, 0); cam.lookAt(look);
-    // Bank into turns like a drone.
-    curve.getTangent(Math.min(1, tt), fwd); curve.getTangent(Math.min(1, tt + 0.004), fwd2);
-    const yaw = fwd.x * fwd2.z - fwd.z * fwd2.x;
-    roll = lerp(roll, RM ? 0 : clamp(-yaw * 9, -0.32, 0.32) * (1 - aAt(tt) * 0.7), 1 - Math.pow(0.05, dt));
+    // Gentle banking from the actual turn rate of the view direction.
+    const dir = ldir, yaw = Math.atan2(dir.z, dir.x);
+    let yr = 0; if (yawPrev !== null) { let d = yaw - yawPrev; d = Math.atan2(Math.sin(d), Math.cos(d)); yr = d / dt; } yawPrev = yaw;
+    roll = lerp(roll, RM ? 0 : clamp(-yr * 0.09, -0.12, 0.12), 1 - Math.exp(-dt / 0.7));
     cam.rotateZ(roll);
-    // Current site for HUD, emphasis and lens.
     wi = dwell ? k / 2 : (k + 1) / 2; w = dwell ? 1 : ss(clamp((p - 0.6) / 0.4));
-    const base = innerWidth < innerHeight ? 72 : 56, fov = base * (1 - 0.06 * (dwell ? 1 : 0)) + (dwell ? 0 : 6 * Math.sin(Math.PI * p));
-    cam.fov = lerp(cam.fov, fov, RM ? 1 : 1 - Math.pow(0.05, dt)); cam.updateProjectionMatrix();
+    // Lens: slightly tighter at the sites, a touch wider at cruising speed.
+    const base = innerWidth < innerHeight ? 72 : 56, fov = base - (dwell ? 3 : 0) + 6 * clamp(v / 160);
+    cam.fov = lerp(cam.fov, fov, RM ? 1 : 1 - Math.exp(-dt / 0.9)); cam.updateProjectionMatrix();
+    // "Now passing" captions during flights.
+    if (ride.caption) {
+      let best = null, bd = 1e9; const fwd = tmp.copy(look).sub(pos).normalize();
+      if (!dwell || k === 0) SIGHTS.forEach(sg => { const dx2 = sg.p[0] - pos.x, dy2 = sg.p[1] - pos.y, dz2 = sg.p[2] - pos.z, d = Math.hypot(dx2, dy2, dz2); if (d < sg.r * 1.6 && (dx2 * fwd.x + dy2 * fwd.y + dz2 * fwd.z) / d > 0.55 && d < bd) { bd = d; best = sg; } });
+      ride.caption(k === 0 && p < 0.5 ? null : best);
+    }
     const cx = pos.x;
+    ride.dbg = [pos.x, pos.y, pos.z, look.x, look.y, look.z, roll, cam.fov];
 
     // living city
     if (!RM) {
