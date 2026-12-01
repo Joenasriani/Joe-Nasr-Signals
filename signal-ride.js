@@ -30,7 +30,7 @@ const dzc = x => (30 / 640) * Math.cos(x / 640);
 /* ======================================================================
    DOM layer: works with or without WebGL
    ====================================================================== */
-const ride = { x: -140, speed: 0, km: 0, station: 0 };
+const ride = { speed: 0, alt: 0, site: 0, dwell: true };
 
 // Departure board: split-flap destination + live Dubai time.
 (() => {
@@ -103,10 +103,10 @@ const ride = { x: -140, speed: 0, km: 0, station: 0 };
   update();
   ride.hud = () => {
     if (!hud) return;
-    if (hk) hk.textContent = `${ride.km.toFixed(2)} km`;
+    if (hk) hk.textContent = `ALT ${Math.round(ride.alt || 0)} m`;
     if (hs) hs.textContent = `${Math.round(ride.speed)} km/h`;
-    if (hd) hd.textContent = ride.speed < 3 ? "Doors open" : "Doors closed";
-    if (hn) { const n = STATIONS.find(st => st.x > ride.x - 60) || STATIONS[STATIONS.length - 1]; hn.textContent = n.name; }
+    if (hd) hd.textContent = ride.dwell ? "Holding" : "In flight";
+    if (hn) hn.textContent = STATIONS[Math.min(STATIONS.length - 1, ride.site || 0)].name;
   };
 })();
 
@@ -133,35 +133,32 @@ const ride = { x: -140, speed: 0, km: 0, station: 0 };
 })();
 
 /* ======================================================================
-   Scroll → track position ("story time")
+   Scroll → flight phases
+   Phases alternate: dwell (slow orbit at a site while its section is read)
+   and transit (eased flight to the next site through the transit gap).
+   [hero dwell, T1, D1, T2, D2, T3, D3, T4, D4, T5, D5]
    ====================================================================== */
-let KEYS = [[0, 0], [1, 0]];
+let BOUNDS = null;
 function buildKeys() {
   const vh = innerHeight, Y = el => el.getBoundingClientRect().top + scrollY;
   const max = Math.max(1, document.documentElement.scrollHeight - vh);
   const transits = [...document.querySelectorAll(".transit")];
-  const k = [[0, STATIONS[0].x]];
-  // Hold at the Creek while the hero is read, then roll out during the first transit.
-  if (transits[0]) k.push([Math.max(1, Y(transits[0]) - vh * 0.75), STATIONS[0].x + 25]);
-  STATIONS.slice(1).forEach((s, i) => {
-    const el = document.getElementById(s.id); if (!el) return;
-    const arrive = Math.max(k[k.length - 1][0] + 1, Y(el) - vh * 0.32);
+  const b = [0];
+  const push = v => b.push(Math.min(max, Math.max(b[b.length - 1] + 1, v)));
+  push(transits[0] ? Y(transits[0]) - vh * 0.45 : vh);                // hero dwell ends
+  STATIONS.slice(1).forEach((st, i) => {
+    const el = document.getElementById(st.id);
+    push(el ? Y(el) - vh * 0.32 : b[b.length - 1] + vh);               // arrive (end of transit)
     const next = transits[i + 1];
-    const leave = next ? Math.max(arrive + 1, Y(next) - vh * 0.75) : max;
-    k.push([arrive, s.x]);
-    k.push([leave, s.x + (next ? 25 : 60)]);
+    push(next ? Y(next) - vh * 0.2 : max);                             // leave once the section has scrolled away
   });
-  KEYS = k;
-  ride.snaps = STATIONS.slice(1).map(s => { const el = document.getElementById(s.id); return el ? Y(el) - vh * 0.32 : null; }).filter(v => v !== null);
+  BOUNDS = b;
+  ride.snaps = STATIONS.slice(1).map(st => { const el = document.getElementById(st.id); return el ? Y(el) - vh * 0.32 : null; }).filter(v => v !== null);
 }
-function trackAt(y) {
-  const K = KEYS;
-  if (y <= K[0][0]) return K[0][1];
-  for (let i = 1; i < K.length; i++) if (y <= K[i][0]) {
-    const [a, va] = K[i - 1], [b, vb] = K[i];
-    return lerp(va, vb, ss(clamp((y - a) / Math.max(1, b - a))));
-  }
-  return K[K.length - 1][1];
+function phaseAt(y) {
+  const B = BOUNDS || [0, 1];
+  for (let k = 0; k < B.length - 1; k++) if (y < B[k + 1] || k === B.length - 2) return { k, p: clamp((y - B[k]) / Math.max(1, B[k + 1] - B[k])) };
+  return { k: 0, p: 0 };
 }
 
 // Snap gently onto a station when the visitor stops scrolling near one.
@@ -564,17 +561,71 @@ async function init() {
     } catch (e) { composer = null; }
   }
 
-  /* ---------- camera rig ---------- */
-  const FOCUS = [
-    [1200, 70, 170],                                           // Creek: down the line, Burj Khalifa on the horizon
-    [STATIONS[1].x, 92, zc(STATIONS[1].x) + 240],              // Dubai Frame
-    [STATIONS[2].x - 10, 60, zc(STATIONS[2].x) + 210],         // Museum of the Future
-    [STATIONS[3].x + 40, 330, zc(STATIONS[3].x) + 520],        // Burj Khalifa: look up
-    [STATIONS[4].x + 60, 120, zc(STATIONS[4].x) + 560],        // Ain Dubai
-    [STATIONS[5].x + 40, 150, zc(STATIONS[5].x) + 560],        // Burj Al Arab
-  ];
-  const look = new T.Vector3(), lookT = new T.Vector3();
-  let mx = 0, my = 0, smx = 0, smy = 0, cx = RM ? 0 : -140, lastX = cx, v = 0, t0 = performance.now(), lt = t0;
+  /* ---------- flight path ---------- */
+  // Waypoints: p = camera position, l = look target (null → look along the flight), a = how much to hold the look target.
+  const WP = [], PH = [0];
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  const add = (p, l, a) => WP.push({ p: V(...p), l: l ? V(...l) : null, a });
+  const endPhase = () => PH.push(WP.length - 1);
+  const orbit = (c, r, a0, a1, y0, y1, ly, n, la = 1) => { for (let i = 0; i <= n; i++) { const t = i / n, ang = (a0 + (a1 - a0) * t) * Math.PI / 180, y = lerp(y0, y1, t); add([c[0] + Math.cos(ang) * r, y, c[2] + Math.sin(ang) * r], [c[0], y + ly, c[2]], la); } };
+  const Zc = x => zc(x);
+  const FR = [STATIONS[1].x, 0, Zc(STATIONS[1].x) + 240];                 // Dubai Frame centre (opening at y 0–125)
+  const MU = [STATIONS[2].x, 58, Zc(STATIONS[2].x) + 210];                // Museum of the Future torus hole
+  const BK = [STATIONS[3].x + 40, 0, Zc(STATIONS[3].x) + 520];            // Burj Khalifa
+  const CY = [STATIONS[4].x - 30, 0, Zc(STATIONS[4].x) - 250];            // Cayan Tower
+  const BA = [STATIONS[5].x + 40, 0, Zc(STATIONS[5].x) + 560];            // Burj Al Arab
+  const SKY = [1500, 110, 240];                                          // towards Downtown on the horizon
+
+  // 00 · Creek: low over the water, the skyline and Burj Khalifa ahead.
+  add([-70, 22, -12], SKY, 1); add([60, 25, 6], SKY, 1); add([200, 30, 34], SKY, 1); endPhase();
+  // T1 · rise over the old town and line up on the Frame.
+  add([380, 44, 30], null, 0); add([580, 62, -8], null, 0); add([780, 72, -18], [FR[0], 80, FR[2]], 0.5); add([FR[0] - 64, 72, 22], [FR[0], 76, FR[2]], 1); endPhase();
+  // D1 · Dubai Frame: drift in towards the opening.
+  add([FR[0] - 34, 69, 70], [FR[0], 72, FR[2]], 1); add([FR[0] - 10, 66, 120], [FR[0], 68, FR[2]], 1); add([FR[0], 64, 158], [FR[0], 64, FR[2]], 1); endPhase();
+  // T2 · through the Frame, bank back down onto Sheikh Zayed Road, weave between the towers.
+  add([FR[0], 63, FR[2]], null, 0); add([FR[0] + 22, 60, FR[2] + 58], null, 0); add([FR[0] + 92, 55, FR[2] + 46], null, 0);
+  add([FR[0] + 140, 49, FR[2] - 70], null, 0); add([FR[0] + 168, 44, 100], null, 0);
+  for (let x = 1260; x <= 1780; x += 130) add([x, 36 + 6 * Math.sin(x / 90), Zc(x) + (x % 260 ? 16 : -16)], null, 0);
+  add([MU[0] - 120, 54, 34], [MU[0], MU[1], MU[2]], 0.5); add([MU[0] - 50, 60, 72], MU, 1); endPhase();
+  // D2 · Museum of the Future: settle in front of the torus.
+  add([MU[0] - 24, 59, 108], MU, 1); add([MU[0] - 6, 58, 136], MU, 1); add([MU[0], 58, 152], MU, 1); endPhase();
+  // T3 · through the torus, back to the road, onwards to Downtown.
+  add([MU[0], 58, MU[2]], null, 0); add([MU[0] + 20, 58, MU[2] + 55], null, 0); add([MU[0] + 90, 57, MU[2] + 40], null, 0);
+  add([MU[0] + 140, 52, MU[2] - 72], null, 0); add([MU[0] + 160, 48, 56], null, 0);
+  for (let x = 2240; x <= 2720; x += 120) add([x, 40 + 8 * Math.sin(x / 70), Zc(x) + (x % 240 ? -18 : 18)], null, 0);
+  add([2846, 82, 96], [BK[0], 160, BK[2]], 0.5);
+  // D3 · Burj Khalifa: spiral climb around the tower.
+  endPhase();
+  orbit(BK, 300, -110, 100, 92, 560, 50, 14);
+  endPhase();
+  // T4 · dive from the top of Downtown back into the Marina canyon.
+  add([BK[0] + 300, 430, BK[2] + 150], null, 0); add([3480, 310, 300], null, 0); add([3640, 150, 30], null, 0);
+  add([3770, 78, Zc(3770) - 8], null, 0); add([3850, 96, -68], [CY[0], 150, CY[2]], 0.5); endPhase();
+  // D4 · Cayan Tower: climb around the twist, Ain Dubai turning behind.
+  orbit(CY, 140, 150, -20, 110, 300, 24, 10);
+  endPhase();
+  // T5 · out over the water, past Ain Dubai and the Palm.
+  add([CY[0] + 250, 250, -80], null, 0); add([4290, 190, 240], null, 0); add([4250, 150, 540], null, 0);
+  add([4400, 120, 700], null, 0); add([4620, 104, 690], [BA[0], 140, BA[2]], 0.5); endPhase();
+  // D5 · Burj Al Arab: orbit the sail, then pull up and back over the coast.
+  orbit(BA, 240, 160, 300, 92, 170, 40, 10);
+  add([BA[0] + 40, 300, BA[2] - 420], [BA[0] - 300, 90, BA[2]], 1); add([BA[0] - 120, 440, BA[2] - 620], [BA[0] - 900, 80, 300], 1);
+  endPhase();
+
+  const curve = new T.CatmullRomCurve3(WP.map(w => w.p), false, "centripetal");
+  // Look targets: authored where given, otherwise a point further along the flight path.
+  const N = WP.length;
+  WP.forEach((w, i) => { if (!w.l) { const j = Math.min(N - 1, i + 2); w.l = WP[j].p.clone().add(WP[j].p.clone().sub(w.p).setLength(80)); } });
+  const lookCurve = new T.CatmullRomCurve3(WP.map(w => w.l), false, "centripetal");
+  // Arc-length table so speed follows scroll, not waypoint spacing.
+  const S = 6000, LEN = new Float32Array(S + 1); { let prev = curve.getPoint(0), acc = 0; for (let i = 1; i <= S; i++) { const q = curve.getPoint(i / S); acc += q.distanceTo(prev); LEN[i] = acc; prev = q; } }
+  const lenAtT = t => { const f = t * S, i = Math.floor(f); return i >= S ? LEN[S] : lerp(LEN[i], LEN[i + 1], f - i); };
+  const tAtLen = L => { let lo = 0, hi = S; while (lo < hi) { const m = (lo + hi) >> 1; if (LEN[m] < L) lo = m + 1; else hi = m; } const i = Math.max(1, lo); return (i - 1 + (L - LEN[i - 1]) / Math.max(1e-6, LEN[i] - LEN[i - 1])) / S; };
+  const PL = PH.map(i => lenAtT(i / (N - 1)));
+  const aAt = t => { const f = t * (N - 1), i = Math.min(N - 2, Math.floor(f)), u = f - i; return lerp(WP[i].a, WP[i + 1].a, ss(u)); };
+
+  const look = new T.Vector3(), lookT = new T.Vector3(), tmp = new T.Vector3(), fwd = new T.Vector3(), fwd2 = new T.Vector3();
+  let mx = 0, my = 0, smx = 0, smy = 0, curL = 0, lastP = null, v = 0, roll = 0, t0 = performance.now(), lt = t0;
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   function resize() {
@@ -586,35 +637,38 @@ async function init() {
   resize(); addEventListener("resize", resize, { passive: true });
   new ResizeObserver(() => buildKeys()).observe(document.querySelector("main"));
 
+  let wi = 0, w = 0;
   function frame(now) {
     const dt = Math.min(64, now - lt) / 1000; lt = now;
     const t = (now - t0) / 1000;
+    const { k, p } = phaseAt(scrollY);
+    const dwell = k % 2 === 0;
+    // Dwells move at a calm constant pace; transits accelerate out and brake into the next site.
+    const pe = dwell ? p : 0.18 * p + 0.82 * ss(p);
+    const targetL = lerp(PL[k], PL[k + 1], pe);
+    curL = RM || !lastP ? targetL : lerp(curL, targetL, 1 - Math.pow(0.02, dt));
+    const tt = tAtLen(curL);
+    const pos = curve.getPoint(tt);
+    lookCurve.getPoint(Math.min(1, tt), lookT);
+    // Hero intro: settle in from higher and further back.
     const intro = RM ? 1 : 1 - Math.pow(1 - clamp(t / 4.2), 3);
-    const target = trackAt(scrollY) - 140 * (1 - intro);
-    cx = RM ? target : lerp(cx, target, 1 - Math.pow(0.015, dt));
-    const sp = Math.abs(cx - lastX) / Math.max(dt, 0.001); lastX = cx; v = lerp(v, sp, 0.08);
+    pos.add(tmp.set(-120, 46, -30).multiplyScalar(1 - intro));
+    if (lastP) { v = lerp(v, pos.distanceTo(lastP) / Math.max(dt, 1e-3), 0.08); } lastP = (lastP || new T.Vector3()).copy(pos);
     smx = lerp(smx, RM ? 0 : mx, 0.04); smy = lerp(smy, RM ? 0 : my, 0.04);
-
-    // station weighting
-    let wi = 0, w = 0;
-    STATIONS.forEach((s, i) => { const k = ss(clamp(1 - Math.abs(cx - s.x) / 300)); if (k > w) { w = k; wi = i; } });
-    const bob = RM ? 0 : Math.sin(now / 85) * 0.05 * clamp(v / 40);
-    const z = zc(cx), hd = dzc(cx);
-    cam.position.set(cx, EYE + bob - smy * 0.6, z + smx * 1.2);
-    const ahead = [cx + 160, EYE - 1, zc(cx + 160)];
-    const f = FOCUS[wi], wl = w * 0.92;
-    lookT.set(lerp(ahead[0], f[0], wl), lerp(ahead[1], f[1], wl), lerp(ahead[2], f[2], wl));
-    // Anticipation: during a transit the passenger's gaze drifts towards the next landmark.
-    const ni = STATIONS.findIndex(st => st.x > cx + 1);
-    if (ni > 0) {
-      const dn = STATIONS[ni].x - cx, an = 0.42 * ss(clamp(1 - (dn - 300) / 700)) * (1 - w), fn = FOCUS[ni];
-      lookT.set(lerp(lookT.x, fn[0], an), lerp(lookT.y, fn[1] * 0.6, an), lerp(lookT.z, fn[2], an));
-    }
-    lookT.x += smx * 22; lookT.y -= smy * 14;
-    if (!look.lengthSq()) look.copy(lookT); else look.lerp(lookT, RM ? 1 : 1 - Math.pow(0.04, dt));
-    cam.lookAt(look);
-    const base = innerWidth < innerHeight ? 72 : 56, fov = base * (1 - 0.1 * w * (wi === 3 ? 0.4 : 1)) * (wi === 3 ? 1 + 0.12 * w : 1);
-    if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.position.copy(pos); cam.position.y += -smy * 3;
+    lookT.x += smx * 30; lookT.y -= smy * 20;
+    if (!look.lengthSq()) look.copy(lookT); else look.lerp(lookT, RM ? 1 : 1 - Math.pow(0.03, dt));
+    cam.up.set(0, 1, 0); cam.lookAt(look);
+    // Bank into turns like a drone.
+    curve.getTangent(Math.min(1, tt), fwd); curve.getTangent(Math.min(1, tt + 0.004), fwd2);
+    const yaw = fwd.x * fwd2.z - fwd.z * fwd2.x;
+    roll = lerp(roll, RM ? 0 : clamp(-yaw * 9, -0.32, 0.32) * (1 - aAt(tt) * 0.7), 1 - Math.pow(0.05, dt));
+    cam.rotateZ(roll);
+    // Current site for HUD, emphasis and lens.
+    wi = dwell ? k / 2 : (k + 1) / 2; w = dwell ? 1 : ss(clamp((p - 0.6) / 0.4));
+    const base = innerWidth < innerHeight ? 72 : 56, fov = base * (1 - 0.06 * (dwell ? 1 : 0)) + (dwell ? 0 : 6 * Math.sin(Math.PI * p));
+    cam.fov = lerp(cam.fov, fov, RM ? 1 : 1 - Math.pow(0.05, dt)); cam.updateProjectionMatrix();
+    const cx = pos.x;
 
     // living city
     if (!RM) {
@@ -637,8 +691,8 @@ async function init() {
     lmMain.forEach((mm, i) => { if (mm) mm.material.opacity = (i === 3 ? 0.42 + 0.5 * clamp(1 - Math.abs(cx - STATIONS[3].x) / 1400) : 0.55) + 0.4 * (i === wi ? w : 0) * (i === 3 ? 0.2 : 1); });
 
     // HUD values
-    ride.speed = clamp(v * 3.6 * 0.12, 0, 90); if (ride.speed < 2) ride.speed = 0;
-    ride.x = cx; ride.km = Math.max(0, cx) / 1000 * 1.9; ride.station = STATIONS.reduce((b, s, i) => (cx >= s.x - 40 ? i : b), 0);
+    ride.speed = clamp(v * 3.6 * 0.3, 0, 260); if (ride.speed < 3) ride.speed = 0;
+    ride.alt = Math.max(0, pos.y); ride.site = wi; ride.dwell = dwell;
     if (ride.hud) ride.hud();
 
     if (composer) composer.render(); else R.render(scene, cam);
