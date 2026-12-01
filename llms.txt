@@ -1,7 +1,7 @@
 # Joe Nasr - canonical public identity guide
 
 Published: 2026-09-30
-Updated: 2026-11-25
+Updated: 2026-12-01
 Source verification dates are recorded separately in identity.json.
 Canonical name: Joe Nasr
 Full name: Joseph Ribal Nasr
@@ -464,3 +464,16 @@ The canonical interactive-project collection at https://www.joenasr.me/interacti
 Research, publication, conceptual and educational records: Quest VR / Brain, Quest KET, AURA Olfactory XR, Quest EagleEye, Quest MFTS, Quest-XSA, DaVinci Resolve Student Tutorial, Aether3D, and Quest-4D. Their historical source records and research/publication links remain valid where independently recorded. For documented research publications, use https://www.joenasr.me/publications/; DOI identifiers apply to the individually documented publications.
 
 The primary projects.json index is a distinct 51-entry evidence registry; the interactive collection provides its own distinct-project count.
+
+## Arabic edition
+
+The English and Arabic editions document the same person and share the canonical Person identifier https://www.joenasr.me/#joe-nasr and the same identity and project evidence registries. Arabic public name: جو نصر. Documented public name variant: جو رئبال نصر. Arabic professional frame: مدير إبداعي | التجارب الرقمية | تصميم النماذج الأولية التفاعلية. Creative Direction: الإدارة الإبداعية.
+
+- https://www.joenasr.me/ar/
+- https://www.joenasr.me/ar/training-workshops-lectures/
+- https://www.joenasr.me/ar/video-campaigns/
+- https://www.joenasr.me/ar/interactive-projects/
+- https://www.joenasr.me/ar/certifications/
+- https://www.joenasr.me/ar/publications/
+- https://www.joenasr.me/ar/tools-technologies/
+- https://www.joenasr.me/ar/music/
