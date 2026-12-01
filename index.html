@@ -11,6 +11,8 @@
 
   <link rel="canonical" href="https://www.joenasr.me/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
+  <link rel="modulepreload" href="/signal-ride.js" />
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="sitemap" type="application/xml" href="https://www.joenasr.me/sitemap.xml" />
@@ -104,8 +106,9 @@ h1, h2, h3 { font-weight: 300; }
 .scene-scrim {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7,8,11,.88) 0%, rgba(7,8,11,.55) 42%, rgba(7,8,11,0) 72%),
-    linear-gradient(0deg, rgba(7,8,11,.75) 0%, rgba(7,8,11,0) 30%);
+    linear-gradient(90deg, rgba(7,8,11,.78) 0%, rgba(7,8,11,.34) 38%, rgba(7,8,11,0) 62%),
+    linear-gradient(0deg, rgba(7,8,11,.7) 0%, rgba(7,8,11,0) 22%),
+    radial-gradient(120% 90% at 70% 40%, rgba(7,8,11,0) 50%, rgba(7,8,11,.55) 100%);
 }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .05;
@@ -113,7 +116,8 @@ body::after {
   background-size: 180px;
 }
 .page-grid { display: none; }
-.cursor-orbit {
+.cursor-orbit { display: none; }
+.cursor-orbit-off {
   position: fixed; width: 420px; height: 420px; right: -180px; top: 18vh;
   border: 1px solid rgba(240,196,138,.10); border-radius: 50%;
   pointer-events: none; z-index: 1; transition: transform .6s var(--ease);
@@ -292,10 +296,10 @@ main h2 {
 .practice-section, .archive-section, .search-profile-section, .faq-section, .client-bank-section, .method-section {
   position: relative;
   padding: clamp(96px, 13vw, 180px) var(--gutter);
-  background: linear-gradient(180deg, rgba(7,8,11,.5), rgba(7,8,11,.62));
+  background: linear-gradient(180deg, rgba(7,8,11,0) 0, rgba(7,8,11,.35) 55vh, rgba(7,8,11,.8) 105vh, rgba(7,8,11,.86) 100%);
 }
-.practice-section + .archive-section, .archive-section + .search-profile-section,
-.search-profile-section + .faq-section, .faq-section + .client-bank-section, .client-bank-section + .method-section { border-top: 1px solid var(--line); }
+.archive-section + .search-profile-section { border-top: 1px solid var(--line); }
+.search-profile-section { background: rgba(7,8,11,.86); }
 
 .practice-heading, .archive-heading, .client-bank-heading, .faq-heading, .search-profile-heading {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: end;
@@ -552,6 +556,68 @@ main h2 {
 .stop-rail a.is-current em, .stop-rail.is-start a.stop-start em { opacity: 1; transform: none; }
 .stop-rail a.is-current b, .stop-rail.is-start a.stop-start b { opacity: 0; transform: translateY(-4px); }
 
+/* ---------- ride: transits, station tags, board, HUD ---------- */
+.transit { position: relative; z-index: 2; height: 135vh; pointer-events: none; }
+.transit-announce {
+  position: absolute; top: 46%; left: 0; margin: 0 var(--gutter); display: inline-grid; gap: 8px;
+  padding: 18px 22px 18px 20px; border-left: 2px solid var(--c, var(--amber));
+  background: linear-gradient(90deg, rgba(7,8,11,.78), rgba(7,8,11,0));
+}
+.transit-announce .ta-k { font: 400 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.transit-announce b { font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c, var(--amber)); }
+.transit-announce em { font-style: normal; font-size: clamp(30px, 3.6vw, 52px); font-weight: 200; letter-spacing: -.04em; line-height: 1.05; color: var(--ink); }
+.transit-announce .ta-ar { font: 400 15px/1.4 system-ui, "Geeza Pro", "Noto Naskh Arabic", sans-serif; color: var(--muted); }
+.station-tag {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  font: 400 10px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--c, var(--amber));
+}
+.station-tag i { width: 22px; height: 1px; background: var(--c, var(--amber)); box-shadow: 0 0 10px var(--c, var(--amber)); }
+.station-tag span { margin-left: 6px; font: 400 13px/1 system-ui, "Geeza Pro", "Noto Naskh Arabic", sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.station-tag-hero { margin: -10px 0 22px; }
+.faq-section > .station-tag, .method-section > .station-tag { margin-bottom: 18px; }
+
+.departure-board {
+  position: absolute; top: clamp(22px, 3.6vh, 36px); right: var(--gutter); width: min(430px, 40vw);
+  padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 6px;
+  background: linear-gradient(180deg, rgba(13,16,22,.9), rgba(7,8,11,.82));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.8);
+  font: 400 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  animation: rise 1.3s .3s var(--ease) both;
+}
+.db-head, .db-foot { display: flex; justify-content: space-between; gap: 12px; }
+.db-head [data-clock] { color: var(--amber); font-weight: 500; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.db-live { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(143,181,146,.9); animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.db-main { display: flex; align-items: center; gap: 10px; margin: 13px 0; padding: 11px 0; border-block: 1px solid var(--line); }
+.db-k { font-size: 9px; color: var(--dim); }
+.db-flap { display: flex; gap: 3px; flex: 1; }
+.db-flap span {
+  display: inline-grid; place-items: center; width: 100%; max-width: 22px; height: 30px; border-radius: 2px;
+  background: linear-gradient(180deg, #151922 0 49%, #0b0e13 51% 100%); box-shadow: inset 0 0 0 1px rgba(238,242,244,.06);
+  font: 500 15px/1 var(--mono); letter-spacing: 0; color: var(--ink); transition: color .1s;
+}
+.db-flap span.is-flip { color: var(--amber); transform: scaleY(.86); }
+.db-main b { font: 500 18px/1 var(--mono); color: var(--amber); letter-spacing: .04em; }
+.db-ok { color: var(--green); }
+.hero-index { top: auto; bottom: clamp(96px, 13vh, 120px); }
+
+.ride-hud {
+  position: fixed; top: calc(var(--header-h) + 14px); right: var(--gutter); z-index: 80;
+  display: flex; align-items: center; gap: 14px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 40px;
+  background: rgba(7,8,11,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 400 9.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; transform: translateY(-6px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none;
+}
+.ride-hud.is-visible { opacity: 1; transform: none; }
+.ride-hud i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(143,181,146,.9); }
+.ride-hud b { font-weight: 500; color: var(--ink); }
+.ride-hud [data-hud-speed] { color: var(--amber); font-variant-numeric: tabular-nums; min-width: 6.5ch; }
+.ride-hud [data-hud-km] { font-variant-numeric: tabular-nums; min-width: 7ch; }
+.stop-rail a.is-current i, .stop-rail a.is-passed i { border-color: var(--c, var(--amber)); }
+.stop-rail a.is-current i { background: var(--c, var(--amber)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, #f0c48a) 18%, transparent), 0 0 16px var(--c, var(--amber)); }
+.stop-rail a.is-current em { color: var(--c, var(--amber)); }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 84px; z-index: 200; transform: translate(-50%, 16px);
@@ -593,6 +659,14 @@ main h2 {
   .stop-rail a b { display: none; }
   .stop-rail a em { font-size: 8.5px; letter-spacing: .14em; }
 }
+@media (max-width: 1180px) { .ride-hud span:nth-child(2) { display: none; } }
+@media (max-width: 860px) {
+  .ride-hud { display: none; }
+  .departure-board { position: relative; top: 0; right: auto; width: 100%; max-width: 430px; grid-row: 1; }
+  .hero { grid-template-rows: auto 1fr auto; }
+  .hero-index { bottom: auto; top: 22px; }
+  .transit { height: 95vh; }
+}
 @media (max-width: 680px) {
   .header-nav a { font-size: 9px; letter-spacing: .06em; gap: 4px; }
   .header-nav a::before { display: none; }
@@ -625,12 +699,13 @@ main h2 {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .transit { height: 70vh; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .ticker-track { animation: none; }
 }
 @media print {
   body { background: #fff; color: #000; padding: 0; }
-  #signalScene, .scene-scrim, .stop-rail, .cursor-orbit, .signal-ticker, .toast, .header-cta { display: none !important; }
+  #signalScene, .scene-scrim, .stop-rail, .transit, .ride-hud, .departure-board, .station-tag, .cursor-orbit, .signal-ticker, .toast, .header-cta { display: none !important; }
   body::after { display: none; }
   .site-header { position: static; background: none; border-color: #ccc; }
   main h2, .hero h1, .footer-name { color: #000 !important; background: none !important; -webkit-text-fill-color: #000; }
@@ -1040,11 +1115,19 @@ main h2 {
     <a class="header-cta" href="https://www.linkedin.com/in/joenasrprofile/" target="_blank" rel="noopener noreferrer">Enquiries ↗</a>
   </header>
 
+  <div class="ride-hud" aria-hidden="true"><i></i><span>M1 · Signals Line</span><span>Next <b data-hud-next>Dubai Frame</b></span><span data-hud-km>0.00 km</span><span data-hud-speed>0 km/h</span><span data-hud-door>Doors open</span></div>
+
   <main id="top">
     <section class="hero" aria-labelledby="heroTitle">
+      <div class="departure-board" aria-hidden="true">
+        <div class="db-head"><span><i class="db-live"></i>Signals Line · M1</span><span data-clock>--:--:--</span></div>
+        <div class="db-main"><span class="db-k">Next</span><span class="db-flap" data-flap><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="db-k">Pl.</span><b data-platform>01</b></div>
+        <div class="db-foot"><span>Dubai Creek → Jumeirah</span><span class="db-ok">On time</span></div>
+      </div>
       <div class="hero-index" id="heroIndex" aria-hidden="true">JN / 001-013</div>
       <div class="hero-copy">
         <p class="eyebrow"><span></span> PUBLIC WORK ARCHIVE</p>
+        <div class="station-tag station-tag-hero" aria-hidden="true" style="--c:#f0c48a"><i></i>Station 00 · Dubai Creek<span lang="ar" dir="rtl">خور دبي</span></div>
         <h1 id="heroTitle"><span>JOE</span><span class="outline-word">NASR</span></h1>
         <p class="hero-intro"><strong class="visually-hidden">Creative Director | Digital Experiences | Interactive Prototyping</strong>Selected work in advertising, visual communication, multimedia production and digital experiences, alongside independent projects in music, education and research.</p>
         <div class="hero-actions">
@@ -1073,10 +1156,13 @@ main h2 {
       </div>
     </div>
 
+    <div class="transit" aria-hidden="true" style="--c:#f5d27a">
+      <p class="transit-announce"><span class="ta-k">Next station</span><b>01 · Practice</b><em>Dubai Frame</em><span class="ta-ar" lang="ar" dir="rtl">المحطة التالية: إطار دبي</span></p>
+    </div>
     <section class="practice-section" id="practice" aria-labelledby="practiceTitle">
       <div class="practice-heading">
         <div>
-          <div class="section-label">01 / AREAS OF PRACTICE</div>
+          <div class="station-tag" aria-hidden="true" style="--c:#f5d27a"><i></i>Station 01 · Dubai Frame<span lang="ar" dir="rtl">إطار دبي</span></div><div class="section-label">01 / AREAS OF PRACTICE</div>
           <h2 id="practiceTitle">Areas of Practice.</h2>
         </div>
         <p>Areas of professional practice, organized by discipline and connected to relevant work, projects and public sources.</p>
@@ -1155,10 +1241,13 @@ main h2 {
       </div>
     </section>
 
+    <div class="transit" aria-hidden="true" style="--c:#9cc4e4">
+      <p class="transit-announce"><span class="ta-k">Next station</span><b>02 · Archive</b><em>Museum of the Future</em><span class="ta-ar" lang="ar" dir="rtl">المحطة التالية: متحف المستقبل</span></p>
+    </div>
     <section class="archive-section" id="archive" aria-labelledby="archiveTitle">
       <span id="identity" aria-hidden="true"></span><span id="profile" aria-hidden="true"></span><span id="work" aria-hidden="true"></span><span id="profiles" aria-hidden="true"></span>
       <div class="archive-heading">
-        <div><div class="section-label">02 / PUBLIC ARCHIVE</div><h2 id="archiveTitle">Work by category.</h2></div>
+        <div><div class="station-tag" aria-hidden="true" style="--c:#9cc4e4"><i></i>Station 02 · Museum of the Future<span lang="ar" dir="rtl">متحف المستقبل</span></div><div class="section-label">02 / PUBLIC ARCHIVE</div><h2 id="archiveTitle">Work by category.</h2></div>
         <p>Choose a category to find the relevant public work, source collections and publications.</p>
       </div>
 
@@ -1336,8 +1425,11 @@ main h2 {
       </div>
     </section>
 
+    <div class="transit" aria-hidden="true" style="--c:#ffe2b8">
+      <p class="transit-announce"><span class="ta-k">Next station</span><b>03 · About</b><em>Burj Khalifa</em><span class="ta-ar" lang="ar" dir="rtl">المحطة التالية: برج خليفة</span></p>
+    </div>
     <section class="faq-section" id="questions" aria-labelledby="faqTitle">
-      <div class="section-label">03 / ABOUT</div><div class="faq-heading"><h2 id="faqTitle">Work and background.</h2><p>Identity, professional history and source-linked work across different periods.</p></div>
+      <div class="station-tag" aria-hidden="true" style="--c:#ffe2b8"><i></i>Station 03 · Burj Khalifa<span lang="ar" dir="rtl">برج خليفة</span></div><div class="section-label">03 / ABOUT</div><div class="faq-heading"><h2 id="faqTitle">Work and background.</h2><p>Identity, professional history and source-linked work across different periods.</p></div>
       <div class="faq-list">
         <details><summary><span>Q01</span>Who is Joe Nasr?</summary><div class="faq-answer">Joe Nasr (Joseph Ribal Nasr) is a creative director with more than 15 years of professional experience in advertising and multimedia production. His documented work includes digital and interactive experiences, professional training, music and independent research.</div></details>
         <details id="linkedin-experience"><summary><span>Q02</span>What professional experience is represented here?</summary><div class="faq-answer"><p><strong>Current roles:</strong></p><ul><li>Creative Director &amp; Founder</li><li>Guest Lecturer &amp; Corporate Trainer</li></ul><p><strong>Previous roles:</strong></p><ul><li>Director of Operations &amp; Creative Lead – 2021–2023</li><li>Independent Creative – 2005–2023</li></ul><p><a href="https://www.linkedin.com/in/joenasrprofile/details/experience/" target="_blank" rel="noopener noreferrer">Role details on LinkedIn</a>.</p></div></details>
@@ -1351,10 +1443,13 @@ main h2 {
       </div>
     </section>
 
+    <div class="transit" aria-hidden="true" style="--c:#ff9f7a">
+      <p class="transit-announce"><span class="ta-k">Next station</span><b>04 · Clients</b><em>Dubai Marina</em><span class="ta-ar" lang="ar" dir="rtl">المحطة التالية: مرسى دبي</span></p>
+    </div>
     <section class="client-bank-section" id="client-bank" aria-labelledby="client-bank-title">
       <div class="client-bank-heading">
         <div>
-          <div class="section-label">04 / CLIENTS &amp; INSTITUTIONS</div>
+          <div class="station-tag" aria-hidden="true" style="--c:#ff9f7a"><i></i>Station 04 · Dubai Marina<span lang="ar" dir="rtl">مرسى دبي</span></div><div class="section-label">04 / CLIENTS &amp; INSTITUTIONS</div>
           <h2 id="client-bank-title">Professional Training &amp; Creative Work</h2>
         </div>
         <p>Selected professional training, workshops and guest lectures delivered to corporate, government and educational audiences, alongside creative and production projects.</p>
@@ -1438,8 +1533,11 @@ main h2 {
       </div>
     </section>
 
+    <div class="transit" aria-hidden="true" style="--c:#8fd4c1">
+      <p class="transit-announce"><span class="ta-k">Next station</span><b>05 · Collections</b><em>Burj Al Arab</em><span class="ta-ar" lang="ar" dir="rtl">المحطة التالية: برج العرب</span></p>
+    </div>
     <section class="method-section" id="method" aria-labelledby="methodTitle">
-      <div class="section-label">05 / COLLECTIONS</div>
+      <div class="station-tag" aria-hidden="true" style="--c:#8fd4c1"><i></i>Station 05 · Burj Al Arab<span lang="ar" dir="rtl">برج العرب</span></div><div class="section-label">05 / COLLECTIONS</div>
       <div class="method-grid">
         <h2 id="methodTitle">Collections &amp; Resources</h2>
         <div class="method-copy"><ol class="collection-links" aria-label="Collections and resources">
@@ -1462,11 +1560,11 @@ main h2 {
   <nav class="stop-rail is-start" aria-label="Page progress">
     <div class="stop-rail-track" aria-hidden="true"><div class="stop-rail-fill"></div></div>
     <a class="stop-start" href="#top"><b>00 Signals</b><em>You are here</em><i aria-hidden="true"></i></a>
-    <a href="#practiceTitle" data-stop="practice"><b>01 Practice</b><em>You are here</em><i aria-hidden="true"></i></a>
-    <a href="#archiveTitle" data-stop="archive"><b>02 Archive</b><em>You are here</em><i aria-hidden="true"></i></a>
-    <a href="#faqTitle" data-stop="questions"><b>03 About</b><em>You are here</em><i aria-hidden="true"></i></a>
-    <a href="#client-bank-title" data-stop="client-bank"><b>04 Clients</b><em>You are here</em><i aria-hidden="true"></i></a>
-    <a href="#methodTitle" data-stop="method"><b>05 Collections</b><em>You are here</em><i aria-hidden="true"></i></a>
+    <a href="#practiceTitle" data-stop="practice" style="--c:#f5d27a"><b>01 Practice</b><em>You are here</em><i aria-hidden="true"></i></a>
+    <a href="#archiveTitle" data-stop="archive" style="--c:#9cc4e4"><b>02 Archive</b><em>You are here</em><i aria-hidden="true"></i></a>
+    <a href="#faqTitle" data-stop="questions" style="--c:#ffe2b8"><b>03 About</b><em>You are here</em><i aria-hidden="true"></i></a>
+    <a href="#client-bank-title" data-stop="client-bank" style="--c:#ff9f7a"><b>04 Clients</b><em>You are here</em><i aria-hidden="true"></i></a>
+    <a href="#methodTitle" data-stop="method" style="--c:#8fd4c1"><b>05 Collections</b><em>You are here</em><i aria-hidden="true"></i></a>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2010,6 +2108,6 @@ if (window.location.hash) {
 }
 
 </script>
-<script src="/signal-scene.js" defer></script>
+<script type="module" src="/signal-ride.js"></script>
 </body>
 </html>
