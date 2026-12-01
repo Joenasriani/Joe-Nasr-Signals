@@ -2155,11 +2155,12 @@ function createFilters() {
   });
 }
 
+function normalizeSearch(value) { return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').toLocaleLowerCase().trim(); }
 function filteredRecords() {
-  const query = state.query.trim().toLowerCase();
+  const query = normalizeSearch(state.query);
   let result = records.map((record, originalIndex) => ({ ...record, originalIndex }));
   if (state.category !== "الكل") result = result.filter(record => (record.categories || [record.category]).includes(state.category));
-  if (query) result = result.filter(record => [record.title, record.source_title || "", record.description, record.url, record.source, ...(record.categories || [record.category]), ...(record.keywords || []), record.status].join(" ").toLowerCase().includes(query));
+  if (query) result = result.filter(record => normalizeSearch([record.title, record.source_title || "", record.description, record.url, record.source, ...(record.categories || [record.category]), ...(record.keywords || []), record.status].join(" ")).includes(query));
   const sorters = {
     featured: (a, b) => (featuredRank.get(a.title) ?? Number.MAX_SAFE_INTEGER) - (featuredRank.get(b.title) ?? Number.MAX_SAFE_INTEGER) || a.originalIndex - b.originalIndex,
     title: (a, b) => a.title.localeCompare(b.title,"ar"),
@@ -2216,9 +2217,9 @@ function appendRecord(record, visibleIndex) {
       textArea.value = record.url;
       document.body.appendChild(textArea);
       textArea.select();
-      document.execCommand("copy");
-      textArea.remove();
-      showToast(`تم نسخ رابط ${record.source}`);
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch {} finally { textArea.remove(); }
+      showToast(copied ? `تم نسخ رابط ${record.source}` : "تعذر نسخ الرابط");
     }
   });
 
