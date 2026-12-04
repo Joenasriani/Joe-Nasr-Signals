@@ -462,6 +462,7 @@
 <script src="/signals-analytics.js" defer></script>
 
 <style id="training-hierarchy">
+  .timeline[hidden] { display: none !important; }
   .hero:has(+ .companies) { padding-bottom: clamp(24px, 3vw, 44px); }
   .companies { padding-top: clamp(28px, 4vw, 56px); }
   .companies .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; padding-bottom: 30px; }
@@ -484,7 +485,7 @@
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#chronology">Skip to training chronology</a>
+  <a class="skip-link" href="#companies">Skip to training organizations</a>
   
 
   <header class="site-header">
@@ -498,7 +499,6 @@
     <nav class="header-nav" aria-label="Page navigation">
       <a href="/">← Back to Signals</a>
       <a href="#companies">Companies</a>
-      <a href="#chronology">Chronology</a>
     </nav>
   </header>
 
@@ -578,7 +578,7 @@
       </div>
     </section>
 
-    <section class="timeline" id="chronology" aria-labelledby="chronologyTitle">
+    <section hidden class="timeline" id="chronology" aria-labelledby="chronologyTitle">
       <div class="section-head">
         <div>
           <div class="section-label">CHRONOLOGY</div>
