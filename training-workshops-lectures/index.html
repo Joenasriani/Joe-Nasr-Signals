@@ -460,6 +460,23 @@
 
 <meta name="twitter:image:alt" content="Joe Nasr" />
 <script src="/signals-analytics.js" defer></script>
+
+<style id="training-hierarchy">
+  .companies .company-groups { grid-template-columns: minmax(0, 1fr); }
+  .companies .company-group, .companies .company-group + .company-group { padding: 30px 0 34px; border-right: 0; }
+  .companies .company-group h3 { font-size: 13px; }
+  .companies .company-group .company-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .timeline { padding-top: clamp(48px, 6vw, 80px); }
+  .timeline .section-head { padding-bottom: 24px; }
+  .timeline .section-head h2 { font-size: clamp(28px, 4vw, 52px); }
+  .timeline .section-head p { font-size: 15px; }
+  .timeline .year { font-size: clamp(26px, 3vw, 40px); padding-block: 20px; }
+  .timeline .entry { padding-block: 18px; font-size: 14px; gap: 18px; }
+  .timeline .entry-main h3 { font-size: clamp(17px, 1.5vw, 22px); }
+  .timeline .entry-main p:last-child { margin-top: 8px; }
+  @media (max-width: 900px) { .companies .company-group .company-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#chronology">Skip to training chronology</a>
@@ -503,6 +520,26 @@
 
       <div class="company-groups">
         <div class="company-group">
+          <h3>Government / Institutions</h3>
+          <ul class="company-list">
+            <li>Government of Dubai Media Office<span class="company-audience">Editors, Photographers & Media Teams</span></li>
+            <li>Dubai Police<span class="company-audience">Media Department</span></li>
+            <li>Abu Dhabi Police<span class="company-audience">Media Department</span></li>
+            <li>UAE Armed Forces<span class="company-audience">Abu Dhabi Media Department</span></li>
+            <li>Ministry of Culture and Knowledge Development<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
+            <li>Abu Dhabi Culture<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
+            <li>Abu Dhabi National Theatre<span class="company-audience">Same Abu Dhabi Culture engagement</span></li>
+            <li>Ministry of Interior<span class="company-audience">Social Media Department</span></li>
+            <li>Ministry of Foreign Affairs – Egypt<span class="company-audience">Social Media Executives</span></li>
+            <li>Egyptian Ministry of Culture<span class="company-audience">Media Department</span></li>
+            <li>Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi<span class="company-audience">Event Producers, Designers & Animators</span></li>
+            <li>Abu Dhabi City Municipality<span class="company-audience">Media Production</span></li>
+            <li>Sharjah Department of Housing<span class="company-audience">Executive Media Office</span></li>
+            <li>Holy Quran Academy in Sharjah<span class="company-audience">DaVinci Editors &amp; Media Production Teams</span></li>
+            <li>Supreme Council for Family Affairs, Sharjah<span class="company-audience">Media Executive Office</span></li>
+          </ul>
+        </div>
+        <div class="company-group">
           <h3>Companies / Media / Education</h3>
           <ul class="company-list">
             <li>Cartier Middle East<span class="company-audience">Social Media Executives</span></li>
@@ -524,26 +561,6 @@
             <li>SAE Institute Abu Dhabi / SAE Arabia<span class="company-audience">Training Provider / Abu Dhabi Delivery Route</span></li>
             <li>American University in Dubai<span class="company-audience">Media Workshop Participants</span></li>
             <li>Reyada Learning &amp; Development / Reyada Center<span class="company-audience">Media &amp; Marketing Departments</span></li>
-          </ul>
-        </div>
-        <div class="company-group">
-          <h3>Government / Institutions</h3>
-          <ul class="company-list">
-            <li>Government of Dubai Media Office<span class="company-audience">Editors, Photographers & Media Teams</span></li>
-            <li>Dubai Police<span class="company-audience">Media Department</span></li>
-            <li>Abu Dhabi Police<span class="company-audience">Media Department</span></li>
-            <li>UAE Armed Forces<span class="company-audience">Abu Dhabi Media Department</span></li>
-            <li>Ministry of Culture and Knowledge Development<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
-            <li>Abu Dhabi Culture<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
-            <li>Abu Dhabi National Theatre<span class="company-audience">Same Abu Dhabi Culture engagement</span></li>
-            <li>Ministry of Interior<span class="company-audience">Social Media Department</span></li>
-            <li>Ministry of Foreign Affairs – Egypt<span class="company-audience">Social Media Executives</span></li>
-            <li>Egyptian Ministry of Culture<span class="company-audience">Media Department</span></li>
-            <li>Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi<span class="company-audience">Event Producers, Designers & Animators</span></li>
-            <li>Abu Dhabi City Municipality<span class="company-audience">Media Production</span></li>
-            <li>Sharjah Department of Housing<span class="company-audience">Executive Media Office</span></li>
-            <li>Holy Quran Academy in Sharjah<span class="company-audience">DaVinci Editors &amp; Media Production Teams</span></li>
-            <li>Supreme Council for Family Affairs, Sharjah<span class="company-audience">Media Executive Office</span></li>
           </ul>
         </div>
       </div>
