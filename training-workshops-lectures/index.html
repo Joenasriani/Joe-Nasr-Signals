@@ -311,7 +311,7 @@
 
     .company-context { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px; }
     .company-context h3 { margin: 0 0 14px; font: 700 12px/1.4 Arial, Helvetica, sans-serif; }
-    .company-context .company-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .company-context .company-list { grid-template-columns: minmax(0, 1fr); }
 
     .year-block {
       display: grid;
@@ -465,7 +465,7 @@
   .companies .company-groups { grid-template-columns: minmax(0, 1fr); }
   .companies .company-group, .companies .company-group + .company-group { padding: 30px 0 34px; border-right: 0; }
   .companies .company-group h3 { font-size: 13px; }
-  .companies .company-group .company-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); }
   .timeline { padding-top: clamp(48px, 6vw, 80px); }
   .timeline .section-head { padding-bottom: 24px; }
   .timeline .section-head h2 { font-size: clamp(28px, 4vw, 52px); }
@@ -474,7 +474,7 @@
   .timeline .entry { padding-block: 18px; font-size: 14px; gap: 18px; }
   .timeline .entry-main h3 { font-size: clamp(17px, 1.5vw, 22px); }
   .timeline .entry-main p:last-child { margin-top: 8px; }
-  @media (max-width: 900px) { .companies .company-group .company-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
