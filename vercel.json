@@ -6,10 +6,21 @@
       "has": [
         {
           "type": "host",
+          "value": "www.joenasr.me"
+        }
+      ],
+      "destination": "https://joenasr.me/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
           "value": "joe-nasr-signals.vercel.app"
         }
       ],
-      "destination": "https://www.joenasr.me/:path*",
+      "destination": "https://joenasr.me/:path*",
       "permanent": true
     },
     {

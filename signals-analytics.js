@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  if (location.hostname !== 'www.joenasr.me' || window.__signalsAnalytics) return;
+  if (location.hostname !== 'joenasr.me' || window.__signalsAnalytics) return;
   window.__signalsAnalytics = true;
   const key = 'signals-analytics-consent-v1';
   const id = 'G-PRKKDNTL93';

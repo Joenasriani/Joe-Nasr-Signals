@@ -46,7 +46,7 @@ class PublicGraphChecks(unittest.TestCase):
 
     def test_internal_directory_query_and_redirect(self):
         path = self.root / 'llms.txt'
-        path.write_text(path.read_text() + '\nhttps://www.joenasr.me/publications/?check=1#page\nhttps://joenasr.me/games.html\n')
+        path.write_text(path.read_text() + '\nhttps://joenasr.me/publications/?check=1#page\nhttps://joenasr.me/games.html\n')
         self.check()
 
     def test_removed_editorial_audit_stays_private(self):
@@ -80,7 +80,7 @@ class PublicGraphChecks(unittest.TestCase):
 
     def test_missing_catalog_discovery(self):
         path = self.root / 'llms.txt'
-        path.write_text(path.read_text().replace('https://www.joenasr.me/games.json', ''))
+        path.write_text(path.read_text().replace('https://joenasr.me/games.json', ''))
         self.check('Missing direct catalog route')
 
     def test_initial_html_drift(self):

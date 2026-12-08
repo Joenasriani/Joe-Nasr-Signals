@@ -1,9 +1,9 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "@id": "https://www.joenasr.me/games-development.html#development-games",
+  "@id": "https://joenasr.me/games-development.html#development-games",
   "name": "Historical Game Development Evidence",
-  "description": "Historical prototypes, alternate builds and earlier development records. Current collection: https://www.joenasr.me/interactive-projects/. The consolidated collection provides the current distinct-project count.",
+  "description": "Historical prototypes, alternate builds and earlier development records. Current collection: https://joenasr.me/interactive-projects/. The consolidated collection provides the current distinct-project count.",
   "itemListOrder": "https://schema.org/ItemListUnordered",
   "itemListElement": [
     {
@@ -19,11 +19,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/bmx-xtreme",
-        "@id": "https://www.joenasr.me/games-development.html#development-bmx-xtreme",
-        "url": "https://www.joenasr.me/games-development.html#development-bmx-xtreme"
+        "@id": "https://joenasr.me/games-development.html#development-bmx-xtreme",
+        "url": "https://joenasr.me/games-development.html#development-bmx-xtreme"
       }
     },
     {
@@ -43,11 +43,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-match",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-match",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-match"
+        "@id": "https://joenasr.me/games-development.html#development-kids-match",
+        "url": "https://joenasr.me/games-development.html#development-kids-match"
       }
     },
     {
@@ -64,11 +64,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-memory-game",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-memory-game",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-memory-game"
+        "@id": "https://joenasr.me/games-development.html#development-kids-memory-game",
+        "url": "https://joenasr.me/games-development.html#development-kids-memory-game"
       }
     },
     {
@@ -85,14 +85,14 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": [
           "https://github.com/Joenasriani/kids-no-to-drugs",
           "https://github.com/Joenasriani/kids-hero-quest"
         ],
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-no-to-drugs",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-no-to-drugs"
+        "@id": "https://joenasr.me/games-development.html#development-kids-no-to-drugs",
+        "url": "https://joenasr.me/games-development.html#development-kids-no-to-drugs"
       }
     },
     {
@@ -108,11 +108,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-find-your-destiny",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-find-your-destiny",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-find-your-destiny"
+        "@id": "https://joenasr.me/games-development.html#development-kids-find-your-destiny",
+        "url": "https://joenasr.me/games-development.html#development-kids-find-your-destiny"
       }
     },
     {
@@ -128,11 +128,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/life-and-origins-game",
-        "@id": "https://www.joenasr.me/games-development.html#development-life-and-origins-game",
-        "url": "https://www.joenasr.me/games-development.html#development-life-and-origins-game"
+        "@id": "https://joenasr.me/games-development.html#development-life-and-origins-game",
+        "url": "https://joenasr.me/games-development.html#development-life-and-origins-game"
       }
     },
     {
@@ -147,11 +147,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-safety-champion",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-safety-champion",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-safety-champion"
+        "@id": "https://joenasr.me/games-development.html#development-kids-safety-champion",
+        "url": "https://joenasr.me/games-development.html#development-kids-safety-champion"
       }
     },
     {
@@ -168,11 +168,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-hero-plate",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-hero-plate",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-hero-plate"
+        "@id": "https://joenasr.me/games-development.html#development-kids-hero-plate",
+        "url": "https://joenasr.me/games-development.html#development-kids-hero-plate"
       }
     },
     {
@@ -187,11 +187,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-kindness-drive",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-kindness-drive",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-kindness-drive"
+        "@id": "https://joenasr.me/games-development.html#development-kids-kindness-drive",
+        "url": "https://joenasr.me/games-development.html#development-kids-kindness-drive"
       }
     },
     {
@@ -207,11 +207,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-a-smarter-me",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-a-smarter-me",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-a-smarter-me"
+        "@id": "https://joenasr.me/games-development.html#development-kids-a-smarter-me",
+        "url": "https://joenasr.me/games-development.html#development-kids-a-smarter-me"
       }
     },
     {
@@ -228,11 +228,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-ergo-matic",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-ergo-matic",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-ergo-matic"
+        "@id": "https://joenasr.me/games-development.html#development-kids-ergo-matic",
+        "url": "https://joenasr.me/games-development.html#development-kids-ergo-matic"
       }
     },
     {
@@ -248,11 +248,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/hangman",
-        "@id": "https://www.joenasr.me/games-development.html#development-hangman",
-        "url": "https://www.joenasr.me/games-development.html#development-hangman"
+        "@id": "https://joenasr.me/games-development.html#development-hangman",
+        "url": "https://joenasr.me/games-development.html#development-hangman"
       }
     },
     {
@@ -269,11 +269,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/threadbound-game",
-        "@id": "https://www.joenasr.me/games-development.html#development-threadbound-game",
-        "url": "https://www.joenasr.me/games-development.html#development-threadbound-game"
+        "@id": "https://joenasr.me/games-development.html#development-threadbound-game",
+        "url": "https://joenasr.me/games-development.html#development-threadbound-game"
       }
     },
     {
@@ -290,11 +290,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/ai-garden-vr",
-        "@id": "https://www.joenasr.me/games-development.html#development-ai-garden-vr",
-        "url": "https://www.joenasr.me/games-development.html#development-ai-garden-vr"
+        "@id": "https://joenasr.me/games-development.html#development-ai-garden-vr",
+        "url": "https://joenasr.me/games-development.html#development-ai-garden-vr"
       }
     },
     {
@@ -310,11 +310,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/wwtbam-ai-edition",
-        "@id": "https://www.joenasr.me/games-development.html#development-wwtbam-ai-edition",
-        "url": "https://www.joenasr.me/games-development.html#development-wwtbam-ai-edition"
+        "@id": "https://joenasr.me/games-development.html#development-wwtbam-ai-edition",
+        "url": "https://joenasr.me/games-development.html#development-wwtbam-ai-edition"
       }
     },
     {
@@ -333,14 +333,14 @@
           "WebXR"
         ],
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": [
           "https://github.com/Joenasriani/punch-game",
           "https://github.com/Joenasriani/punch-game-xr"
         ],
-        "@id": "https://www.joenasr.me/games-development.html#development-punch-game",
-        "url": "https://www.joenasr.me/games-development.html#development-punch-game"
+        "@id": "https://joenasr.me/games-development.html#development-punch-game",
+        "url": "https://joenasr.me/games-development.html#development-punch-game"
       }
     },
     {
@@ -356,11 +356,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/geo-force-vr",
-        "@id": "https://www.joenasr.me/games-development.html#development-geo-force-vr",
-        "url": "https://www.joenasr.me/games-development.html#development-geo-force-vr"
+        "@id": "https://joenasr.me/games-development.html#development-geo-force-vr",
+        "url": "https://joenasr.me/games-development.html#development-geo-force-vr"
       }
     },
     {
@@ -376,11 +376,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/kids-word-finder",
-        "@id": "https://www.joenasr.me/games-development.html#development-kids-word-finder",
-        "url": "https://www.joenasr.me/games-development.html#development-kids-word-finder"
+        "@id": "https://joenasr.me/games-development.html#development-kids-word-finder",
+        "url": "https://joenasr.me/games-development.html#development-kids-word-finder"
       }
     },
     {
@@ -396,11 +396,11 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/stickmans-homework",
-        "@id": "https://www.joenasr.me/games-development.html#development-stickmans-homework",
-        "url": "https://www.joenasr.me/games-development.html#development-stickmans-homework"
+        "@id": "https://joenasr.me/games-development.html#development-stickmans-homework",
+        "url": "https://joenasr.me/games-development.html#development-stickmans-homework"
       }
     },
     {
@@ -416,16 +416,16 @@
         ],
         "gamePlatform": "Web browser",
         "creator": {
-          "@id": "https://www.joenasr.me/#joe-nasr"
+          "@id": "https://joenasr.me/#joe-nasr"
         },
         "sameAs": "https://github.com/Joenasriani/cam-city",
-        "@id": "https://www.joenasr.me/games-development.html#development-cam-city",
-        "url": "https://www.joenasr.me/games-development.html#development-cam-city"
+        "@id": "https://joenasr.me/games-development.html#development-cam-city",
+        "url": "https://joenasr.me/games-development.html#development-cam-city"
       }
     }
   ],
   "author": {
-    "@id": "https://www.joenasr.me/#joe-nasr"
+    "@id": "https://joenasr.me/#joe-nasr"
   },
   "about": {
     "@type": "Thing",

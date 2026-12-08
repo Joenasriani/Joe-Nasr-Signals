@@ -3,23 +3,23 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "https://www.joenasr.me/games.html#page",
-      "url": "https://www.joenasr.me/games.html",
+      "@id": "https://joenasr.me/games.html#page",
+      "url": "https://joenasr.me/games.html",
       "name": "Historical game evidence snapshot",
-      "description": "Historical game evidence snapshot. Current Interactive Experiences & Digital Projects collection: https://www.joenasr.me/interactive-projects/. Original identifiers and project records are retained; the current collection consolidates these historical records.",
-      "image": "https://www.joenasr.me/games-preview.png",
+      "description": "Historical game evidence snapshot. Current Interactive Experiences & Digital Projects collection: https://joenasr.me/interactive-projects/. Original identifiers and project records are retained; the current collection consolidates these historical records.",
+      "image": "https://joenasr.me/games-preview.png",
       "mainEntity": {
-        "@id": "https://www.joenasr.me/games.html#games"
+        "@id": "https://joenasr.me/games.html#games"
       },
       "about": {
         "@type": "Thing",
         "name": "Video games"
       },
       "author": {
-        "@id": "https://www.joenasr.me/#joe-nasr"
+        "@id": "https://joenasr.me/#joe-nasr"
       },
       "isPartOf": {
-        "@id": "https://www.joenasr.me/#website"
+        "@id": "https://joenasr.me/#website"
       },
       "inLanguage": "en",
       "dateModified": "2026-10-12",
@@ -27,13 +27,13 @@
     },
     {
       "@type": "Person",
-      "@id": "https://www.joenasr.me/#joe-nasr",
+      "@id": "https://joenasr.me/#joe-nasr",
       "name": "Joe Nasr",
       "alternateName": [
         "Joe Ribal Nasr",
         "Joseph Ribal Nasr"
       ],
-      "url": "https://www.joenasr.me/",
+      "url": "https://joenasr.me/",
       "image": "https://avatars.githubusercontent.com/u/3828735?v=4",
       "sameAs": [
         "https://github.com/Joenasriani",
@@ -43,10 +43,10 @@
     {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "@id": "https://www.joenasr.me/games.html#games",
+      "@id": "https://joenasr.me/games.html#games",
       "name": "Historical game evidence snapshot",
-      "description": "Historical game evidence snapshot. Current Interactive Experiences & Digital Projects collection: https://www.joenasr.me/interactive-projects/. Original identifiers and project records are retained; the current collection consolidates these historical records.",
-      "url": "https://www.joenasr.me/games.html",
+      "description": "Historical game evidence snapshot. Current Interactive Experiences & Digital Projects collection: https://joenasr.me/interactive-projects/. Original identifiers and project records are retained; the current collection consolidates these historical records.",
+      "url": "https://joenasr.me/games.html",
       "numberOfItems": 26,
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "itemListElement": [
@@ -65,7 +65,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://joenasr.itch.io/pathway",
@@ -94,7 +94,7 @@
             "genre": "Puzzle",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/diorama-game"
@@ -124,7 +124,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/kids-happy-collector"
@@ -155,7 +155,7 @@
             ],
             "gamePlatform": "Mobile web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "inLanguage": "en",
             "keywords": [
@@ -182,7 +182,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "inLanguage": "en",
             "keywords": [
@@ -210,7 +210,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "inLanguage": "en",
             "keywords": [
@@ -245,7 +245,7 @@
               "WebXR"
             ],
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://joenasr.itch.io/brickxr",
@@ -277,7 +277,7 @@
               "Meta Quest browser"
             ],
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://joenasr.itch.io/artetris",
@@ -305,7 +305,7 @@
             "genre": "Casual",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "inLanguage": "en",
             "keywords": [
@@ -329,7 +329,7 @@
             "genre": "Platformer",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/stickman"
@@ -359,7 +359,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/hand-drone-game"
@@ -390,7 +390,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://joenasr.itch.io/sorting-balls-3d",
@@ -421,7 +421,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/routing-protocol-game"
@@ -448,7 +448,7 @@
             "genre": "Educational",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "inLanguage": "en",
             "keywords": [
@@ -475,7 +475,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/coloring-book"
@@ -505,7 +505,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/klotski-game"
@@ -535,7 +535,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/mario-merge"
@@ -562,7 +562,7 @@
             "genre": "Platformer",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/bounce-game"
@@ -589,7 +589,7 @@
             "genre": "Puzzle",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/kids-slider-game"
@@ -619,7 +619,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/ascension-opt"
@@ -646,7 +646,7 @@
             "genre": "Puzzle",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/paradigm-shift-game"
@@ -676,7 +676,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/zipit-game"
@@ -703,7 +703,7 @@
             "genre": "Puzzle",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/quantum-entanglement-game"
@@ -730,7 +730,7 @@
             "genre": "Racing",
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/cybertruck-madness"
@@ -760,7 +760,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/tictactoe-advanced"
@@ -790,7 +790,7 @@
             ],
             "gamePlatform": "Web browser",
             "creator": {
-              "@id": "https://www.joenasr.me/#joe-nasr"
+              "@id": "https://joenasr.me/#joe-nasr"
             },
             "sameAs": [
               "https://github.com/Joenasriani/jumpy-jumperson"
@@ -806,7 +806,7 @@
           }
         }
       ],
-      "image": "https://www.joenasr.me/games-preview.png",
+      "image": "https://joenasr.me/games-preview.png",
       "creativeWorkStatus": "HISTORICAL"
     }
   ]

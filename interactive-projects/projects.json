@@ -3,11 +3,11 @@
   "collection_type": "curated_public_archive",
   "version": "2026-10-14-robosim-release-consolidation",
   "publication_status": "PUBLIC_ARCHIVE",
-  "identity_reference": "https://www.joenasr.me/",
+  "identity_reference": "https://joenasr.me/",
   "sources": [
     "https://joenasr.itch.io/",
     "https://github.com/Joenasriani",
-    "https://www.joenasr.me/"
+    "https://joenasr.me/"
   ],
   "count": 68,
   "projects": [

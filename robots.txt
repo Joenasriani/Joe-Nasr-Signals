@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.joenasr.me/sitemap.xml
+Sitemap: https://joenasr.me/sitemap.xml
