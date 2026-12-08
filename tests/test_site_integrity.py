@@ -1,0 +1,32 @@
+"""Exercise deployment and discovery checks against meaningful regressions."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+ROOT = Path(__file__).resolve().parents[1]
+
+class SiteIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name) / 'repo'
+        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+    def tearDown(self): self.temp.cleanup()
+    def check_failure(self, message):
+        result = subprocess.run([sys.executable, 'scripts/validate_site_integrity.py'], cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(message, result.stderr)
+    def test_missing_shared_style(self):
+        (self.root/'onejoe-library-v1.2.css').unlink()
+        self.check_failure('Missing deployed target')
+    def test_old_canonical(self):
+        p=self.root/'publications/index.html'
+        p.write_text(p.read_text().replace('rel="canonical" href="https://joenasr.me/', 'rel="canonical" href="https://www.joenasr.me/',1))
+        self.check_failure('Canonical mismatch')
+    def test_archive_exposure(self):
+        p=self.root/'.vercelignore';p.write_text(p.read_text().replace('docs\n',''))
+        self.check_failure('Maintenance files deployed')
+    def test_broken_navigation_fragment(self):
+        p=self.root/'index.html';p.write_text(p.read_text().replace('href="#practiceTitle"','href="#missing-practice"',1))
+        self.check_failure('Missing fragment')

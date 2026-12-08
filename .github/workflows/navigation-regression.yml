@@ -18,6 +18,7 @@ jobs:
           python scripts/sync_archive.py --check
           python scripts/validate_signals.py
           python scripts/validate_public_graph.py
+          python scripts/validate_site_integrity.py
           python scripts/validate_training_audiences.py
           python -m unittest discover -s tests -v
       - name: Install browser test dependencies

@@ -1,4 +1,5 @@
 """Wait for the checked-out public files and permanent routes before indexing."""
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import hashlib
 import json
@@ -10,11 +11,19 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://joenasr.me"
-PUBLIC_FILES = ["index.html", "publications/index.html", "certifications/index.html", "interactive-projects/index.html", "video-campaigns/index.html", "music/index.html", "identity.json", "projects.json", "llms.txt", "sitemap.xml", "robots.txt", "games/itchio/index.html", "games/itchio/catalog.json",
-                "games.json", "games-development.json",
-                "games-preview.png", "games-preview.svg", "games-development-preview.png",
-                "games-development-preview.svg",
-                "4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt"]
+PUBLIC_FILES = [
+    "index.html", "publications/index.html", "certifications/index.html",
+    "interactive-projects/index.html", "video-campaigns/index.html", "music/index.html",
+    "training-workshops-lectures/index.html", "tools-technologies/index.html", "terms/index.html",
+    "identity.json", "projects.json", "llms.txt", "sitemap.xml", "robots.txt",
+    "games/itchio/index.html", "games/itchio/catalog.json", "games.json", "games-development.json",
+    "games-preview.png", "onejoe-library-v1.2.css", "collection-visual.css", "signals-analytics.js",
+    "music/app.js", "music/styles.css", "music/videos.json", "video-campaigns/app.js",
+    "video-campaigns/styles.css", "video-campaigns/videos.json", "interactive-projects/projects.json",
+    "certifications/credentials.json", "certifications/collection-schema.json",
+    "4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt", "7e0c1c9084844901915ac22afb0a5469.txt",
+    "BingSiteAuth.xml", "google619265f6b5bb74b5.html"
+]
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -26,17 +35,22 @@ def check_once(root=ROOT, origin=ORIGIN, opener=None):
     opener = opener or build_opener(NoRedirect())
     failures = []
     files = PUBLIC_FILES + [str(path.relative_to(root)) for path in sorted((root / "data").glob("projects-*.json"))]
-    for name in files:
+    files += [str(path.relative_to(root)) for path in sorted((root / "certifications/evidence").glob("*.pdf"))]
+    def check_file(name):
         expected = (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
         public_path = "/" if name == "index.html" else "/" + name
-        url = origin + public_path + "?publication_check=" + digest
+        from urllib.parse import quote
+        url = origin + quote(public_path) + "?publication_check=" + digest
         try:
             with opener.open(Request(url, headers={"Accept-Encoding": "identity"}), timeout=15) as response:
                 if response.status != 200 or response.read() != expected:
-                    failures.append(name + ": deployed bytes do not match this checkout")
+                    return name + ": deployed bytes do not match this checkout"
         except (HTTPError, URLError, TimeoutError, OSError) as error:
-            failures.append(name + ": " + str(error))
+            return name + ": " + str(error)
+        return None
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        failures.extend(failure for failure in pool.map(check_file, files) if failure)
     for rule in json.loads((root / "vercel.json").read_text())["redirects"]:
         query = "?publication_check=1&value=a%2Bb"
         hosts = [condition["value"] for condition in rule.get("has", [])

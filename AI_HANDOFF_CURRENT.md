@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-11-30
+**Updated:** 2026-12-08
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -21,7 +21,7 @@ Joe Nasr (Joseph Ribal Nasr) maintains a canonical identity and work archive lin
 
 ## Website directory
 
-The canonical Signals website contains eight indexable pages. The route inventory was checked against the production domain on 30 November 2026; all eight returned HTTP 200.
+The canonical Signals website contains eight indexable pages. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
@@ -92,3 +92,13 @@ Implementation PR #101 merged as `11f40bca5011e81eb247f0cce8816b0ad0a87466`. Can
 ## Canonical origin correction – 2026-12-08
 
 The approved universal canonical origin is https://joenasr.me/. The www and legacy Vercel hosts redirect permanently to it, preserving paths and query parameters. Person identifiers retain their existing fragments and relationships under the corrected origin. Historical release observations above retain their original observation dates; this correction does not establish new indexing or GA4 receipt.
+
+## Repository cleanup – 2026-12-08
+
+The four collection pages use the byte-identical shared `/onejoe-library-v1.2.css`; old collection CSS URLs retain permanent compatibility redirects. Keep the separate music and campaign base styles: their contents differ and both are active. Copied deployment-feedback scripts were removed; analytics and Terms & Privacy remain active.
+
+Retired game-development HTML, its unused development artwork and the unused game SVG preview are preserved under `docs/archive/retired-games/`. The PDF processing audit is preserved at `docs/archive/credential-metadata-audit.json`, outside the public credential evidence directory. `.vercelignore` excludes repository maintenance, tests and archives from deployment; verify those paths are not served after each release. The old game HTML routes still redirect to the integrated Interactive Projects collection. Historical JSON catalogues, their original entity identifiers and `games-preview.png` remain because retrieval records still reference them. Public credential PDFs remain unchanged.
+
+Removed the unreferenced `enhance_search_profile.py` compatibility wrapper and populated evidence folder's `.gitkeep`. Use `scripts/sync_linkedin_records.py` directly. No package manifest or application dependency tree exists; the site remains static HTML/CSS/JavaScript. Verification tokens, `.nojekyll`, historical records and domain redirects remain supported. Arabic source stays isolated and is not merged by this cleanup.
+
+Run `python scripts/validate_site_integrity.py` alongside the existing synchronizers, graph and training checks, then `python -m unittest discover -s tests`. CI includes desktop/mobile navigation and collection filtering. The publication gate checks all active pages, scripts/styles, machine catalogues, verification files and 65 credential PDFs against deployed bytes, then checks every configured redirect including query preservation. Source checks, deployment readiness, HTTP results, browser behavior, search indexing and AI citation remain separate evidence stages. See `docs/maintenance/CLEANUP_2026-12-08.md` and the ONEJOE living register for decisions and release evidence.

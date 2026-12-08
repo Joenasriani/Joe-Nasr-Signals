@@ -356,7 +356,7 @@ Signals is the canonical identity and routing hub. The complete integrated subje
 - Each catalog record links to its corresponding PDF evidence. Course completion, academic degree and professional recognition are distinct relationships.
 - Music & Performance: https://joenasr.me/music/
 
-Earlier standalone Vercel library routes and domain aliases are documented in docs/archive/RECONCILIATION_HISTORY_2026-11-08.md. Use the integrated canonical routes for current retrieval.
+Earlier standalone Vercel library routes and domain aliases are documented in the repository archive: https://github.com/Joenasriani/Joe-Nasr-Signals/blob/main/docs/archive/RECONCILIATION_HISTORY_2026-11-08.md. Use the integrated canonical routes for current retrieval.
 
 Guitar performances and covers form a separate collection from professional campaign work. Original compositions retain their own authorship records. Canon-sponsored camera and photography education was delivered to students. All eight sessions of the 2026 DaVinci Resolve Mastery course were delivered for Holy Quran Academy in Sharjah.
 

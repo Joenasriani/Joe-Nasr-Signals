@@ -131,7 +131,7 @@ def validate(root=ROOT):
     hosts = r'(?:www\.joenasr\.me|joenasr\.me|joe-nasr-signals\.vercel\.app)'
     pattern = re.compile(r'https://' + hosts + r'(?=/|[?#\s<>"\x27]|$)[^\s<>"\x27]*')
     redirects = {r['source'] for r in read('vercel.json')['redirects'] if not r.get('has')}
-    sources = ['index.html', 'identity.json', 'llms.txt', 'projects.json', 'games-development.html']
+    sources = ['index.html', 'identity.json', 'llms.txt', 'projects.json']
     sources += [str(p.relative_to(root)) for p in sorted((root / 'data').glob('projects-*.json'))]
     for name in sources:
         for url in pattern.findall((root / name).read_text()):
