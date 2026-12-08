@@ -135,7 +135,7 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     assert int(number.group(1)) == index and entry["position"] == index, "Publication order mismatch"
     assert unescape(title.group(1)).strip() == item["name"], f"Publication {index} title mismatch"
     assert item["@type"] in {"ScholarlyArticle", "Book", "Report", "CreativeWork"}, "Unsupported publication type"
-    assert item["author"]["@id"] == "https://www.joenasr.me/#joe-nasr"
+    assert item["author"]["@id"] == "https://joenasr.me/#joe-nasr"
 
     if item.get("identifier"):
         doi = re.search(r'<div class="doi">DOI:\s*([^<]+)</div>', card)
@@ -164,6 +164,6 @@ assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influen
 assert len(items) == 8, "Expected eight visible publications (six DOI works + two non-DOI books)"
 assert [entry["item"]["name"] for entry in items][1].startswith("Manipulation: The Fool & The Wise"), "Manipulation must be second"
 assert [entry["item"]["name"] for entry in items][-1].startswith("Tongue as Trackpad"), "Tongue as Trackpad must be last"
-assert "https://www.joenasr.me/publications/" in (ROOT / "llms.txt").read_text()
-assert "https://www.joenasr.me/publications/" in (ROOT / "sitemap.xml").read_text()
+assert "https://joenasr.me/publications/" in (ROOT / "llms.txt").read_text()
+assert "https://joenasr.me/publications/" in (ROOT / "sitemap.xml").read_text()
 print(f"Publication catalogue validated: {len(items)} visible records; {len(doi_seen)} DOI works; {len(non_doi_titles)} non-DOI book.")

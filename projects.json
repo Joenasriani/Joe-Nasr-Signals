@@ -7,16 +7,16 @@
     "full_name": "Joseph Ribal Nasr",
     "alternate_name": "Joe Ribal Nasr",
     "github_handle": "Joenasriani",
-    "identity_record": "https://www.joenasr.me/identity.json"
+    "identity_record": "https://joenasr.me/identity.json"
   },
   "registry_role": "Machine-readable public project/evidence layer. Project entities connect to Joe Nasr through typed relationships. Person sameAs identifies the individual.",
   "project_count": 51,
   "detail_files": [
-    "https://www.joenasr.me/data/projects-01.json",
-    "https://www.joenasr.me/data/projects-02.json",
-    "https://www.joenasr.me/data/projects-03.json",
-    "https://www.joenasr.me/data/projects-04.json",
-    "https://www.joenasr.me/data/projects-05.json"
+    "https://joenasr.me/data/projects-01.json",
+    "https://joenasr.me/data/projects-02.json",
+    "https://joenasr.me/data/projects-03.json",
+    "https://joenasr.me/data/projects-04.json",
+    "https://joenasr.me/data/projects-05.json"
   ],
   "projects": [
     {
@@ -27,7 +27,7 @@
         "ET بالعربي",
         "Entertainment Tonight Arabic"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -36,7 +36,7 @@
       "id": "SYN-0293",
       "name": "OTV show-theme / program-music cluster",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -45,7 +45,7 @@
       "id": "SYN-0294",
       "name": "OTV sonic identity / bumper package",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -54,7 +54,7 @@
       "id": "SYN-0295",
       "name": "Wa2fetna - OTV Staff Singing",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -63,7 +63,7 @@
       "id": "SYN-0292",
       "name": "Le2ouna 3al Se7a - main music theme",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -72,7 +72,7 @@
       "id": "SYN-0264",
       "name": "Panda Stores TVC",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -85,7 +85,7 @@
         "SGH TVC",
         "SGH"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -94,7 +94,7 @@
       "id": "SYN-0263",
       "name": "The Battlefield",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -103,7 +103,7 @@
       "id": "SYN-0257",
       "name": "NYX Cosmetics Dubai",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -117,7 +117,7 @@
         "Dubai Tourism & Culture influencer series",
         "Dubai Tourism & Culture"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -130,7 +130,7 @@
         "DTCM lookbooks",
         "Dubai Tourism & Culture lookbooks"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -139,7 +139,7 @@
       "id": "SYN-0309",
       "name": "adidas TERREX Jackets MENA",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -151,7 +151,7 @@
         "Sephora intro with GlamGlow",
         "Glamglow X Sephora Social Media Campaign"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -160,7 +160,7 @@
       "id": "SYN-0288",
       "name": "L’AZURDE",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -172,7 +172,7 @@
         "Pepsi Arabia montage / Qusai",
         "Pepsi Arabia Bigger is Better TVC"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -184,7 +184,7 @@
         "The Walk of Fame",
         "Khalifa International Awards of Excellence 2014"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -195,7 +195,7 @@
       "aliases": [
         "CDAO Website UI Adjustment"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_ROLE",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -204,7 +204,7 @@
       "id": "SYN-0248",
       "name": "Social content strategy and graphics",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -213,7 +213,7 @@
       "id": "SYN-0249",
       "name": "Valentine's Day promo videos",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -222,7 +222,7 @@
       "id": "SYN-0247",
       "name": "Dreamsicle perfume contest promo video",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -231,7 +231,7 @@
       "id": "SYN-0246",
       "name": "AVA shared work environment",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -240,7 +240,7 @@
       "id": "SYN-0305",
       "name": "Media Training Program - Group 1",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false,
@@ -259,7 +259,7 @@
         "Media Program Diploma Group 1",
         "Media Graphic & Motion Design Group 1"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false,
@@ -278,7 +278,7 @@
         "Media Program Diploma Group 2",
         "Media Graphic & Motion Design Group 2"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true,
@@ -294,7 +294,7 @@
       "id": "SYN-0301",
       "name": "Corporate Video Editing using DaVinci Resolve",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false,
@@ -310,7 +310,7 @@
       "id": "SYN-0302",
       "name": "DaVinci Resolve Mastery Corporate Training",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false,
@@ -329,7 +329,7 @@
         "Cartier Virtual Corporate Training",
         "Cartier Adobe Training"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-03.json",
+      "detail_file": "https://joenasr.me/data/projects-03.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -338,7 +338,7 @@
       "id": "SYN-0245",
       "name": "Joe Nasr AudioSparx catalog / licensing activity",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -347,7 +347,7 @@
       "id": "SYN-0297",
       "name": "RoboMarket.ae",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -356,7 +356,7 @@
       "id": "SYN-0266",
       "name": "IdeaVent",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -369,7 +369,7 @@
         "Visual Framework Application",
         "Visual Framework System App"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -378,7 +378,7 @@
       "id": "SYN-0277",
       "name": "Roundtable AI",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": false
@@ -387,7 +387,7 @@
       "id": "SYN-0271",
       "name": "Eureka v3",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -399,7 +399,7 @@
         "Quest XSA",
         "Quest-XSA"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -408,7 +408,7 @@
       "id": "SYN-0270",
       "name": "ASCENSION",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -420,7 +420,7 @@
         "Brick XR Builder",
         "BRICK XR BUILDER (EARLY ACCESS)"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-04.json",
+      "detail_file": "https://joenasr.me/data/projects-04.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -429,7 +429,7 @@
       "id": "SYN-0272",
       "name": "Facial Gesture Interpretation Engine",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -442,7 +442,7 @@
         "Signals",
         "Joe-Nasr-Signals"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -451,7 +451,7 @@
       "id": "SYN-0273",
       "name": "Joe Research Registry",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -460,7 +460,7 @@
       "id": "SYN-0252",
       "name": "The Structure of Life",
       "aliases": [],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -473,7 +473,7 @@
         "E! DIFF 2016",
         "13th Dubai International Film Festival"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -485,7 +485,7 @@
         "Chopard Girls",
         "After Effects Rotoscoping and Compositing"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -497,7 +497,7 @@
         "Milco",
         "Milco TVC"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -509,7 +509,7 @@
         "H&S Pitch Music",
         "H&S TVC pitch music"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -521,7 +521,7 @@
         "Manipulation – The Fool and the Wise",
         "Manipulation"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -533,7 +533,7 @@
         "ICF",
         "ICF-AI Reference Edition"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -545,7 +545,7 @@
         "GMC campaign",
         "GMC commercial"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-01.json",
+      "detail_file": "https://joenasr.me/data/projects-01.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -557,7 +557,7 @@
         "The All-New Traverse - Technology That Helps Make A #BetterDriver",
         "Chevrolet Traverse #BetterDriver"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-02.json",
+      "detail_file": "https://joenasr.me/data/projects-02.json",
       "public_retrieval_status": "USER_CONFIRMED_PROFESSIONAL_CREDIT",
       "evidence_class": "ESTABLISHED_RECORD",
       "public_source_available": true
@@ -569,7 +569,7 @@
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
       "public_source_available": true,
-      "detail_file": "https://www.joenasr.me/data/projects-05.json"
+      "detail_file": "https://joenasr.me/data/projects-05.json"
     },
     {
       "id": "SYN-PUB-20261012-001",
@@ -577,7 +577,7 @@
       "aliases": [
         "Mamdani: From Zero to Hero – Through the Eyes of a Doomscroller"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "USER_CONFIRMED_EXISTING_PUBLICATION_RECORD",
       "evidence_class": "PUBLIC",
       "public_source_available": true
@@ -588,7 +588,7 @@
       "aliases": [
         "Taxonomies and Classification Systems: A Technical Field Guide"
       ],
-      "detail_file": "https://www.joenasr.me/data/projects-05.json",
+      "detail_file": "https://joenasr.me/data/projects-05.json",
       "public_retrieval_status": "USER_CONFIRMED_EXISTING_PUBLICATION_RECORD",
       "evidence_class": "PUBLIC",
       "public_source_available": true

@@ -2,7 +2,7 @@
 
 **Updated:** 2026-11-30
 
-**Canonical public identity:** https://www.joenasr.me/
+**Canonical public identity:** https://joenasr.me/
 
 **Professional positioning:** Creative Director | Digital Experiences | Interactive Prototyping
 
@@ -25,29 +25,29 @@ The canonical Signals website contains eight indexable pages. The route inventor
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
-| Signals | https://www.joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
-| Training, Workshops & Lectures | https://www.joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
-| Research & Publications | https://www.joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
-| Certifications & Credentials | https://www.joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
-| Interactive Experiences & Digital Projects | https://www.joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://www.joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
-| Music & Performance | https://www.joenasr.me/music/ | 82 video records and music platform routes |
-| Tools & Technologies | https://www.joenasr.me/tools-technologies/ | 64 tools across seven categories |
+| Signals | https://joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
+| Training, Workshops & Lectures | https://joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
+| Research & Publications | https://joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
+| Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
+| Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
+| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
+| Music & Performance | https://joenasr.me/music/ | 82 video records and music platform routes |
+| Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://www.joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
 | Canonical URL | Source lastmod |
 | --- | --- |
-| https://www.joenasr.me/ | 2026-11-30 |
-| https://www.joenasr.me/training-workshops-lectures/ | 2026-11-30 |
-| https://www.joenasr.me/publications/ | 2026-11-30 |
-| https://www.joenasr.me/certifications/ | 2026-11-30 |
-| https://www.joenasr.me/interactive-projects/ | 2026-11-30 |
-| https://www.joenasr.me/video-campaigns/ | 2026-11-30 |
-| https://www.joenasr.me/music/ | 2026-11-30 |
-| https://www.joenasr.me/tools-technologies/ | 2026-11-30 |
+| https://joenasr.me/ | 2026-11-30 |
+| https://joenasr.me/training-workshops-lectures/ | 2026-11-30 |
+| https://joenasr.me/publications/ | 2026-11-30 |
+| https://joenasr.me/certifications/ | 2026-11-30 |
+| https://joenasr.me/interactive-projects/ | 2026-11-30 |
+| https://joenasr.me/video-campaigns/ | 2026-11-30 |
+| https://joenasr.me/music/ | 2026-11-30 |
+| https://joenasr.me/tools-technologies/ | 2026-11-30 |
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
@@ -81,10 +81,14 @@ Publications display sequence: The Composer's Prompt; Manipulation: The Fool & T
 
 ## Canonical domain and discovery maintenance – 2026-11-30
 
-The canonical origin is https://www.joenasr.me/. Existing public links using https://joenasr.me/ or the legacy Vercel domain remain supported by permanent redirects. Google Change of Address was initiated, Google and Bing sitemaps submitted, and IndexNow submission verified. The homepage evidence Dataset has a descriptive name and description; the external Harvard Dataverse DOI remains a CreativeWork reference. Social sharing metadata uses the existing public profile image; no new visual assets are required. Canonical page metadata and sitemap dates are maintained together. Detailed release evidence is recorded in the ONEJOE living register.
+The canonical origin is https://joenasr.me/. Existing public links using https://www.joenasr.me/ or https://joe-nasr-signals.vercel.app/ remain supported by permanent 308 redirects. Google Change of Address was initiated, Google and Bing sitemaps submitted, and IndexNow submission verified. The homepage evidence Dataset has a descriptive name and description; the external Harvard Dataverse DOI remains a CreativeWork reference. Social sharing metadata uses the existing public profile image; no new visual assets are required. Canonical page metadata and sitemap dates are maintained together. Detailed release evidence is recorded in the ONEJOE living register.
 
 ## Website analytics – 2026-11-30
 
-Google Analytics 4 is deployed on all eight canonical pages at https://www.joenasr.me/. The shared `signals-analytics.js` script uses measurement ID `G-PRKKDNTL93` and loads Google Analytics only after visitor opt-in on the canonical host. A discreet Terms & Privacy footer link opens `/terms/`, where visitors can manage optional analytics. No automatic consent modal is displayed; analytics remains disabled until explicitly enabled. Advertising personalization signals are disabled. The legal utility page is `noindex,follow` and is outside the eight canonical archive pages. Maintain one shared script reference per canonical page and preserve the existing identity graph and discovery metadata.
+Google Analytics 4 is deployed on all eight canonical pages at https://joenasr.me/. The shared `signals-analytics.js` script uses measurement ID `G-PRKKDNTL93` and loads Google Analytics only after visitor opt-in on the canonical host. A discreet Terms & Privacy footer link opens `/terms/`, where visitors can manage optional analytics. No automatic consent modal is displayed; analytics remains disabled until explicitly enabled. Advertising personalization signals are disabled. The legal utility page is `noindex,follow` and is outside the eight canonical archive pages. Maintain one shared script reference per canonical page and preserve the existing identity graph and discovery metadata.
 
 Implementation PR #101 merged as `11f40bca5011e81eb247f0cce8816b0ad0a87466`. Canonical, training and navigation CI checks passed; the matching production deployment was READY and all eight pages and the shared script returned HTTP 200. The footer-only consent revision was implemented in `5f3033781947b1f97843cd2d1fb3d4b7a864ee91`. Browser preference behavior and GA4 Realtime event receipt remain separate verification steps. Detailed evidence is maintained in the ONEJOE living register.
+
+## Canonical origin correction – 2026-12-08
+
+The approved universal canonical origin is https://joenasr.me/. The www and legacy Vercel hosts redirect permanently to it, preserving paths and query parameters. Person identifiers retain their existing fragments and relationships under the corrected origin. Historical release observations above retain their original observation dates; this correction does not establish new indexing or GA4 receipt.
