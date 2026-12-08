@@ -30,3 +30,8 @@ class SiteIntegrityTests(unittest.TestCase):
     def test_broken_navigation_fragment(self):
         p=self.root/'index.html';p.write_text(p.read_text().replace('href="#practiceTitle"','href="#missing-practice"',1))
         self.check_failure('Missing fragment')
+
+    def test_profile_date_requires_recorded_time(self):
+        p=self.root/'index.html'
+        p.write_text(p.read_text().replace('"@type": "ProfilePage",', '"@type": "ProfilePage", "dateModified": "2026-11-30",', 1))
+        self.check_failure('ProfilePage dateModified requires a recorded datetime')
