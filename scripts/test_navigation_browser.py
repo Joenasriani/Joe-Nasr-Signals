@@ -71,5 +71,26 @@ class NavigationTests(unittest.TestCase):
                 finally:
                     page.close()
 
+    def test_collection_filter_controls(self):
+        for width in (1440, 375):
+            with self.subTest(width=width):
+                page = self.browser.new_page(viewport={"width": width, "height": 900})
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                try:
+                    for route, query, expected in (("music", "Painted on My Heart", "3 of 82 music videos"),
+                                                   ("video-campaigns", "zzzz-no-matching-video", "0 of 200 videos")):
+                        page.goto(f"{BASE}/{route}/", wait_until="load")
+                        page.wait_for_function("document.querySelector('#inventory-summary').textContent.includes('of')")
+                        self.assertEqual(page.locator('link[href="/onejoe-library-v1.2.css"]').count(), 1)
+                        self.assertEqual(page.locator('script[src*="vercel.live"]').count(), 0)
+                        page.locator("#search").fill(query)
+                        self.assertEqual(page.locator("#inventory-summary").inner_text(), expected)
+                        page.locator("#clear").click()
+                        self.assertTrue(page.locator("#inventory-summary").inner_text().startswith("82 of 82" if route == "music" else "200 of 200"))
+                    self.assertEqual(errors, [])
+                finally:
+                    page.close()
+
 if __name__ == "__main__":
     unittest.main()

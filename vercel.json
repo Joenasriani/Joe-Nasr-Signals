@@ -42,6 +42,26 @@
       "source": "/games.html",
       "destination": "/interactive-projects/",
       "permanent": true
+    },
+    {
+      "source": "/certifications/onejoe-library-v1.2.css",
+      "destination": "/onejoe-library-v1.2.css",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-projects/onejoe-library-v1.2.css",
+      "destination": "/onejoe-library-v1.2.css",
+      "permanent": true
+    },
+    {
+      "source": "/music/onejoe-library-v1.2.css",
+      "destination": "/onejoe-library-v1.2.css",
+      "permanent": true
+    },
+    {
+      "source": "/video-campaigns/onejoe-library-v1.2.css",
+      "destination": "/onejoe-library-v1.2.css",
+      "permanent": true
     }
   ],
   "headers": [
