@@ -40,7 +40,7 @@ The catalogue counts reflect the repository data. Historical itch.io listings ar
 
 | Canonical URL | Source lastmod |
 | --- | --- |
-| https://joenasr.me/ | 2026-11-30 |
+| https://joenasr.me/ | 2026-12-08 |
 | https://joenasr.me/training-workshops-lectures/ | 2026-11-30 |
 | https://joenasr.me/publications/ | 2026-11-30 |
 | https://joenasr.me/certifications/ | 2026-11-30 |
@@ -102,3 +102,7 @@ Retired game-development HTML, its unused development artwork and the unused gam
 Removed the unreferenced `enhance_search_profile.py` compatibility wrapper and populated evidence folder's `.gitkeep`. Use `scripts/sync_linkedin_records.py` directly. No package manifest or application dependency tree exists; the site remains static HTML/CSS/JavaScript. Verification tokens, `.nojekyll`, historical records and domain redirects remain supported. Arabic source stays isolated and is not merged by this cleanup.
 
 Run `python scripts/validate_site_integrity.py` alongside the existing synchronizers, graph and training checks, then `python -m unittest discover -s tests`. CI includes desktop/mobile navigation and collection filtering. The publication gate checks all active pages, scripts/styles, machine catalogues, verification files and 65 credential PDFs against deployed bytes, then checks every configured redirect including query preservation. Source checks, deployment readiness, HTTP results, browser behavior, search indexing and AI citation remain separate evidence stages. See `docs/maintenance/CLEANUP_2026-12-08.md` and the ONEJOE living register for decisions and release evidence.
+
+### Google live inspection follow-up – 2026-12-08
+
+Search Console live homepage test succeeded and read https://joenasr.me/ as the declared canonical, with crawl and indexing allowed. The saved Google Index report still uses the November 30 redirect crawl; a new homepage indexing request was accepted, not proof of indexing. Google detected one valid ProfilePage and one valid Dataset. The optional day-only ProfilePage `dateModified` value was removed because Google expects a DateTime; no historical clock time was invented. The original date remains in prior source history. Dataset optional `creator` and `license` warnings remain pending authoritative attribution/licensing evidence; do not invent them.

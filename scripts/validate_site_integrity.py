@@ -67,7 +67,12 @@ def validate(root=ROOT):
         else:
             assert 'noindex' in page.meta.get('robots', ''), 'Utility route unexpectedly indexable: ' + route
         for url in page.links: check(url, path)
-        for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S): json.loads(block)
+        for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S):
+            schema = json.loads(block)
+            nodes = schema.get('@graph', [schema])
+            for node in nodes:
+                if node.get('@type') == 'ProfilePage' and 'dateModified' in node:
+                    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})', node['dateModified']), 'ProfilePage dateModified requires a recorded datetime'
     def values(value):
         if isinstance(value, dict):
             for v in value.values(): yield from values(v)
