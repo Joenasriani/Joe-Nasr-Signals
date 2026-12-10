@@ -1,0 +1,5 @@
+/* Progressive enhancement. Native links remain functional without JavaScript. */
+(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const map=document.querySelector('.nw-map');if(map){const nodes=[...map.querySelectorAll('.nw-node')];const preview=map.querySelector('.nw-preview');for(const node of nodes){const activate=()=>{nodes.forEach(n=>n.classList.toggle('nw-active',n===node));preview.textContent=node.dataset.description};node.addEventListener('pointerenter',activate);node.addEventListener('focus',activate)}}
+if(reduced||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;observer.unobserve(entry.target);entry.target.animate([{opacity:.65,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:560,easing:'cubic-bezier(.2,.75,.2,1)',fill:'none'})}},{threshold:.18});document.querySelectorAll('.nw-editorial-row,.nw-featured,.nw-map-heading').forEach(x=>observer.observe(x));
+})();
