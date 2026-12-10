@@ -149,7 +149,7 @@ body::before, body::after { display: none !important; }
 .nw-dialog-media .nw-main-video-frame iframe { height: 100%; aspect-ratio: auto; }
 
 /* The complete campaign playlist stays inside each project presentation. */
-.nw-project-playlist { min-width: 0; margin-top: clamp(32px,4vw,48px); padding: 28px var(--nw-gutter) 48px; border-top: 1px solid #46545e; }
+.nw-project-playlist { min-width: 0; margin-top: clamp(72px,8vw,112px); padding: 28px var(--nw-gutter) 48px; border-top: 1px solid #46545e; }
 .nw-playlist-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 26px; }
 .nw-playlist-header h2 { max-width: 28ch; margin: 0 0 12px; font: 600 clamp(26px,3vw,42px)/1.1 Inter,Arial,sans-serif; letter-spacing: -.04em; }
 .nw-playlist-header a { color: #c1cbd3; font-size: 13px; line-height: 1.5; text-underline-offset: 5px; }
