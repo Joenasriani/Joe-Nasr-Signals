@@ -295,11 +295,7 @@
           renderPoster();
           const film = document.createElement('div');
           film.className = 'nw-playlist-frame';
-          const topRail = document.createElement('span');
-          topRail.className = 'nw-playlist-rail';
-          topRail.setAttribute('aria-hidden', 'true');
-          const bottomRail = topRail.cloneNode(false);
-          film.append(topRail, stage, bottomRail);
+          film.append(stage);
           const caption = document.createElement('div');
           caption.className = 'nw-playlist-caption';
           const number = document.createElement('span');
