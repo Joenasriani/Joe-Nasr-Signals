@@ -49,3 +49,16 @@ body:has(.nw-header) :is(.section-head h2,.practice-heading h2,.archive-heading 
 @media(max-width:1000px){.nw-hero h1{font-size:clamp(40px,6.8vw,88px)}.nw-header .nw-nav{gap:12px}.nw-header .nw-nav a{font-size:12px}}
 @media(max-width:760px){.nw-header.site-header{position:relative;min-height:0;padding:14px 16px}.nw-header .nw-nav{overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding:6px 0 9px}.nw-hero{min-height:720px;background-position:center,24% top;background-size:cover,auto 100%;align-items:flex-end;padding:24px;margin:10px;border-radius:12px}.nw-hero-copy{width:100%;background:linear-gradient(transparent,#161e26e8 35%);padding:65px 0 0}.nw-hero h1{font-size:clamp(32px,8.8vw,65px)}.nw-hero h1 em::after{height:9px}.nw-hero p{font-size:15px}.nw-chapter{grid-template-columns:1fr}.nw-chapterlinks{grid-column:1}.nw-map{margin:10px;padding:35px 6px}.nw-map h2{font-size:36px}.nw-node text{font-size:21px}.nw-preview{padding:0 16px}.nw-chapters{margin:10px}.nw-chapter h2{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Preserve the complete 4:3 source artwork; never crop the portrait to fill a viewport. */
+.nw-hero{container-type:inline-size;box-sizing:border-box;display:flex;min-height:0;height:auto;aspect-ratio:4/3;padding:0;background-color:#161e26;background-image:url('/assets/newwebsite-hero(1).webp');background-size:100% 100%;background-position:center;background-repeat:no-repeat;align-items:stretch;justify-content:flex-end}
+.nw-hero-copy{box-sizing:border-box;width:66%;max-width:none;padding:10% 4% 0 0;text-align:right;background:none;align-self:flex-start}
+.nw-hero h1{font-size:clamp(34px,8vw,150px);font-size:clamp(18px,8.2cqw,150px);line-height:1.04;letter-spacing:-.02em;white-space:normal}
+.nw-hero h1 em{font-size:.88em;white-space:nowrap}
+.nw-hero p{font-size:clamp(14px,1.55vw,24px);font-size:clamp(12px,1.7cqw,24px);margin:1.6em 0 1.2em auto;max-width:32ch}
+.nw-hero .nw-cta{font-size:clamp(13px,1.3vw,18px);margin-top:0}
+.nw-header .nw-nav a{font-size:clamp(14px,1.1vw,17px)}
+.nw-header.site-header{gap:12px;height:auto;min-height:76px}
+.nw-graph{overflow:visible}
+@media(max-width:1050px){.nw-header .nw-nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;overflow:visible;gap:8px 20px;padding:4px 0}.nw-header .nw-nav a{font-size:14px}.nw-header.site-header{padding:14px 20px}}
+@media(max-width:600px){.nw-hero{display:flex;flex-direction:column;aspect-ratio:auto;background-image:none;padding:0;min-height:0;overflow:hidden}.nw-hero::before{content:'';display:block;width:100%;aspect-ratio:4/3;background:url('/assets/newwebsite-hero(1).webp') center/contain no-repeat;flex:none}.nw-hero-copy{width:100%;padding:24px 18px 28px;background:#161e26;text-align:right}.nw-hero h1{font-size:clamp(30px,10.3cqw,62px);line-height:1.08}.nw-hero h1 em{font-size:.91em}.nw-hero p{font-size:15px;margin:18px 0 18px auto}.nw-header .nw-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center}.nw-header .nw-nav a{font-size:12px;padding:10px 2px;white-space:normal}.nw-header .nw-contact{font-size:12px}.nw-map{overflow:visible}.nw-node text{font-size:20px}}
