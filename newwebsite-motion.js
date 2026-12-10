@@ -314,6 +314,16 @@
           });
         }
         if (typeof project.videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(project.videoId)) {
+          if (project.videoMode === 'external') {
+            const watch = document.createElement('a');
+            watch.className = 'nw-play-video';
+            watch.href = `https://www.youtube.com/watch?v=${project.videoId}`;
+            watch.target = '_blank';
+            watch.rel = 'noopener noreferrer';
+            watch.textContent = 'Watch on YouTube ↗';
+            media.append(watch);
+            return;
+          }
           const play = document.createElement('button');
           play.type = 'button';
           play.className = 'nw-play-video';
