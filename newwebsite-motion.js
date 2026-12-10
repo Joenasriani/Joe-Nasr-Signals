@@ -165,69 +165,6 @@
       document.querySelectorAll('.nw-reveal').forEach(element => observer.observe(element));
     }
 
-    // Desktop SVG links and touch controls share the same selected category.
-    const map = document.querySelector('.nw-map');
-    const signals = readData('nw-signal-data');
-    if (map && signals.length) {
-      const byId = new Map(signals.map(signal => [signal.id, signal]));
-      map.querySelectorAll('a[data-signal-mobile]').forEach(anchor => {
-        const id = anchor.dataset.signalMobile;
-        if (!byId.has(id)) return;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.signal = id;
-        button.className = anchor.className;
-        button.textContent = anchor.textContent;
-        button.setAttribute('aria-pressed', 'false');
-        if (anchor.hasAttribute('aria-label')) button.setAttribute('aria-label', anchor.getAttribute('aria-label'));
-        anchor.replaceWith(button);
-      });
-      const nodes = [...map.querySelectorAll('[data-signal]')];
-      const preview = map.querySelector('.nw-signal-preview');
-      let activeId = null;
-
-      function selectSignal(id) {
-        const signal = byId.get(id);
-        if (!signal || id === activeId) return;
-        activeId = id;
-        nodes.forEach(node => {
-          const active = node.dataset.signal === id;
-          node.classList.toggle('nw-active', active);
-          if (node.tagName.toLowerCase() === 'button') node.setAttribute('aria-pressed', String(active));
-        });
-        map.setAttribute('data-active-signal', id);
-        if (!preview) return;
-        preview.setAttribute('data-signal-key', id);
-        setText(preview, '[data-signal-title]', signal.title);
-        setText(preview, '[data-signal-description]', signal.description);
-        const image = preview.querySelector('[data-signal-image]');
-        const source = safeURL(signal.image);
-        if (image) {
-          image.hidden = !source;
-          if (source) image.setAttribute('src', source);
-          image.setAttribute('alt', signal.alt || '');
-        }
-        const link = preview.querySelector('[data-signal-link]');
-        const href = safeURL(signal.href);
-        if (link && href) {
-          link.setAttribute('href', href);
-          if (signal.cta) link.textContent = signal.cta;
-        }
-      }
-
-      nodes.forEach(node => {
-        node.addEventListener('pointerenter', event => {
-          if (event.pointerType !== 'touch') selectSignal(node.dataset.signal);
-        });
-        node.addEventListener('focus', () => selectSignal(node.dataset.signal));
-        if (node.tagName.toLowerCase() === 'button') {
-          node.addEventListener('click', () => selectSignal(node.dataset.signal));
-        }
-      });
-      const initial = nodes.find(node => node.classList.contains('nw-active'));
-      selectSignal(initial ? initial.dataset.signal : signals[0].id);
-    }
-
     // Catalogue anchors remain the fallback and retain modified-click behavior.
     const dialog = document.querySelector('.nw-project-dialog');
     const projects = readData('nw-project-data');

@@ -10,7 +10,7 @@ A four-project, asymmetric media gallery is titled “Ideas that move brands.”
 
 Each individual project view includes a horizontal video strip below the main presentation. Its entries come only from @Joenasr's ‘Showcase: Creative Brand Advertising Projects’ playlist, in playlist order. Live YouTube verification on 10 December 2026 found 61 playlist entries with one unavailable video hidden; all 60 available entries are included. Exact membership, titles, order and retrieval provenance are recorded in `NEWWEBSITE_PLAYLIST_SOURCE.json`. Thumbnail cards have no visible play overlays; the whole thumbnail remains a video control with an accessible label and keyboard focus ring. Cards load a YouTube player when selected, share one active player with the featured video and clear playback when the viewer closes. The strip supports touch scrolling and Previous/Next controls, with reduced-motion handling. Videos explicitly reported as non-embeddable use a direct YouTube link.
 
-The six-area Signal Map now provides image previews and active connections. Native SVG links support desktop exploration. On mobile, valid JavaScript enhances the native category links into explicit selection buttons with a separate destination link. The category list uses one yellow hover/focus highlight. Existing background, practice, archive, clients, FAQ and resource sections remain available under their established anchors.
+The six-area Signal Map pairs its existing heading with six native SVG navigation links. Its original geometry, artwork and destinations remain available on desktop, tablet and mobile, with hover/focus highlights and larger labels on small screens. The category list uses one yellow hover/focus highlight. Existing background, practice, archive, clients, FAQ and resource sections remain available under their established anchors.
 
 Navigation is shared across the eight pages, with a compact mobile menu and contact destination. Featured collection images use verified local originals at natural proportions. Canonical metadata remains https://joenasr.me/ and preview indexing protection remains a deployment responsibility.
 
@@ -24,7 +24,7 @@ Navigation is shared across the eight pages, with a compact mobile menu and cont
 | 1000577886.mp4, 2.2–8s | Hover band follows category with contextual image | Consistent category highlight and related preview |
 | 1000577887.mp4, 1.5–4.5s | Point portrait with restrained changing streaks | Small yellow sketch response around preserved artwork |
 | 1000577890.mp4, 9.5–10.5s | Spatial overview becomes one focused work | Preview-to-project exploration |
-| 1000577893.mp4, 4.5–10.5s | Connected portraits surround a selected focus | Active Signal Map connections and image preview |
+| 1000577893.mp4, 4.5–10.5s | Connected portraits surround a selected focus | Six native navigation links arranged around Signals |
 | 1000577892.mp4 | Small identity microinteraction | Reference reviewed; no invented presence/location status added |
 
 Clips were examined through timestamped frame sequences and detailed stills. No assertion is made about the reference sites' implementation libraries.
