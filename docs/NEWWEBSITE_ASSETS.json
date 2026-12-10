@@ -76,6 +76,28 @@
       "sha256": "5fa20043c154ea24e6157f150fd5d1982c0553d11882fac4a21175c6b4ab0033",
       "alt": "The Composer’s Prompt book cover by Joe Nasr, with gold and blue musical graphics.",
       "transformation": "None; original source bytes"
+    },
+    {
+      "file": "bloomingdales.jpg",
+      "source_url": "https://i.ytimg.com/vi/uoF4D8FKsPs/maxresdefault.jpg",
+      "source_evidence": "YouTube official video thumbnail; HTTP 200; video ID confirmed in video-campaigns/videos.json",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 107359,
+      "sha256": "2c8a2bacce807f9dde03c6f34e21e37057daaf99467a0a2ca2eb8975b912f13c",
+      "alt": "Bloomingdale’s campaign portrait against a yellow background, with a white graphic line across the face.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "chopard.jpg",
+      "source_url": "https://i.ytimg.com/vi/2lmn_UKAFds/sddefault.jpg",
+      "source_evidence": "YouTube official video thumbnail; maxresdefault returned 404; sddefault HTTP 200; video ID confirmed in video-campaigns/videos.json",
+      "width": 640,
+      "height": 480,
+      "size_bytes": 20380,
+      "sha256": "063ec12b4757a63c0e077d9efc46ab12db1e8b51e7e359cf9611c4c37dd691e0",
+      "alt": "Chopard Ice Cube campaign: a woman wearing rings and bracelets holds her hands near her face.",
+      "transformation": "None; original source bytes"
     }
   ],
   "optimized_delivery": {
