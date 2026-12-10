@@ -206,7 +206,25 @@
         stage.className = 'nw-video-frame';
         stage.append(frame);
         activeVideo = { reset };
-        container.replaceChildren(stage);
+        if (container === media) {
+          stage.classList.add('nw-main-video-frame');
+          if (Number.isFinite(video.width) && video.width > 0 && Number.isFinite(video.height) && video.height > 0) {
+            stage.style.aspectRatio = `${video.width} / ${video.height}`;
+          }
+          const stop = document.createElement('button');
+          stop.type = 'button';
+          stop.className = 'nw-play-video';
+          stop.textContent = 'Stop video';
+          stop.setAttribute('aria-label', `Stop ${video.title || 'video'}`);
+          stop.addEventListener('click', () => {
+            stopActiveVideo();
+            const play = media.querySelector('.nw-play-video');
+            if (play) play.focus({ preventScroll: true });
+          });
+          container.replaceChildren(stage, stop);
+        } else {
+          container.replaceChildren(stage);
+        }
         frame.focus({ preventScroll: true });
       }
 
@@ -275,6 +293,13 @@
           }
 
           renderPoster();
+          const film = document.createElement('div');
+          film.className = 'nw-playlist-frame';
+          const topRail = document.createElement('span');
+          topRail.className = 'nw-playlist-rail';
+          topRail.setAttribute('aria-hidden', 'true');
+          const bottomRail = topRail.cloneNode(false);
+          film.append(topRail, stage, bottomRail);
           const caption = document.createElement('div');
           caption.className = 'nw-playlist-caption';
           const number = document.createElement('span');
@@ -285,7 +310,7 @@
           title.className = 'nw-playlist-title';
           title.textContent = typeof video.title === 'string' ? video.title : '';
           caption.append(number, title);
-          card.append(stage, caption);
+          card.append(film, caption);
           cards.append(card);
         });
         playlistTrack.replaceChildren(cards);
@@ -357,6 +382,10 @@
           image.alt = project.alt || '';
           image.decoding = 'async';
           image.className = 'nw-dialog-image';
+          if (Number.isFinite(project.width) && project.width > 0 && Number.isFinite(project.height) && project.height > 0) {
+            image.width = project.width;
+            image.height = project.height;
+          }
           media.append(image);
         }
         if (Array.isArray(project.images)) {
