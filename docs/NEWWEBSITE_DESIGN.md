@@ -1,2 +1,36 @@
-# Experimental Signals design
-Only newwebsite branch. Existing canonical routes, machine records, structured data and collections preserved. Hero copy and six-node navigation approved. Image asset required at /assets/newwebsite-hero.webp; not uploaded by this commit. Existing collection layouts preserved except shared header and hero theme. Further visual review required. No production merge authorized.
+# Signals: experimental website
+
+Scope: `newwebsite` only. Main, production domains, identity records, JSON-LD, catalogue records and the Arabic branch are separate from this experiment.
+
+## Direction implemented
+
+The complete yellow sketch portrait remains at its natural aspect ratio and spans the viewport. Small yellow strokes draw once and respond gently to a fine pointer. Mobile gives the artwork and headline separate space.
+
+A four-project, asymmetric gallery uses existing work: Adidas TERREX MENA, Diorama, Painted on My Heart and Elie Saab × Emaar. Opening a project presents its source-grounded description and attribution beside larger media. Diorama includes an actual gameplay screenshot. Video is loaded only after selecting Play video; closing the viewer removes it. Native collection links remain the fallback.
+
+The six-area Signal Map now provides image previews and active connections. Native SVG links support desktop exploration. On mobile, valid JavaScript enhances the native category links into explicit selection buttons with a separate destination link. The category list uses one yellow hover/focus highlight. Existing background, practice, archive, clients, FAQ and resource sections remain available under their established anchors.
+
+Navigation is shared across the eight pages, with a compact mobile menu and contact destination. Featured collection images use verified local originals at natural proportions. Canonical metadata remains https://joenasr.me/ and preview indexing protection remains a deployment responsibility.
+
+## Reference observations and adaptations
+
+| Provided reference | Observed sequence | Adaptation |
+| --- | --- | --- |
+| 1000577882.mp4 | Full-width media, sparse text, light/dark chapters | Large media and deliberate section contrast |
+| 1000577884.mp4, 4–9s | Project grid expands into dark view with fixed copy beside media | Focused project dialog, scrollable media, clear close |
+| 1000577885.mp4, 16–25s | Mobile becomes a vertical large-image sequence | Stacked full-width gallery and reorganized hero |
+| 1000577886.mp4, 2.2–8s | Hover band follows category with contextual image | Consistent category highlight and related preview |
+| 1000577887.mp4, 1.5–4.5s | Point portrait with restrained changing streaks | Small yellow sketch response around preserved artwork |
+| 1000577890.mp4, 9.5–10.5s | Spatial overview becomes one focused work | Preview-to-project exploration |
+| 1000577893.mp4, 4.5–10.5s | Connected portraits surround a selected focus | Active Signal Map connections and image preview |
+| 1000577892.mp4 | Small identity microinteraction | Reference reviewed; no invented presence/location status added |
+
+Clips were examined through timestamped frame sequences and detailed stills. No assertion is made about the reference sites' implementation libraries.
+
+## Assets and verification
+
+Hero: `/assets/newwebsite-hero(1).webp`, already established in this branch. Source provenance for additional actual project images is in `NEWWEBSITE_ASSETS.json`. The book cover has a WebP delivery copy at its original dimensions.
+
+`preview-responsive.html` is an unlinked, noindex review utility for inspecting real iframe viewports at 360, 390, 768, 1024 and 1280 CSS pixels. It does not change the site's canonical route inventory.
+
+Source integrity and JavaScript syntax checks passed before preview publication. Live visual and interaction results will be recorded in the ONEJOE living register after checking the deployed commit. No production merge is authorized by this experiment.

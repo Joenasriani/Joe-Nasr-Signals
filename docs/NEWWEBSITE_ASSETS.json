@@ -1,0 +1,90 @@
+{
+  "assets": [
+    {
+      "file": "adidas.jpg",
+      "source_url": "https://i.ytimg.com/vi/ve9qRnIJEM4/maxresdefault.jpg",
+      "source_evidence": "YouTube official video thumbnail",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 104010,
+      "sha256": "2d13fe8a768483be4bc16e7816f31528a81a8af26f687a9237b389b511c28a30",
+      "alt": "Adidas TERREX MENA campaign: a man in a white jacket in a rocky landscape.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "elie-saab.jpg",
+      "source_url": "https://i.ytimg.com/vi/9MpVWuh_A4c/maxresdefault.jpg",
+      "source_evidence": "YouTube official video thumbnail",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 141853,
+      "sha256": "abc061ce681267f17b88ad2d828f8b58b24a88a4ba522e6f39ca014069597a79",
+      "alt": "Models on the illuminated runway at the Elie Saab x Emaar gala.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "painted-heart.jpg",
+      "source_url": "https://i.ytimg.com/vi/HxQyLwk3R-w/sddefault.jpg",
+      "source_evidence": "YouTube official video thumbnail; maxresdefault returned 404",
+      "width": 640,
+      "height": 480,
+      "size_bytes": 42687,
+      "sha256": "c206d48b2465a338d41030f66ee277bb2290ac53e5e7ab4c5cf71600457154bf",
+      "alt": "Painted on My Heart guitar cover artwork with an acoustic guitar.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "victory.jpg",
+      "source_url": "https://i.ytimg.com/vi/xmd8KSJTr0o/sddefault.jpg",
+      "source_evidence": "YouTube official video thumbnail; maxresdefault returned 404",
+      "width": 640,
+      "height": 480,
+      "size_bytes": 31344,
+      "sha256": "54388e51a7d6c7824d11707d4db243f1f1f1d241fa030c65367d07dae523f02f",
+      "alt": "Victory acoustic guitar cover artwork.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "diorama.jpg",
+      "source_url": "https://github.com/Joenasriani/diorama-game/blob/main/assets/images/diorama-preview.jpg",
+      "source_evidence": "Original repository asset; blob b950b9dee7b6f773c8f6b6c1d993653ecd2bcd5a",
+      "width": 1536,
+      "height": 1219,
+      "size_bytes": 104609,
+      "sha256": "eff25c85d9857ed4279d4616185f9ee1bfdea0a7782b5de6c45877bc9eb259b4",
+      "alt": "Diorama mascot and title on a blue background.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "diorama-level-10.jpg",
+      "source_url": "https://github.com/Joenasriani/diorama-game/blob/main/docs/screenshots/level-10.jpg",
+      "source_evidence": "Original repository screenshot; blob c8ae80fbdbf006b6d724cf41f15faf5ebd61d536",
+      "width": 1600,
+      "height": 1034,
+      "size_bytes": 66830,
+      "sha256": "66a20fa7ca5fda7a9d4ef06e04a0bad6037877ea04ae55eb14e2c731a573b877",
+      "alt": "Diorama level 10 with green pathways, colored portals and the character on a yellow tile.",
+      "transformation": "None; original source bytes"
+    },
+    {
+      "file": "composers-prompt.png",
+      "source_url": "https://thecomposersprompt-book.vercel.app/assets/the_composers_prompt_by_Joe_Nasr.png",
+      "source_evidence": "First-party cover URL specified in reasoning-library/catalogue/manifests/the-composers-prompt.json; HTTP 200",
+      "width": 1067,
+      "height": 1474,
+      "size_bytes": 2023400,
+      "sha256": "5fa20043c154ea24e6157f150fd5d1982c0553d11882fac4a21175c6b4ab0033",
+      "alt": "The Composer’s Prompt book cover by Joe Nasr, with gold and blue musical graphics.",
+      "transformation": "None; original source bytes"
+    }
+  ],
+  "optimized_delivery": {
+    "file": "composers-prompt.webp",
+    "source_file": "composers-prompt.png",
+    "width": 1067,
+    "height": 1474,
+    "size_bytes": 206642,
+    "sha256": "74c6e9e4622c04ce12aa165dde3f21186e04600ea8041972a48ba2477e81f745",
+    "transformation": "WebP encoding only; full dimensions and composition retained."
+  }
+}
