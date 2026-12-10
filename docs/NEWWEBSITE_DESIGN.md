@@ -1,0 +1,2 @@
+# Experimental Signals design
+Only newwebsite branch. Existing canonical routes, machine records, structured data and collections preserved. Hero copy and six-node navigation approved. Image asset required at /assets/newwebsite-hero.webp; not uploaded by this commit. Existing collection layouts preserved except shared header and hero theme. Further visual review required. No production merge authorized.
