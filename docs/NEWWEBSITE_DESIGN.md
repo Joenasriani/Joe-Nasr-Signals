@@ -12,6 +12,8 @@ Each individual project view includes a horizontal video strip below the main pr
 
 Project presentations use their content height and normal-flow copy, with compact internal spacing and a deliberate responsive gap before the complete reel module. This removes the viewport-height gap seen in the supplied Elie Saab screenshots while keeping the main film and its project details together above the strip. The main player uses its cover's aspect ratio and retains the control row as a Stop video button, keeping the layout stable when switching between the main player and strip videos.
 
+The reel heading, “More brand films.”, sits directly above the frames. The existing playlist link, video count and Previous/Next controls form a compact footer below the video row and captions. The complete reel section, including its heading, has its own responsive separation from the main project above.
+
 The six-area Signal Map pairs its existing heading with six native SVG navigation links. Its original geometry, artwork and destinations remain available on desktop, tablet and mobile, with hover/focus highlights and larger labels on small screens. The category list uses one yellow hover/focus highlight. Existing background, practice, archive, clients, FAQ and resource sections remain available under their established anchors.
 
 Navigation is shared across the eight pages, with a compact mobile menu and contact destination. Featured collection images use verified local originals at natural proportions. Canonical metadata remains https://joenasr.me/ and preview indexing protection remains a deployment responsibility.
