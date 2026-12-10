@@ -277,9 +277,11 @@
         const external = video.embeddable === false;
         const control = document.createElement(external ? 'a' : 'button');
         control.className = className;
-        const label = document.createElement('span');
-        label.textContent = external ? 'Watch on YouTube ↗' : 'Play video';
-        control.append(label);
+        if (className !== 'nw-playlist-play') {
+          const label = document.createElement('span');
+          label.textContent = external ? 'Watch on YouTube ↗' : 'Play video';
+          control.append(label);
+        }
         if (external) {
           control.href = `https://www.youtube.com/watch?v=${video.videoId}`;
           control.target = '_blank';
