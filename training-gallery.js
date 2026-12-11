@@ -36,6 +36,87 @@
     let scenePromise;
     let openedFromFragment = false;
     let scrubber = null;
+    let phase = 'closed';
+    let transitions = [];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function clearTransitions() {
+      transitions.forEach(animation => animation.cancel());
+      transitions = [];
+      dialog.removeAttribute('data-transition');
+      dialog.style.removeProperty('--training-backdrop-opacity');
+    }
+
+    function visibleBounds(element) {
+      if (!element || !element.isConnected) return null;
+      const rect = element.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const height = window.innerHeight;
+      if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= height || rect.right <= 0 || rect.left >= width) return null;
+      return {
+        top: Math.max(0, rect.top), right: Math.max(0, width - rect.right),
+        bottom: Math.max(0, height - rect.bottom), left: Math.max(0, rect.left)
+      };
+    }
+
+    function inset(bounds) {
+      return `inset(${bounds.top}px ${bounds.right}px ${bounds.bottom}px ${bounds.left}px)`;
+    }
+
+    async function reveal(bounds) {
+      if (reducedMotion.matches || typeof dialog.animate !== 'function' || !bounds) {
+        phase = 'open';
+        return;
+      }
+      dialog.dataset.transition = 'opening';
+      try {
+        transitions.push(dialog.animate([
+          { clipPath: inset(bounds) }, { clipPath: 'inset(0px 0px 0px 0px)' }
+        ], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }));
+        Array.from(dialog.children).forEach(element => {
+          transitions.push(element.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 340, delay: 140, easing: 'ease-out', fill: 'both'
+          }));
+        });
+        await Promise.allSettled(transitions.map(animation => animation.finished));
+      } catch {
+        // The complete native dialog remains usable if animation is unsupported.
+      }
+      if (phase === 'opening') {
+        clearTransitions();
+        phase = 'open';
+      }
+    }
+
+    async function close() {
+      if (!dialog.open || phase === 'closing') return;
+      phase = 'closing';
+      const bounds = visibleBounds(origin);
+      const clipPath = getComputedStyle(dialog).clipPath;
+      const backdropOpacity = getComputedStyle(dialog, '::backdrop').opacity;
+      const content = Array.from(dialog.children).map(element => ({ element, opacity: getComputedStyle(element).opacity }));
+      clearTransitions();
+      if (reducedMotion.matches || typeof dialog.animate !== 'function') {
+        dialog.close();
+        return;
+      }
+      dialog.style.setProperty('--training-backdrop-opacity', backdropOpacity);
+      dialog.dataset.transition = 'closing';
+      try {
+        transitions.push(dialog.animate(bounds ? [
+          { clipPath: clipPath === 'none' ? 'inset(0px 0px 0px 0px)' : clipPath }, { clipPath: inset(bounds) }
+        ] : [{ opacity: 1 }, { opacity: 0 }], {
+          duration: bounds ? 340 : 180, easing: 'cubic-bezier(.55,0,.8,.45)', fill: 'both'
+        }));
+        content.forEach(({ element, opacity }) => {
+          transitions.push(element.animate([{ opacity }, { opacity: 0 }], { duration: 140, fill: 'both' }));
+        });
+        await Promise.allSettled(transitions.map(animation => animation.finished));
+      } catch {
+        // Always release the modal and scroll lock, even if a transition fails.
+      }
+      if (dialog.open && phase === 'closing') dialog.close();
+    }
 
     function sourcePath(value) {
       if (typeof value !== 'string') throw new Error('Missing photo source');
@@ -108,6 +189,9 @@
     }
 
     function cleanUp() {
+      clearTransitions();
+      phase = 'closed';
+      if (origin && origin.hasAttribute('aria-expanded')) origin.setAttribute('aria-expanded', 'false');
       session += 1;
       if (controller) controller.dispose();
       controller = null;
@@ -178,12 +262,16 @@
     }
 
     function open(anchor) {
-      if (dialog.open) return false;
+      if (dialog.open || phase !== 'closed') return false;
       const position = { x: window.scrollX, y: window.scrollY };
+      const bounds = visibleBounds(anchor);
       try { dialog.showModal(); } catch { return false; }
       dialog.scrollTop = 0;
       origin = anchor;
+      if (origin && origin.hasAttribute('aria-expanded')) origin.setAttribute('aria-expanded', 'true');
       lockPage(position);
+      phase = 'opening';
+      reveal(bounds);
       const currentSession = ++session;
       prepare(currentSession);
       return true;
@@ -198,8 +286,12 @@
       if (open(anchor)) event.preventDefault();
     });
 
-    dialog.querySelector('[data-training-close]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-training-close]').addEventListener('click', close);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
     dialog.addEventListener('close', cleanUp);
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) transitions.forEach(animation => { try { animation.finish(); } catch { /* Already finished. */ } });
+    });
     previous.addEventListener('click', () => select(active - 1));
     next.addEventListener('click', () => select(active + 1));
     stage.addEventListener('keydown', event => {
