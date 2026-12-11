@@ -16,3 +16,6 @@ index.html, interactive-featured.css, interactive-featured.js, assets/interactiv
 
 ## Governance
 Work solely on newwebsite preview. No production merge, identity schema alteration, Arabic branch change, training photo selection or credential archive changes. After commit/deploy/browser tests, log measured results and unresolved limitations in the living register and versioned Drive handoff.
+
+## Thumbnail correction (2026-12-11)
+Joe rejected visible side margins/letterboxing in the compact homepage card images. Cards must be full-bleed inside their thumbnail frames, with no side padding. Added three dedicated 720 × 480 cropped JPEG thumbnail derivatives from original published itch.io cover artwork; kept the existing RoboWebSim website screenshot. Index images use object-fit:cover, and wrappers have no internal padding/border. Each card and its thumbnail remain the same footprint; detail-popup images are unchanged. These are faithful crops, not synthetic or recreated scenes. Full-bleed cropping can cut the peripheral edges of original cover artwork on narrow screens. No other modules, routes, records or deployments were changed by this scoped code edit.

@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "date": "2026-12-11",
   "scope": "Experimental newwebsite homepage interactive strip; no production merge",
   "selection": [
@@ -68,5 +68,44 @@
     "Live browser XR hardware and camera permissions not verified",
     "Ascension and XR published covers are not active gameplay screenshots",
     "Public launch links should remain external to avoid iframe restrictions"
+  ],
+  "thumbnail_policy": "Index images are full-bleed, no letterboxing, using fixed height and object-fit:cover. The 3 source-art thumbnail JPEGs are 720x480 faithful centered crops from published game cover images. Modal media continue to use the original unmodified media assets.",
+  "thumbnails": [
+    {
+      "key": "robowebsim",
+      "path": "assets/interactive-featured/robowebsim.jpg",
+      "type": "original website browser screenshot displayed full-bleed",
+      "note": "No separate thumb needed"
+    },
+    {
+      "key": "ascension",
+      "path": "assets/interactive-featured/ascension-thumb.jpg",
+      "sha": "b1ae99a9dcd042e43c777fe1f8384707eb7b4cee",
+      "size": [
+        720,
+        480
+      ],
+      "type": "center-cropped published project art"
+    },
+    {
+      "key": "spatial-tetris",
+      "path": "assets/interactive-featured/spatial-tetris-thumb.jpg",
+      "sha": "97be5f4e80b54bbee9b8e5073d4e5d88b1d5e209",
+      "size": [
+        720,
+        480
+      ],
+      "type": "center-cropped published project art"
+    },
+    {
+      "key": "brick-xr",
+      "path": "assets/interactive-featured/brick-xr-thumb.jpg",
+      "sha": "0031d92cfe86425f031f0cd554cd60dbd8297a8f",
+      "size": [
+        720,
+        480
+      ],
+      "type": "center-cropped published project art"
+    }
   ]
 }
