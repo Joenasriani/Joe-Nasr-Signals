@@ -96,7 +96,7 @@
       session += 1;
       if (controller) controller.dispose();
       controller = null;
-      stage.querySelectorAll('canvas, .nw-training-fallback').forEach(element => element.remove());
+      stage.querySelectorAll('canvas, .nw-training-fallback, .nw-training-field').forEach(element => element.remove());
       stage.removeAttribute('data-renderer');
       stage.removeAttribute('data-dragging');
       root.classList.remove('nw-dialog-open');
@@ -148,11 +148,12 @@
         const view = await module.createTrainingScene(stage, photos, number => select(number), () => dialog.open && session === currentSession);
         if (!dialog.open || session !== currentSession) { view.dispose(); return; }
         controller = view;
+        controller.select(active);
         loading.hidden = true;
         updateControls();
       } catch {
         if (!dialog.open || session !== currentSession) return;
-        loading.textContent = 'The photographs could not be loaded. The full training history is available below.';
+        loading.textContent = 'The photographs could not be loaded. The full training history is available on this page.';
       } finally {
         if (session === currentSession) stage.setAttribute('aria-busy', 'false');
       }
