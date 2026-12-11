@@ -56,3 +56,13 @@ Official references checked during implementation:
 ## Verification and release boundary
 
 JavaScript syntax, real-browser interactions and responsive framing are checked separately from repository deployment. The ONEJOE living register records the reviewed commit, preview deployment and live-browser results after publication. A local implementation or a successful preview deployment does not establish production changes, public indexing or live browser behavior. No production merge is part of this trial.
+
+## 2026-12-11 – three-photo monochrome / yellow study
+
+Record: `TRAINING-STUDY-MONO-YELLOW-20261211-01`. Focused verification recorded at 2026-12-11 15:33:00 Asia/Beirut (UTC+02:00).
+
+Joe authorized a three-photo trial before deciding whether to replace the full collection. The explicit preview route is `/?training-study=mono-yellow#training-gallery`. It loads only `assets/training-monochrome-trial/photos.json`, in the exact order **S55 (coaching), S03 (group), S53 (venue)**. The normal route retains the existing 38 colour photographs and their established order. The study is **pending user review**; applying it to the remaining photographs is not authorized by this trial.
+
+Study processing uses native-resolution, full-frame source copies, monochrome conversion and manually drawn yellow marks using **#FFD21F**, following the existing hero's treatment. The study does not generate or reconstruct photographic detail. Source originals remain separate and unchanged. Six separate sRGB WebP exports provide main and 512-pixel variants; no study asset replaces a default collection file. The existing gallery engine, equal-height presentation and controls are reused, with no enlarged viewer. Yellow control accents and the #151E25 surface are scoped to the study flag; the organization list is unchanged.
+
+Focused checks confirmed all six files are WebP with embedded sRGB profiles and that the main dimensions match the manifest: S55 1024×683, S03 1024×589, S53 861×451. Configuration checks selected three records for the study route and 38 for the normal route. The default manifest and all 76 default WebP files match their repository baseline byte for byte. The actual study dimensions passed 180 selection/transition geometry checks across 240–1120-pixel widths, preserving proportions and full selected-frame containment. These are source, asset and geometry checks; deployment, live-browser behaviour and user acceptance remain separate verification stages.

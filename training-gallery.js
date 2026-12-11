@@ -21,6 +21,17 @@
       'S30', 'S31', 'S33', 'S55', 'S24', 'S10', 'S23', 'S54', 'S36',
       'S41', 'S50', 'S29', 'S04', 'S52', 'S12', 'S47', 'S37', 'S19', 'S16', 'S17'
     ];
+    const photoStudy = new URLSearchParams(window.location.search).get('training-study') === 'mono-yellow';
+    const collection = photoStudy ? {
+      expected: ['S55', 'S03', 'S53'],
+      manifest: '/assets/training-monochrome-trial/photos.json',
+      sourceRoots: ['/assets/training-monochrome-trial/']
+    } : {
+      expected,
+      manifest: '/assets/training-trial/photos.json',
+      sourceRoots: ['/assets/training-trial/', '/assets/training-collection/']
+    };
+    if (photoStudy) dialog.dataset.photoStudy = 'mono-yellow';
     let origin = null;
     let scrollState = null;
     let session = 0;
@@ -35,7 +46,7 @@
     function sourcePath(value) {
       if (typeof value !== 'string') throw new Error('Missing photo source');
       const url = new URL(value, window.location.href);
-      if (url.origin !== window.location.origin || !['/assets/training-trial/', '/assets/training-collection/'].some(path => url.pathname.startsWith(path))) {
+      if (url.origin !== window.location.origin || !collection.sourceRoots.some(path => url.pathname.startsWith(path))) {
         throw new Error('Unexpected photo source');
       }
       return url.href;
@@ -43,14 +54,14 @@
 
     function loadManifest() {
       if (!manifestPromise) {
-        manifestPromise = fetch('/assets/training-trial/photos.json', { credentials: 'same-origin' })
+        manifestPromise = fetch(collection.manifest, { credentials: 'same-origin' })
           .then(response => {
             if (!response.ok) throw new Error('Photo collection unavailable');
             return response.json();
           })
           .then(data => {
-            if (!Array.isArray(data.photos) || data.photos.length !== expected.length) throw new Error('Unexpected photo collection');
-            return expected.map(id => {
+            if (!Array.isArray(data.photos) || data.photos.length !== collection.expected.length) throw new Error('Unexpected photo collection');
+            return collection.expected.map(id => {
               const photo = data.photos.find(item => item.id === id);
               if (!photo || typeof photo.title !== 'string' || typeof photo.alt !== 'string' ||
                   ![photo.width, photo.height].every(value => Number.isFinite(value) && value > 0)) {
