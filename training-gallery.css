@@ -1,4 +1,4 @@
-/* Training history and four approved trial photographs. */
+/* Training history and the approved photographic collection. */
 .nw-training-dialog,
 .nw-training-dialog * { box-sizing: border-box; }
 .nw-training-dialog {
@@ -74,7 +74,7 @@
   line-height: 1.2; letter-spacing: -.035em;
 }
 .nw-training-stage {
-  position: relative; isolation: isolate; width: 100%; max-width: 1120px; height: 540px;
+  position: relative; isolation: isolate; width: 100%; max-width: 1120px; height: 422px;
   margin: 0 auto; overflow: hidden; touch-action: pan-y; user-select: none;
   cursor: grab; background: transparent;
 }
@@ -85,20 +85,26 @@
 .nw-training-stage[data-dragging="true"] { cursor: grabbing; }
 .nw-training-stage canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .nw-training-stage:focus-visible { outline-offset: -6px; }
-.nw-training-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.nw-training-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: transform; contain: layout style; }
 .nw-training-frame {
   position: absolute; top: 0; left: 0; display: block; margin: 0; padding: 0;
   appearance: none; border: 0; border-radius: 0; background: transparent;
   color: inherit; pointer-events: auto; touch-action: pan-y;
   box-shadow: 0 14px 24px #00000026; cursor: pointer;
-  will-change: transform; -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
 }
 .nw-training-frame img {
   display: block; width: 100%; height: 100%; max-width: none;
   object-fit: contain; border: 0; border-radius: 0; opacity: 1; filter: none;
   pointer-events: none; user-select: none;
 }
-.nw-training-stage[data-renderer="three"] .nw-training-frame img { visibility: hidden; }
+.nw-training-stage[data-renderer="three"] .nw-training-frame[data-gpu-ready="true"] img { visibility: hidden; }
+.nw-training-frame img:not([src]) { visibility: hidden; }
+.nw-training-image-status {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  padding: 10px; color: #8d9aa4; background: #ffffff04;
+  font-size: 11px; line-height: 1.5; text-align: center;
+}
 .nw-training-frame-number {
   position: absolute; top: calc(100% + 11px); left: 0;
   display: flex; align-items: center; gap: 10px;
@@ -135,13 +141,22 @@
 .nw-training-navigation > button:disabled { opacity: .3; cursor: default; }
 .nw-training-navigation svg { width: 20px; height: 20px; }
 .nw-training-count { min-width: 5ch; color: #c6ced5; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
-.nw-training-index { display: flex; justify-content: end; gap: 5px; }
-.nw-training-index button {
-  min-width: 38px; min-height: 44px; padding: 0 8px; border: 0;
-  border-bottom: 1px solid transparent; background: transparent; color: #8d9aa4;
-  font-size: 11px; font-variant-numeric: tabular-nums;
+.nw-training-index { display: flex; align-items: center; justify-content: end; min-width: 0; min-height: 44px; }
+.nw-training-scrubber {
+  --training-progress: 0%; appearance: none; -webkit-appearance: none;
+  display: block; width: min(100%, 180px); height: 44px; margin: 0;
+  border: 0; border-radius: 0; padding: 0; cursor: ew-resize;
+  background: linear-gradient(to right, #b8a78b var(--training-progress), #40505c var(--training-progress)) center / 100% 1px no-repeat;
 }
-.nw-training-index button[aria-pressed="true"] { border-color: #d7dfe5; color: #e4eaf0; }
+.nw-training-scrubber::-webkit-slider-runnable-track { height: 1px; background: transparent; }
+.nw-training-scrubber::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; width: 5px; height: 17px;
+  margin-top: -8px; border: 0; border-radius: 0; background: #d8cbb7;
+}
+.nw-training-scrubber::-moz-range-track { height: 1px; background: transparent; }
+.nw-training-scrubber::-moz-range-thumb { width: 5px; height: 17px; border: 0; border-radius: 0; background: #d8cbb7; }
+.nw-training-scrubber:focus-visible { outline: 2px solid var(--nw-yellow, #ffd21f); outline-offset: 3px; }
+.nw-training-scrubber:disabled { opacity: .35; cursor: default; }
 .nw-training-bottom {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px;
   padding: 0 var(--nw-gutter, 32px) 34px; color: #97a4ae; font-size: 11px; line-height: 1.6;
@@ -162,8 +177,8 @@
   .nw-training-footer { grid-template-columns: minmax(0,1fr) auto; gap: 20px 12px; padding-top: 20px; }
   .nw-training-caption { grid-row: 1; grid-column: 1 / -1; min-height: 0; }
   .nw-training-navigation { grid-row: 2; grid-column: 1; justify-self: start; gap: 12px; }
-  .nw-training-index { grid-row: 2; grid-column: 2; gap: 0; }
-  .nw-training-index button { min-width: 28px; padding: 0 6px; }
+  .nw-training-index { grid-row: 2; grid-column: 2; width: 118px; }
+  .nw-training-scrubber { width: 100%; }
   .nw-training-bottom { padding-bottom: 28px; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -174,7 +189,7 @@
 }
 @media (max-width: 359px) {
   .nw-training-footer { grid-template-columns: 1fr; }
-  .nw-training-index { grid-row: 3; grid-column: 1; justify-self: start; }
+  .nw-training-index { grid-row: 3; grid-column: 1; justify-self: stretch; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nw-training-dialog *, .nw-training-dialog *::before, .nw-training-dialog *::after {

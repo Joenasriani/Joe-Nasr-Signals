@@ -15,7 +15,12 @@
     const previous = dialog.querySelector('[data-training-previous]');
     const next = dialog.querySelector('[data-training-next]');
     const root = document.documentElement;
-    const expected = ['S53', 'S48', 'S10', 'S55'];
+    const expected = [
+      'S53', 'S46', 'S48', 'S42', 'S49', 'S51', 'S40', 'S09', 'S39',
+      'S02', 'S03', 'S06', 'S07', 'S21', 'S05', 'S56', 'S57', 'S35',
+      'S30', 'S31', 'S33', 'S55', 'S24', 'S10', 'S23', 'S54', 'S36',
+      'S41', 'S50', 'S29', 'S04', 'S52', 'S12', 'S47', 'S37', 'S19', 'S16', 'S17'
+    ];
     let origin = null;
     let scrollState = null;
     let session = 0;
@@ -25,11 +30,12 @@
     let manifestPromise;
     let scenePromise;
     let openedFromFragment = false;
+    let scrubber = null;
 
     function sourcePath(value) {
       if (typeof value !== 'string') throw new Error('Missing photo source');
       const url = new URL(value, window.location.href);
-      if (url.origin !== window.location.origin || !url.pathname.startsWith('/assets/training-trial/')) {
+      if (url.origin !== window.location.origin || !['/assets/training-trial/', '/assets/training-collection/'].some(path => url.pathname.startsWith(path))) {
         throw new Error('Unexpected photo source');
       }
       return url.href;
@@ -50,7 +56,7 @@
                   ![photo.width, photo.height].every(value => Number.isFinite(value) && value > 0)) {
                 throw new Error('Incomplete photo information');
               }
-              return { ...photo, src: sourcePath(photo.src) };
+              return { ...photo, src: sourcePath(photo.src), src_small: photo.src_small ? sourcePath(photo.src_small) : undefined };
             });
           })
           .catch(error => { manifestPromise = null; throw error; });
@@ -66,7 +72,11 @@
       count.textContent = `${String(active + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
       previous.disabled = active === 0;
       next.disabled = active === photos.length - 1;
-      [...index.children].forEach((button, number) => button.setAttribute('aria-pressed', String(number === active)));
+      if (scrubber) {
+        scrubber.value = String(active);
+        scrubber.setAttribute('aria-valuetext', `${active + 1} of ${photos.length}: ${photo.title}`);
+        scrubber.style.setProperty('--training-progress', `${active / Math.max(1, photos.length - 1) * 100}%`);
+      }
       stage.setAttribute('aria-label', `${photo.title}. Use Left and Right Arrow keys to browse.`);
       stage.dataset.activePhoto = photo.id;
     }
@@ -128,27 +138,30 @@
       loading.textContent = 'Loading photographs…';
       stage.setAttribute('aria-busy', 'true');
       previous.disabled = next.disabled = true;
+      if (scrubber) scrubber.disabled = true;
       try {
         if (!scenePromise) scenePromise = import('/training-gallery-scene.js').catch(error => { scenePromise = null; throw error; });
         const [items, module] = await Promise.all([loadManifest(), scenePromise]);
         if (!dialog.open || session !== currentSession) return;
         photos = items;
         active = 0;
-        const buttons = document.createDocumentFragment();
-        photos.forEach((photo, number) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = String(number + 1).padStart(2, '0');
-          button.setAttribute('aria-label', `${number + 1}. ${photo.title}`);
-          button.setAttribute('aria-controls', stage.id);
-          button.addEventListener('click', () => select(number));
-          buttons.append(button);
-        });
-        index.replaceChildren(buttons);
+        scrubber = document.createElement('input');
+        scrubber.type = 'range';
+        scrubber.className = 'nw-training-scrubber';
+        scrubber.min = '0';
+        scrubber.max = String(photos.length - 1);
+        scrubber.step = '1';
+        scrubber.value = '0';
+        scrubber.disabled = true;
+        scrubber.setAttribute('aria-label', 'Browse the photographic collection');
+        scrubber.setAttribute('aria-controls', stage.id);
+        scrubber.addEventListener('input', () => select(Number(scrubber.value)));
+        index.replaceChildren(scrubber);
         const view = await module.createTrainingScene(stage, photos, number => select(number), () => dialog.open && session === currentSession);
         if (!dialog.open || session !== currentSession) { view.dispose(); return; }
         controller = view;
         controller.select(active);
+        scrubber.disabled = false;
         loading.hidden = true;
         updateControls();
       } catch {
