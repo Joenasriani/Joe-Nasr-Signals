@@ -3,26 +3,29 @@
 .nw-training-shortlist * { box-sizing: border-box; }
 .nw-training-shortlist {
   margin: 0; padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
-  background: var(--nw-dark, #151e25); color: var(--nw-light, #e4eaf0);
-  border-top: 1px solid #ffffff1a; scroll-margin-top: 78px;
+  background: var(--nw-paper, #f1efea); color: var(--nw-dark, #151e25);
+  border-top: 1px solid var(--nw-line, #bfc0bb); scroll-margin-top: 78px;
 }
 .nw-training-shortlist-heading {
   display: flex; align-items: end; justify-content: space-between; gap: 32px;
   margin-bottom: 40px;
 }
-.nw-training-shortlist .nw-kicker { color: var(--nw-yellow, #ffd21f); }
+.nw-training-shortlist .nw-kicker {
+  display: inline-block; padding: 5px 8px;
+  color: var(--nw-dark, #151e25); background: var(--nw-yellow, #ffd21f);
+}
 .nw-training-shortlist h2 {
   margin: 0; font: 700 clamp(42px, 5.6vw, 84px)/1.02 Inter, Arial, sans-serif;
   letter-spacing: -.06em;
 }
 .nw-training-shortlist-heading p {
-  max-width: 32ch; margin: 0 0 4px; color: #a9b6c0; font-size: 14px; line-height: 1.65;
+  max-width: 32ch; margin: 0 0 4px; color: #56636c; font-size: 14px; line-height: 1.65;
 }
 .nw-training-clients {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 clamp(24px, 4vw, 64px); margin: 0; padding: 0; list-style: none;
 }
-.nw-training-clients li { min-width: 0; margin: 0; padding: 0; border-top: 1px solid #ffffff29; }
+.nw-training-clients li { min-width: 0; margin: 0; padding: 0; border-top: 1px solid var(--nw-line, #bfc0bb); }
 .nw-training-clients a {
   position: relative; display: flex; align-items: center; justify-content: space-between;
   gap: 18px; height: 100%; min-height: 108px; padding: 24px 0;
@@ -32,7 +35,7 @@
 .nw-training-client-copy { min-width: 0; }
 .nw-training-client-copy > span { display: block; }
 .nw-training-client-copy small {
-  display: block; margin-top: 7px; color: #a9b6c0;
+  display: block; margin-top: 7px; color: #56636c;
   font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
 }
 .nw-training-clients a::after {
@@ -43,18 +46,18 @@
 .nw-training-clients a svg {
   flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor;
   stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
-  color: var(--nw-yellow, #ffd21f); transition: transform 250ms ease;
+  color: var(--nw-dark, #151e25); transition: transform 250ms ease;
 }
-.nw-training-clients a:is(:hover, :focus-visible) { color: var(--nw-yellow, #ffd21f); }
+.nw-training-clients a:is(:hover, :focus-visible) { color: var(--nw-dark, #151e25); }
 .nw-training-clients a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .nw-training-clients a:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-.nw-training-shortlist a:focus-visible { outline: 2px solid var(--nw-yellow, #ffd21f); outline-offset: 6px; }
+.nw-training-shortlist a:focus-visible { outline: 2px solid #806000; outline-offset: 6px; }
 .nw-training-shortlist-footer { display: flex; justify-content: flex-end; margin-top: 22px; }
 .nw-training-shortlist-footer a {
   display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
-  color: var(--nw-light, #e4eaf0); font-size: 13px; font-weight: 600; text-underline-offset: 6px;
+  color: var(--nw-dark, #151e25); font-size: 13px; font-weight: 600; text-underline-offset: 6px;
 }
-.nw-training-shortlist-footer a span { color: var(--nw-yellow, #ffd21f); font-size: 20px; }
+.nw-training-shortlist-footer a span { color: inherit; font-size: 20px; }
 @media (min-width: 601px) and (max-width: 1000px) {
   .nw-training-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

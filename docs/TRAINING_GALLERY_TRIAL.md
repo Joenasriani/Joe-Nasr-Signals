@@ -94,3 +94,7 @@ Every name opens the same existing native training dialog. Its boundary expands 
 The expansion coordinates use the full viewport width so the initial boundary remains aligned with the selected row when the browser's page scrollbar is replaced by the fullscreen dialog.
 
 The full dialog's 34 organization/audience records, their qualifications and order, and the 38-photo monochrome collection remain unchanged. This change introduces no new photo selection, grading, gallery geometry or GPU rendering behavior. Existing source validation confirms the complete dialog markup, photo manifest, assets and rendering modules are unchanged from `908d2bf52f7368cd53afd111fea05a2759e3a75f`. Deployment and browser interaction results are recorded separately in the living register. Scope remains the `newwebsite` preview branch only.
+
+## 2026-12-11 – warm off-white homepage training strip
+
+Joe approved changing the homepage training shortlist to the same warm off-white `--nw-paper` (#F1EFEA) surface used by the Brand module, keeping Explore Signals in its existing position. Organization names and arrows use the dark site colour; department labels and supporting text use a readable muted grey. The small Training / Workshops / Lectures label uses dark lettering on brand yellow, with yellow hover underlines and the existing light-section focus colour. The responsive grid, copy, section order, animation, dark training popup and all gallery content remain unchanged. This is a CSS-only visual change plus this record, on `newwebsite` only.
