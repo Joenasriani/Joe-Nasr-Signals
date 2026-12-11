@@ -18,7 +18,7 @@ The six-area Signal Map pairs its existing heading with six native SVG navigatio
 
 Navigation is shared across the eight pages, with a compact mobile menu and contact destination. Featured collection images use verified local originals at natural proportions. Canonical metadata remains https://joenasr.me/ and preview indexing protection remains a deployment responsibility.
 
-The homepage's existing training links now progressively open a separate five-photograph trial dialog. It uses a restrained Three.js composition with small and medium frames, a same-size Original / Graded comparison, and native navigation back to the full training history. The scene preserves full image proportions, transparency and the baked sRGB grade; it does not apply lighting or tone mapping. This is a new trial implementation, not a claim about an earlier approved training layout. Scope, dimensions, accessibility, dependency provenance and colour handling are documented in `TRAINING_GALLERY_TRIAL.md`.
+The homepage's existing training links now progressively open a separate training dialog with the complete existing organization list above four trial photographs. It uses a restrained Three.js composition with small and medium frames, a same-size Original / Graded comparison, and native navigation back to the full training history. The scene preserves full image proportions, transparency and the baked sRGB grade; it does not apply lighting or tone mapping. This is a new trial implementation, not a claim about an earlier approved training layout. Scope, dimensions, accessibility, dependency provenance and colour handling are documented in `TRAINING_GALLERY_TRIAL.md`.
 
 ## Reference observations and adaptations
 

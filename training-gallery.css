@@ -1,4 +1,4 @@
-/* Five-photograph trial. Photo colour and full source proportions are intentional. */
+/* Training history and four approved trial photographs. */
 .nw-training-dialog,
 .nw-training-dialog * { box-sizing: border-box; }
 .nw-training-dialog {
@@ -24,6 +24,54 @@
   max-width: 18ch; margin: 0;
   font: 600 clamp(32px, 4.1vw, 62px)/1.04 Inter, Arial, sans-serif;
   letter-spacing: -.055em;
+}
+.nw-training-organizations {
+  margin: 0 var(--nw-gutter, 32px);
+  padding: 26px 0 44px;
+}
+.nw-training-organizations .section-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px; align-items: start; margin-bottom: 34px;
+}
+.nw-training-organizations .section-label {
+  margin-bottom: 12px; color: #97a4ae; font-size: 10px;
+  font-weight: 600; letter-spacing: .12em;
+}
+.nw-training-organizations h3 {
+  margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 500;
+  line-height: 1.15; letter-spacing: -.035em;
+}
+.nw-training-organizations .section-head p {
+  max-width: 66ch; margin: 0; color: #acb6bf; font-size: 13px; line-height: 1.65;
+}
+.nw-training-organizations .company-groups {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;
+}
+.nw-training-organizations h4 {
+  margin: 0 0 18px; color: #e4eaf0; font-size: 13px;
+  line-height: 1.4; font-weight: 600;
+}
+.nw-training-organizations .company-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px; margin: 0; padding: 0; list-style: none;
+}
+.nw-training-organizations .company-list li {
+  min-width: 0; margin: 0; padding: 14px 0; border-top: 1px solid #ffffff14;
+  color: #d7dfe5; font-size: 13px; line-height: 1.45;
+}
+.nw-training-organizations .company-audience {
+  display: block; margin-top: 5px; color: #91a0ab; font-size: 11px; line-height: 1.5;
+}
+.nw-training-organizations .company-context { margin-top: 32px; }
+.nw-training-organizations .company-context .company-list { max-width: 620px; }
+.nw-training-photos { padding-top: 12px; }
+.nw-training-photo-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin: 0 var(--nw-gutter, 32px); padding: 28px 0 16px; border-top: 1px solid #354049;
+}
+.nw-training-photo-header h3 {
+  margin: 0; font-size: clamp(22px, 2.4vw, 32px); font-weight: 500;
+  line-height: 1.2; letter-spacing: -.035em;
 }
 .nw-training-comparison {
   display: flex; flex: none; align-items: center; gap: 3px;
@@ -90,6 +138,10 @@
 @media (max-width: 760px) {
   .nw-training-header { display: block; padding-top: 78px; padding-bottom: 16px; }
   .nw-training-header h2 { max-width: 19ch; }
+  .nw-training-organizations { padding-top: 16px; padding-bottom: 24px; }
+  .nw-training-organizations .section-head { grid-template-columns: 1fr; gap: 18px; }
+  .nw-training-organizations .company-groups { grid-template-columns: 1fr; gap: 28px; }
+  .nw-training-photo-header { display: block; }
   .nw-training-comparison { width: fit-content; margin-top: 24px; }
   .nw-training-footer { grid-template-columns: minmax(0,1fr) auto; gap: 20px 12px; padding-top: 20px; }
   .nw-training-caption { grid-row: 1; grid-column: 1 / -1; min-height: 0; }
@@ -97,6 +149,12 @@
   .nw-training-index { grid-row: 2; grid-column: 2; gap: 0; }
   .nw-training-index button { min-width: 28px; padding: 0 6px; }
   .nw-training-bottom { padding-bottom: 28px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .nw-training-organizations .company-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .nw-training-organizations .company-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 359px) {
   .nw-training-footer { grid-template-columns: 1fr; }

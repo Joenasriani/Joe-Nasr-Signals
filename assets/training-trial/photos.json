@@ -25,18 +25,6 @@
       "orientation": "portrait"
     },
     {
-      "id": "S22",
-      "title": "At the teaching desk",
-      "alt": "Joe seated at a teaching desk beneath a large projection, with the desk, equipment and room visible.",
-      "src": "/assets/training-trial/S22_after_1024_srgb.webp",
-      "width": 498,
-      "height": 1024,
-      "originalSrc": "/assets/training-trial/S22_before_1024_srgb.webp",
-      "originalWidth": 473,
-      "originalHeight": 1024,
-      "orientation": "portrait"
-    },
-    {
       "id": "S10",
       "title": "The darker lectern photograph",
       "alt": "A dark presentation room with Joe at the lectern and a lit projection screen behind.",

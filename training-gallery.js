@@ -16,7 +16,7 @@
     const next = dialog.querySelector('[data-training-next]');
     const versions = [...dialog.querySelectorAll('[data-training-version]')];
     const root = document.documentElement;
-    const expected = ['S53', 'S48', 'S22', 'S10', 'S55'];
+    const expected = ['S53', 'S48', 'S10', 'S55'];
     let origin = null;
     let scrollState = null;
     let session = 0;

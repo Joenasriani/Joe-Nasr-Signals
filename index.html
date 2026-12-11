@@ -2342,15 +2342,82 @@ if (window.location.hash) {
 
 </script>
 
-  <dialog id="training-gallery" class="nw-training-dialog" aria-labelledby="nw-training-title" aria-describedby="nw-training-help">
+  <dialog id="training-gallery" class="nw-training-dialog" aria-labelledby="nw-training-title" aria-describedby="nw-training-intro">
     <button class="nw-dialog-close" type="button" data-training-close autofocus aria-label="Close training photographs">Close <span aria-hidden="true">×</span></button>
     <header class="nw-training-header">
-      <div><span class="nw-kicker">Selected photographs</span><h2 id="nw-training-title">Training, workshops &amp; lectures.</h2></div>
+      <div><span class="nw-kicker">Training / Workshops / Lectures</span><h2 id="nw-training-title">Training, workshops &amp; lectures.</h2></div>
+    </header>
+    <section class="nw-training-organizations" id="nw-training-organizations" aria-labelledby="nw-training-organizations-title">
+      <div class="section-head">
+        <div>
+          <div class="section-label">COMPANIES / ORGANIZATIONS</div>
+          <h3 id="nw-training-organizations-title">Who I trained.</h3>
+        </div>
+        <p id="nw-training-intro">Organizations whose teams, staff, students or participants I trained through workshops, courses and lectures covering visual communication, multimedia production, digital media and creative technologies.</p>
+      </div>
+
+      <div class="company-groups">
+        <div class="company-group">
+          <h4>Government / Institutions</h4>
+          <ul class="company-list">
+            <li>Government of Dubai Media Office<span class="company-audience">Editors, Photographers & Media Teams</span></li>
+            <li>Dubai Police<span class="company-audience">Media Department</span></li>
+            <li>Abu Dhabi Police<span class="company-audience">Media Department</span></li>
+            <li>UAE Armed Forces<span class="company-audience">Abu Dhabi Media Department</span></li>
+            <li>Ministry of Culture and Knowledge Development<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
+            <li>Abu Dhabi Culture<span class="company-audience">National Theatre of Abu Dhabi Team</span></li>
+            <li>Abu Dhabi National Theatre<span class="company-audience">Same Abu Dhabi Culture engagement</span></li>
+            <li>Ministry of Interior<span class="company-audience">Social Media Department</span></li>
+            <li>Ministry of Foreign Affairs – Egypt<span class="company-audience">Social Media Executives</span></li>
+            <li>Egyptian Ministry of Culture<span class="company-audience">Media Department</span></li>
+            <li>Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi<span class="company-audience">Event Producers, Designers & Animators</span></li>
+            <li>Abu Dhabi City Municipality<span class="company-audience">Media Production</span></li>
+            <li>Sharjah Department of Housing<span class="company-audience">Executive Media Office</span></li>
+            <li>Holy Quran Academy in Sharjah<span class="company-audience">DaVinci Editors &amp; Media Production Teams</span></li>
+            <li>Supreme Council for Family Affairs, Sharjah<span class="company-audience">Media Executive Office</span></li>
+          </ul>
+        </div>
+        <div class="company-group">
+          <h4>Companies / Media / Education</h4>
+          <ul class="company-list">
+            <li>Cartier Middle East<span class="company-audience">Social Media Executives</span></li>
+            <li>Emaar Hospitality Group<span class="company-audience">Graphic Design & Production Team</span></li>
+            <li>Emaar Properties<span class="company-audience">Media Department</span></li>
+            <li>Meraas<span class="company-audience">Media Department</span></li>
+            <li>Rove Hotels<span class="company-audience">Social Media Department</span></li>
+            <li>Vida Hotels and Resorts<span class="company-audience">Photography &amp; Video Editing Participants</span></li>
+            <li>The Address Hotels + Resorts<span class="company-audience">Photography &amp; Video Editing Participants</span></li>
+            <li>ITP Media Group<span class="company-audience">Executive Editors Department</span></li>
+            <li>GEMS Education<span class="company-audience">Canon-Sponsored Education</span></li>
+
+            <li>New Media Academy<span class="company-audience">Adobe Software Course Participants</span></li>
+            <li>Dubai Tourism<span class="company-audience">Social Media Department</span></li>
+            <li>Vision Valley<span class="company-audience">Marketing Department</span></li>
+            <li>A.W. Rostamani<span class="company-audience">Media Production</span></li>
+
+            <li>SAE Institute Dubai / SAE University College<span class="company-audience">Graphic Design & Motion Diploma Participants</span></li>
+            <li>SAE Institute Abu Dhabi / SAE Arabia<span class="company-audience">Training Provider / Abu Dhabi Delivery Route</span></li>
+            <li>American University in Dubai<span class="company-audience">Media Workshop Participants</span></li>
+            <li>Reyada Learning &amp; Development / Reyada Center<span class="company-audience">Media &amp; Marketing Departments</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="company-context" aria-label="Additional delivered training engagements">
+        <h4>Additional Training Engagements</h4>
+        <ul class="company-list">
+          <li>DEWA<span class="company-audience">Delivered Training</span></li>
+          <li>The Millennium School<span class="company-audience">Delivered Training</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="nw-training-photos" aria-labelledby="nw-training-photos-title">
+      <div class="nw-training-photo-header">
+        <h3 id="nw-training-photos-title">Selected photographs</h3>
       <div class="nw-training-comparison" role="group" aria-label="Compare photograph versions">
         <button type="button" data-training-version="original" aria-pressed="false" aria-controls="nw-training-stage" disabled>Original</button>
         <button type="button" data-training-version="graded" aria-pressed="true" aria-controls="nw-training-stage" disabled>Graded</button>
       </div>
-    </header>
+      </div>
     <div class="nw-training-stage" id="nw-training-stage" data-training-stage role="group" aria-roledescription="photo gallery" aria-label="Training photographs" aria-describedby="nw-training-help" aria-busy="true" tabindex="0">
       <p class="nw-training-loading" data-training-loading role="status">Loading photographs…</p>
     </div>
@@ -2358,12 +2425,13 @@ if (window.location.hash) {
       <div class="nw-training-caption" aria-live="polite" aria-atomic="true"><h3 data-training-caption>Selected training photographs</h3><p data-training-description></p></div>
       <div class="nw-training-navigation" role="group" aria-label="Browse photographs">
         <button type="button" data-training-previous aria-label="Previous photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6M8 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="nw-training-count" data-training-count>01 / 05</span>
+        <span class="nw-training-count" data-training-count>01 / 04</span>
         <button type="button" data-training-next aria-label="Next photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M4 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="nw-training-index" data-training-index role="group" aria-label="Select a photograph"></div>
     </footer>
     <div class="nw-training-bottom"><p id="nw-training-help">Drag, swipe or use the arrows to explore. Compare Original and Graded in the same view.</p><a href="/training-workshops-lectures/">Full training history ↗</a></div>
+    </section>
   </dialog>
 
   <dialog class="nw-project-dialog" aria-labelledby="nw-project-title">
