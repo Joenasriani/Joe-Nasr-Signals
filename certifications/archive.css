@@ -33,7 +33,7 @@ body.nw-certifications.onejoe-library .hero h1 span {
   display: inline; color: inherit !important;
 }
 body.nw-certifications .hero h1 span + span { margin-left: .16em; }
-body.nw-certifications.onejoe-library .hero .onejoe-intro {
+body.nw-certifications.onejoe-library .hero .wrap .onejoe-intro {
   max-width: 48ch; margin: 0; justify-self: end;
   color: var(--ca-muted) !important; font: 400 13px/1.6 Inter, Arial, sans-serif;
 }
@@ -249,7 +249,7 @@ body.nw-certifications #records { padding-top: 24px; }
   body.nw-certifications .hero .wrap { display: block; }
   body.nw-certifications.onejoe-library .hero .kicker { display: inline-block; margin-bottom: 12px; }
   body.nw-certifications.onejoe-library .hero h1 { font-size: clamp(29px, 6vw, 44px) !important; }
-  body.nw-certifications.onejoe-library .hero .onejoe-intro { margin-top: 13px; max-width: 55ch; font-size: 12px; }
+  body.nw-certifications.onejoe-library .hero .wrap .onejoe-intro { margin-top: 13px; max-width: 55ch; font-size: 12px; }
   body.nw-certifications .nw-section-index { gap: 10px 20px; font-size: 10px; padding-bottom: 12px; }
   body.nw-certifications.onejoe-library .filters { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
   body.nw-certifications .filters .field:first-child { grid-column: 1 / -1; }

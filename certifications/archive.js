@@ -291,7 +291,7 @@
         const entry = button('ca-index-item');
         entry.dataset.id = record.id;
         entry.append(node('span', '', record.title), node('small', '', record.issuer));
-        listen(entry, 'click', () => { if (phase === 'open') renderDetail(record); });
+        listen(entry, 'click', () => { finishOpening(); if (phase === 'open') renderDetail(record); });
         indexList.append(entry);
       });
     }
@@ -332,6 +332,13 @@
       movingImage = null;
       detailImage.style.visibility = '';
       dialog.removeAttribute('data-transition');
+    }
+
+    function finishOpening() {
+      if (phase !== 'opening') return;
+      ++motionToken;
+      phase = 'open';
+      clearMotion();
     }
 
     function visibleRect(element) {
@@ -515,6 +522,7 @@
     }
 
     function changeDetail(offset) {
+      finishOpening();
       if (phase !== 'open' || !active) return;
       const nextRecord = filtered[filtered.findIndex(record => record.id === active.id) + offset];
       if (nextRecord) renderDetail(nextRecord);
@@ -683,7 +691,7 @@
     listen(dialog, 'close', cleanDetail);
     listen(previous, 'click', () => changeDetail(-1));
     listen(next, 'click', () => changeDetail(1));
-    listen(documentZoom, 'click', () => { if (phase === 'open') setDocumentZoom(!zoomed); });
+    listen(documentZoom, 'click', () => { finishOpening(); if (phase === 'open') setDocumentZoom(!zoomed); });
     listen(dialog, 'keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || (zoomed && documentViewport.contains(event.target))) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
