@@ -19,7 +19,7 @@
   display: flex; align-items: end; justify-content: space-between; gap: 28px;
   padding: 68px var(--nw-gutter, 32px) 24px;
 }
-.nw-training-header .nw-kicker { color: #aab5bd; margin-bottom: 14px; }
+.nw-training-header .nw-kicker { color: var(--nw-yellow, #ffd21f); margin-bottom: 14px; }
 .nw-training-header h2 {
   max-width: 18ch; margin: 0;
   font: 600 clamp(32px, 4.1vw, 62px)/1.04 Inter, Arial, sans-serif;
@@ -34,7 +34,8 @@
   gap: 32px; align-items: start; margin-bottom: 34px;
 }
 .nw-training-organizations .section-label {
-  margin-bottom: 12px; color: #97a4ae; font-size: 10px;
+  display: inline-block; padding: 6px 10px; margin-bottom: 12px;
+  color: var(--nw-dark, #151e25); background: var(--nw-yellow, #ffd21f); font-size: 10px;
   font-weight: 600; letter-spacing: .12em;
 }
 .nw-training-organizations h3 {
