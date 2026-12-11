@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "date": "2026-12-11",
+  "scope": "Experimental newwebsite homepage interactive strip; no production merge",
+  "selection": [
+    "RoboWebSim",
+    "Ascension",
+    "Spatial Tetris XR",
+    "Brick XR Builder"
+  ],
+  "imagePolicy": "Authentic website screenshot for RoboWebSim and original public creator-uploaded itch.io cover images for the other three; covers are not claimed as live gameplay captures.",
+  "images": [
+    {
+      "key": "robowebsim",
+      "path": "assets/interactive-featured/robowebsim.jpg",
+      "blob_sha": "0a242afcb929697be8f676d9e4ed693cad7f3c52",
+      "source": "https://robo-web-sim.vercel.app/",
+      "type": "live browser screenshot",
+      "size": [
+        1100,
+        690
+      ]
+    },
+    {
+      "key": "ascension",
+      "path": "assets/interactive-featured/ascension.jpg",
+      "blob_sha": "6ef31c81ce1018a70800e31e7c4de9350f88d3ca",
+      "source": "https://joenasr.itch.io/ascension",
+      "original_image": "https://img.itch.zone/aW1nLzI3MjI2MjI1LnBuZw==/original/c3eP0u.png",
+      "type": "original creator-published cover displayed on dark background",
+      "size": [
+        1100,
+        690
+      ]
+    },
+    {
+      "key": "spatial-tetris",
+      "path": "assets/interactive-featured/spatial-tetris.jpg",
+      "blob_sha": "90cc21a57158b42396ee261bdaa0cff23fcb7b3b",
+      "source": "https://joenasr.itch.io/artetris",
+      "original_image": "https://img.itch.zone/aW1nLzI3MjU1NTk3LnBuZw==/original/iHESRq.png",
+      "type": "original creator-published cover displayed on dark background",
+      "size": [
+        1100,
+        690
+      ]
+    },
+    {
+      "key": "brick-xr",
+      "path": "assets/interactive-featured/brick-xr.jpg",
+      "blob_sha": "8e6943933b89751891b6385b6ea164b1eae302c2",
+      "source": "https://joenasr.itch.io/brickxr",
+      "original_image": "https://img.itch.zone/aW1nLzI3MzQ4MTQyLnBuZw==/original/lZwG%2FK.png",
+      "type": "original creator-published cover displayed on dark background",
+      "size": [
+        1100,
+        690
+      ]
+    }
+  ],
+  "launchLinks": {
+    "robowebsim": "https://robo-web-sim.vercel.app/",
+    "ascension": "https://joenasriani.github.io/ascension-opt/",
+    "spatial-tetris": "https://artetris.vercel.app/",
+    "brick-xr": "https://legocraftvr.vercel.app/"
+  },
+  "limits": [
+    "Live browser XR hardware and camera permissions not verified",
+    "Ascension and XR published covers are not active gameplay screenshots",
+    "Public launch links should remain external to avoid iframe restrictions"
+  ]
+}
