@@ -4,7 +4,11 @@
 
 Joe selected the second uploaded reference, `1000578170.mp4`, on 11 December 2026 and requested stronger user interaction. The reference uses a dense wall of front-facing images, movement in two directions, a connected transition into a large detail view, an index and a return to the overview. The surrounding blue/olive presentation frame and multicoloured title glitch are not part of this implementation.
 
-This is a progressive enhancement of the existing `/certifications/` page on `newwebsite`. The homepage modules, production branch, protected identity metadata and credential catalogue are outside the change.
+This is a progressive enhancement of the existing `/certifications/` page on `newwebsite`. The initial archive delivery lacked the requested homepage popup. Joe clarified on 11 December 2026 that it must open like the Training page, and that the homepage title should pair with “Who I trained.”
+
+The homepage now has a separate “What I’ve learned.” entry immediately below Training, with the “Certifications & Credentials” label and “Courses, qualifications and professional recognition.” description. Its full surface opens an animated fullscreen dialog. The header, hexagon and other existing certification links use the same dialog. Course completion evidence remains distinct from organizations Joe trained. The production branch, protected identity metadata and credential catalogue remain outside the change.
+
+The dialog reuses the existing archive in an embedded view, with its redundant site navigation and footer hidden. The original `/certifications/` route remains the standalone canonical collection and the normal-link fallback. Loading is deferred until the first opening, then retained so the wall and filters survive closing and reopening. Same-origin messages coordinate readiness and Escape: a focused document closes first; a further Escape closes the collection. The surrounding homepage retains its position and regains focus when the collection closes.
 
 ## Documents and records
 

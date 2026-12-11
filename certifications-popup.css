@@ -1,0 +1,100 @@
+/* The homepage learning entry opens the credential archive in place. */
+.nw-learning,
+.nw-learning *,
+.nw-certifications-dialog,
+.nw-certifications-dialog * { box-sizing: border-box; }
+.nw-learning {
+  margin: 0; background: var(--nw-dark, #151e25); color: var(--nw-light, #e4eaf0);
+  scroll-margin-top: 78px;
+}
+.nw-learning-open {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 100px); align-items: center;
+  padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
+  color: inherit; text-decoration: none; overflow: hidden;
+}
+.nw-learning .nw-kicker { color: var(--nw-yellow, #ffd21f); }
+.nw-learning h2 {
+  max-width: 10ch; margin: 0; color: inherit;
+  font: 700 clamp(42px, 5.6vw, 84px)/1.02 Inter, Arial, sans-serif;
+  letter-spacing: -.06em;
+}
+.nw-learning-copy > p {
+  max-width: 36ch; margin: 22px 0 30px; color: #acb6bf;
+  font: 400 14px/1.65 Inter, Arial, sans-serif;
+}
+.nw-learning-action {
+  display: inline-flex; align-items: center; gap: 22px; min-height: 44px;
+  color: var(--nw-yellow, #ffd21f); font: 600 13px/1.4 Inter, Arial, sans-serif;
+  border-bottom: 1px solid #ffd21f80;
+}
+.nw-learning-action svg {
+  width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 240ms ease;
+}
+.nw-learning-preview { position: relative; aspect-ratio: 1.6; width: 100%; max-width: 620px; justify-self: end; }
+.nw-learning-mark { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nw-learning-mark path { fill: none; stroke: var(--nw-yellow, #ffd21f); stroke-width: 1.4; opacity: .72; vector-effect: non-scaling-stroke; }
+.nw-learning-document {
+  position: absolute; display: block; height: auto; width: 65%; object-fit: contain;
+  box-shadow: 0 8px 28px #0005; background: #fff;
+  transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+}
+.nw-learning-document-back { top: 4%; left: 2%; transform: rotate(-9deg); }
+.nw-learning-document-middle { top: 18%; right: 0; transform: rotate(8deg); }
+.nw-learning-document-front { top: 28%; left: 14%; transform: rotate(-2deg); }
+.nw-learning-open:is(:hover, :focus-visible) .nw-learning-document-back { transform: translate(-8px, -6px) rotate(-11deg); }
+.nw-learning-open:is(:hover, :focus-visible) .nw-learning-document-middle { transform: translate(8px, -4px) rotate(11deg); }
+.nw-learning-open:is(:hover, :focus-visible) .nw-learning-document-front { transform: translateY(6px) rotate(-1deg); }
+.nw-learning-open:is(:hover, :focus-visible) .nw-learning-action svg { transform: translate(3px, -3px); }
+.nw-learning-open:focus-visible { outline: 3px solid var(--nw-yellow, #ffd21f); outline-offset: -6px; }
+
+.nw-certifications-dialog {
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; overscroll-behavior: contain;
+  background: #f1efea; color: #151e25; font-family: Inter, Arial, sans-serif;
+}
+.nw-certifications-dialog[open] { display: grid; grid-template-rows: 56px minmax(0, 1fr); }
+.nw-certifications-dialog [hidden] { display: none !important; }
+.nw-certifications-dialog::backdrop { background: #080d13ed; }
+.nw-certifications-dialog[data-transition="opening"]::backdrop { animation: nw-certifications-backdrop-in 440ms ease both; }
+.nw-certifications-dialog[data-transition="closing"]::backdrop { animation: nw-certifications-backdrop-out 340ms ease both; }
+.nw-certifications-dialog[data-transition="closing"] > * { pointer-events: none; }
+.nw-certifications-bar {
+  position: relative; z-index: 2; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px; padding: 6px var(--nw-gutter, 32px);
+  border-bottom: 1px solid #c9cbc5; background: #f1efea;
+}
+.nw-certifications-bar > span {
+  font: 600 10px/1.4 Inter, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
+.nw-certifications-bar button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+  min-height: 44px; padding: 9px 16px; border: 1px solid #c9cbc5; background: #f1efea;
+  color: #151e25; cursor: pointer; font: 600 12px/1.2 Inter, Arial, sans-serif;
+}
+.nw-certifications-bar button:hover { background: #ffd21f; border-color: #ffd21f; }
+.nw-certifications-dialog :is(button, a, iframe):focus-visible { outline: 2px solid #806000; outline-offset: 3px; }
+.nw-certifications-frame { display: block; grid-row: 2; grid-column: 1; width: 100%; height: 100%; min-height: 0; border: 0; background: #f1efea; }
+.nw-certifications-loading {
+  position: absolute; inset: 56px 0 0; z-index: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; padding: 30px;
+  background: #f1efea; text-align: center; font-size: 14px;
+}
+.nw-certifications-loading p { margin: 0; }
+.nw-certifications-loading a { color: #151e25; text-underline-offset: 5px; font-size: 12px; }
+@keyframes nw-certifications-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nw-certifications-backdrop-out { from { opacity: var(--certifications-backdrop-opacity, 1); } to { opacity: 0; } }
+@media (max-width: 760px) {
+  .nw-learning-open { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .nw-learning h2 { max-width: 13ch; }
+  .nw-learning-copy > p { margin-bottom: 20px; }
+  .nw-learning-preview { width: min(100%, 510px); justify-self: center; }
+  .nw-certifications-bar { padding-inline: 20px; gap: 12px; }
+  .nw-certifications-bar > span { max-width: 24ch; font-size: 9px; }
+  .nw-certifications-bar button { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nw-learning *, .nw-certifications-dialog, .nw-certifications-dialog::backdrop { animation: none !important; transition: none !important; }
+}

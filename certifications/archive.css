@@ -286,3 +286,15 @@ body.nw-certifications #records { padding-top: 24px; }
   #ca-archive *, #ca-archive *::after, .ca-dialog *, .ca-dialog::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .ca-intro { display: none; }
 }
+
+/* The homepage supplies its own persistent Close strip around this iframe. */
+html.ca-embedded { scroll-padding-top: 0; }
+html.ca-embedded body.nw-certifications { min-height: 100svh; }
+html.ca-embedded .nw-header,
+html.ca-embedded .nw-menu-toggle,
+html.ca-embedded .nw-section-index,
+html.ca-embedded .signals-collection-footer,
+html.ca-embedded .nw-footer-index,
+html.ca-embedded body::before,
+html.ca-embedded body::after { display: none !important; }
+html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: 24px !important; }
