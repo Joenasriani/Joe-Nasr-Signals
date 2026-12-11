@@ -50,7 +50,7 @@
     function visibleBounds(element) {
       if (!element || !element.isConnected) return null;
       const rect = element.getBoundingClientRect();
-      const width = document.documentElement.clientWidth;
+      const width = window.innerWidth;
       const height = window.innerHeight;
       if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= height || rect.right <= 0 || rect.left >= width) return null;
       return {
