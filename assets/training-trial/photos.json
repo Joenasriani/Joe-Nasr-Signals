@@ -7,9 +7,6 @@
       "src": "/assets/training-trial/S53_after_1024_srgb.webp",
       "width": 861,
       "height": 451,
-      "originalSrc": "/assets/training-trial/S53_before_1024_srgb.webp",
-      "originalWidth": 861,
-      "originalHeight": 451,
       "orientation": "landscape"
     },
     {
@@ -19,9 +16,6 @@
       "src": "/assets/training-trial/S48_after_1024_srgb.webp",
       "width": 768,
       "height": 1024,
-      "originalSrc": "/assets/training-trial/S48_before_1024_srgb.webp",
-      "originalWidth": 768,
-      "originalHeight": 1024,
       "orientation": "portrait"
     },
     {
@@ -31,9 +25,6 @@
       "src": "/assets/training-trial/S10_after_1024_srgb.webp",
       "width": 1024,
       "height": 576,
-      "originalSrc": "/assets/training-trial/S10_before_1024_srgb.webp",
-      "originalWidth": 1024,
-      "originalHeight": 576,
       "orientation": "landscape"
     },
     {
@@ -43,9 +34,6 @@
       "src": "/assets/training-trial/S55_after_1024_srgb.webp",
       "width": 1024,
       "height": 683,
-      "originalSrc": "/assets/training-trial/S55_before_1024_srgb.webp",
-      "originalWidth": 1024,
-      "originalHeight": 683,
       "orientation": "landscape"
     }
   ]

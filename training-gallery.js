@@ -14,7 +14,6 @@
     const index = dialog.querySelector('[data-training-index]');
     const previous = dialog.querySelector('[data-training-previous]');
     const next = dialog.querySelector('[data-training-next]');
-    const versions = [...dialog.querySelectorAll('[data-training-version]')];
     const root = document.documentElement;
     const expected = ['S53', 'S48', 'S10', 'S55'];
     let origin = null;
@@ -23,7 +22,6 @@
     let controller = null;
     let photos = [];
     let active = 0;
-    let version = 'graded';
     let manifestPromise;
     let scenePromise;
     let openedFromFragment = false;
@@ -49,10 +47,10 @@
             return expected.map(id => {
               const photo = data.photos.find(item => item.id === id);
               if (!photo || typeof photo.title !== 'string' || typeof photo.alt !== 'string' ||
-                  ![photo.width, photo.height, photo.originalWidth, photo.originalHeight].every(value => Number.isFinite(value) && value > 0)) {
+                  ![photo.width, photo.height].every(value => Number.isFinite(value) && value > 0)) {
                 throw new Error('Incomplete photo information');
               }
-              return { ...photo, src: sourcePath(photo.src), originalSrc: sourcePath(photo.originalSrc) };
+              return { ...photo, src: sourcePath(photo.src) };
             });
           })
           .catch(error => { manifestPromise = null; throw error; });
@@ -69,13 +67,8 @@
       previous.disabled = active === 0;
       next.disabled = active === photos.length - 1;
       [...index.children].forEach((button, number) => button.setAttribute('aria-pressed', String(number === active)));
-      versions.forEach(button => {
-        button.disabled = !controller;
-        button.setAttribute('aria-pressed', String(button.dataset.trainingVersion === version));
-      });
-      stage.setAttribute('aria-label', `${photo.title}. ${version === 'graded' ? 'Graded photograph' : 'Original photograph'}. Use Left and Right Arrow keys to browse.`);
+      stage.setAttribute('aria-label', `${photo.title}. Use Left and Right Arrow keys to browse.`);
       stage.dataset.activePhoto = photo.id;
-      stage.dataset.version = version;
     }
 
     function select(number) {
@@ -135,14 +128,12 @@
       loading.textContent = 'Loading photographs…';
       stage.setAttribute('aria-busy', 'true');
       previous.disabled = next.disabled = true;
-      versions.forEach(button => { button.disabled = true; });
       try {
         if (!scenePromise) scenePromise = import('/training-gallery-scene.js').catch(error => { scenePromise = null; throw error; });
         const [items, module] = await Promise.all([loadManifest(), scenePromise]);
         if (!dialog.open || session !== currentSession) return;
         photos = items;
         active = 0;
-        version = 'graded';
         const buttons = document.createDocumentFragment();
         photos.forEach((photo, number) => {
           const button = document.createElement('button');
@@ -199,12 +190,6 @@
       event.preventDefault();
       select(target);
     });
-    versions.forEach(button => button.addEventListener('click', () => {
-      if (!controller) return;
-      version = button.dataset.trainingVersion;
-      controller.setVersion(version);
-      updateControls();
-    }));
 
     // Direct preview links may open this native dialog; catalogue URLs remain intact.
     if (window.location.hash === '#training-gallery') openedFromFragment = open(null);

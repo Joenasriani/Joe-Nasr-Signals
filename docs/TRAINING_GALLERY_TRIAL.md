@@ -4,9 +4,9 @@ Scope: `newwebsite` preview only. This adds a dedicated gallery to the homepage'
 
 ## Four photographs after feedback
 
-Joe approved the darker grade and removed S22, the tall desk/projection photograph, from the active gallery on 11 December 2026. Only S53, S48, S10 and S55 are now included, in that order. Original source files and historical trial packages are preserved; S22 must remain excluded from later gallery expansion. `assets/training-trial/photos.json` records each delivered image's title, description, path and actual dimensions. Each entry has a separate sRGB original preview and graded WebP. These are website derivatives; original source files and edited masters remain separate from the website.
+Joe approved the darker grade and removed S22, the tall desk/projection photograph, from the active gallery on 11 December 2026. Only S53, S48, S10 and S55 are now included, in that order. Original source files and historical trial packages are preserved; S22 must remain excluded from later gallery expansion. `assets/training-trial/photos.json` records each delivered image's title, description, path and actual dimensions. Each entry now contains only the approved graded sRGB WebP. The Original / Graded review switch and original preview assets were removed after approval. These are website derivatives; original source files and edited masters remain separate from the website.
 
-The current grade is baked into the photo assets. The gallery applies no exposure, contrast, sharpening, bloom, lighting, tone mapping or CSS filter. Both comparison states retain their independent full-frame proportions. The renderer does not fill transparent edges, stretch faces or crop room context.
+The current grade is baked into the photo assets. The gallery applies no exposure, contrast, sharpening, bloom, lighting, tone mapping or CSS filter. Each photograph retains its full-frame proportions. The renderer does not fill transparent edges, stretch faces or crop room context.
 
 ## Organization list before photographs
 
@@ -16,13 +16,13 @@ The popup now presents the complete existing organization list from `training-wo
 
 Ordinary homepage training links open a native modal dialog. Their existing `/training-workshops-lectures/` URLs remain available without JavaScript and for modified clicks. The dialog has a separate full-history link. `/#training-gallery` opens the gallery directly for review; closing a direct entry clears this gallery fragment. Opening from a normal homepage link leaves its previous fragment unchanged. Close and Escape return focus and the underlying page's scroll position.
 
-Graded is the default. Original / Graded switches all four photographs while preserving the selected image and its display width. Each source keeps its own aspect ratio. The selected image is at most 330 CSS pixels wide in landscape and 250 in portrait on wider screens; small-screen frames are 220 and 180 respectively. The viewport or source dimensions can cap these sizes further, so the gallery never upscales a source to meet a layout target. Other photos remain at the small size. The full selected frame is visible at every size.
+Only the approved graded photographs are delivered by the gallery. Each source keeps its own aspect ratio. The selected image is at most 330 CSS pixels wide in landscape and 250 in portrait on wider screens; small-screen frames are 220 and 180 respectively. The viewport or source dimensions can cap these sizes further, so the gallery never upscales a source to meet a layout target. Other photos remain at the small size. The full selected frame is visible at every size.
 
 The composition is a shallow spatial row of real Three.js planes. On wide screens the four frames can be seen together. On narrower screens navigation centers the selected photograph within the same composition. Selecting a photograph brings it forward within these limits. There is no separate photo lightbox or large-photo viewer. Users can choose a frame, use the numbered controls or Previous / Next, drag or swipe, or focus the stage and press Left / Right, Home or End.
 
-Motion occurs only in response to selection or dragging. There is no autoplay, constant spinning, camera drift or idle render loop. Reduced-motion mode changes selection immediately. Rendering stops when the page is hidden and GPU resources are released when the dialog closes. Native text, buttons, focus management and image descriptions remain outside the canvas. If WebGL or the local Three.js module is unavailable, a regular image view retains the same sizes, comparison and controls.
+Motion occurs only in response to selection or dragging. There is no autoplay, constant spinning, camera drift or idle render loop. Reduced-motion mode changes selection immediately. Rendering stops when the page is hidden and GPU resources are released when the dialog closes. Native text, buttons, focus management and image descriptions remain outside the canvas. If WebGL or the local Three.js module is unavailable, a regular image view retains the same sizes and navigation controls.
 
-This spatial arrangement is the new photo trial implementation. The recovered design document describes related reference clips, but does not establish a previously approved training-specific spatial layout.
+Joe rejected this shallow spatial row as different from the gallery agreed in the previous thread. The exact earlier reference is currently unresolved: Personal Context retrieval is unavailable, and neither the saved reference mappings nor the 3djoe branch identifies it. Do not describe the current row as the agreed gallery or invent another replacement design. Obtain the exact earlier link, screenshot or message before changing the spatial design.
 
 ## Dependency and colour management
 
@@ -30,7 +30,7 @@ Three.js **0.187.0** is pinned under `assets/vendor/three/`, with its MIT licens
 
 The scene explicitly uses:
 
-- `texture.colorSpace = THREE.SRGBColorSpace` for both comparison versions.
+- `texture.colorSpace = THREE.SRGBColorSpace` for the approved photo textures.
 - `renderer.outputColorSpace = THREE.SRGBColorSpace`.
 - `renderer.toneMapping = THREE.NoToneMapping`, with exposure 1.
 - White `MeshBasicMaterial`, `toneMapped: false`, `opacity: 1` and `transparent: true`.

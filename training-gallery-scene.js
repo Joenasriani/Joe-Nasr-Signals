@@ -1,14 +1,12 @@
 /* Lazy-loaded, on-demand Three.js photo composition. No image processing occurs here. */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function dimensions(photo, version) {
-  return version === 'original'
-    ? { width: photo.originalWidth, height: photo.originalHeight }
-    : { width: photo.width, height: photo.height };
+function dimensions(photo) {
+  return { width: photo.width, height: photo.height };
 }
 
-function photoWidth(photo, version, selected, viewport) {
-  const size = dimensions(photo, version);
+function photoWidth(photo, selected, viewport) {
+  const size = dimensions(photo);
   const portrait = size.height > size.width;
   const medium = viewport >= 780 && selected;
   const desired = portrait ? (medium ? 250 : 180) : (medium ? 330 : 220);
@@ -16,18 +14,16 @@ function photoWidth(photo, version, selected, viewport) {
 }
 
 function stageHeight(photos, viewport) {
-  // Reserve enough space for either state and every selected photograph, so no
-  // room, projection, participant or transparent rotation corner is clipped.
-  const tallest = Math.max(...photos.flatMap(photo => ['original', 'graded'].map(version => {
-    const size = dimensions(photo, version);
-    return photoWidth(photo, version, true, viewport) * size.height / size.width;
-  })));
+  // Keep every selected photograph and its full teaching environment visible.
+  const tallest = Math.max(...photos.map(photo => {
+    const size = dimensions(photo);
+    return photoWidth(photo, true, viewport) * size.height / size.width;
+  }));
   return Math.ceil(Math.max(300, tallest + 100));
 }
 
 function imageFallback(stage, photos, onSelect) {
   let active = 0;
-  let version = 'graded';
   const figure = document.createElement('figure');
   figure.className = 'nw-training-fallback';
   const image = document.createElement('img');
@@ -38,14 +34,14 @@ function imageFallback(stage, photos, onSelect) {
 
   function update() {
     const photo = photos[active];
-    const size = dimensions(photo, version);
+    const size = dimensions(photo);
     const viewport = stage.clientWidth;
     stage.style.height = `${stageHeight(photos, viewport)}px`;
-    image.src = version === 'original' ? photo.originalSrc : photo.src;
+    image.src = photo.src;
     image.alt = photo.alt;
     image.width = size.width;
     image.height = size.height;
-    image.style.width = `${photoWidth(photo, version, true, viewport)}px`;
+    image.style.width = `${photoWidth(photo, true, viewport)}px`;
   }
   const resize = new ResizeObserver(update);
   resize.observe(stage);
@@ -63,13 +59,12 @@ function imageFallback(stage, photos, onSelect) {
   update();
   return {
     select(number) { active = number; update(); },
-    setVersion(value) { version = value; update(); },
     dispose() { resize.disconnect(); stage.removeEventListener('pointerdown', down); stage.removeEventListener('pointerup', up); figure.remove(); }
   };
 }
 
 export async function createTrainingScene(stage, photos, onSelect, isCurrent = () => true) {
-  const empty = { select() {}, setVersion() {}, dispose() {} };
+  const empty = { select() {}, dispose() {} };
   let THREE;
   let renderer;
   try {
@@ -98,7 +93,6 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
   const textures = [];
   const meshes = [];
   let active = 0;
-  let version = 'graded';
   let frame = 0;
   let disposed = false;
   let targets = [];
@@ -109,7 +103,7 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
   let drag = null;
 
   try {
-    const loaded = await Promise.allSettled(photos.flatMap(photo => [photo.src, photo.originalSrc]).map(async source => {
+    const loaded = await Promise.allSettled(photos.map(photo => photo.src).map(async source => {
         const texture = await loader.loadAsync(source);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = 1;
@@ -118,13 +112,13 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     }));
     if (loaded.some(item => item.status === 'rejected') || !isCurrent()) throw new Error('Photo loading stopped');
     photos.forEach((photo, number) => {
-      const pair = { graded: loaded[number * 2].value, original: loaded[number * 2 + 1].value };
+      const texture = loaded[number].value;
       const material = new THREE.MeshBasicMaterial({
-        map: pair.graded, color: 0xffffff, transparent: true,
+        map: texture, color: 0xffffff, transparent: true,
         opacity: 1, toneMapped: false, depthWrite: false
       });
       const mesh = new THREE.Mesh(geometry, material);
-      mesh.userData = { index: number, textures: pair };
+      mesh.userData = { index: number };
       meshes.push(mesh);
       scene.add(mesh);
     });
@@ -154,7 +148,7 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
   }
 
   function calculate() {
-    const widths = photos.map((photo, number) => photoWidth(photo, version, number === active, viewport));
+    const widths = photos.map((photo, number) => photoWidth(photo, number === active, viewport));
     const gap = viewport >= 780 ? 32 : 28;
     const total = widths.reduce((sum, width) => sum + width, 0) + gap * (photos.length - 1);
     let cursor = -total / 2;
@@ -162,7 +156,7 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     const offset = total > viewport - 64 ? -centers[active] : 0;
     const stagger = [-16, 20, 0, -20, 16];
     return photos.map((photo, number) => {
-      const size = dimensions(photo, version);
+      const size = dimensions(photo);
       const selected = number === active;
       return {
         x: centers[number] + offset,
@@ -268,7 +262,6 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     if (!stage.querySelector('.nw-training-fallback')) {
       lostFallback = imageFallback(stage, photos, onSelect);
       lostFallback.select(active);
-      lostFallback.setVersion(version);
     }
   }
   let lostFallback = null;
@@ -290,15 +283,6 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
 
   return {
     select(number) { active = number; if (lostFallback) lostFallback.select(number); else layout(true); },
-    setVersion(value) {
-      version = value;
-      if (lostFallback) lostFallback.setVersion(value);
-      else {
-        meshes.forEach(mesh => { mesh.material.map = mesh.userData.textures[value]; });
-        // Switching the comparison is immediate; each full frame keeps its own proportions.
-        layout();
-      }
-    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
