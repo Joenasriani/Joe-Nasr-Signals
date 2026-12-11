@@ -167,17 +167,17 @@
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-/* The three-photo study is available only through its explicit preview URL. */
-.nw-training-dialog[data-photo-study="mono-yellow"] { --training-surface: #151e25; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-photo-header h3 { font-weight: 600; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-stage::before { background: none; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-frame-number::after { background: #ffd21f; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-frame[aria-pressed="true"] .nw-training-frame-number { color: #ffd21f; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-scrubber {
+/* Monochrome photographs retain the site's branded gallery controls. */
+.nw-training-dialog { --training-surface: #151e25; }
+.nw-training-dialog .nw-training-photo-header h3 { font-weight: 600; }
+.nw-training-dialog .nw-training-stage::before { background: none; }
+.nw-training-dialog .nw-training-frame-number::after { background: #ffd21f; }
+.nw-training-dialog .nw-training-frame[aria-pressed="true"] .nw-training-frame-number { color: #ffd21f; }
+.nw-training-dialog .nw-training-scrubber {
   background: linear-gradient(to right, #ffd21f var(--training-progress), #40505c var(--training-progress)) center / 100% 1px no-repeat;
 }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-scrubber::-webkit-slider-thumb { background: #ffd21f; }
-.nw-training-dialog[data-photo-study="mono-yellow"] .nw-training-scrubber::-moz-range-thumb { background: #ffd21f; }
+.nw-training-dialog .nw-training-scrubber::-webkit-slider-thumb { background: #ffd21f; }
+.nw-training-dialog .nw-training-scrubber::-moz-range-thumb { background: #ffd21f; }
 @media (max-width: 760px) {
   .nw-training-header { display: block; padding-top: 78px; padding-bottom: 16px; }
   .nw-training-header h2 { max-width: 19ch; }

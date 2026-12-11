@@ -21,17 +21,11 @@
       'S30', 'S31', 'S33', 'S55', 'S24', 'S10', 'S23', 'S54', 'S36',
       'S41', 'S50', 'S29', 'S04', 'S52', 'S12', 'S47', 'S37', 'S19', 'S16', 'S17'
     ];
-    const photoStudy = new URLSearchParams(window.location.search).get('training-study') === 'mono-yellow';
-    const collection = photoStudy ? {
-      expected: ['S55', 'S03', 'S53'],
-      manifest: '/assets/training-monochrome-trial/photos.json',
-      sourceRoots: ['/assets/training-monochrome-trial/']
-    } : {
+    const collection = {
       expected,
-      manifest: '/assets/training-trial/photos.json',
-      sourceRoots: ['/assets/training-trial/', '/assets/training-collection/']
+      manifest: '/assets/training-monochrome/photos.json',
+      sourceRoots: ['/assets/training-monochrome/']
     };
-    if (photoStudy) dialog.dataset.photoStudy = 'mono-yellow';
     let origin = null;
     let scrollState = null;
     let session = 0;
