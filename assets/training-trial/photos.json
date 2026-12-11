@@ -1,0 +1,64 @@
+{
+  "photos": [
+    {
+      "id": "S53",
+      "title": "The whole auditorium",
+      "alt": "The full auditorium, with curved rows of seats, stage and theatre architecture.",
+      "src": "/assets/training-trial/S53_after_1024_srgb.webp",
+      "width": 861,
+      "height": 451,
+      "originalSrc": "/assets/training-trial/S53_before_1024_srgb.webp",
+      "originalWidth": 861,
+      "originalHeight": 451,
+      "orientation": "landscape"
+    },
+    {
+      "id": "S48",
+      "title": "Event banner, screen and chairs",
+      "alt": "Training event banner in front of a stage, with the chairs, projection area and equipment visible.",
+      "src": "/assets/training-trial/S48_after_1024_srgb.webp",
+      "width": 768,
+      "height": 1024,
+      "originalSrc": "/assets/training-trial/S48_before_1024_srgb.webp",
+      "originalWidth": 768,
+      "originalHeight": 1024,
+      "orientation": "portrait"
+    },
+    {
+      "id": "S22",
+      "title": "At the teaching desk",
+      "alt": "Joe seated at a teaching desk beneath a large projection, with the desk, equipment and room visible.",
+      "src": "/assets/training-trial/S22_after_1024_srgb.webp",
+      "width": 498,
+      "height": 1024,
+      "originalSrc": "/assets/training-trial/S22_before_1024_srgb.webp",
+      "originalWidth": 473,
+      "originalHeight": 1024,
+      "orientation": "portrait"
+    },
+    {
+      "id": "S10",
+      "title": "The darker lectern photograph",
+      "alt": "A dark presentation room with Joe at the lectern and a lit projection screen behind.",
+      "src": "/assets/training-trial/S10_after_1024_srgb.webp",
+      "width": 1024,
+      "height": 576,
+      "originalSrc": "/assets/training-trial/S10_before_1024_srgb.webp",
+      "originalWidth": 1024,
+      "originalHeight": 576,
+      "orientation": "landscape"
+    },
+    {
+      "id": "S55",
+      "title": "Boardroom coaching session",
+      "alt": "Joe coaching a participant at a laptop in a boardroom, with the table, chairs and glass room visible.",
+      "src": "/assets/training-trial/S55_after_1024_srgb.webp",
+      "width": 1024,
+      "height": 683,
+      "originalSrc": "/assets/training-trial/S55_before_1024_srgb.webp",
+      "originalWidth": 1024,
+      "originalHeight": 683,
+      "orientation": "landscape"
+    }
+  ]
+}

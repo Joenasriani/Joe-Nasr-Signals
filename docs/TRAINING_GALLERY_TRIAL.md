@@ -1,0 +1,44 @@
+# Training photograph trial
+
+Scope: `newwebsite` preview only. This adds a dedicated gallery to the homepage's existing training links. It does not change the standalone training history, protected identity records, canonical metadata, JSON-LD, catalogue data or the production branch.
+
+## Five photographs
+
+The existing collection is not reselected or deduplicated. Only S53, S48, S22, S10 and S55 are included, in that order. `assets/training-trial/photos.json` records each delivered image's title, description, path and actual dimensions. Each entry has a separate sRGB original preview and graded WebP. These are website derivatives; original source files and edited masters remain separate from the website.
+
+The current grade is baked into the photo assets. The gallery applies no exposure, contrast, sharpening, bloom, lighting, tone mapping or CSS filter. S22's graded image uses its own expanded, transparent canvas after the authorized rigid rotation. Both comparison states retain their independent full-frame proportions. The renderer does not fill transparent edges, stretch faces or crop room context.
+
+## Interaction and dimensions
+
+Ordinary homepage training links open a native modal dialog. Their existing `/training-workshops-lectures/` URLs remain available without JavaScript and for modified clicks. The dialog has a separate full-history link. `/#training-gallery` opens the gallery directly for review; closing a direct entry clears this gallery fragment. Opening from a normal homepage link leaves its previous fragment unchanged. Close and Escape return focus and the underlying page's scroll position.
+
+Graded is the default. Original / Graded switches all five photographs while preserving the selected image and its display width. Each source keeps its own aspect ratio. The selected image is at most 330 CSS pixels wide in landscape and 250 in portrait on wider screens; small-screen frames are 220 and 180 respectively. The viewport or source dimensions can cap these sizes further, so the gallery never upscales a source to meet a layout target. Other photos remain at the small size. The full selected frame is visible at every size, including S22's taller original comparison.
+
+The composition is a shallow spatial row of real Three.js planes. On wide screens the five frames can be seen together. On narrower screens navigation centers the selected photograph within the same composition. Selecting a photograph brings it forward within these limits. There is no separate photo lightbox or large-photo viewer. Users can choose a frame, use the numbered controls or Previous / Next, drag or swipe, or focus the stage and press Left / Right, Home or End.
+
+Motion occurs only in response to selection or dragging. There is no autoplay, constant spinning, camera drift or idle render loop. Reduced-motion mode changes selection immediately. Rendering stops when the page is hidden and GPU resources are released when the dialog closes. Native text, buttons, focus management and image descriptions remain outside the canvas. If WebGL or the local Three.js module is unavailable, a regular image view retains the same sizes, comparison and controls.
+
+This spatial arrangement is the new five-photo trial implementation. The recovered design document describes related reference clips, but does not establish a previously approved training-specific spatial layout.
+
+## Dependency and colour management
+
+Three.js **0.187.0** is pinned under `assets/vendor/three/`, with its MIT license and package integrity record in `VERSION.json`. Only the two upstream WebGL ES modules are included. This upstream version does not publish minified builds. These files are unmodified; WebGPU, example loaders and external CDNs are not used. The modules and photo assets load only when this gallery opens.
+
+The scene explicitly uses:
+
+- `texture.colorSpace = THREE.SRGBColorSpace` for both comparison versions.
+- `renderer.outputColorSpace = THREE.SRGBColorSpace`.
+- `renderer.toneMapping = THREE.NoToneMapping`, with exposure 1.
+- White `MeshBasicMaterial`, `toneMapped: false`, `opacity: 1` and `transparent: true`.
+- An orthographic camera whose units match CSS pixels, so depth cannot enlarge a selected photo beyond its display limit.
+
+Official references checked during implementation:
+
+- [Three.js colour management](https://threejs.org/manual/pages/color-management.html)
+- [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html)
+- [MeshBasicMaterial](https://threejs.org/docs/pages/MeshBasicMaterial.html)
+- [Material toneMapped](https://threejs.org/docs/pages/Material.html#toneMapped)
+
+## Verification and release boundary
+
+JavaScript syntax, real-browser interactions and responsive framing are checked separately from repository deployment. The ONEJOE living register records the reviewed commit, preview deployment and live-browser results after publication. A local implementation or a successful preview deployment does not establish production changes, public indexing or live browser behavior. No production merge is part of this trial.
