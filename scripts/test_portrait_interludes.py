@@ -22,6 +22,7 @@ with sync_playwright() as p:
    if os.environ.get('SCREENSHOT_DIR'):
     page.screenshot(path=str(Path(os.environ['SCREENSHOT_DIR'])/f'portrait-{section}-{width}.png'))
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+   assert page.locator('#'+section+' .nw-portrait-window').evaluate('(el)=>Math.abs(el.getBoundingClientRect().width-innerWidth)<2'),(width,section,'banner must fill viewport')
    assert page.locator('#'+section+' img').evaluate('(el)=>el.complete&&el.naturalWidth>0')
    offset=page.locator('#'+section).evaluate('(el)=>getComputedStyle(el).getPropertyValue("--portrait-offset")')
    print(width,section,'offset',offset)

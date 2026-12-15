@@ -20,8 +20,8 @@
       const image = scene.querySelector('[data-portrait-image]');
       const viewport = image.parentElement.getBoundingClientRect();
       const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - (viewport.top + viewport.height / 2)) / ((innerHeight + viewport.height) / 2)));
-      // Never move enough to expose the image boundary or crop the raised hands.
-      const maxTravel = scene.id === 'about' ? Math.min(10, viewport.height * .018) : Math.min(14, viewport.height * .025);
+      // The whole illustrated scene moves as one layer; keep travel inside overscan.
+      const maxTravel = Math.min(8, viewport.height * .015);
       scene.style.setProperty('--portrait-offset', (progress * maxTravel).toFixed(2) + 'px');
     });
   }
