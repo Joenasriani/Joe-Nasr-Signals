@@ -6,7 +6,7 @@
 .nw-practice-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(270deg,rgba(21,30,37,.35),transparent 52%); }
 .nw-practice-caption { position:absolute; z-index:1; right:var(--nw-gutter); top:14%; width:43%; }
 .nw-practice-caption .nw-kicker, .nw-about-banner-title .nw-kicker { color:#ffd21f; }
-.nw-practice-caption p { font:400 clamp(36px,6.6vw,108px)/.98 Anton,Impact,'Arial Narrow',sans-serif; letter-spacing:-.02em; margin:0; text-shadow:0 2px 15px #101317; }
+.nw-practice-caption p { font:400 clamp(32px,5.1vw,82px)/.98 Anton,Impact,'Arial Narrow',sans-serif; letter-spacing:-.02em; margin:0; text-shadow:0 2px 15px #101317; }
 .nw-practice-caption p span, .nw-practice-caption p em { display:block; white-space:nowrap; }
 .nw-practice-caption p em { margin-top:.08em; color:var(--nw-yellow); font-size:.84em; font-style:normal; }
 .nw-portrait-rule { display:block; width:64px; height:3px; background:#ffd21f; }
@@ -31,7 +31,7 @@
  .nw-practice-shade { display:none; }
  .nw-practice-caption { top:clamp(12px,3vw,20px); left:clamp(12px,3vw,20px); right:auto; width:75%; }
  .nw-practice-caption .nw-kicker { display:none; }
- .nw-practice-caption p { font-size:clamp(28px,9.2vw,58px); line-height:.94; }
+ .nw-practice-caption p { font-size:clamp(26px,8vw,52px); line-height:.94; }
  .nw-about-banner-title { position:relative; top:auto; right:auto; width:auto; padding:24px var(--nw-gutter) 30px; }
  .nw-home .nw-about-portrait h2 { font-size:64px; }
  .nw-about-copy { padding-top:32px; }

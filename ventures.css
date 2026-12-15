@@ -9,8 +9,7 @@
   scroll-margin-top: 78px;
 }
 .nw-ventures-heading {
-  display: flex; align-items: end; justify-content: space-between;
-  gap: 28px 64px; margin-bottom: clamp(32px, 4vw, 56px);
+  display: grid; gap: 16px; margin-bottom: clamp(28px, 3vw, 40px);
 }
 .nw-ventures-heading .nw-kicker {
   display: inline-block; padding: 6px 10px;
@@ -22,7 +21,7 @@
   letter-spacing: -.06em;
 }
 .nw-ventures-heading > p {
-  max-width: 30ch; margin: 0 0 3px; color: #56636c;
+  max-width: 62ch; margin: 0; color: #56636c;
   font: 400 14px/1.65 Inter, Arial, sans-serif;
 }
 .nw-venture-grid {
@@ -33,7 +32,7 @@
 .nw-venture-card { display: block; color: inherit; text-decoration: none; }
 .nw-venture-card figure { margin: 0; }
 .nw-venture-card-image {
-  display: block; width: 100%; height: auto; aspect-ratio: 1348 / 926; object-fit: contain;
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: contain;
   background: #fff; border: 1px solid var(--nw-yellow, #ffd21f);
 }
 .nw-venture-card[data-venture-open="apex-innovate"] .nw-venture-card-image {
@@ -152,3 +151,10 @@
 @media (prefers-reduced-motion: reduce) {
   .nw-ventures *, .nw-venture-dialog, .nw-venture-dialog::backdrop { animation: none !important; transition: none !important; }
 }
+
+/* Compact supporting context beneath the venture banners. */
+.nw-ventures .nw-venture-background { margin:24px 0 0; padding:0; border:0; max-width:none; }
+.nw-ventures .nw-venture-background > summary { justify-content:flex-start; gap:12px; width:fit-content; padding:10px 0; min-height:44px; color:#56636c; font-size:13px; font-weight:500; }
+.nw-ventures .nw-venture-background > summary span { font-size:18px; line-height:1; }
+.nw-ventures .nw-venture-background[open] > summary span { transform:rotate(45deg); }
+.nw-ventures .nw-venture-background .nw-detail-body { padding-top:16px; padding-bottom:0; }

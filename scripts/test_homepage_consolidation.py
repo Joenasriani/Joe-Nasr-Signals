@@ -51,6 +51,7 @@ class Consolidation(unittest.TestCase):
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
     if id=='interactive-featured':
+     doc.select_one('#nw-experiences-title').string='Interactive work.'
      for key in ['ascension','spatial-tetris','brick-xr']:
       img=doc.select_one('[data-experience-open="'+key+'"] img')
       for attr in ['src','alt','width','height']:img.attrs.pop(attr,None)

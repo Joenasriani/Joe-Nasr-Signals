@@ -12,7 +12,7 @@ The homepage Ventures module precedes the separate Creative Practice silhouette 
 - `assets/ventures/apex-innovate-banner.json`: official brand reference, generated-artwork provenance and export checksums.
 - `collection-strip.js/css`: all four ventures remain available below every selected detail, with Apex first and selection within the same viewer.
 
-The existing native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The six original screenshot files total 412,358 bytes and remain unchanged. Apex adds complete 1536 × 1024 and 720 × 480 WebP artwork. All four homepage image frames share the same 1348:926 ratio and use contain; no logo, lettering or screenshot is cropped. The module uses two columns above 760px and one column on mobile. All four homepage image frames have an equal 1px solid border in the shared yellow token (`--nw-yellow`, #ffd21f).
+The existing native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The six original screenshot files total 412,358 bytes and remain unchanged. Apex adds complete 1536 × 1024 and 720 × 480 WebP artwork. All four homepage image frames now share the same 3:1 ratio and use contain; no logo, lettering or screenshot is cropped. The module uses two columns above 760px and one column on mobile. All four homepage image frames have an equal 1px solid border in the shared yellow token (`--nw-yellow`, #ffd21f).
 
 ## Content sources
 
@@ -32,3 +32,7 @@ The new interface does not modify the underlying project registry, credential re
 ## Apex brand banner
 
 The banner is based on the official `https://apexinnovate.ae/apex-og.png` logo reference and current near-black, off-white and copper palette. The headline “Ideas with forward intent.” is the company’s current homepage headline. Decorative directional linework is new artwork, not a diagram of company operations. The other venture imagery, copy and URLs, the original Signals hero and the separate silhouette strip are preserved.
+
+## Published banner family – 15 December 2026
+
+User requested the venture banners shown on apexinnovate.ae and approved visual hierarchy/transition/disclosure refinements. The three published 1536×512 banners are reused without edits; Apex has matching generated 2172×724 dots artwork based on the user-supplied LinkedIn header, with the established Ideas with forward intent slogan with generous text-to-diagonal spacing. These replace homepage screenshots and detail-view lead images; originals remain in the repository. Provenance is in `assets/ventures/banner-family.json`. Equal 1px yellow borders and contain framing remain. Heading and introduction form one left-aligned stack. Background and roles remain accessible through a compact, borderless disclosure with all evidence text retained. The separate IDEAS / IN PROGRESS banner remains after Ventures with quieter type; the next heading is Interactive work. Original hero, identity, links and featured selections are preserved.
