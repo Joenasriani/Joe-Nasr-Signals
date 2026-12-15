@@ -20,6 +20,126 @@
     let transitions = [];
     let transitionToken = 0;
     let openedFromFragment = false;
+    let fragmentOnOpen = null;
+    let collectionStrip = null;
+    let collectionPromise = null;
+    const catalogueKeys = { 'brick-xr-builder': 'brick-xr', 'ar-tetris-xr': 'spatial-tetris' };
+    const catalogueHost = document.createElement('div');
+    catalogueHost.className = 'nw-experience-catalogue';
+    content.append(catalogueHost);
+
+    function node(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    }
+
+    function sourceLink(record) {
+      try {
+        const url = new URL(record.url, location.href);
+        if (!['https:', 'http:'].includes(url.protocol)) return null;
+        const link = node('a', 'nw-experience-secondary', record.label + ' ↗');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        return link;
+      } catch { return null; }
+    }
+
+    function recordFacts(record) {
+      const facts = node('dl', 'nw-experience-record-facts');
+      const fact = (label, value) => {
+        if (Array.isArray(value)) value = value.join(' · ');
+        if (value) facts.append(node('dt', '', label), node('dd', '', value));
+      };
+      fact('Project status', record.status);
+      fact('Format', record.type);
+      fact('Disciplines', record.disciplines);
+      fact('Also listed as', record.alternate_titles);
+      fact('Development note', record.development_note);
+      fact('Related release', record.relationship_note);
+      fact('Naming note', record.naming_note || record.name_clarification);
+      fact('Notes', record.notes);
+      (record.platform_modes || []).forEach(mode => {
+        fact(mode.platform, [mode.experience, mode.technical_mode, mode.verification].filter(Boolean).join('. '));
+      });
+      return facts;
+    }
+
+    function addCatalogueDetail(record) {
+      const key = catalogueKeys[record.id] || record.id;
+      let article = details.get(key);
+      if (!article) {
+        article = node('article', 'nw-experience-detail nw-experience-catalogue-detail');
+        article.dataset.experienceDetail = key;
+        article.hidden = true;
+        const copy = node('div', 'nw-experience-copy');
+        copy.append(node('span', 'nw-kicker', record.category));
+        const heading = node('h2', '', record.title);
+        heading.id = 'experience-catalogue-' + key;
+        copy.append(heading, node('p', '', record.description));
+        article.append(copy);
+        content.insertBefore(article, catalogueHost);
+        details.set(key, article);
+      }
+      // Rich selected project narratives and their approved artwork remain intact.
+      // The source record adds the rest of its factual metadata and original links.
+      const source = node('details', 'nw-experience-record');
+      source.append(node('summary', '', 'Project record & source links'));
+      source.append(recordFacts(record));
+      const links = node('div', 'nw-experience-links');
+      (record.links || []).forEach(item => { const link = sourceLink(item); if (link) links.append(link); });
+      source.append(links);
+      if (article.classList.contains('nw-experience-catalogue-detail')) source.open = true;
+      article.append(source);
+      return {
+        id: key, title: record.title, meta: record.category,
+        image: article.querySelector('img')?.getAttribute('src'),
+        href: '/interactive-projects/', format: 'landscape'
+      };
+    }
+
+    function selectExperience(key, focus = false) {
+      const article = details.get(key);
+      if (!article) return false;
+      details.forEach(item => { item.hidden = item !== article; });
+      const heading = article.querySelector('h2');
+      dialog.setAttribute('aria-labelledby', heading.id);
+      activeKey = key;
+      collectionStrip?.setActive(key);
+      content.scrollTop = 0;
+      if (focus) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      return true;
+    }
+
+    function loadCollection() {
+      if (collectionPromise || !window.OneJoeCollectionStrip) return;
+      catalogueHost.replaceChildren(node('p', 'nw-experience-collection-status', 'Loading the project collection…'));
+      collectionPromise = fetch('/interactive-projects/projects.json', { credentials: 'same-origin' })
+        .then(response => { if (!response.ok) throw new Error('Collection unavailable'); return response.json(); })
+        .then(data => {
+          if (!Array.isArray(data.projects)) throw new Error('Invalid project collection');
+          const records = data.projects.filter(record => record.visible_in_collection !== false);
+          if (!records.length || new Set(records.map(record => record.id)).size !== records.length) throw new Error('Invalid project records');
+          const items = records.map(addCatalogueDetail);
+          catalogueHost.replaceChildren();
+          collectionStrip = window.OneJoeCollectionStrip.mount({
+            container: catalogueHost, id: 'experience-continuation', title: 'Keep exploring interactive work.',
+            items, activeId: activeKey, archiveHref: '/interactive-projects/', archiveLabel: 'Complete project archive',
+            onSelect(item) { if (dialog.open && phase !== 'closing') selectExperience(item.id, true); }
+          });
+          dialog.querySelector('.nw-experience-bar > span').textContent = 'Interactive experiences / project collection';
+        })
+        .catch(() => {
+          collectionPromise = null;
+          const message = node('p', 'nw-experience-collection-status', 'The project collection could not be loaded. ');
+          const link = node('a', '', 'Open the complete project archive ↗');
+          link.href = '/interactive-projects/';
+          message.append(link);
+          catalogueHost.replaceChildren(message);
+        });
+    }
 
     openers.forEach(anchor => {
       anchor.setAttribute('aria-haspopup', 'dialog');
@@ -94,8 +214,7 @@
       if (!article || phase !== 'closed' || dialog.open || document.querySelector('dialog[open]')) return false;
       const position = { x: window.scrollX, y: window.scrollY };
       const bounds = visibleBounds(anchor);
-      details.forEach(item => { item.hidden = item !== article; });
-      dialog.setAttribute('aria-labelledby', article.querySelector('h2').id);
+      selectExperience(key);
       try { dialog.showModal(); } catch { return false; }
       origin = anchor;
       activeKey = key;
@@ -105,6 +224,7 @@
       phase = 'opening';
       closeButton.focus({ preventScroll: true });
       reveal(bounds);
+      loadCollection();
       return true;
     }
 
@@ -159,11 +279,12 @@
         if (behavior) root.style.setProperty('scroll-behavior', behavior, priority);
         else root.style.removeProperty('scroll-behavior');
       }
-      if (openedFromFragment && location.hash === `#experience-${activeKey}`) {
+      if (openedFromFragment && location.hash === fragmentOnOpen) {
         history.replaceState(history.state, '', `${location.pathname}${location.search}#interactive-featured`);
       }
       details.forEach(article => { article.hidden = true; });
       openedFromFragment = false;
+      fragmentOnOpen = null;
       origin = null;
       activeKey = null;
     }
@@ -181,7 +302,10 @@
 
     function openFragment() {
       const key = location.hash.startsWith('#experience-') ? location.hash.slice('#experience-'.length) : null;
-      if (key && details.has(key) && !dialog.open) openedFromFragment = open(key, null);
+      if (key && details.has(key) && !dialog.open) {
+        openedFromFragment = open(key, null);
+        if (openedFromFragment) fragmentOnOpen = location.hash;
+      }
     }
     openFragment();
     window.addEventListener('hashchange', openFragment);

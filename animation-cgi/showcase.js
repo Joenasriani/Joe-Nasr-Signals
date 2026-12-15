@@ -26,6 +26,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let currentId = null;
     let chosenFilter = 'all';
+    let continuation = null;
     const safeId = input => byId.has(input) ? input : byId.keys().next().value;
 
     function stopVideo() {
@@ -64,6 +65,7 @@
         if (link.dataset.animTile === key) link.setAttribute('aria-current','true');
         else link.removeAttribute('aria-current');
       });
+      continuation?.setActive(key);
       if (pushState) {
         const url = new URL(location.href);
         url.searchParams.set('project',key);
@@ -130,6 +132,29 @@
     }
     filters.forEach(button => button.addEventListener('click',() => {chosenFilter=button.dataset.animFilter;filter();}));
     search.addEventListener('input',filter);
+    // Reuse the authoritative archive tiles; this shelf introduces no catalogue.
+    if (window.OneJoeCollectionStrip) {
+      const container = document.createElement('div');
+      container.className = 'anim-continuation';
+      hero.after(container);
+      continuation = window.OneJoeCollectionStrip.mount({
+        container,
+        id: 'animation-continuation',
+        title: 'Animation & CGI',
+        items: [...byId].map(([id,tile]) => ({
+          id,
+          title: tile.dataset.animTitle,
+          meta: (tile.dataset.animCategories || '').replaceAll('|',' / '),
+          image: tile.querySelector('img')?.getAttribute('src'),
+          href: tile.href,
+          format: 'landscape'
+        })),
+        activeId: safeId(new URL(location.href).searchParams.get('project')),
+        onSelect: item => select(item.id,true,false),
+        archiveHref: '#archive',
+        archiveLabel: 'Search the full collection'
+      });
+    }
     const url = new URL(location.href);
     select(url.searchParams.get('project'),false,false);
     filter();

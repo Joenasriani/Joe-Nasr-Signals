@@ -159,12 +159,41 @@
     let zoomed = false;
     let suppressClickUntil = 0;
     let restoringFocus = false;
+    let collectionShelf = null;
     let drag = null;
     let pinch = null;
     const pointers = new Map();
     const minimumZoom = .65;
     const maximumZoom = 2.2;
     const dismissIntro = () => { viewport.dataset.explored = 'true'; };
+
+    if (window.OneJoeCollectionStrip) {
+      collectionShelf = window.OneJoeCollectionStrip.mount({
+        container: shell,
+        id: 'credential-collection',
+        title: 'Explore the credentials',
+        items: records.map(record => ({
+          id: record.id, title: record.title, meta: record.issuer,
+          image: record.thumbnail, href: record.source, format: 'document'
+        })),
+        onSelect(item) {
+          finishOpening();
+          if (phase !== 'open') return false;
+          const record = records.find(record => record.id === item.id);
+          if (!record) return false;
+          renderDetail(record);
+          dialog.scrollTo({ top: 0, behavior: 'instant' });
+          detailTitle.focus({ preventScroll: true });
+        }
+      });
+      shell.dataset.collectionShelf = 'true';
+      index.hidden = true;
+      detailTitle.tabIndex = -1;
+    }
+
+    function detailRecords() {
+      return collectionShelf ? records : filtered;
+    }
 
     function stopMotion() {
       cancelAnimationFrame(inertiaFrame);
@@ -358,7 +387,7 @@
     async function transition(from, to, closing) {
       const token = ++motionToken;
       const backgroundBefore = getComputedStyle(dialog).backgroundColor;
-      const content = [details, index, closeButton, documentControls, detailNavigation, caption, documentViewport].map(element => ({ element, opacity: getComputedStyle(element).opacity }));
+      const content = [details, index, closeButton, documentControls, detailNavigation, caption, documentViewport, collectionShelf?.element].filter(Boolean).map(element => ({ element, opacity: getComputedStyle(element).opacity }));
       const paper = getComputedStyle(document.body).getPropertyValue('--ca-paper').trim() || '#f1efea';
       clearMotion();
       if (reduced.matches || typeof detailImage.animate !== 'function') return;
@@ -454,10 +483,12 @@
       detailImage.src = record.thumbnail;
       fitDocument();
       caption.textContent = record.pages > 1 ? `Page 1 of ${record.pages}. Open the original PDF for every page.` : 'Document preview';
-      const number = filtered.findIndex(item => item.id === record.id);
-      position.textContent = `${number + 1} / ${filtered.length}`;
+      const sequence = detailRecords();
+      const number = sequence.findIndex(item => item.id === record.id);
+      position.textContent = `${number + 1} / ${sequence.length}`;
       previous.disabled = number <= 0;
-      next.disabled = number >= filtered.length - 1;
+      next.disabled = number >= sequence.length - 1;
+      collectionShelf?.setActive(record.id);
       indexList.querySelectorAll('button').forEach(entry => {
         if (entry.dataset.id === record.id) entry.setAttribute('aria-current', 'true');
         else entry.removeAttribute('aria-current');
@@ -524,7 +555,8 @@
     function changeDetail(offset) {
       finishOpening();
       if (phase !== 'open' || !active) return;
-      const nextRecord = filtered[filtered.findIndex(record => record.id === active.id) + offset];
+      const sequence = detailRecords();
+      const nextRecord = sequence[sequence.findIndex(record => record.id === active.id) + offset];
       if (nextRecord) renderDetail(nextRecord);
     }
 
@@ -693,7 +725,7 @@
     listen(next, 'click', () => changeDetail(1));
     listen(documentZoom, 'click', () => { finishOpening(); if (phase === 'open') setDocumentZoom(!zoomed); });
     listen(dialog, 'keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || (zoomed && documentViewport.contains(event.target))) return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || collectionShelf?.element.contains(event.target) || event.target.matches('input, textarea, select') || (zoomed && documentViewport.contains(event.target))) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault(); changeDetail(event.key === 'ArrowLeft' ? -1 : 1);
       }

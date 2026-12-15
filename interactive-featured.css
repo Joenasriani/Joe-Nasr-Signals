@@ -1,4 +1,4 @@
-/* Ventures share the homepage's paper, type and expanding detail treatment. */
+/* Interactive projects preserve the homepage's expanding detail treatment. */
 .nw-experiences,
 .nw-experiences *,
 .nw-experience-dialog,
@@ -212,3 +212,18 @@
 /* Wide game artwork fills the frame; authentic simulator screenshot fits whole. */
 .nw-experience-card .nw-experience-image-wrap { padding:0; border:0; width:100%; }
 .nw-experience-card .nw-experience-image-wrap img { display:block; width:100%; object-fit:contain; }
+
+/* The complete source-backed collection continues below the selected detail. */
+.nw-experience-catalogue { max-width:1600px; margin:0 auto; min-width:0; }
+.nw-experience-record { margin-top:32px; padding-top:22px; border-top:1px solid #46545e; color:#bac5ce; }
+.nw-experience-record summary { cursor:pointer; font:600 13px/1.5 Inter,Arial,sans-serif; color:#e4eaf0; }
+.nw-experience-record-facts { display:grid; grid-template-columns:minmax(110px,180px) minmax(0,1fr); gap:12px 24px; margin:24px 0; font:400 13px/1.65 Inter,Arial,sans-serif; }
+.nw-experience-record-facts dt { color:#e4eaf0; font-weight:600; }
+.nw-experience-record-facts dd { margin:0; max-width:90ch; overflow-wrap:anywhere; }
+.nw-experience-record .nw-experience-links { display:flex; flex-wrap:wrap; gap:10px 28px; }
+.nw-experience-catalogue-detail { padding:clamp(8px,2vw,28px) 0; }
+.nw-experience-catalogue-detail .nw-experience-copy h2 { max-width:20ch; margin-top:20px; }
+.nw-experience-catalogue-detail .nw-experience-copy > p { max-width:70ch; }
+.nw-experience-collection-status { margin-top:48px; font:400 14px/1.6 Inter,Arial,sans-serif; color:#bac5ce; }
+.nw-experience-collection-status a { color:#ffd21f; }
+@media(max-width:600px) { .nw-experience-record-facts { grid-template-columns:1fr; gap:6px; } .nw-experience-record-facts dd { margin-bottom:12px; } }

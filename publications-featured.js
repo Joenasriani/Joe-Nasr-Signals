@@ -73,8 +73,8 @@
       cover.removeAttribute('decoding');
       if (cover.tagName === 'IMG') cover.alt = '';
       openingFront.replaceChildren(cover);
-      const index = Array.from(details.values()).indexOf(article) + 1;
-      openingCaption.textContent = 'VOLUME ' + String(index).padStart(2, '0') + ' / 04';
+      const index = publicationOrder.indexOf(article.dataset.publicationDetail) + 1;
+      openingCaption.textContent = 'VOLUME ' + String(index).padStart(2, '0') + ' / ' + String(publicationOrder.length).padStart(2, '0');
       opening.hidden = false;
       const token = ++openingToken;
       const duration = 1220;
@@ -109,6 +109,130 @@
     let transitions = [];
     let transitionToken = 0;
     let openedFromFragment = false;
+    let fragmentOnOpen = null;
+    let collectionStrip = null;
+    let collectionPromise = null;
+    let publicationOrder = Array.from(details.keys());
+    const catalogueHost = document.createElement('div');
+    catalogueHost.className = 'nw-publication-catalogue';
+    content.append(catalogueHost);
+
+    function node(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    }
+
+    function publicationKey(row) {
+      const links = Array.from(row.querySelectorAll('a[href]'), link => decodeURIComponent(link.getAttribute('href'))).join(' ');
+      const known = [
+        ['23689714', 'composers'], ['26EuEgAAQBAJ', 'manipulation'], ['cy4nEgAAQBAJ', 'dorking'],
+        ['23592679', 'mpi-air'], ['23552640', 'quest-mfts'], ['23538919', 'quest-xsa'],
+        ['23504055', 'icf-ai'], ['23622202', 'tongue-as-trackpad']
+      ];
+      return known.find(([identifier]) => links.includes(identifier))?.[1];
+    }
+
+    function canonicalLink(value) {
+      try { return decodeURIComponent(new URL(value, location.href).href).replace(/\/$/, ''); }
+      catch { return ''; }
+    }
+
+    function addPublicationRecord(row) {
+      const key = publicationKey(row);
+      const title = row.querySelector('h3')?.textContent.trim();
+      if (!key || !title) throw new Error('Unrecognized publication record');
+      const meta = row.querySelector('.meta')?.textContent.trim() || '';
+      const reference = row.querySelector('.doi')?.textContent.trim() || '';
+      const description = row.querySelector('.intro')?.textContent.trim() || '';
+      let article = details.get(key);
+      if (!article) {
+        article = node('article', 'nw-publication-detail nw-publication-catalogue-detail');
+        article.dataset.publicationDetail = key;
+        article.hidden = true;
+        const head = node('div', 'nw-pub-detail-head');
+        head.append(node('span', 'nw-pub-eyebrow', meta), node('span', 'nw-pub-detail-count'));
+        const main = node('div', 'nw-pub-detail-main');
+        const figure = node('figure', 'nw-pub-detail-cover');
+        const sheet = node('div', 'nw-pub-report-sheet');
+        sheet.append(node('span', 'nw-pub-report-kicker', 'RESEARCH / PUBLICATION'));
+        sheet.append(node('strong', 'nw-pub-report-hero', title.split(':')[0]));
+        sheet.append(node('span', 'nw-pub-report-footer', reference));
+        figure.append(sheet, node('figcaption', '', 'Publication index card. Open the linked DOI for the original work.'));
+        const copy = node('div', 'nw-pub-detail-copy');
+        copy.append(node('p', 'nw-pub-overline', meta));
+        const heading = node('h2', '', title);
+        heading.id = 'nw-publication-' + key + '-title';
+        copy.append(heading);
+        if (description) copy.append(node('p', 'nw-pub-description', description));
+        copy.append(node('div', 'nw-pub-reference', reference), node('div', 'nw-pub-actions'));
+        main.append(figure, copy);
+        article.append(head, main);
+        dialog.querySelector('.nw-pub-dialog-articles').append(article);
+        details.set(key, article);
+      }
+      // Keep each existing selected edition's richer copy and artwork. Add source
+      // links missing from that detail without splitting one book into editions.
+      const actions = article.querySelector('.nw-pub-actions');
+      const existing = new Set(Array.from(article.querySelectorAll('a[href]'), link => canonicalLink(link.getAttribute('href'))));
+      row.querySelectorAll('.actions a[href]').forEach(source => {
+        const href = source.getAttribute('href');
+        const normalized = canonicalLink(href);
+        if (!normalized || existing.has(normalized) || !/^https?:/.test(normalized)) return;
+        const label = normalized.includes('10.7910/DVN/') ? 'Related Harvard Dataverse dataset ↗' : source.textContent.trim();
+        const link = node('a', actions.children.length ? 'nw-pub-action-secondary' : 'nw-pub-action-primary', label);
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        actions.append(link);
+        existing.add(normalized);
+      });
+      return {
+        id: key, title, meta,
+        image: article.querySelector('.nw-pub-detail-cover > img')?.getAttribute('src'),
+        href: row.querySelector('.actions a[href]')?.getAttribute('href'), format: 'portrait'
+      };
+    }
+
+    function loadCollection() {
+      if (collectionPromise || !window.OneJoeCollectionStrip) return;
+      catalogueHost.replaceChildren(node('p', 'nw-publication-collection-status', 'Loading the publication collection…'));
+      collectionPromise = fetch('/publications/', { credentials: 'same-origin' })
+        .then(response => { if (!response.ok) throw new Error('Collection unavailable'); return response.text(); })
+        .then(html => {
+          const source = new DOMParser().parseFromString(html, 'text/html');
+          const rows = Array.from(source.querySelectorAll('article.pub'));
+          if (!rows.length) throw new Error('Invalid publication collection');
+          const items = rows.map(addPublicationRecord);
+          if (new Set(items.map(item => item.id)).size !== items.length) throw new Error('Duplicate publication record');
+          publicationOrder = items.map(item => item.id);
+          publicationOrder.forEach((key, index) => {
+            details.get(key).querySelector('.nw-pub-detail-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+          });
+          catalogueHost.replaceChildren();
+          collectionStrip = window.OneJoeCollectionStrip.mount({
+            container: catalogueHost, id: 'publication-continuation', title: 'Continue through the reading room.',
+            items, activeId: activeKey, archiveHref: '/publications/', archiveLabel: 'Complete publication archive',
+            onSelect(item) {
+              if (!dialog.open || phase === 'closing') return;
+              stopOpening();
+              selectPublication(item.id, true);
+            }
+          });
+          dialog.classList.add('has-collection-strip');
+          dialog.querySelector('.nw-publication-dialog-header small').textContent = '/ COMPLETE COLLECTION';
+          if (!opening.hidden) openingCaption.textContent = 'VOLUME ' + String(publicationOrder.indexOf(activeKey) + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+        })
+        .catch(() => {
+          collectionPromise = null;
+          const message = node('p', 'nw-publication-collection-status', 'The publication collection could not be loaded. ');
+          const link = node('a', '', 'Open the complete publication archive ↗');
+          link.href = '/publications/';
+          message.append(link);
+          catalogueHost.replaceChildren(message);
+        });
+    }
 
     openers.forEach(anchor => {
       anchor.setAttribute('aria-haspopup', 'dialog');
@@ -178,7 +302,7 @@
       }
     }
 
-    function selectPublication(key) {
+    function selectPublication(key, focus = false) {
       const article = details.get(key);
       if (!article) return false;
       details.forEach(item => { item.hidden = item !== article; });
@@ -188,7 +312,13 @@
         else button.removeAttribute('aria-current');
       });
       activeKey = key;
+      collectionStrip?.setActive(key);
       content.scrollTop = 0;
+      if (focus) {
+        const heading = article.querySelector('h2');
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
       return true;
     }
 
@@ -210,6 +340,7 @@
       // Deep-linked dialogs and reduced-motion settings skip it.
       playOpening(article, anchor);
       reveal(bounds);
+      loadCollection();
       return true;
     }
 
@@ -266,11 +397,12 @@
         if (behavior) root.style.setProperty('scroll-behavior', behavior, priority);
         else root.style.removeProperty('scroll-behavior');
       }
-      if (openedFromFragment && location.hash === `#publication-${activeKey}`) {
+      if (openedFromFragment && location.hash === fragmentOnOpen) {
         history.replaceState(history.state, '', `${location.pathname}${location.search}#featured-publications`);
       }
       details.forEach(article => { article.hidden = true; });
       openedFromFragment = false;
+      fragmentOnOpen = null;
       origin = null;
       activeKey = null;
     }
@@ -296,7 +428,10 @@
 
     function openFragment() {
       const key = location.hash.startsWith('#publication-') ? location.hash.slice('#publication-'.length) : null;
-      if (key && details.has(key) && !dialog.open) openedFromFragment = open(key, null);
+      if (key && details.has(key) && !dialog.open) {
+        openedFromFragment = open(key, null);
+        if (openedFromFragment) fragmentOnOpen = location.hash;
+      }
     }
     openFragment();
     window.addEventListener('hashchange', openFragment);

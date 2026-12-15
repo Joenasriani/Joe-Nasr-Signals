@@ -20,6 +20,39 @@
     let transitions = [];
     let transitionToken = 0;
     let openedFromFragment = false;
+    let fragmentOnOpen = null;
+    let collectionStrip = null;
+
+    function selectVenture(key, focus = false) {
+      const article = details.get(key);
+      if (!article) return false;
+      details.forEach(item => { item.hidden = item !== article; });
+      const heading = article.querySelector('h2');
+      dialog.setAttribute('aria-labelledby', heading.id);
+      activeKey = key;
+      collectionStrip?.setActive(key);
+      content.scrollTop = 0;
+      if (focus) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      return true;
+    }
+
+    if (window.OneJoeCollectionStrip) {
+      collectionStrip = window.OneJoeCollectionStrip.mount({
+        container: content, id: 'venture-continuation', title: 'Explore the other ventures.',
+        items: Array.from(details, ([id, article]) => ({
+          id, title: article.querySelector('h2').textContent.trim(),
+          meta: article.querySelector('.nw-kicker')?.textContent.trim() || 'Venture',
+          image: article.querySelector('img')?.getAttribute('src'),
+          href: article.querySelector('.nw-venture-site')?.getAttribute('href'), format: 'landscape'
+        })),
+        activeId: activeKey,
+        onSelect(item) { if (dialog.open && phase !== 'closing') selectVenture(item.id, true); }
+      });
+    }
+
 
     openers.forEach(anchor => {
       anchor.setAttribute('aria-haspopup', 'dialog');
@@ -94,8 +127,7 @@
       if (!article || phase !== 'closed' || dialog.open || document.querySelector('dialog[open]')) return false;
       const position = { x: window.scrollX, y: window.scrollY };
       const bounds = visibleBounds(anchor);
-      details.forEach(item => { item.hidden = item !== article; });
-      dialog.setAttribute('aria-labelledby', article.querySelector('h2').id);
+      selectVenture(key);
       try { dialog.showModal(); } catch { return false; }
       origin = anchor;
       activeKey = key;
@@ -159,11 +191,12 @@
         if (behavior) root.style.setProperty('scroll-behavior', behavior, priority);
         else root.style.removeProperty('scroll-behavior');
       }
-      if (openedFromFragment && location.hash === `#venture-${activeKey}`) {
+      if (openedFromFragment && location.hash === fragmentOnOpen) {
         history.replaceState(history.state, '', `${location.pathname}${location.search}#ventures`);
       }
       details.forEach(article => { article.hidden = true; });
       openedFromFragment = false;
+      fragmentOnOpen = null;
       origin = null;
       activeKey = null;
     }
@@ -181,7 +214,10 @@
 
     function openFragment() {
       const key = location.hash.startsWith('#venture-') ? location.hash.slice(9) : null;
-      if (key && details.has(key) && !dialog.open) openedFromFragment = open(key, null);
+      if (key && details.has(key) && !dialog.open) {
+        openedFromFragment = open(key, null);
+        if (openedFromFragment) fragmentOnOpen = location.hash;
+      }
     }
     openFragment();
     window.addEventListener('hashchange', openFragment);

@@ -298,3 +298,16 @@ html.ca-embedded .nw-footer-index,
 html.ca-embedded body::before,
 html.ca-embedded body::after { display: none !important; }
 html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: 24px !important; }
+
+/* The complete collection follows the open document without repeating a text index. */
+.ca-detail-shell[data-collection-shelf] {
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 2.5fr);
+  min-height: 0;
+}
+.ca-detail-shell[data-collection-shelf] > .ca-index { display: none; }
+.ca-detail-shell[data-collection-shelf] > .oj-collection {
+  grid-column: 1 / -1; order: 3; width: 100%; min-width: 0; margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .ca-detail-shell[data-collection-shelf] { display: flex; }
+}

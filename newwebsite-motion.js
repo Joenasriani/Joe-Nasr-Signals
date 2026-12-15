@@ -172,9 +172,9 @@
       const byId = new Map(projects.map(project => [project.id, project]));
       const media = dialog.querySelector('[data-project-media]');
       const playlist = dialog.querySelector('[data-project-playlist]');
-      const playlistTrack = playlist && playlist.querySelector('[data-playlist-track]');
-      const playlistPrevious = playlist && playlist.querySelector('[data-playlist-prev]');
-      const playlistNext = playlist && playlist.querySelector('[data-playlist-next]');
+      let collection = null;
+      let selectedVideoId = null;
+      let videoRecords = new Map();
       let origin = null;
       let scrollState = null;
       let activeVideo = null;
@@ -251,78 +251,60 @@
         return control;
       }
 
-      function updatePlaylistControls() {
-        if (!playlistTrack) return;
-        const maximum = Math.max(0, playlistTrack.scrollWidth - playlistTrack.clientWidth);
-        if (playlistPrevious) playlistPrevious.disabled = playlistTrack.scrollLeft <= 2;
-        if (playlistNext) playlistNext.disabled = playlistTrack.scrollLeft >= maximum - 2;
-      }
-
-      function movePlaylist(direction) {
-        if (!playlistTrack) return;
-        const card = playlistTrack.querySelector('.nw-playlist-card');
-        const gap = parseFloat(getComputedStyle(playlistTrack).columnGap) || 0;
-        const distance = card ? card.getBoundingClientRect().width + gap : playlistTrack.clientWidth;
-        playlistTrack.scrollBy({ left: direction * distance, behavior: reducedMotion ? 'auto' : 'smooth' });
-      }
-
       const playlistVideos = readData('nw-brand-playlist-data', 'videoId').filter(video => isVideoId(video.videoId));
-      if (playlist && playlistTrack && playlistVideos.length) {
-        playlist.hidden = false;
-        const cards = document.createDocumentFragment();
-        // Preserve the playlist's supplied order, including any repeated videos.
-        playlistVideos.forEach((video, index) => {
-          const card = document.createElement('article');
-          card.className = 'nw-playlist-card';
-          card.setAttribute('role', 'listitem');
-          const stage = document.createElement('div');
-          stage.className = 'nw-playlist-media';
-
-          function renderPoster() {
-            stage.replaceChildren();
-            const source = safeURL(video.thumbnail);
-            if (source) {
-              const image = document.createElement('img');
-              image.src = source;
-              image.alt = `${video.title || 'Video'} – video thumbnail`;
-              image.loading = 'lazy';
-              image.decoding = 'async';
-              stage.append(image);
-            }
-            stage.append(videoControl(video, stage, renderPoster, 'nw-playlist-play'));
+      const featuredByVideo = new Map(projects.map(project => [project.videoId, project]));
+      function selectFilm(video, focus = true) {
+        const original = featuredByVideo.get(video.videoId);
+        const record = videoRecords.get(video.videoId);
+        const project = original || {
+          title: record?.displayTitle || video.title,
+          category: record?.categories?.join(' / ') || 'Creative Brand Advertising Projects',
+          description: record?.description || '',
+          href: record?.url || `https://www.youtube.com/watch?v=${video.videoId}`,
+          cta: 'Original video ↗',
+          image: video.thumbnail,
+          alt: `${video.title} – original video thumbnail`,
+          videoId: video.videoId,
+          videoMode: video.embeddable === false ? 'external' : 'inline',
+          links: record?.additionalSources || []
+        };
+        fillDialog(project);
+        if (focus) {
+          dialog.scrollTo({ top: 0, behavior: 'auto' });
+          const heading = dialog.querySelector('[data-project-title]');
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+      }
+      if (playlist && playlistVideos.length && window.OneJoeCollectionStrip) {
+        // The 60-film brand collection retains its supplied order and source links.
+        playlist.replaceChildren();
+        playlist.classList.add('nw-project-collection-host');
+        collection = window.OneJoeCollectionStrip.mount({
+          container: playlist, id: 'brand-film-collection', title: 'More brand films.',
+          items: playlistVideos.map(video => ({
+            id: video.videoId, title: video.title, image: video.thumbnail,
+            format: 'landscape', href: `https://www.youtube.com/watch?v=${video.videoId}`,
+            meta: 'Creative Brand Advertising Projects', video
+          })),
+          onSelect: item => selectFilm(item.video),
+          archiveHref: '/video-campaigns/', archiveLabel: 'Explore all campaigns & video productions ↗'
+        });
+        const source = document.createElement('a');
+        source.href = 'https://www.youtube.com/playlist?list=PLA_K3WfiOwlcblEA_biSc1_CWyohy_d9h';
+        source.target = '_blank'; source.rel = 'noopener noreferrer';
+        source.textContent = 'Original brand playlist ↗';
+        collection.element.querySelector('.oj-collection-footer').prepend(source);
+        fetch('/video-campaigns/videos.json').then(response => {
+          if (!response.ok) throw new Error('Catalogue unavailable');
+          return response.json();
+        }).then(data => {
+          videoRecords = new Map((data.videos || []).map(record => [record.videoId, record]));
+          if (dialog.open && selectedVideoId && !featuredByVideo.has(selectedVideoId) && !activeVideo) {
+            const video = playlistVideos.find(item => item.videoId === selectedVideoId);
+            if (video) selectFilm(video, false);
           }
-
-          renderPoster();
-          const film = document.createElement('div');
-          film.className = 'nw-playlist-frame';
-          film.append(stage);
-          const caption = document.createElement('div');
-          caption.className = 'nw-playlist-caption';
-          const number = document.createElement('span');
-          number.className = 'nw-playlist-number';
-          number.textContent = String(index + 1).padStart(2, '0');
-          number.setAttribute('aria-hidden', 'true');
-          const title = document.createElement('h3');
-          title.className = 'nw-playlist-title';
-          title.textContent = typeof video.title === 'string' ? video.title : '';
-          caption.append(number, title);
-          card.append(film, caption);
-          cards.append(card);
-        });
-        playlistTrack.replaceChildren(cards);
-        if (!playlistTrack.id) playlistTrack.id = 'nw-playlist-track';
-        if (!playlistTrack.hasAttribute('tabindex')) playlistTrack.tabIndex = 0;
-        [playlistPrevious, playlistNext].forEach(button => {
-          if (button) button.setAttribute('aria-controls', playlistTrack.id);
-        });
-        const count = playlist.querySelector('[data-playlist-count]');
-        if (count) count.textContent = `${playlistVideos.length} videos`;
-        if (playlistPrevious) playlistPrevious.addEventListener('click', () => movePlaylist(-1));
-        if (playlistNext) playlistNext.addEventListener('click', () => movePlaylist(1));
-        playlistTrack.addEventListener('scroll', updatePlaylistControls, { passive: true });
-        if ('ResizeObserver' in window) new ResizeObserver(updatePlaylistControls).observe(playlistTrack);
-        else window.addEventListener('resize', updatePlaylistControls);
-        updatePlaylistControls();
+        }).catch(() => { /* The embedded playlist remains fully usable offline. */ });
       } else if (playlist) {
         playlist.hidden = true;
       }
@@ -416,6 +398,23 @@
           link.setAttribute('href', href);
           link.textContent = project.cta || 'Explore the project';
         }
+        let sources = dialog.querySelector('.nw-project-source-links');
+        if (!sources) {
+          sources = document.createElement('div');
+          sources.className = 'nw-project-source-links';
+          dialog.querySelector('.nw-dialog-info').append(sources);
+        }
+        sources.replaceChildren();
+        (project.links || []).forEach(item => {
+          const url = safeURL(item.url);
+          if (!url) return;
+          const anchor = document.createElement('a');
+          anchor.href = url; anchor.textContent = item.label || url;
+          anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+          sources.append(anchor);
+        });
+        selectedVideoId = project.videoId;
+        collection?.setActive(selectedVideoId);
         renderProjectMedia(project);
       }
 
@@ -430,8 +429,7 @@
         try {
           dialog.showModal();
           dialog.scrollTop = 0;
-          if (playlistTrack) playlistTrack.scrollLeft = 0;
-          updatePlaylistControls();
+          collection?.setActive(project.videoId);
         } catch {
           if (media) media.replaceChildren();
           return;

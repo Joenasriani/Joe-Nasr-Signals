@@ -286,3 +286,8 @@
     scroll-behavior: auto !important; transition: none !important; animation: none !important;
   }
 }
+
+/* A complete visual index continues below the selected gallery photograph. */
+.nw-training-collection { margin: 22px var(--nw-gutter, 32px) 34px; min-width: 0; }
+.nw-training-collection .oj-collection { margin-block: 0; }
+.nw-training-stage { scroll-margin-top: 72px; }
