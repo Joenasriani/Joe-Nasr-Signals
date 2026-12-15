@@ -51,6 +51,7 @@
     const wallViewport=wall?.querySelector('[data-music-wall-viewport]');
     const wallFocus=wall?.querySelector('[data-music-wall-focus]');
     const wallFocusTitle=wall?.querySelector('[data-music-wall-title]');
+    const wallSource=wall?.querySelector('[data-music-wall-source]');
     const wallFocusClose=wall?.querySelector('[data-music-wall-close]');
     const wallBack=wall?.querySelector('[data-music-wall-back]');
     const wallNext=wall?.querySelector('[data-music-wall-next]');
@@ -71,6 +72,7 @@
       select(id,true,false);
       wallOpener=trigger||null;
       wallFocusTitle.textContent=entries.get(id).title;
+      if(wallSource)wallSource.href=entries.get(id).link.href;
       const frame=document.createElement('iframe');
       frame.title='Embedded music performance – '+entries.get(id).title;
       frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
@@ -91,6 +93,7 @@
         button.type='button';
         button.className='music-wall-poster';
         button.dataset.musicWallVideo=id;
+        button.title=entry.title;
         button.setAttribute('aria-label','Play '+entry.title);
         const img=document.createElement('img');
         img.alt='';
@@ -150,6 +153,10 @@
       url.href=entry.link.href;
       entries.forEach(v=>v.card.removeAttribute('data-music-active'));
       entry.card.setAttribute('data-music-active','true');
+      wallRail?.querySelectorAll('[data-music-wall-video]').forEach(button=>{
+        if(button.dataset.musicWallVideo===safe)button.setAttribute('aria-current','true');
+        else button.removeAttribute('aria-current');
+      });
       if(updateUrl){
         const u=new URL(location.href);u.searchParams.set('video',safe);
         history.replaceState(history.state,'',u.pathname+u.search+u.hash);
@@ -174,6 +181,15 @@
       if(e.key==='Escape'&&!player.hidden){e.preventDefault();e.stopImmediatePropagation();stopPlayback();start.focus({preventScroll:true})}
     },true);
     select(params.get('video'),false,false);
+    if(wallViewport){
+      const active=wallRail?.querySelector('.music-wall-poster[aria-current="true"]');
+      if(active){
+        requestAnimationFrame(()=>{
+          const target=active.offsetLeft-(wallViewport.clientWidth-active.offsetWidth)/2;
+          wallViewport.scrollLeft=Math.max(0,target);
+        });
+      }
+    }
     const meta=document.querySelector('meta[name=robots]');
     if(meta) meta.content='noindex,nofollow';
     else {const m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.append(m);}

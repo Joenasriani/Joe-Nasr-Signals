@@ -105,3 +105,9 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
  .music-wall-focus{animation:none!important}
  .music-wall-poster img{transition:none!important}
 }
+
+.music-wall-focus-actions{display:flex;gap:9px;align-items:center}
+.music-wall-focus-actions a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;border-bottom:1px solid #ffd21fa8;color:#ffd21f;padding:8px 3px;font:700 10px/1.25 Inter,Arial,sans-serif;white-space:nowrap}
+.music-wall-focus-actions a:hover{color:#fff0ad}
+.music-wall-poster[aria-current="true"]{border-color:#ffd21f}
+@media(max-width:440px){.music-wall-focus-top{gap:6px}.music-wall-focus-top span{max-width:48%}.music-wall-focus-actions{gap:5px}.music-wall-focus-actions a{font-size:9px}}
