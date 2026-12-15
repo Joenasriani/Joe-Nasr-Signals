@@ -28,30 +28,36 @@ def read_json_array(name):
     return value
 
 
-records = read_json_array("records")
-categories = read_json_array("categories")
-assert records, "Archive records must not be empty"
-urls = []
-linkedin_memberships = None
-for record in records:
-    assert isinstance(record, dict), "Archive records must be JSON objects"
-    url = record["url"]
-    urls.append(url)
-    primary = record["category"]
-    memberships = record.get("categories", [primary])
-    assert primary in memberships, "Primary category must be included"
-    assert len(memberships) == len(set(memberships)), "Duplicate category membership"
-    assert all(category in categories and category != "All" for category in memberships)
-    if url == "https://www.linkedin.com/in/joenasrprofile":
-        linkedin_memberships = memberships
-assert len(urls) == len(set(urls)), "Duplicate archive URL"
-prerendered = re.findall(r'<article class="archive-record" id="signal-\d{3}">', html)
-assert len(prerendered) == len(records), "Pre-rendered archive count must match JavaScript record count"
-hero_static = re.search(r'<strong id="heroCount">(\d+) records</strong>', html)
-result_static = re.search(r'<span id="resultCount">(\d+) references</span>', html)
-assert hero_static and int(hero_static.group(1)) == len(records), "Hero archive count is stale"
-assert result_static and int(result_static.group(1)) == len(records), "Result archive count is stale"
-assert linkedin_memberships, "LinkedIn archive route must remain present"
+if '<body class="nw-home">' in html:
+    # The consolidated homepage routes source records to their actual collections.
+    from validate_public_graph import validate
+    validate(ROOT)
+    records = json.loads((ROOT / 'projects.json').read_text())['projects']
+else:
+    records = read_json_array("records")
+    categories = read_json_array("categories")
+    assert records, "Archive records must not be empty"
+    urls = []
+    linkedin_memberships = None
+    for record in records:
+        assert isinstance(record, dict), "Archive records must be JSON objects"
+        url = record["url"]
+        urls.append(url)
+        primary = record["category"]
+        memberships = record.get("categories", [primary])
+        assert primary in memberships, "Primary category must be included"
+        assert len(memberships) == len(set(memberships)), "Duplicate category membership"
+        assert all(category in categories and category != "All" for category in memberships)
+        if url == "https://www.linkedin.com/in/joenasrprofile":
+            linkedin_memberships = memberships
+    assert len(urls) == len(set(urls)), "Duplicate archive URL"
+    prerendered = re.findall(r'<article class="archive-record" id="signal-\d{3}">', html)
+    assert len(prerendered) == len(records), "Pre-rendered archive count must match JavaScript record count"
+    hero_static = re.search(r'<strong id="heroCount">(\d+) records</strong>', html)
+    result_static = re.search(r'<span id="resultCount">(\d+) references</span>', html)
+    assert hero_static and int(hero_static.group(1)) == len(records), "Hero archive count is stale"
+    assert result_static and int(result_static.group(1)) == len(records), "Result archive count is stale"
+    assert linkedin_memberships, "LinkedIn archive route must remain present"
 # Professional tags and visitor-facing archive categories are separate taxonomies.
 # Archive memberships are validated against the site's categories above.
 profile_categories = identity["linkedin_aligned_work_experience"]["profile_categories"]

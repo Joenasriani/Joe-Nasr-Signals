@@ -19,3 +19,12 @@ Scope: preview branch only. Music gallery, project identity, catalogue order and
 - Existing collection artwork checks pass at all four widths: 28 images decoded, 67 unique records, 24 restored details, and three existing unavailable-demo fallbacks preserved.
 - Music section DOM remains identical to the reviewed branch baseline; music CSS, JS and archive files are not modified by this change.
 - Browser emulation does not establish physical-device or WebGL gameplay verification.
+
+
+## Completion pass – 2026-12-15
+
+Preview-only Publications reading room (three existing covers, eight unchanged records), Tools & Technologies (seven groups, 64 original entries, live search and orbital graphic), and six-destination Signals map with responsive cards and restrained line motion. Reduced-motion styles disable the decorative animation. Music markup and files remain unchanged from 326ef401.
+
+Legacy validators now understand the consolidated homepage. Training preserves all 25 canonical audiences and separately checks nine existing context entries; identity.json is unchanged. Mutation tests reject missing audiences, label changes, and disagreement between the page and dialog. Both affected CI jobs install the existing BeautifulSoup dependency.
+
+Validation: 28 unit tests; seven homepage consolidation tests; public graph, Signals, archive and training validators; site integrity (12 pages, eight canonical routes, 268 internal targets); JS syntax and whitespace. Browser checks at 1440, 768, 390 and 360 pixels cover grids, overflow, images, search/reset/empty state, six navigation links and reduced motion. Original publication text, tool inventory, JSON-LD and Music sections compared unchanged. Local emulation is not a physical-device or WebGL playback test.
