@@ -34,7 +34,7 @@
 .nw-venture-card figure { margin: 0; }
 .nw-venture-card-image {
   display: block; width: 100%; height: auto; aspect-ratio: 1348 / 926; object-fit: contain;
-  background: #fff; border: 1px solid #c9cbc5;
+  background: #fff; border: 1px solid var(--nw-yellow, #ffd21f);
 }
 .nw-venture-card[data-venture-open="apex-innovate"] .nw-venture-card-image {
   background: #0a0c0b;

@@ -1,6 +1,6 @@
 # Ventures module
 
-The homepage Ventures module follows the separate Creative Practice silhouette strip and opens a full-page detail view for Apex Innovate, RoboMarket.ae, IdeaVent.ai or Visual Framework. Apex Innovate appears first, followed by the three existing ventures. It uses the existing palette, typography, gutters and expanding-dialog interaction. The original external website links remain usable without the enhancement and with modified clicks.
+The homepage Ventures module precedes the separate Creative Practice silhouette strip and opens a full-page detail view for Apex Innovate, RoboMarket.ae, IdeaVent.ai or Visual Framework. Apex Innovate appears first, followed by the three existing ventures. It uses the existing palette, typography, gutters and expanding-dialog interaction. The original external website links remain usable without the enhancement and with modified clicks.
 
 ## Files
 
@@ -12,7 +12,7 @@ The homepage Ventures module follows the separate Creative Practice silhouette s
 - `assets/ventures/apex-innovate-banner.json`: official brand reference, generated-artwork provenance and export checksums.
 - `collection-strip.js/css`: all four ventures remain available below every selected detail, with Apex first and selection within the same viewer.
 
-The existing native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The six original screenshot files total 412,358 bytes and remain unchanged. Apex adds complete 1536 × 1024 and 720 × 480 WebP artwork. All four homepage image frames share the same 1348:926 ratio and use contain; no logo, lettering or screenshot is cropped. The module uses two columns above 760px and one column on mobile.
+The existing native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The six original screenshot files total 412,358 bytes and remain unchanged. Apex adds complete 1536 × 1024 and 720 × 480 WebP artwork. All four homepage image frames share the same 1348:926 ratio and use contain; no logo, lettering or screenshot is cropped. The module uses two columns above 760px and one column on mobile. All four homepage image frames have an equal 1px solid border in the shared yellow token (`--nw-yellow`, #ffd21f).
 
 ## Content sources
 
