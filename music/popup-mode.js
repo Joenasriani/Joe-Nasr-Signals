@@ -52,6 +52,7 @@
     const wallFocus=wall?.querySelector('[data-music-wall-focus]');
     const wallFocusTitle=wall?.querySelector('[data-music-wall-title]');
     const wallSource=wall?.querySelector('[data-music-wall-source]');
+    const wallSourceBottom=wall?.querySelector('[data-music-wall-source-bottom]');
     const wallFocusClose=wall?.querySelector('[data-music-wall-close]');
     const wallBack=wall?.querySelector('[data-music-wall-back]');
     const wallNext=wall?.querySelector('[data-music-wall-next]');
@@ -73,6 +74,7 @@
       wallOpener=trigger||null;
       wallFocusTitle.textContent=entries.get(id).title;
       if(wallSource)wallSource.href=entries.get(id).link.href;
+      if(wallSourceBottom)wallSourceBottom.href=entries.get(id).link.href;
       const frame=document.createElement('iframe');
       frame.title='Embedded music performance – '+entries.get(id).title;
       frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';

@@ -111,3 +111,10 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
 .music-wall-focus-actions a:hover{color:#fff0ad}
 .music-wall-poster[aria-current="true"]{border-color:#ffd21f}
 @media(max-width:440px){.music-wall-focus-top{gap:6px}.music-wall-focus-top span{max-width:48%}.music-wall-focus-actions{gap:5px}.music-wall-focus-actions a{font-size:9px}}
+
+/* Embedded YouTube may be disabled by individual video settings. Keep a prominent original link. */
+.music-wall-player-fallback{padding:9px 0 4px;text-align:center;color:#b9c5ce;font:500 11px/1.5 Inter,Arial,sans-serif}
+.music-wall-player-fallback a{color:#ffd21f;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.music-wall-focus-actions{flex-shrink:0}
+@media(max-width:760px){.music-wall-focus-top{align-items:flex-start;gap:9px}.music-wall-focus-top>span{max-width:46%;font-size:10px;white-space:normal;max-height:43px;overflow:hidden}.music-wall-focus-actions{margin-left:auto;gap:6px}.music-wall-focus-actions a{font-size:9px}.music-wall-focus-actions button{padding:6px 9px;font-size:10px}.music-wall-player-fallback{font-size:10px}}
+@media(max-width:440px){.music-wall-focus-top{flex-direction:column;align-items:stretch}.music-wall-focus-top>span{max-width:100%;font-size:10px;max-height:28px}.music-wall-focus-actions{margin-left:0;display:flex;justify-content:space-between;width:100%}.music-wall-focus-actions a{font-size:10px}.music-wall-focus-actions button{min-width:70px}}

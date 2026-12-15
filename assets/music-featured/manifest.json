@@ -101,6 +101,7 @@
       "assets/music-featured/manifest.json"
     ],
     "previewOnly": true,
-    "needsVisualAcceptance": true
+    "needsVisualAcceptance": true,
+    "embed_limitations": "Direct browser inspection at mobile showed that the Adjust video displayed YouTube's 'Playback on other websites has been disabled by the video owner' message. Separate direct /embed tests returned Error 153 in this environment for all four featured IDs, which is inconclusive for their owner-side embed settings. Do not claim every recording can embed. The wall always offers the original YouTube link and a visible fallback below the player; individual YouTube settings may require user action to enable embedding."
   }
 }
