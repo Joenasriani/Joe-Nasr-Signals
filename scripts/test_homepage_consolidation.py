@@ -50,5 +50,9 @@ class Consolidation(unittest.TestCase):
    before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
+    if id=='interactive-featured':
+     for key in ['ascension','spatial-tetris','brick-xr']:
+      img=doc.select_one('[data-experience-open="'+key+'"] img')
+      for attr in ['src','alt','width','height']:img.attrs.pop(attr,None)
    self.assertEqual(str(before),str(after),id)
 if __name__=='__main__':unittest.main()

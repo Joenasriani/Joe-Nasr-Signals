@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "date": "2026-12-11",
+  "version": "1.2",
+  "date": "2026-12-15",
   "scope": "Experimental newwebsite homepage interactive strip; no production merge",
   "selection": [
     "RoboWebSim",
@@ -8,7 +8,7 @@
     "Spatial Tetris XR",
     "Brick XR Builder"
   ],
-  "imagePolicy": "Authentic website screenshot for RoboWebSim and original public creator-uploaded itch.io cover images for the other three; covers are not claimed as live gameplay captures.",
+  "imagePolicy": "Original assets preserved. Homepage game thumbnails are image_gen-assisted wide adaptations of the existing artwork, with original titles and visual identities retained. RoboWebSim remains an authentic screenshot; modal media remain original. Covers are not gameplay captures.",
   "images": [
     {
       "key": "robowebsim",
@@ -69,43 +69,99 @@
     "Ascension and XR published covers are not active gameplay screenshots",
     "Public launch links should remain external to avoid iframe restrictions"
   ],
-  "thumbnail_policy": "Index images are full-bleed, no letterboxing, using fixed height and object-fit:cover. The 3 source-art thumbnail JPEGs are 720x480 faithful centered crops from published game cover images. Modal media continue to use the original unmodified media assets.",
+  "thumbnail_policy": "Consistent 5:2 frames across viewport widths. Three wide derivatives avoid artwork clipping; object-fit:contain and no thumbnail zoom preserve complete images. RoboWebSim fits its original screenshot within the same dark frame without generated UI. Grid, text, links and popup behavior unchanged.",
   "thumbnails": [
     {
       "key": "robowebsim",
       "path": "assets/interactive-featured/robowebsim.jpg",
-      "type": "original website browser screenshot displayed full-bleed",
-      "note": "No separate thumb needed"
+      "type": "unaltered authentic screenshot fitted whole in dark 5:2 frame",
+      "note": "No generated interface"
     },
     {
       "key": "ascension",
-      "path": "assets/interactive-featured/ascension-thumb.jpg",
-      "sha": "b1ae99a9dcd042e43c777fe1f8384707eb7b4cee",
+      "path": "assets/interactive-featured/ascension-wide.webp",
+      "source_reference": "assets/interactive-featured/ascension-thumb.jpg",
+      "sha": "f90d8b10e4ea73a970ed5086b95414d6fbec6aa1",
       "size": [
-        720,
-        480
+        1983,
+        793
       ],
-      "type": "center-cropped published project art"
+      "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+      "bytes": 31124
     },
     {
       "key": "spatial-tetris",
-      "path": "assets/interactive-featured/spatial-tetris-thumb.jpg",
-      "sha": "97be5f4e80b54bbee9b8e5073d4e5d88b1d5e209",
+      "path": "assets/interactive-featured/spatial-tetris-wide.webp",
+      "source_reference": "assets/interactive-featured/spatial-tetris-thumb.jpg",
+      "sha": "a996542882b250335b5f554f4c447073dc61dbc8",
       "size": [
-        720,
-        480
+        1983,
+        793
       ],
-      "type": "center-cropped published project art"
+      "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+      "bytes": 95370
     },
     {
       "key": "brick-xr",
-      "path": "assets/interactive-featured/brick-xr-thumb.jpg",
-      "sha": "0031d92cfe86425f031f0cd554cd60dbd8297a8f",
+      "path": "assets/interactive-featured/brick-xr-wide.webp",
+      "source_reference": "assets/interactive-featured/brick-xr-thumb.jpg",
+      "sha": "4a6c4f5e774fa2ba6bbfcc5d44b249e2ddd30129",
       "size": [
-        720,
-        480
+        1983,
+        793
       ],
-      "type": "center-cropped published project art"
+      "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+      "bytes": 115250
+    }
+  ],
+  "thumbnail_history": [
+    {
+      "date": "2026-12-11",
+      "policy": "Index images are full-bleed, no letterboxing, using fixed height and object-fit:cover. The 3 source-art thumbnail JPEGs are 720x480 faithful centered crops from published game cover images. Modal media continue to use the original unmodified media assets.",
+      "thumbnails": [
+        {
+          "key": "robowebsim",
+          "path": "assets/interactive-featured/robowebsim.jpg",
+          "type": "unaltered authentic screenshot fitted whole in dark 5:2 frame",
+          "note": "No generated interface"
+        },
+        {
+          "key": "ascension",
+          "path": "assets/interactive-featured/ascension-wide.webp",
+          "source_reference": "assets/interactive-featured/ascension-thumb.jpg",
+          "sha": "f90d8b10e4ea73a970ed5086b95414d6fbec6aa1",
+          "size": [
+            1983,
+            793
+          ],
+          "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+          "bytes": 31124
+        },
+        {
+          "key": "spatial-tetris",
+          "path": "assets/interactive-featured/spatial-tetris-wide.webp",
+          "source_reference": "assets/interactive-featured/spatial-tetris-thumb.jpg",
+          "sha": "a996542882b250335b5f554f4c447073dc61dbc8",
+          "size": [
+            1983,
+            793
+          ],
+          "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+          "bytes": 95370
+        },
+        {
+          "key": "brick-xr",
+          "path": "assets/interactive-featured/brick-xr-wide.webp",
+          "source_reference": "assets/interactive-featured/brick-xr-thumb.jpg",
+          "sha": "4a6c4f5e774fa2ba6bbfcc5d44b249e2ddd30129",
+          "size": [
+            1983,
+            793
+          ],
+          "type": "image_gen-assisted wide artwork adaptation; expanded background and retained title",
+          "bytes": 115250
+        }
+      ]
     }
   ]
 }
