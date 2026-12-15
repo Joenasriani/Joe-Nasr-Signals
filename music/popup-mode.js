@@ -27,7 +27,7 @@
       if(!id||entries.has(id))continue;
       entries.set(id,{
         card,link,title:title.textContent.trim(),
-        type:card.querySelector('.video-meta:last-child')?.textContent?.trim()||'Music performance',
+        type:(()=>{const t=card.querySelector('.video-meta:last-child')?.textContent?.trim()||'';return t.startsWith('YouTube ID:')?'Music performance':t||'Music performance'})(),
         description:card.querySelector('.video-description')?.textContent?.trim()||'From the original music collection.'
       });
       // Keep article semantics and original YouTube links. Add an independent
@@ -55,8 +55,8 @@
       const safe=entries.has(id)?id:entries.keys().next().value;
       const entry=entries.get(safe);if(!entry)return;
       stopPlayback();selected=safe;
-      heading.textContent=entry.title;
-      kind.textContent=originals.has(safe)?'Original composition':entry.type==='Cover'?'Guitar interpretation':entry.type||'Music performance';
+      heading.textContent=entry.title.split(' | ')[0];
+      kind.textContent=(originals.has(safe)||/original composition/i.test(entry.type))?'Original composition':entry.type==='Cover'?'Guitar interpretation':entry.type||'Music performance';
       description.textContent=entry.description;
       image.src=stageImages[safe]?'/assets/music-featured/'+stageImages[safe]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(safe)+'/hqdefault.jpg';
       image.alt='Published music performance image for '+entry.title;

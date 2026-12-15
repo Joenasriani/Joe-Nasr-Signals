@@ -3,7 +3,7 @@
 html.music-popup,html.music-popup body{background:#111820!important;color:#e4eaf0}
 html.music-popup .site-header,html.music-popup .hero,html.music-popup .nw-featured,html.music-popup .catalog[aria-labelledby="streaming-heading"],html.music-popup .catalog[aria-labelledby="related-profiles-heading"],html.music-popup .signals-collection-footer,html.music-popup .nw-footer-index {display:none!important}
 html.music-popup .wrap{max-width:none;padding:0 clamp(18px,4vw,68px) 80px}
-html.music-popup #music-popup-intro{display:block}
+html.music-popup #music-popup-intro{display:grid}
 #music-popup-intro{display:none}
 .music-popup-stage{position:relative;isolation:isolate;min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(38px,5vw,75px) 0;border-bottom:1px solid #465560;background:#111820;color:#e4eaf0}
 .music-popup-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 40% 60% at 75% 35%,#59637430,transparent 90%)}
