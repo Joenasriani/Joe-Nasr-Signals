@@ -1,16 +1,18 @@
-/* Full-width companion artwork to the yellow-jacket hero. */
+/* Full-width creative-practice artwork and the text-only About section. */
 .nw-portrait-interlude *, .nw-about-portrait * { box-sizing:border-box; }
 .nw-portrait-interlude { position:relative; isolation:isolate; background:#151e25; color:#e4eaf0; }
 .nw-portrait-window { position:relative; overflow:hidden; margin:0; width:100%; aspect-ratio:3/1; background:#151e25; }
 .nw-portrait-window img { display:block; width:100%; height:100%; max-width:none; object-fit:cover; transform:translate3d(0,var(--portrait-offset,0px),0) scale(1.04); }
-.nw-practice-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(21,30,37,.45),transparent 52%); }
-.nw-practice-caption { position:absolute; z-index:1; left:var(--nw-gutter); top:14%; max-width:43%; }
+.nw-practice-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(270deg,rgba(21,30,37,.35),transparent 52%); }
+.nw-practice-caption { position:absolute; z-index:1; right:var(--nw-gutter); top:14%; width:43%; }
 .nw-practice-caption .nw-kicker, .nw-about-banner-title .nw-kicker { color:#ffd21f; }
-.nw-practice-caption p { font:400 clamp(44px,6.6vw,108px)/1.05 Anton,Impact,'Arial Narrow',sans-serif; letter-spacing:-.02em; margin:0 0 24px; text-shadow:0 2px 22px #151e2570; }
+.nw-practice-caption p { font:400 clamp(36px,6.6vw,108px)/.98 Anton,Impact,'Arial Narrow',sans-serif; letter-spacing:-.02em; margin:0; text-shadow:0 2px 15px #101317; }
+.nw-practice-caption p span, .nw-practice-caption p em { display:block; white-space:nowrap; }
+.nw-practice-caption p em { margin-top:.08em; color:var(--nw-yellow); font-size:.84em; font-style:normal; }
 .nw-portrait-rule { display:block; width:64px; height:3px; background:#ffd21f; }
 .nw-home .nw-about.nw-about-portrait { padding:0 0 48px; background:#f1efea; color:#151e25; }
 .nw-about-banner { position:relative; color:#e4eaf0; background:#151e25; }
-.nw-about-banner-title { position:absolute; right:var(--nw-gutter); top:12%; width:38%; }
+.nw-about-banner-title { position:relative; padding:clamp(32px,4vw,64px) var(--nw-gutter); }
 .nw-home .nw-about-portrait h2 { font:400 clamp(64px,8vw,132px)/1 Anton,Impact,'Arial Narrow',sans-serif; letter-spacing:-.02em; margin:0; text-shadow:0 2px 22px #151e2570; }
 .nw-about-copy { padding:clamp(36px,4vw,64px) var(--nw-gutter) 0; max-width:1280px; margin:0 auto; }
 .nw-home .nw-about-portrait .nw-about-intro { max-width:920px; font-size:clamp(18px,1.65vw,23px); line-height:1.65; margin:0; }
@@ -21,15 +23,15 @@
  .nw-portrait-window img { transform:none; }
  .nw-practice-caption { top:18%; }
  .nw-practice-caption .nw-kicker, .nw-about-banner-title .nw-kicker { margin-bottom:12px; }
- .nw-practice-caption p { margin-bottom:16px; }
+
 }
 @media(max-width:650px) {
  .nw-portrait-window { aspect-ratio:4/3; }
- .nw-practice-window img { object-position:right center; }
- .nw-about-window img { object-position:left center; }
+ .nw-practice-window img { object-position:left center; }
  .nw-practice-shade { display:none; }
- .nw-practice-caption { position:relative; top:auto; left:auto; max-width:none; padding:24px var(--nw-gutter) 30px; }
- .nw-practice-caption p { font-size:48px; margin-bottom:20px; }
+ .nw-practice-caption { top:clamp(12px,3vw,20px); left:clamp(12px,3vw,20px); right:auto; width:75%; }
+ .nw-practice-caption .nw-kicker { display:none; }
+ .nw-practice-caption p { font-size:clamp(28px,9.2vw,58px); line-height:.94; }
  .nw-about-banner-title { position:relative; top:auto; right:auto; width:auto; padding:24px var(--nw-gutter) 30px; }
  .nw-home .nw-about-portrait h2 { font-size:64px; }
  .nw-about-copy { padding-top:32px; }
