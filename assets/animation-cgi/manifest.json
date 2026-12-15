@@ -1,0 +1,77 @@
+{
+  "schema": "onejoe.animation-cgi.preview.v1",
+  "date": "2026-12-15",
+  "branch": "newwebsite",
+  "status": "PREVIEW_ONLY",
+  "homeAnchor": "#animation-cgi-featured",
+  "pagePath": "/animation-cgi/",
+  "selectedIds": [
+    "mhVmc-3_lEc",
+    "FEZA6HcCqPM",
+    "I4TlqhBYJiU",
+    "srPc8aLN3zE"
+  ],
+  "source": {
+    "path": "video-campaigns/videos.json",
+    "blobSHA": "7484f65683903bffd5ea592cbf5a294b9a40f6eb",
+    "totalSourceEntries": 201,
+    "tagUnionUniqueEntries": 73,
+    "tagCounts": {
+      "3D": 53,
+      "Animation": 17,
+      "Motion Graphics": 21
+    },
+    "categoryOverlap": true,
+    "rule": "Select only status OK videos tagged 3D, Animation or Motion Graphics; deduplicate by exact videoId; preserve original titles/description/status/categorical provenance and links. This is not 73 verified unique clients or necessarily 73 completed productions."
+  },
+  "images": [
+    {
+      "slug": "earn-games",
+      "file": "assets/animation-cgi/earn-games.jpg",
+      "blobSHA": "bb1e719e1ce9ed9b46d602fede9017e76eaf61f3",
+      "source": "https://www.youtube.com/watch?v=mhVmc-3_lEc",
+      "timestampApproxSeconds": 11,
+      "type": "direct playback video frame, screenshot with controls suppressed"
+    },
+    {
+      "slug": "daoversal",
+      "file": "assets/animation-cgi/daoversal.jpg",
+      "blobSHA": "6bcd3df6c649b334d59c0286fa327564ebb5c3ed",
+      "source": "https://www.youtube.com/watch?v=FEZA6HcCqPM",
+      "timestampApproxSeconds": 9,
+      "type": "direct playback video frame, screenshot with controls suppressed"
+    },
+    {
+      "slug": "astronaut",
+      "file": "assets/animation-cgi/astronaut.jpg",
+      "blobSHA": "a9d0efce941d8d9cfa775ca4b3b797bc57dc5dbf",
+      "source": "https://www.youtube.com/watch?v=I4TlqhBYJiU",
+      "timestampApproxSeconds": 6,
+      "type": "direct playback video frame, screenshot with controls suppressed"
+    },
+    {
+      "slug": "oco",
+      "file": "assets/animation-cgi/oco.jpg",
+      "blobSHA": "a7c777d7c5b367d5b04192226cc43bb8a98a2fe3",
+      "source": "https://www.youtube.com/watch?v=srPc8aLN3zE",
+      "timestampApproxSeconds": 35,
+      "type": "direct playback video frame, screenshot with controls suppressed"
+    }
+  ],
+  "behavior": "Four featured homepage cards each link to the same /animation-cgi/ page with a different ?project=<youtube-video-id> deep link. Page loads that entry in featured stage and retains browse/search/filter across all 73 tagged unique source records. Video player created only after explicit Play; offers fallback YouTube link. URL updates on grid/reel selection without navigation and supports back/forward.",
+  "governance": [
+    "No changes to existing 4 brand films, their popups, playlist, or source collection",
+    "Original /video-campaigns/ catalogue preserved and linked",
+    "No new canonical SEO mapping or public indexing until separate release authorization",
+    "No aliases or identity schema edits, no main merge",
+    "Archive includes process/tutorial records and video category overlap, clearly labeled",
+    "Audio never autoplays on site entry"
+  ],
+  "verification": [
+    "Source file/route presence and JS parser",
+    "Four homepage link mapping to selected record, archive count",
+    "Browser: initial query opens correct stage, source images, search/filter, close video, keyboard",
+    "Viewport 360/390/768/1363 and horizontal overflow",
+    "Vercel READY vs auth-wall browser test distinct"
+  ]
+}
