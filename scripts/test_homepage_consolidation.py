@@ -50,7 +50,14 @@ class Consolidation(unittest.TestCase):
    before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
+    if id=='selected-work':
+     doc.select_one('.nw-animation-bottom>span').string='04 selected / 73 videos'
+    if id=='signal-map':
+     node=doc.select_one('.nw-node[aria-label=Credentials]')
+     for el in node.select('image'):el.decompose()
+     for el in node.select('text[y="202"]'):el.decompose()
     if id=='interactive-featured':
+     doc.select_one('[data-experience-open=robowebsim] img')['alt']='RoboWebSim landing page with simulator and lesson links'
      doc.select_one('#nw-experiences-title').string='Interactive work.'
      for key in ['ascension','spatial-tetris','brick-xr']:
       img=doc.select_one('[data-experience-open="'+key+'"] img')

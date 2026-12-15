@@ -1,0 +1,6 @@
+/* Scoped corrections; the Music gallery retains its approved styling. */
+.nw-animation-bottom>a,.nw-pub-strip-footer a,.nw-experience-footer>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid #ffd21f;font:600 14px/1.5 Inter,Arial,sans-serif}
+.nw-experience-image-wrap:has(img[src$="robowebsim.jpg"]){overflow:hidden}
+.nw-experience-image-wrap img[src$="robowebsim.jpg"]{transform:scale(1.045)}
+.nw-experience-screenshot:has(img[src$="robowebsim.jpg"]){overflow:hidden}
+.nw-experience-screenshot img[src$="robowebsim.jpg"]{clip-path:inset(0 2% 0 0)}

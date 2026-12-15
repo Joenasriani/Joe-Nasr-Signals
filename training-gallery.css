@@ -91,7 +91,7 @@
   outline: 2px solid var(--nw-yellow, #ffd21f); outline-offset: 5px;
 }
 .nw-training-dialog button { font-family: inherit; cursor: pointer; }
-.nw-training-dialog .nw-dialog-close { z-index: 4; }
+.nw-training-dialog .nw-dialog-close { position: fixed; top: 12px; right: 20px; margin: 0; z-index: 10; box-shadow: 0 4px 18px #0004; }
 .nw-training-header {
   display: flex; align-items: end; justify-content: space-between; gap: 28px;
   padding: 68px var(--nw-gutter, 32px) 24px;

@@ -211,3 +211,12 @@
 .nw-publication-catalogue-detail .nw-pub-report-hero { overflow-wrap:anywhere; }
 .nw-publication-collection-status { margin-top:44px; color:#42515a; font:400 14px/1.6 Inter,Arial,sans-serif; }
 .nw-publication-collection-status a { color:#151e25; text-underline-offset:4px; }
+
+/* Keep each caption within its own book column, clear of neighbouring covers. */
+@media(min-width:761px){
+ .nw-pub-item-composers{left:5%;width:19%}
+ .nw-pub-item-manipulation{left:29%;width:19%}
+ .nw-pub-item-dorking{left:54%;width:18%}
+ .nw-pub-item-quest-xsa{left:79%;width:16%}
+ .nw-pub-card-meta{margin-top:30px;padding-inline:5px}
+}
