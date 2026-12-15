@@ -314,3 +314,18 @@ body:has(.nw-header):not(.nw-home) .hero .wrap { padding: 0; }
 /* Break out featured media while keeping catalogue text comfortably bounded. */
 body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--pad,0px)); box-sizing: border-box; width: 100%; max-width: none; padding-inline: var(--nw-featured-inset); }
 .wrap:has(>.nw-featured)>:not(.nw-featured):not(.hero) { max-width: 1520px; margin-inline: auto; }
+
+/* Legacy incoming anchors now resolve to the corresponding curated module,
+   rather than a redundant second six-row homepage directory. */
+.nw-legacy-anchor { display:block; position:relative; height:0; scroll-margin-top:85px; }
+.nw-home #about { scroll-margin-top:76px; }
+.nw-about-source-links {
+ display:flex;align-items:center;gap:clamp(10px,2.5vw,35px);
+ flex-wrap:wrap;padding:22px 0 0;margin-top:25px;
+ border-top:1px solid var(--nw-line,#a5abae);
+ font:700 12px/1.5 Inter,Arial,sans-serif;
+}
+.nw-about-source-links a { text-decoration:none; color:var(--nw-dark,#151e25); padding:9px 0; border-bottom:2px solid #ffd21f; min-height:44px; display:inline-flex;align-items:center;gap:8px; }
+.nw-about-source-links a:hover { background:#ffd21f; }
+.nw-about-source-links a:focus-visible { outline:2px solid #ac8000; outline-offset:3px; }
+@media(max-width:700px){.nw-about-source-links{gap:9px 20px;font-size:11px}}
