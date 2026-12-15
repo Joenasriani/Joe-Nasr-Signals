@@ -23,3 +23,8 @@ New files: `animation-featured.css`, `animation-cgi/index.html`, `animation-cgi/
 
 ## Acceptance criteria
 All 4 homepage thumbnails open the same `/animation-cgi/` webpage with a distinct selected video. Library includes 73 unique original IDs, searchable and filterable by original labels, without duplicates. Clicking another tile swaps the featured project and updates URL. Player only loads upon explicit Play, Close removes it, Escape restores keyboard focus. Keyboard, mobile and reduced motion remain functional. Preserve all existing work and URL anchors. Distinguish repository commit, Vercel READY and actual authenticated browser verification.
+
+## Source-backed optical QA refinements – 15 December 2026
+Tested the actual static files in an isolated browser against raw newwebsite source, at 360, 390, 768 and 1363px. Found the original Oco video description ran long and ended mid-thought in a selected panel; four featured entries now have short, factual editorial summaries, while the complete original descriptions remain in the existing /video-campaigns/videos.json and snapshot catalogue. Removed repetitive “Explore project and the complete animation archive” lines from each of the four homepage cards; one archive CTA remains. No source credit or individual role inference changed.
+
+Runtime note: the full 73-record library in /animation-cgi/index.html is a source-generated static snapshot of original /video-campaigns/videos.json (blob 7484f65683903bffd5ea592cbf5a294b9a40f6eb). It is NOT an independently authoritative second catalogue; if the source changes, explicitly regenerate and reconcile it before publishing. Do not call this automatic synchronization.
