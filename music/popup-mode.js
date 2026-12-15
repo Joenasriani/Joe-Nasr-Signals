@@ -59,17 +59,62 @@
     const wallCount=wall?.querySelector('[data-music-wall-count]');
     let wallOpener=null;
     let wallFrame=null;
+    let wallMotion=null;
+    let focusFlight=null;
+    let focusAnimation=null;
+    let focusToken=0;
+    let focusInert=[];
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
     const safeImages={PQgbUvz5Q0M:'madman','1h2or1EDB7Q':'adjust','xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
-    function closeWallPlayer(restoreFocus=true){
+    function cancelFlight(){
+      ++focusToken;
+      focusAnimation?.cancel();focusAnimation=null;
+      focusFlight?.remove();focusFlight=null;
+    }
+    function lockFocusBackground(lock){
+      if(lock){
+        if(focusInert.length)return;
+        const elements=[...wall.parentElement.children].filter(el=>el!==wall);
+        elements.push(wallViewport,wall.querySelector('.music-wall-controls'),wall.querySelector('.music-wall-header'),wall.querySelector('.music-wall-archive-link'));
+        focusInert=elements.filter(Boolean).map(el=>[el,el.inert]);
+        focusInert.forEach(([el])=>{el.inert=true;});
+      }else{
+        focusInert.forEach(([el,was])=>{el.inert=was;});focusInert=[];
+      }
+    }
+    function flyImage(from,to,src,done){
+      const token=focusToken;
+      if(reduced.matches||!from||!to||!from.width||!to.width){done();return;}
+      const flight=document.createElement('img');
+      flight.src=src;flight.alt='';flight.className='music-wall-flight';
+      Object.assign(flight.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
+      wallFocus.append(flight);focusFlight=flight;
+      const transform='translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+(from.width/to.width)+','+(from.height/to.height)+')';
+      focusAnimation=flight.animate([{transform},{transform:'none'}],{duration:620,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+      focusAnimation.finished.then(()=>{if(token===focusToken){flight.remove();focusFlight=null;focusAnimation=null;done();}}).catch(()=>{});
+    }
+    function closeWallPlayer(restoreFocus=true,animate=true){
       if(wallFrame){wallFrame.remove();wallFrame=null}
-      if(wallFocus)wallFocus.hidden=true;
-      if(restoreFocus&&wallOpener?.isConnected)wallOpener.focus({preventScroll:true});
-      wallOpener=null;
+      if(!wallFocus||wallFocus.hidden)return;
+      const opener=wallOpener;
+      cancelFlight();
+      const finish=()=>{
+        wallFocus.hidden=true;wallFocus.removeAttribute('data-opening');
+        lockFocusBackground(false);
+        wallMotion?.pause(false);
+        if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});
+        wallOpener=null;
+      };
+      if(animate&&opener?.isConnected&&!reduced.matches){
+        const art=opener.querySelector('img');
+        wallFocus.dataset.opening='closing';
+        flyImage(wallFocus.querySelector('[data-music-wall-player]').getBoundingClientRect(),art.getBoundingClientRect(),art.src,finish);
+      }else finish();
     }
     function playWallVideo(id,trigger){
       if(!wallFocus||!entries.has(id))return;
       stopPlayback();
-      closeWallPlayer(false);
+      closeWallPlayer(false,false);
       select(id,true,false);
       wallOpener=trigger||null;
       wallFocusTitle.textContent=entries.get(id).title;
@@ -85,6 +130,12 @@
       wallFocus.querySelector('[data-music-wall-player]').append(frame);
       wallFrame=frame;
       wallFocus.hidden=false;
+      wallMotion?.pause(true);
+      lockFocusBackground(true);
+      cancelFlight();
+      wallFocus.dataset.opening='opening';
+      const art=trigger?.querySelector('img');
+      flyImage(art?.getBoundingClientRect(),wallFocus.querySelector('[data-music-wall-player]').getBoundingClientRect(),art?.src||image.src,()=>wallFocus.removeAttribute('data-opening'));
       wallFocusClose.focus({preventScroll:true});
     }
     if(wall&&wallRail&&wallViewport){
@@ -102,34 +153,20 @@
         img.loading=i<32?'eager':'lazy';
         img.decoding='async';
         img.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg';
-        const span=document.createElement('span');
-        span.textContent=String(i+1).padStart(2,'0');
-        button.append(img,span);
+        const label=document.createElement('span');
+        label.className='music-wall-poster-caption';
+        const number=document.createElement('small');
+        number.textContent=String(i+1).padStart(2,'0')+' / '+(entry.type==='Cover'?'GUITAR':entry.type==='Original composition'?'ORIGINAL':'PERFORMANCE');
+        const title=document.createElement('strong');
+        title.textContent=entry.title.split(' | ')[0];
+        label.append(number,title);
+        button.append(img,label);
         button.addEventListener('click',()=>playWallVideo(id,button));
         frag.append(button);
       });
       wallRail.append(frag);
       wallCount.textContent=String(posterList.length).padStart(2,'0')+' SOURCE VIDEOS';
-      let raf=0;
-      const curve=()=>{
-        raf=0;
-        const center=wallViewport.getBoundingClientRect().left+wallViewport.clientWidth/2;
-        const half=Math.max(1,wallViewport.clientWidth/2);
-        wallRail.querySelectorAll('.music-wall-poster').forEach(button=>{
-          const rect=button.getBoundingClientRect();
-          const dist=(rect.left+rect.width/2-center)/half;
-          const bend=Math.max(-1.4,Math.min(1.4,dist));
-          button.style.setProperty('--wall-angle',(-bend*27).toFixed(1)+'deg');
-          button.style.setProperty('--wall-depth',(Math.abs(bend)*-29).toFixed(1)+'px');
-        });
-      };
-      const scheduleCurve=()=>{if(!raf)raf=requestAnimationFrame(curve)};
-      wallViewport.addEventListener('scroll',scheduleCurve,{passive:true});
-      window.addEventListener('resize',scheduleCurve,{passive:true});
-      requestAnimationFrame(curve);
-      const move=direction=>wallViewport.scrollBy({left:direction*wallViewport.clientWidth*.68,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-      wallBack?.addEventListener('click',()=>move(-1));
-      wallNext?.addEventListener('click',()=>move(1));
+      wallMotion=window.OneJoeMusicWall?.(wallViewport,wallRail,{back:wallBack,next:wallNext});
       wallFocusClose?.addEventListener('click',()=>closeWallPlayer());
       wallFocus?.addEventListener('click',e=>{if(e.target===wallFocus)closeWallPlayer()});
     }
@@ -138,7 +175,7 @@
     const stageImages={PQgbUvz5Q0M:'madman', '1h2or1EDB7Q':'adjust', 'xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
     let selected=null;
     function stopPlayback(){
-      if(wallFrame)closeWallPlayer(false);
+      if(wallFrame)closeWallPlayer(false,false);
       player.replaceChildren(stop);
       player.hidden=true;
       start.disabled=false;
@@ -182,13 +219,19 @@
       if(e.key==='Escape'&&wallFocus&&!wallFocus.hidden){e.preventDefault();e.stopImmediatePropagation();closeWallPlayer();return;}
       if(e.key==='Escape'&&!player.hidden){e.preventDefault();e.stopImmediatePropagation();stopPlayback();start.focus({preventScroll:true})}
     },true);
+    wallFocus?.addEventListener('keydown',e=>{
+      if(e.key!=='Tab')return;
+      const items=[...wallFocus.querySelectorAll('a,button,iframe')];
+      const first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
     select(params.get('video'),false,false);
     if(wallViewport){
       const active=wallRail?.querySelector('.music-wall-poster[aria-current="true"]');
       if(active){
         requestAnimationFrame(()=>{
-          const target=active.offsetLeft-(wallViewport.clientWidth-active.offsetWidth)/2;
-          wallViewport.scrollLeft=Math.max(0,target);
+          wallMotion?.reveal(active,true);
         });
       }
     }

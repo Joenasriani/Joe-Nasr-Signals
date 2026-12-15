@@ -53,55 +53,62 @@ html.music-popup .music-wall{padding:clamp(36px,5vw,70px) 0 40px;color:#e4eaf0;b
 .music-wall-kicker{display:inline-block;padding:7px 10px;background:#ffd21f;color:#151e25;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 html.music-popup .music-wall h2{font:750 clamp(39px,5.8vw,82px)/1.01 Inter,Arial,sans-serif;letter-spacing:-.067em;margin:15px 0 0;color:#e4eaf0}
 .music-wall-header>p{max-width:35ch;color:#aab7c1;font:400 13px/1.7 Inter,Arial,sans-serif;margin:0 0 5px}
-.music-wall-shell{position:relative;background:#0a0f15;border:1px solid #29323c;border-radius:15px;overflow:hidden;isolation:isolate}
-.music-wall-shell:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 50% 110% at 50% 65%,transparent 30%,#05080bd9 100%);opacity:.75}
-.music-wall-counter{display:flex;justify-content:space-between;gap:12px;padding:15px 22px;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em;color:#c1cbd2;position:relative;z-index:2}
+/* All posters share this camera. Geometry is computed in wall-motion.js. */
+.music-wall-shell{position:relative;background:#070a0e;border:1px solid #29323c;border-radius:15px;overflow:hidden;isolation:isolate}
+.music-wall-shell:before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#030609b3,transparent 13%,transparent 87%,#030609b3)}
+.music-wall-counter{display:flex;justify-content:space-between;gap:12px;padding:18px 22px;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em;color:#c1cbd2;position:absolute;top:0;left:0;right:0;z-index:4;pointer-events:none;background:linear-gradient(#070a0ef2,transparent)}
 .music-wall-counter span:first-child{color:#ffd21f}
-.music-wall-viewport{position:relative;z-index:2;overflow-x:auto;overscroll-behavior-x:contain;overflow-y:hidden;padding:12px max(16px,calc((100% - 880px)/2)) 23px;scrollbar-width:thin;scrollbar-color:#607282 #0d141b;perspective:1000px;mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%)}
-.music-wall-rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-columns:clamp(78px,8.1vw,137px);gap:8px 9px;width:max-content;height:min(55vw,545px);min-height:335px;transform-style:preserve-3d;padding:0 4px}
-.music-wall-poster{position:relative;min-width:0;min-height:0;aspect-ratio: .72;display:block;overflow:hidden;padding:0;border:1px solid #3c4852;border-radius:1px;background:#1d2631;color:#e4eaf0;transform:perspective(510px) rotateY(var(--wall-angle,0deg)) translateZ(var(--wall-depth,0px));transition:transform .34s cubic-bezier(.22,1,.36,1),filter .3s ease,border-color .3s ease;box-shadow:1px 4px 11px #0007}
-.music-wall-poster img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.04);transition:filter .3s ease}
-.music-wall-poster:hover,.music-wall-poster:focus-visible{z-index:4;filter:brightness(1.12);border-color:#ffd21f;outline:2px solid #ffd21f;outline-offset:0}
-.music-wall-poster:hover img,.music-wall-poster:focus-visible img{filter:saturate(1.1) contrast(1.08)}
-.music-wall-poster>span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000c);padding:13px 6px 6px;color:#e4eaf0;text-align:left;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.13em;pointer-events:none}
+.music-wall-viewport{position:relative;z-index:2;height:clamp(410px,47vw,640px);overflow:hidden;perspective:var(--wall-perspective,1200px);perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.music-wall-viewport[data-dragging="true"]{cursor:grabbing}
+.music-wall-rail{position:absolute;inset:0;transform-style:preserve-3d}
+.music-wall-poster{position:absolute;left:50%;top:50%;width:var(--wall-card-width,150px);height:var(--wall-card-height,210px);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-width:0;padding:7px;border:1px solid #343a3f;border-radius:0;background:#080b0f;color:#e4eaf0;text-align:left;text-transform:none;letter-spacing:normal;backface-visibility:hidden;transform-origin:50% 50%;cursor:pointer;box-shadow:0 4px 10px #0007;transition:border-color .2s,background .2s}
+.music-wall-poster img{display:block;flex:none;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#030507;pointer-events:none;-webkit-user-drag:none}
+.music-wall-poster-caption{display:flex;flex-direction:column;gap:4px;padding:5px 3px 2px;pointer-events:none}
+.music-wall-poster-caption small{font:600 7px/1.4 Inter,Arial,sans-serif;letter-spacing:.12em;color:#a4aeb8}
+.music-wall-poster-caption strong{font:650 clamp(10px,1vw,14px)/1.28 Inter,Arial,sans-serif;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#e4eaf0}
+.music-wall-poster:hover,.music-wall-poster:focus-visible{border-color:#ffd21f;background:#141a21;outline:1px solid #ffd21f;outline-offset:0}
+.music-wall-poster[aria-current="true"]{border-color:#ffd21f}
+.music-wall-flight{position:fixed;z-index:15;display:block;max-width:none!important;object-fit:contain;background:#030507;pointer-events:none;transform-origin:0 0;box-shadow:0 20px 60px #0008}
 .music-wall-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 22px 18px;position:relative;z-index:2;color:#a5b6c0;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.12em}
 .music-wall-controls>div{display:flex;gap:7px}
 .music-wall-controls button{padding:0;width:44px;min-height:44px;background:transparent;color:#e4eaf0;border:1px solid #6c7e8d;font:700 17px Inter,Arial,sans-serif;cursor:pointer}
 .music-wall-controls button:hover{background:#ffd21f;color:#151e25;border-color:#ffd21f}
 .music-wall-focus[hidden]{display:none!important}
-.music-wall-focus{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:clamp(10px,3vw,45px);background:#070b0ff0;animation:music-wall-focus-in .48s cubic-bezier(.22,1,.36,1) both}
-.music-wall-focus-inner{width:min(100%,950px);position:relative;filter:drop-shadow(0 23px 45px #0008)}
+.music-wall-focus{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:clamp(10px,3vw,45px);background:#070b0fd9;transition:background .5s ease}
+.music-wall-focus-inner{width:min(100%,860px);position:relative;filter:drop-shadow(0 23px 45px #0008);transition:opacity .25s ease}
+.music-wall-focus[data-opening] .music-wall-focus-inner{opacity:0}
+.music-wall-focus[data-opening="closing"]{background:#070b0f00}
 .music-wall-focus-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;color:#e4eaf0;font:600 11px Inter,Arial,sans-serif}
 .music-wall-focus-top span{max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .music-wall-focus-top button{border:1px solid #a8b5be;min-height:44px;padding:7px 15px;background:#111820;color:#e4eaf0;font:700 11px Inter,Arial,sans-serif;cursor:pointer}
 .music-wall-focus-top button:hover{border-color:#ffd21f;color:#ffd21f}
 .music-wall-player{aspect-ratio:16/9;width:100%;background:#000}
 .music-wall-player iframe{display:block;width:100%;height:100%;border:0}
-@keyframes music-wall-focus-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
 .music-wall-archive-link{display:inline-flex;align-items:center;gap:17px;min-height:44px;margin-top:16px;color:#ffd21f;text-decoration:none;border-bottom:1px solid #ffd21f9c;font:700 13px/1.4 Inter,Arial,sans-serif}
 .music-wall-archive-link:hover{background:#ffd21f;color:#151e25}
 html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a5965}
 @media(max-width:760px){
  .music-wall-header{display:block}
  .music-wall-header>p{margin:20px 0 0}
- .music-wall-rail{grid-auto-columns:clamp(75px,18vw,105px);height:410px;gap:7px;min-height:0}
- .music-wall-viewport{padding-inline:16px}
+ .music-wall-viewport{height:460px}
+ .music-wall-poster-caption{gap:5px;padding:6px 1px 3px}
  .music-wall-controls{padding:11px 13px 14px}
  .music-wall-counter{padding:12px 15px}
  .music-wall-focus{padding:10px}
- .music-wall-player{aspect-ratio:16/10}
+ .music-wall-player{aspect-ratio:16/9}
  .music-wall-controls>span{max-width:48%}
 }
 @media(max-width:440px){
- .music-wall-rail{grid-auto-columns:73px;grid-template-rows:repeat(3,minmax(0,1fr));height:340px}
- .music-wall-poster{aspect-ratio:.73}
+ .music-wall-viewport{height:410px}
+ .music-wall-poster-caption strong{font-size:11px}
  .music-wall-focus-inner{max-width:100%}
  .music-wall-focus-top span{font-size:10px}
- .music-wall-player{aspect-ratio:1.34}
+ .music-wall-player{aspect-ratio:16/9}
  .music-wall-shell{border-radius:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .music-wall-poster{transform:none!important;transition:none!important}
+ .music-wall-poster{transition:none!important}
  .music-wall-focus{animation:none!important}
  .music-wall-poster img{transition:none!important}
 }
