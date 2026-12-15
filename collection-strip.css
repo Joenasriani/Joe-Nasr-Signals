@@ -13,7 +13,7 @@
 .oj-collection-search{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:520px;margin-bottom:24px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b8c1c8}
 .oj-collection-search input{min-width:0;max-width:300px;flex:1;border:0;border-bottom:1px solid #71808b;border-radius:0;background:transparent;padding:11px 0;color:#e4eaf0;font:400 14px/1.4 Inter,Arial,sans-serif;letter-spacing:normal;text-transform:none}
 .oj-collection-search input::placeholder{color:#aab5be}
-.oj-collection .oj-collection-track{display:flex;gap:20px;max-width:100%;list-style:none;margin:0;padding:4px 2px 18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#75818a #1b2730}
+.oj-collection .oj-collection-track{display:flex;gap:20px;max-width:100%;list-style:none;margin:0;padding:4px 2px 18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:#75818a #1b2730}
 .oj-collection .oj-collection-item{flex:0 0 244px;width:244px;min-width:0;margin:0;padding:0;border:0;scroll-snap-align:start}
 .oj-collection .oj-collection-item[data-format=portrait]{flex-basis:138px;width:138px}
 .oj-collection .oj-collection-item[data-format=document]{flex-basis:190px;width:190px}
@@ -43,5 +43,21 @@
 .oj-collection-footer a{color:var(--oj-yellow);font:600 12px/1.5 Inter,Arial,sans-serif;text-decoration:none;border-bottom:1px solid #6a612c;padding-bottom:6px}
 .oj-collection button:focus-visible,.oj-collection a:focus-visible,.oj-collection input:focus-visible{outline:2px solid var(--oj-yellow);outline-offset:3px}
 @media(hover:hover){.oj-collection-select:hover{border-bottom-color:#ffd21f}.oj-collection-arrow:not(:disabled):hover{background:#ffd21f;color:#10181f;border-color:#ffd21f}}
-@media(max-width:650px){.oj-collection{padding:24px 16px;margin-top:36px}.oj-collection-header{display:block;margin-bottom:20px}.oj-collection-controls{margin-top:18px;justify-content:flex-end}.oj-collection-count{margin-right:auto}.oj-collection-search{display:block}.oj-collection-search input{display:block;width:100%;max-width:none;margin-top:5px}.oj-collection .oj-collection-track{gap:14px}.oj-collection .oj-collection-item{flex-basis:208px;width:208px}.oj-collection .oj-collection-item[data-format=portrait]{flex-basis:118px;width:118px}.oj-collection .oj-collection-item[data-format=document]{flex-basis:160px;width:160px}.oj-collection-name{font-size:12px}}
+@media(max-width:650px){
+  .oj-collection{padding:20px 16px;margin-top:28px}
+  .oj-collection-header{display:block;margin-bottom:12px}
+  .oj-collection-eyebrow{margin-bottom:6px}
+  .oj-collection-controls{margin-top:12px;justify-content:flex-end}
+  .oj-collection-count{margin-right:auto}
+  .oj-collection-search{display:block;margin-bottom:16px}
+  .oj-collection-search input{display:block;width:100%;max-width:none;margin-top:8px;min-height:44px;padding:9px 0}
+  /* Full landscape/document cards; complete pairs of proportional book covers.
+     The track's content width excludes its 2px focus-outline gutters. */
+  .oj-collection .oj-collection-track{gap:14px;scroll-snap-type:x mandatory}
+  .oj-collection .oj-collection-item,
+  .oj-collection .oj-collection-item[data-format=document]{flex-basis:100%;width:100%}
+  .oj-collection .oj-collection-item[data-format=portrait]{flex-basis:calc((100% - 14px)/2);width:calc((100% - 14px)/2)}
+  .oj-collection-name{font-size:12px}
+  .oj-collection-footer{margin-top:12px}
+}
 @media(prefers-reduced-motion:reduce){.oj-collection *{scroll-behavior:auto!important;transition:none!important}}

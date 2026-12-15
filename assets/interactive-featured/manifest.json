@@ -1,7 +1,7 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "date": "2026-12-15",
-  "scope": "Experimental newwebsite homepage interactive strip; no production merge",
+  "scope": "Experimental newwebsite homepage interactive strip and project collection; no production merge",
   "selection": [
     "RoboWebSim",
     "Ascension",
@@ -162,6 +162,688 @@
           "bytes": 115250
         }
       ]
+    }
+  ],
+  "collectionArtwork": [
+    {
+      "id": "diorama",
+      "title": "Diorama",
+      "path": "assets/newwebsite/diorama.jpg",
+      "source": "https://joenasr.itch.io/diorama",
+      "original_image": "https://img.itch.zone/aW1nLzI3NjA4MDYxLnBuZw==/original/IJO8uM.png",
+      "source_title": null,
+      "type": "existing original creator-published cover",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:11.346810+00:00",
+      "original_sha256": "43aee642a834d6119150a009dacff00ad400bdbf836ac3b139a492c577aebffc",
+      "original_bytes": 46884,
+      "original_size": [
+        315,
+        250
+      ],
+      "sha256": "eff25c85d9857ed4279d4616185f9ee1bfdea0a7782b5de6c45877bc9eb259b4",
+      "bytes": 104609,
+      "size": [
+        1536,
+        1219
+      ],
+      "conversion": "None; existing original repository asset",
+      "alt": "Diorama project cover",
+      "caption": "Published project cover.",
+      "provenance": "docs/NEWWEBSITE_ASSETS.json",
+      "repository_source": "https://github.com/Joenasriani/diorama-game/blob/main/assets/images/diorama-preview.jpg",
+      "note": "The existing full-resolution cover is used instead of enlarging the 315×250 itch.io metadata image."
+    },
+    {
+      "id": "pathway",
+      "title": "Pathway",
+      "path": "assets/interactive-collection/pathway.webp",
+      "source": "https://joenasr.itch.io/pathway",
+      "original_image": "https://img.itch.zone/aW1nLzI4MTgxNjAzLmpwZw==/original/Ng0MYL.jpg",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:11.354604+00:00",
+      "original_sha256": "9fa2274b342b90afdd6865932309c44a83d884fcb2738a9b761d96414b45988b",
+      "original_bytes": 406678,
+      "original_size": [
+        2067,
+        1440
+      ],
+      "sha256": "0c37c4dae9044ad61ce3b448bc8681e486966775b453dfd71feee330dc617143",
+      "bytes": 50364,
+      "size": [
+        1280,
+        892
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Pathway project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "hand-drone-xs",
+      "title": "Hand Drone XS",
+      "path": "assets/interactive-collection/hand-drone-xs.webp",
+      "source": "https://joenasr.itch.io/hand-drone-xs",
+      "original_image": "https://img.itch.zone/aW1nLzI3MjIxMDM3LnBuZw==/original/hrDrvN.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:12.700714+00:00",
+      "original_sha256": "bdf93485285fc2a598ed908d9f44ddc3aca9c89f9eb874d887ce23bc7ec82f4d",
+      "original_bytes": 2152764,
+      "original_size": [
+        1694,
+        1288
+      ],
+      "sha256": "fb2eaab184a34dbf5b9e233f4be7059ffc6a1bdb5e970c4dad4a33449cad6a79",
+      "bytes": 120834,
+      "size": [
+        1280,
+        973
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Hand Drone XS project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "paradigm-shift",
+      "title": "Paradigm Shift",
+      "path": "assets/interactive-collection/paradigm-shift.webp",
+      "source": "https://joenasr.itch.io/paradigm-shift",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTA5NTUxLnBuZw==/original/7EKsq1.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:11.811006+00:00",
+      "original_sha256": "4103e9bf4b64a1d5b96eb7a6874edc9b76d67fd0510eb50fdbaf2eb3fcee5b0a",
+      "original_bytes": 1600397,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "226c90e47bef7d2946ac4a998de9b3e6d52c2c6ff071fca6eabaf4061d43dc8e",
+      "bytes": 38590,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Paradigm Shift project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "cosmic-velocity-gyro-control",
+      "title": "Cosmic Velocity: Gyro Control",
+      "path": "assets/interactive-collection/cosmic-velocity-gyro-control.webp",
+      "source": "https://joenasr.itch.io/cosmic-velocity",
+      "original_image": "https://img.itch.zone/aW1nLzI3MzkwODA2LnBuZw==/original/RTnKsL.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:12.765832+00:00",
+      "original_sha256": "b38fcbe066b238e5da126e2cd40d77188b28611e6ce338535b31ac6c8e29ff29",
+      "original_bytes": 2331013,
+      "original_size": [
+        1536,
+        1024
+      ],
+      "sha256": "6566e1fbb34c5c7c615aeb7945d30a72f8b2fdff246b4c7de2ae9c2f0bdcf947",
+      "bytes": 194138,
+      "size": [
+        1280,
+        853
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Cosmic Velocity: Gyro Control project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "happy-collector-good-habits-adventure",
+      "title": "Happy Collector: Good Habits Adventure",
+      "path": "assets/interactive-collection/happy-collector-good-habits-adventure.webp",
+      "source": "https://joenasr.itch.io/happy-collector",
+      "original_image": "https://img.itch.zone/aW1nLzI3Mzk0MTg3LnBuZw==/original/ALUET8.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:12.519946+00:00",
+      "original_sha256": "b3cee2534354931362c3356ebf3ff971205c95c44774ff01b6dce8826255438b",
+      "original_bytes": 2031581,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "3d0eddfc21969a08470acf7c137165bc218115a67c3b092ab5e0dd10cf138fa9",
+      "bytes": 210192,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Happy Collector: Good Habits Adventure project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "routing-protocol",
+      "title": "Routing Protocol",
+      "path": "assets/interactive-collection/routing-protocol.webp",
+      "source": "https://joenasr.itch.io/routing-protocol",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTQ4OTg4LnBuZw==/original/weBDg4.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:19.793492+00:00",
+      "original_sha256": "14ffe2a7441d02d2685f42f9fc08b40e802f7a586131d9dff68068bcad53460f",
+      "original_bytes": 1364250,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "54e77f3ca14522620db8ee4deb9ebbe32253c220b1a79d6a6ae62be0b3013714",
+      "bytes": 37192,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Routing Protocol project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "gibberlink-academy",
+      "title": "GibberLink Academy",
+      "path": "assets/interactive-collection/gibberlink-academy.webp",
+      "source": "https://joenasr.itch.io/gibberlink-academy",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTM3Njk2LnBuZw==/original/Q8xKrB.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:19.677002+00:00",
+      "original_sha256": "1952ac55f712d1b38f4e62d98382112739dca6a5a3891bf2f9d041548a21e512",
+      "original_bytes": 1355865,
+      "original_size": [
+        1439,
+        1072
+      ],
+      "sha256": "918b1f65e575c69861413dca2605d5493422355e1fdb1009a0f4c459e2336eea",
+      "bytes": 76018,
+      "size": [
+        1280,
+        954
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "GibberLink Academy project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "quantum-entanglement",
+      "title": "Quantum Entanglement",
+      "path": "assets/interactive-collection/quantum-entanglement.webp",
+      "source": "https://joenasr.itch.io/quantum-entanglement",
+      "original_image": "https://img.itch.zone/aW1nLzI0ODI2Njg4LnBuZw==/original/tTE5jp.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:18.873145+00:00",
+      "original_sha256": "7fecba5c580da52dc3b35a1e96e24f90d4cdced9baeec681b1a698da0e59a387",
+      "original_bytes": 224304,
+      "original_size": [
+        630,
+        500
+      ],
+      "sha256": "93092a1e452ecd6700d7dd51b6effc559746f29072e3782f4aa6f6a4c51e53eb",
+      "bytes": 45780,
+      "size": [
+        630,
+        500
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Quantum Entanglement project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "ball-sort-3d",
+      "title": "Ball Sort 3D",
+      "path": "assets/interactive-collection/ball-sort-3d.webp",
+      "source": "https://joenasr.itch.io/ball-sort-3d",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTA4ODg5LnBuZw==/original/wJWZ6z.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:18.832833+00:00",
+      "original_sha256": "ec92217af56a5f20b174c610c6e7102b9f32856ef2905445fd90e7ac061c2069",
+      "original_bytes": 1531257,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "94fdf642b42487ba5b775bbe80cac4038b20c203cd9595a3b93496a890cb4ee8",
+      "bytes": 78616,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Ball Sort 3D project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "sorting-balls-3d",
+      "title": "Sorting Balls 3D",
+      "path": "assets/interactive-collection/sorting-balls-3d.webp",
+      "source": "https://joenasr.itch.io/sorting-balls-3d",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTgzMTUyLnBuZw==/original/V6V6mm.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:19.676081+00:00",
+      "original_sha256": "b1fae3a64366f7ec07e1bc44e91357347d993350147fc620eed2b28ff793344f",
+      "original_bytes": 1616713,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "b8f0dc70829657d6a2f010880b2d19767e1e154019fb58de7604fb153c64fb50",
+      "bytes": 100246,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Sorting Balls 3D project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "klotski",
+      "title": "Klotski",
+      "path": "assets/interactive-collection/klotski.webp",
+      "source": "https://joenasr.itch.io/klotski",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTQ3MDAxLnBuZw==/original/RfMMgs.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:19.840709+00:00",
+      "original_sha256": "62d626d2b81ae42054fc3f419acd9f4d070a004b10f8068d0b40d6662a6e54ad",
+      "original_bytes": 1737164,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "d11e141ef300b471b637f86064757fbecc9efa55d2c6e32f582b3af3a1a402fa",
+      "bytes": 43930,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Klotski project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "cheese-maze-mouse",
+      "title": "Cheese Maze Mouse",
+      "path": "assets/interactive-collection/cheese-maze-mouse.webp",
+      "source": "https://joenasr.itch.io/cheese-maze-mouse",
+      "original_image": "https://img.itch.zone/aW1nLzI3MzcxMzA3LnBuZw==/original/8abdkF.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:25.464752+00:00",
+      "original_sha256": "e03f6de97802c631584ee474ae74cacb8433bee2ea736e32f1ecacd508b19e21",
+      "original_bytes": 2002472,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "f18cf82217289e1c23c4d44fbc5e01f89a3160c12040891904108fc63fd7d197",
+      "bytes": 164250,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Cheese Maze Mouse project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "cheese-heist-mouse",
+      "title": "Cheese Heist Mouse",
+      "path": "assets/interactive-collection/cheese-heist-mouse.webp",
+      "source": "https://joenasr.itch.io/cheese-heist",
+      "original_image": "https://img.itch.zone/aW1nLzI3MjQ1OTU3LnBuZw==/original/p51XJJ.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:26.790541+00:00",
+      "original_sha256": "3042ac405ff4a484756bc8144aa85c34764e358d12c566ea99ca6fbcf865b3b1",
+      "original_bytes": 1883725,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "c9e37ea0da8f239e11f3610e34a1912a1cf998f15cd4558e09f521a55c557235",
+      "bytes": 161750,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Cheese Heist Mouse project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "in-a-stickman-s-world",
+      "title": "In a Stickman’s World",
+      "path": "assets/interactive-collection/in-a-stickman-s-world.webp",
+      "source": "https://joenasr.itch.io/in-a-stickmans-world",
+      "original_image": "https://img.itch.zone/aW1nLzI3MjIyNjYwLnBuZw==/original/V8CBnU.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:25.756893+00:00",
+      "original_sha256": "cc3eb7c2441e8833fd4686f71434d99faccd158c15cf5e520173eb8a4536091a",
+      "original_bytes": 1040266,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "a84c367a7d0a2f6b5b69e393cad1aaaa4c61edb6dfe80afb57cccdaa684ed50f",
+      "bytes": 74238,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "In a Stickman’s World project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "coloring-book-for-kids",
+      "title": "Coloring Book for Kids",
+      "path": "assets/interactive-collection/coloring-book-for-kids.webp",
+      "source": "https://joenasr.itch.io/coloring-book",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTA4NTM1LnBuZw==/original/Y16Bwh.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:26.778715+00:00",
+      "original_sha256": "adbeeba493af732bd7eca050fec6c76ccbf3187bd458fea8addf293de0164614",
+      "original_bytes": 1693188,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "0321c549795f1a5ae137b5d613cd38ba7171c50fab0715cd4db0081b6cdbbe57",
+      "bytes": 140642,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Coloring Book for Kids project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "mario-merge",
+      "title": "Mario Merge",
+      "path": "assets/interactive-collection/mario-merge.webp",
+      "source": "https://joenasr.itch.io/mario-merge",
+      "original_image": "https://img.itch.zone/aW1nLzI3NTkxODM5LmdpZg==/original/hXhB6b.gif",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:26.705348+00:00",
+      "original_sha256": "bda8b37b29e1e76d9be8dc024a9c71a46d25634cf0f02e6863cf4c741da8265b",
+      "original_bytes": 2835740,
+      "original_size": [
+        320,
+        320
+      ],
+      "sha256": "ec70ae22c46ec18188e4ae0dccd90babbe401c78e7fb9f635bb4372793dc0212",
+      "bytes": 34206,
+      "size": [
+        320,
+        320
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Mario Merge project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "old-bounce",
+      "title": "Old Bounce",
+      "path": "assets/interactive-collection/old-bounce.webp",
+      "source": "https://joenasr.itch.io/bounce",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTA5MDM4LnBuZw==/original/yxLuEO.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:25.170147+00:00",
+      "original_sha256": "0c508fc1f4b862598688729493f0fcc7e1db3b22a81e689999d4db31084702ce",
+      "original_bytes": 1356067,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "7730bcaaf2c9aebf1191c5f3bff5cfed3cc02ae4a20145edfbbb18f8728eadce",
+      "bytes": 54786,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Old Bounce project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "sector-glow-cyber-extract",
+      "title": "Sector Glow: Cyber-Extract",
+      "path": "assets/interactive-collection/sector-glow-cyber-extract.webp",
+      "source": "https://joenasr.itch.io/sector-glow",
+      "original_image": "https://img.itch.zone/aW1nLzI1NzMzNzgxLnBuZw==/original/HgEUwo.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:32.123894+00:00",
+      "original_sha256": "79ddfecadc0d45366a1aa2144fb8347e53a771cf57dbcd5606a3f8da6bf84844",
+      "original_bytes": 1786200,
+      "original_size": [
+        1188,
+        760
+      ],
+      "sha256": "c736f17396e44c6c255487bb60458f471509185bd809067cf40c087127e2dc68",
+      "bytes": 100126,
+      "size": [
+        1188,
+        760
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Sector Glow: Cyber-Extract project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "zip-it",
+      "title": "Zip It!",
+      "path": "assets/interactive-collection/zip-it.webp",
+      "source": "https://joenasr.itch.io/zip-it",
+      "original_image": "https://img.itch.zone/aW1nLzI3Mzc2NDkwLnBuZw==/original/YjXo3h.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:31.476237+00:00",
+      "original_sha256": "21a8087d115c25694510973cbe6a0121284fdf4862a9455e15fa9603ec4bee63",
+      "original_bytes": 1100806,
+      "original_size": [
+        1536,
+        1024
+      ],
+      "sha256": "de3a8783fca068a1913ed7c92f1f3ff272649b8725c80142923393a5adb0bc69",
+      "bytes": 20048,
+      "size": [
+        1280,
+        853
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Zip It! project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "cybertruck-madness-98",
+      "title": "Cybertruck Madness '98",
+      "path": "assets/interactive-collection/cybertruck-madness-98.webp",
+      "source": "https://joenasr.itch.io/cybertruck-madness",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTQ2MjY4LnBuZw==/original/LF2QC3.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:32.113949+00:00",
+      "original_sha256": "f6f59e7502c4dfee4979f21fe363b1ffd7f776e46cff47e553893c444cf61a99",
+      "original_bytes": 2292917,
+      "original_size": [
+        1254,
+        1254
+      ],
+      "sha256": "0f48dd89a9cb74effaebba5a1312b297acc30e6689f5938290325c03742d1c9f",
+      "bytes": 283586,
+      "size": [
+        1254,
+        1254
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Cybertruck Madness '98 project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "tic-tac-toe-reimagined",
+      "title": "Tic Tac Toe Reimagined",
+      "path": "assets/interactive-collection/tic-tac-toe-reimagined.webp",
+      "source": "https://joenasr.itch.io/tic-tac-toe-reimagined",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTA4OTk5LnBuZw==/original/wUyTvq.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:32.257621+00:00",
+      "original_sha256": "0c85ddab6833225c857a9d7c0f0360674bb7cd482c5aa11979b0955d3448e337",
+      "original_bytes": 1778980,
+      "original_size": [
+        1408,
+        1117
+      ],
+      "sha256": "7434610424b5204fd7913e0f2b61118cdd1c3ef9a22160fbe9ffcb638e333c50",
+      "bytes": 99276,
+      "size": [
+        1280,
+        1015
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Tic Tac Toe Reimagined project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "jumpy-jumperson",
+      "title": "Jumpy Jumperson",
+      "path": "assets/interactive-collection/jumpy-jumperson.webp",
+      "source": "https://joenasr.itch.io/jumpy-jumperson",
+      "original_image": "https://img.itch.zone/aW1nLzI3MTg1NDUwLnBuZw==/original/i87vJ7.png",
+      "source_title": null,
+      "type": "creator-published cover; full composition WebP delivery copy",
+      "page_http": 200,
+      "image_http": 200,
+      "recorded_at": "2026-12-15T13:57:31.761616+00:00",
+      "original_sha256": "c21bc0bd7dd46692acf790012a7ab5703e57bbb40d425636733de2fd7334ea33",
+      "original_bytes": 914663,
+      "original_size": [
+        1448,
+        1086
+      ],
+      "sha256": "3675cf298046a6aaf000c33448f0521088d487a88ea7a2dc2e50e4af215aa810",
+      "bytes": 51650,
+      "size": [
+        1280,
+        960
+      ],
+      "conversion": "WebP, max 1280px, no crop, no enlargement; first frame only for animated source",
+      "alt": "Jumpy Jumperson project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "visual-framework-system-app",
+      "title": "Visual Framework Application",
+      "path": "assets/ventures/visual-framework.webp",
+      "source": "https://visual-framework-system.vercel.app/",
+      "type": "existing authentic website screenshot",
+      "provenance": "assets/ventures/screenshots.json",
+      "size": [
+        1348,
+        926
+      ],
+      "bytes": 65328,
+      "sha256": "9ebe14b4795dfc82f477ab799405cd7c7dce9fe8fe6ad08a70dedbacd2630f46",
+      "alt": "Visual Framework website",
+      "caption": "Visual Framework website."
+    }
+  ],
+  "collectionArtworkPolicy": "The continuation shelf and its detail views use existing featured media first, then the per-project assets recorded here. Original published covers are converted for delivery without cropping or enlargement. No cover is invented for a record without suitable source imagery. Project facts and ordering remain solely in interactive-projects/projects.json.",
+  "collectionArtworkCoverage": {
+    "visible_records": 67,
+    "illustrated": 28,
+    "existing_featured": 4,
+    "creator_published_covers_added": 22,
+    "existing_venture_screenshot_reused": 1,
+    "text_only": 39,
+    "source_review": "docs/INTERACTIVE_COLLECTION_SOURCE_REVIEW.json",
+    "existing_diorama_cover_reused": 1
+  },
+  "linkAvailability": [
+    {
+      "id": "intellicourse-creator",
+      "url": "https://deep-course-creator.vercel.app",
+      "http_status": 404,
+      "observed_date": "2026-12-15",
+      "timezone": "Asia/Beirut",
+      "exact_time": "TIME_NOT_RECORDED",
+      "method": "Direct public HTTP; repository availability checked separately"
+    },
+    {
+      "id": "shoptopost",
+      "url": "https://shoptopost.vercel.app",
+      "http_status": 404,
+      "observed_date": "2026-12-15",
+      "timezone": "Asia/Beirut",
+      "exact_time": "TIME_NOT_RECORDED",
+      "method": "Direct public HTTP; repository availability checked separately"
+    },
+    {
+      "id": "personafolio",
+      "url": "https://personafolio-one.vercel.app",
+      "http_status": 404,
+      "observed_date": "2026-12-15",
+      "timezone": "Asia/Beirut",
+      "exact_time": "TIME_NOT_RECORDED",
+      "method": "Direct public HTTP; repository availability checked separately"
     }
   ]
 }

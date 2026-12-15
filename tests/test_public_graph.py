@@ -84,9 +84,9 @@ class PublicGraphChecks(unittest.TestCase):
         self.check('Missing direct catalog route')
 
     def test_initial_html_drift(self):
-        path = self.root / 'index.html'
-        path.write_text(path.read_text().replace('class="record-number">01', 'class="record-number">99', 1))
-        self.check('Initial archive differs')
+        path = self.root / 'video-campaigns/index.html'
+        path.write_text(path.read_text().replace('id="signal-001"', 'id="signal-999"', 1))
+        self.check('Relocated source navigation mismatch')
 
     def test_public_audit_instruction(self):
         self.change_json('games/itchio/catalog.json', lambda d: d['items'][0].update(audit_state='pending_fix'))

@@ -54,7 +54,7 @@
       };
       image.src = authenticFrames[key]
         ? '/assets/animation-cgi/' + authenticFrames[key] + '.jpg'
-        : 'https://i.ytimg.com/vi/' + encodeURIComponent(key) + '/hqdefault.jpg';
+        : '/assets/media-thumbnails/' + encodeURIComponent(key) + '.webp';
       image.alt = 'Published video thumbnail for ' + title.textContent;
       original.href = tile.href;
       selectedLinks.forEach(link => {

@@ -126,7 +126,7 @@
       if(wallSourceBottom)wallSourceBottom.href=entries.get(id).link.href;
       const focusPlayer=wallFocus.querySelector('[data-music-wall-player]');
       const preview=document.createElement('img');
-      preview.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg';
+      preview.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp';
       preview.alt='Published music performance image for '+entries.get(id).title;
       const play=document.createElement('button');
       play.type='button';play.className='music-wall-preview-play';
@@ -170,7 +170,7 @@
         img.alt='';
         img.loading=i<32?'eager':'lazy';
         img.decoding='async';
-        img.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg';
+        img.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp';
         const label=document.createElement('span');
         label.className='music-wall-poster-caption';
         const number=document.createElement('small');
@@ -205,7 +205,7 @@
       heading.textContent=entry.title.split(' | ')[0];
       kind.textContent=(originals.has(safe)||/original composition/i.test(entry.type))?'Original composition':entry.type==='Cover'?'Guitar interpretation':entry.type||'Music performance';
       description.textContent=entry.description;
-      image.src=stageImages[safe]?'/assets/music-featured/'+stageImages[safe]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(safe)+'/hqdefault.jpg';
+      image.src=stageImages[safe]?'/assets/music-featured/'+stageImages[safe]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(safe)+'.webp';
       image.alt='Published music performance image for '+entry.title;
       url.href=entry.link.href;
       entries.forEach(v=>v.card.removeAttribute('data-music-active'));
@@ -249,7 +249,7 @@
     if(window.OneJoeCollectionStrip){
       const items=[...entries].map(([id,entry])=>({
         id,title:entry.title,meta:entry.type,href:entry.link.href,format:'landscape',
-        image:safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg'
+        image:safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp'
       }));
       const stageShelf=document.createElement('div');
       stageShelf.className='music-stage-collection';root.append(stageShelf);

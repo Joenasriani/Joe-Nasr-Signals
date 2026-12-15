@@ -262,7 +262,7 @@
           description: record?.description || '',
           href: record?.url || `https://www.youtube.com/watch?v=${video.videoId}`,
           cta: 'Original video ↗',
-          image: video.thumbnail,
+          image: featuredByVideo.get(video.videoId)?.image || `/assets/media-thumbnails/${video.videoId}.webp`,
           alt: `${video.title} – original video thumbnail`,
           videoId: video.videoId,
           videoMode: video.embeddable === false ? 'external' : 'inline',
@@ -283,7 +283,7 @@
         collection = window.OneJoeCollectionStrip.mount({
           container: playlist, id: 'brand-film-collection', title: 'More brand films.',
           items: playlistVideos.map(video => ({
-            id: video.videoId, title: video.title, image: video.thumbnail,
+            id: video.videoId, title: video.title, image: featuredByVideo.get(video.videoId)?.image || `/assets/media-thumbnails/${video.videoId}.webp`,
             format: 'landscape', href: `https://www.youtube.com/watch?v=${video.videoId}`,
             meta: 'Creative Brand Advertising Projects', video
           })),

@@ -124,7 +124,26 @@
       if (offset) track.scrollBy({ left: offset, behavior: reduced.matches ? 'auto' : 'smooth' });
     }
     function move(direction) {
-      track.scrollBy({ left: direction * Math.max(200, track.clientWidth * .8), behavior: reduced.matches ? 'auto' : 'smooth' });
+      const visible = cards.filter(entry => !entry.card.hidden);
+      if (!visible.length) return;
+      const rail = track.getBoundingClientRect();
+      const style = getComputedStyle(track);
+      const padding = parseFloat(style.paddingLeft) || 0;
+      const gap = parseFloat(style.columnGap) || 0;
+      const width = visible[0].card.getBoundingClientRect().width;
+      const available = track.clientWidth - padding - (parseFloat(style.paddingRight) || 0);
+      const pageSize = Math.max(1, Math.floor((available + gap + 1) / (width + gap)));
+      const start = rail.left + padding;
+      // Move by whole visible cards. A percentage of the rail left neighboring
+      // cards clipped on phones and made subsequent arrow presses drift.
+      let current = 0;
+      visible.forEach((entry, index) => {
+        if (Math.abs(entry.card.getBoundingClientRect().left - start) <
+            Math.abs(visible[current].card.getBoundingClientRect().left - start)) current = index;
+      });
+      const target = visible[Math.max(0, Math.min(visible.length - 1, current + direction * pageSize))].card;
+      track.scrollBy({ left: target.getBoundingClientRect().left - start,
+        behavior: reduced.matches ? 'auto' : 'smooth' });
     }
     function setActive(value) {
       activeId = value == null ? null : String(value);

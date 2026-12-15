@@ -11,6 +11,8 @@ ORIGIN = 'https://joenasr.me'
 ALIASES = {'joenasr.me', 'www.joenasr.me', 'joe-nasr-signals.vercel.app'}
 INDEXABLE = {'/', '/training-workshops-lectures/', '/publications/', '/certifications/',
              '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/'}
+# These isolated previews deliberately do not claim a public canonical URL.
+PREVIEW_ONLY = {'/animation-cgi/'}
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -55,7 +57,12 @@ def validate(root=ROOT):
     for path, page in pages.items():
         text = path.read_text()
         route = '/' + str(path.relative_to(root)).removesuffix('index.html')
-        assert page.canonicals == [ORIGIN + route], 'Canonical mismatch: ' + route
+        if route in PREVIEW_ONLY:
+            robots_directives = {part.strip().lower() for part in page.meta.get('robots', '').split(',')}
+            assert {'noindex', 'nofollow'} <= robots_directives, 'Preview route requires noindex,nofollow: ' + route
+            assert not page.canonicals, 'Preview route must not claim a public canonical: ' + route
+        else:
+            assert page.canonicals == [ORIGIN + route], 'Canonical mismatch: ' + route
         assert re.search(r'<title>[^<]+</title>', text), 'Missing title: ' + route
         assert page.meta.get('description'), 'Missing description: ' + route
         assert 'vercel.live/_next-live/feedback' not in text, 'Copied preview tooling: ' + route

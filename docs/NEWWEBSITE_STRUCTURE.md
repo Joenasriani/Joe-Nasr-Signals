@@ -52,4 +52,10 @@ These numbers describe the source at this revision; the runtime shelves derive t
 
 The source-backed Chromium checks cover responsive layouts, collection counts and switching, keyboard navigation, search, active states, modal bounds, close/focus return, scroll restoration, and removal of the previous video iframe. Video embedding is stubbed for these interaction checks; successful playback of every externally hosted video or XR project is not claimed. Cached official Anton/Inter bytes and source thumbnails are used where the test browser cannot reach their CDN.
 
-The existing `validate_site_integrity.py` requires a canonical link on every HTML page and stops on the pre-existing preview-only `/animation-cgi/` page. That page retains its original `noindex,nofollow` metadata and no canonical link; this task does not change SEO governance to satisfy that unrelated assumption. The scoped preservation and browser checks are recorded separately.
+The site-integrity validator explicitly checks `/animation-cgi/` as a preview-only route: it must retain `noindex,nofollow` and must not claim a public canonical. All ordinary indexable pages still require their canonical URL. The public-graph validator checks the 13 source notes in their approved collection destinations instead of requiring the removed duplicate homepage archive. Identity, evidence and privacy checks remain in force.
+
+## Collection completion corrections – 15 December 2026
+
+Mobile continuation shelves show complete landscape/document cards or complete pairs of portrait books. Arrow controls advance by whole cards; search, Home/End, focus visibility and reduced motion remain supported. Published artwork is used wherever an authentic source is established. Projects without verified artwork remain explicit typographic cards rather than invented screenshots.
+
+The historical `/#interactive-experiences` link again resolves to the current Interactive section. This is a nonvisual anchor repair; the original opening hero, curated homepage selections, section order and source relationships stay unchanged.

@@ -23,6 +23,8 @@
     let fragmentOnOpen = null;
     let collectionStrip = null;
     let collectionPromise = null;
+    let collectionArtwork = new Map();
+    let unavailableLinks = new Map();
     const catalogueKeys = { 'brick-xr-builder': 'brick-xr', 'ar-tetris-xr': 'spatial-tetris' };
     const catalogueHost = document.createElement('div');
     catalogueHost.className = 'nw-experience-catalogue';
@@ -39,7 +41,8 @@
       try {
         const url = new URL(record.url, location.href);
         if (!['https:', 'http:'].includes(url.protocol)) return null;
-        const link = node('a', 'nw-experience-secondary', record.label + ' ↗');
+        const unavailable = unavailableLinks.get(record.url);
+        const link = node('a', 'nw-experience-secondary', (unavailable ? 'Recorded demo URL' : record.label) + ' ↗');
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -79,7 +82,33 @@
         const heading = node('h2', '', record.title);
         heading.id = 'experience-catalogue-' + key;
         copy.append(heading, node('p', '', record.description));
-        article.append(copy);
+        const links = record.links || [];
+        const unavailableDemo = links.find(link => unavailableLinks.has(link.url));
+        if (unavailableDemo) {
+          copy.append(node('p', 'nw-experience-availability', 'Public demo unavailable when checked on 15 December 2026. The original URL is retained in the project record.'));
+        }
+        const primary = links.find(link => !unavailableLinks.has(link.url));
+        if (primary) {
+          const link = sourceLink(primary);
+          if (link) { link.className = 'nw-experience-site'; copy.append(link); }
+        }
+        const artwork = collectionArtwork.get(record.id);
+        const intro = node('div', 'nw-experience-intro');
+        intro.append(copy);
+        if (artwork) {
+          const figure = node('figure', 'nw-experience-screenshot');
+          const image = node('img');
+          image.src = '/' + artwork.path;
+          image.alt = artwork.alt || record.title + ' project artwork';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          if (artwork.size) [image.width, image.height] = artwork.size;
+          image.addEventListener('error', () => figure.remove(), { once: true });
+          figure.append(image);
+          if (artwork.caption) figure.append(node('figcaption', '', artwork.caption));
+          intro.append(figure);
+        }
+        article.append(artwork ? intro : copy);
         content.insertBefore(article, catalogueHost);
         details.set(key, article);
       }
@@ -116,10 +145,20 @@
     function loadCollection() {
       if (collectionPromise || !window.OneJoeCollectionStrip) return;
       catalogueHost.replaceChildren(node('p', 'nw-experience-collection-status', 'Loading the project collection…'));
-      collectionPromise = fetch('/interactive-projects/projects.json', { credentials: 'same-origin' })
-        .then(response => { if (!response.ok) throw new Error('Collection unavailable'); return response.json(); })
-        .then(data => {
+      const readJSON = url => fetch(url, { credentials: 'same-origin' })
+        .then(response => { if (!response.ok) throw new Error('Collection unavailable'); return response.json(); });
+      collectionPromise = Promise.all([
+        readJSON('/interactive-projects/projects.json'),
+        readJSON('/assets/interactive-featured/manifest.json').catch(() => ({}))
+      ])
+        .then(([data, media]) => {
           if (!Array.isArray(data.projects)) throw new Error('Invalid project collection');
+          collectionArtwork = new Map((media.collectionArtwork || [])
+            .filter(item => item.id && /^assets\/[\w./-]+$/.test(item.path) && !item.path.includes('..'))
+            .map(item => [item.id, item]));
+          unavailableLinks = new Map((media.linkAvailability || [])
+            .filter(item => item.http_status === 404)
+            .map(item => [item.url, item]));
           const records = data.projects.filter(record => record.visible_in_collection !== false);
           if (!records.length || new Set(records.map(record => record.id)).size !== records.length) throw new Error('Invalid project records');
           const items = records.map(addCatalogueDetail);

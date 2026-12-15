@@ -1,0 +1,3849 @@
+{
+  "schema": "onejoe.media-thumbnails.v1",
+  "date": "2026-12-15",
+  "scope": "newwebsite preview only",
+  "source_catalogues": [
+    "index.html#nw-brand-playlist-data",
+    "animation-cgi/catalog.json",
+    "music/videos.json"
+  ],
+  "method": "Original YouTube hqdefault thumbnails fetched directly, decoded, converted to WebP without cropping or resizing. No generated content. Original source records/video links remain unchanged. Thumbnail availability is not video playback verification.",
+  "records": [
+    {
+      "id": "ve9qRnIJEM4",
+      "title": "ADIDAS TERREX MENA | Jackets Campaign | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ve9qRnIJEM4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "9cbad74c8ac2a21e989e550e899f75aea7cee63a9c7d21353934ffa1c2033b1b",
+      "source_bytes": 9271,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ve9qRnIJEM4.webp",
+      "web_bytes": 12186,
+      "web_sha256": "652e85fbb3994e1d8dfe7e82aa8fa09e31ff0daac3c07b67daf399736d635cea",
+      "observed_at": "2026-12-15T16:02:06.509119+02:00"
+    },
+    {
+      "id": "9MpVWuh_A4c",
+      "title": "ELIE SAAB x EMAAR | Dubai Opera Launch | Live Direction & Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/9MpVWuh_A4c/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a13f3ef813374cd2ef1cabd3b68edd0900f9ed447696b540b33b3e5212a7ade6",
+      "source_bytes": 15267,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/9MpVWuh_A4c.webp",
+      "web_bytes": 22426,
+      "web_sha256": "bc51abe1a23cd74464eba61f6a37a2a4589eb3ed8d82ebff91c3b1006c17ec88",
+      "observed_at": "2026-12-15T16:02:06.441313+02:00"
+    },
+    {
+      "id": "2lmn_UKAFds",
+      "title": "CHOPARD Ice Cube | 2017 Influencer Campaign Hero Film",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/2lmn_UKAFds/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8dbcbea153453510faf3964a8c81adc194a7a5c0ac9ddd1b10505125960832b8",
+      "source_bytes": 6375,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/2lmn_UKAFds.webp",
+      "web_bytes": 7226,
+      "web_sha256": "0de7f21dac2256daa0dfdd1f634d7e009c1fe7c4df78666044c9ad485b2080dc",
+      "observed_at": "2026-12-15T16:02:06.755425+02:00"
+    },
+    {
+      "id": "kvmCU-dMWqU",
+      "title": "Dubai Tourism & Culture | Yasmin Yousri | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/kvmCU-dMWqU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5706d0ce1014b05fd714965bef0601b0fb1bd50b2983fda0b31048bc7ad1843d",
+      "source_bytes": 15404,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/kvmCU-dMWqU.webp",
+      "web_bytes": 23796,
+      "web_sha256": "153a23f6b9f050903e1ab72385728e36d7bb7cb43b13f76bacf9f20426b99665",
+      "observed_at": "2026-12-15T16:02:06.183573+02:00"
+    },
+    {
+      "id": "qa3u606n0yg",
+      "title": "She's Mercedes Dubai | Mercedes-Benz | Campaign | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/qa3u606n0yg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7ad87553dc82df611ecd083ea086a445ee20f4b19a3f7a3d04fc1ef9aa89cda7",
+      "source_bytes": 7687,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/qa3u606n0yg.webp",
+      "web_bytes": 9484,
+      "web_sha256": "694392221d456fe057eddb993d45347b84f05b279c129048e4777118eeade162",
+      "observed_at": "2026-12-15T16:02:06.387142+02:00"
+    },
+    {
+      "id": "HK6-howOxi4",
+      "title": "AEON Towers | Live Up | Effects & Retouching",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/HK6-howOxi4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "556cbb3a006ed11cf5ddb2d8e3ec5448d6171bec77917f161712e1293e9dd56d",
+      "source_bytes": 9684,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/HK6-howOxi4.webp",
+      "web_bytes": 10330,
+      "web_sha256": "8f10c7451681b7572c0c1f32e98fc11e65ec11695c51270430b5ec434f660c07",
+      "observed_at": "2026-12-15T16:02:06.363194+02:00"
+    },
+    {
+      "id": "jTQm-RiwLms",
+      "title": "Dubai Tourism & Culture | Jumana Khan | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/jTQm-RiwLms/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e3426e3ec9f13a13dc54c601c03f8ad5238c4ee8dcd4e3f85b169ebb5d16e60f",
+      "source_bytes": 17475,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/jTQm-RiwLms.webp",
+      "web_bytes": 29654,
+      "web_sha256": "6ea9331f3d6be36f6ab2960042b51741ad62c475c067e77d930cc187f9abeeb2",
+      "observed_at": "2026-12-15T16:02:07.467754+02:00"
+    },
+    {
+      "id": "-VQmNYdOAwU",
+      "title": "L'azurde - Mother's Day",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-VQmNYdOAwU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "12335eaf32f0fd69bee795bb5ce5b18615aedfe0ae2dd2cdd82ccddf5d280b2a",
+      "source_bytes": 9337,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-VQmNYdOAwU.webp",
+      "web_bytes": 9220,
+      "web_sha256": "b910544b28560bc54d633d556affa14856f7c7518e55f00e7313e856cdce903a",
+      "observed_at": "2026-12-15T16:02:06.831219+02:00"
+    },
+    {
+      "id": "uoF4D8FKsPs",
+      "title": "Bloomingdale’s | Rhea Jacobs | Post-Editing, VFX & Music",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/uoF4D8FKsPs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "af84fe77d60bd91f56e5bd1e3a3e9ff03d57ed706c8a7a2c5f30ab90055704a4",
+      "source_bytes": 12114,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/uoF4D8FKsPs.webp",
+      "web_bytes": 13566,
+      "web_sha256": "d985cd2c9d3c9778d70ac69d9f6e3dbc6fcbac1841f694635585d9356511dcfc",
+      "observed_at": "2026-12-15T16:02:10.077515+02:00"
+    },
+    {
+      "id": "dUImFNFP1jw",
+      "title": "GLAMGLOW × Sephora | Social Media Campaign | Post-Production Edit",
+      "collections": [
+        "brand",
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/dUImFNFP1jw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "80e30587f024f6fa9fef76f18634390df436f312eba544aa984a558a803108e1",
+      "source_bytes": 16405,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/dUImFNFP1jw.webp",
+      "web_bytes": 26006,
+      "web_sha256": "414a58395e1ce909f3173dbe7fc4067213e844a83d4088b372ac63b23b9caf47",
+      "observed_at": "2026-12-15T16:02:10.563109+02:00"
+    },
+    {
+      "id": "RAaUj43Mj-k",
+      "title": "اسوارة الحب التي تستحقها! The love bracelet she deserves",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RAaUj43Mj-k/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "306e5a569b2de09f30c98f7d25fa73db0a76def63b9d2eba9b6291d8e3c7c914",
+      "source_bytes": 13611,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RAaUj43Mj-k.webp",
+      "web_bytes": 19004,
+      "web_sha256": "e1715422c0f8fd5ed2b5e0c420452a2dc1c39e8bc079b89f241fed148c975da4",
+      "observed_at": "2026-12-15T16:02:10.263036+02:00"
+    },
+    {
+      "id": "T9XB5Siq9sM",
+      "title": "The unique gift you are looking for! قدّم لها هدية تٌميّزها",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/T9XB5Siq9sM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "37bff1cd30fae17de830ee5af4467107073c212ed9aea784e61e1175effe2329",
+      "source_bytes": 8352,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/T9XB5Siq9sM.webp",
+      "web_bytes": 7190,
+      "web_sha256": "dc9832edbfc9fcb5af5fc1ac0888604729da2c63275eb4b1f8d2257bd118e7d5",
+      "observed_at": "2026-12-15T16:02:10.043901+02:00"
+    },
+    {
+      "id": "nnFrTfYvIv8",
+      "title": "She's Mercedes - She's   Samar",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nnFrTfYvIv8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "96611c7892cd050bb3cb59759aa9929a4875fa89a4e0443d77caf02b73c41db2",
+      "source_bytes": 10894,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nnFrTfYvIv8.webp",
+      "web_bytes": 12734,
+      "web_sha256": "f19c06da36e7be2248bdbf436a91f5685a37bfdca152dbf85e88a105966af14d",
+      "observed_at": "2026-12-15T16:02:10.454271+02:00"
+    },
+    {
+      "id": "rso6Yn7dpto",
+      "title": "Fit me MAYBELLINE w/Maya",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/rso6Yn7dpto/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0a495c910d8a807884ae10781161f4c0776ca0d116761acd0965237febdc5bad",
+      "source_bytes": 13905,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/rso6Yn7dpto.webp",
+      "web_bytes": 19326,
+      "web_sha256": "55749d4cf16b74a9e73c250eb0ffcc2ea44144adc2ef47d650a20d07583bb7df",
+      "observed_at": "2026-12-15T16:02:11.049364+02:00"
+    },
+    {
+      "id": "husVgZRcOtg",
+      "title": "Fashion Bloggers Pitch",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/husVgZRcOtg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8c4630e0837849ccae067d0c1649111c190ec61747b269c3392792e3d528675a",
+      "source_bytes": 18030,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/husVgZRcOtg.webp",
+      "web_bytes": 28096,
+      "web_sha256": "02496f3e5666b0793cb2486e5b8589fd0be7d8439a52f8e7b5419da707c0b059",
+      "observed_at": "2026-12-15T16:02:11.534857+02:00"
+    },
+    {
+      "id": "o8Zc5uQ-UeM",
+      "title": "Lazurde Social Media Campaign",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/o8Zc5uQ-UeM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a453477538ce3011994bedf08753d30c7c28c94f34bc3769d3a151cbfe72d6d2",
+      "source_bytes": 6678,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/o8Zc5uQ-UeM.webp",
+      "web_bytes": 7524,
+      "web_sha256": "66d2470d041b34bca75a58ed26010db9546d63cd5c83e178af659e4f55589d28",
+      "observed_at": "2026-12-15T16:02:10.515934+02:00"
+    },
+    {
+      "id": "F9hRYCRWYfQ",
+      "title": "The perfect gift to celebrate your love! أجمل هدية يتوّج بها حبك!",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/F9hRYCRWYfQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d69485f8d0b779332649130b4a097e094c471c3b45d7facda0e71f35068d726a",
+      "source_bytes": 8220,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/F9hRYCRWYfQ.webp",
+      "web_bytes": 7612,
+      "web_sha256": "32ceea482cb5e18ef56e290882d4667c5b64614b75d5d511b1264f89c4e2e999",
+      "observed_at": "2026-12-15T16:02:15.176547+02:00"
+    },
+    {
+      "id": "LnumRoULeIM",
+      "title": "L'Azurde Jewelry -  Bouquet Collection  (eyes replacement_5_14_16sec/skin/jewelry retouching)",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/LnumRoULeIM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5b44e454e52fc4e54e4aea4cff54084a23cb4555fc7033bed5e015697b42fe2b",
+      "source_bytes": 5660,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/LnumRoULeIM.webp",
+      "web_bytes": 5690,
+      "web_sha256": "1d557ada90b3610200a9c2a27a2944850b86675cf2645c3c49ec88689548aae5",
+      "observed_at": "2026-12-15T16:02:14.906117+02:00"
+    },
+    {
+      "id": "lMtBBnFnPCk",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 01",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/lMtBBnFnPCk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0655bbc89be29a13591646a773b66f91ab3cc9f257ec5dcefa99197f5f6175d7",
+      "source_bytes": 6788,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/lMtBBnFnPCk.webp",
+      "web_bytes": 7634,
+      "web_sha256": "a0252e3b1e329cdf8c7b36e56d790f1cae558c7c30707a2a5694db0f54322625",
+      "observed_at": "2026-12-15T16:02:15.318031+02:00"
+    },
+    {
+      "id": "fzn47J4PUtY",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 02 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/fzn47J4PUtY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "cf2fcdc96337ad5b0a1c7b1e5db0cccc5bd1e2b20d21492ef7d5aef149009a1e",
+      "source_bytes": 7834,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/fzn47J4PUtY.webp",
+      "web_bytes": 8552,
+      "web_sha256": "96cbed26f4dd6287baab206b5ac9493f664fd1a0c4cceeca491188f2ca1a34fe",
+      "observed_at": "2026-12-15T16:02:15.233846+02:00"
+    },
+    {
+      "id": "OajrLdSXzHA",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 03 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/OajrLdSXzHA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "dc7fb5efb9bf3b9a500111112945f65c8916bb5d4ea5844874efe7cf427acece",
+      "source_bytes": 8733,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/OajrLdSXzHA.webp",
+      "web_bytes": 7610,
+      "web_sha256": "97bec17153702388451bb0c35d68054b53f8a0ccbf5522abf1216d6faa4dfff2",
+      "observed_at": "2026-12-15T16:02:15.138206+02:00"
+    },
+    {
+      "id": "XX0LIutlRXw",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 04 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/XX0LIutlRXw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1db66bfb5186dfb861ceeda384931057bd0dedcb45a0d21b53c5b51b4231a22b",
+      "source_bytes": 8032,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/XX0LIutlRXw.webp",
+      "web_bytes": 7674,
+      "web_sha256": "be13d94953f3df7a825f1910fc57f232efaaf742692d230a67e0c00d134ea715",
+      "observed_at": "2026-12-15T16:02:15.096389+02:00"
+    },
+    {
+      "id": "_JWvt4gmZgg",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 05 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_JWvt4gmZgg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "fbb62ad68c75699d56a0022ed70666812edf8e601b9514e0f3557cb169f30dd0",
+      "source_bytes": 7708,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_JWvt4gmZgg.webp",
+      "web_bytes": 8786,
+      "web_sha256": "e1c59df5d5c8f3ddf9ec7d14dfa8d506343be22976adc195cb3b9dc29f790dd2",
+      "observed_at": "2026-12-15T16:02:14.685180+02:00"
+    },
+    {
+      "id": "nPV0aso4cSM",
+      "title": "CHOPARD ICE CUBE Instagram _ Special Effects",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nPV0aso4cSM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "afdef9e1193f5a58e5fdf5831e70ad3eda4f7ee5016763660306712d6775e7a4",
+      "source_bytes": 9181,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nPV0aso4cSM.webp",
+      "web_bytes": 8538,
+      "web_sha256": "2bb12db2b142f6ff44f98d3309228b5f63f74da7479133b57981225aa499a4d5",
+      "observed_at": "2026-12-15T16:02:14.802782+02:00"
+    },
+    {
+      "id": "ghZmIZNg398",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 06 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ghZmIZNg398/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e476fc8b84bc1299c24a7463a48b90af45d1137891c03c24d6d0abbc0b3c4a67",
+      "source_bytes": 6681,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ghZmIZNg398.webp",
+      "web_bytes": 5152,
+      "web_sha256": "0ca74c315a773e98138dbfc30bb3162fd0ee99de655ef46883de794bfdebb938",
+      "observed_at": "2026-12-15T16:02:17.712733+02:00"
+    },
+    {
+      "id": "xvLd7rwbL34",
+      "title": "L'Oreal Advert / Raw / Edit / First Cut",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xvLd7rwbL34/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "976217a646029e97d1868277739fffc0d85f0ecda320c4051f5c6ec341dc650a",
+      "source_bytes": 4798,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xvLd7rwbL34.webp",
+      "web_bytes": 4026,
+      "web_sha256": "08c8f00976ee38f227341c27ad5ba0cf681820477bde54c66bc9c08af60941ea",
+      "observed_at": "2026-12-15T16:02:17.837924+02:00"
+    },
+    {
+      "id": "GnDRLF0SfRM",
+      "title": "Dubai Tourism & Culture | Ahmad's Edit | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/GnDRLF0SfRM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c44638dec346c1c8c6e1b1a9b3b0ba3ebcc8ff407da557ac41f3c33ced7f7ac1",
+      "source_bytes": 13989,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/GnDRLF0SfRM.webp",
+      "web_bytes": 20438,
+      "web_sha256": "73a83781195eeb71e045ea88a3a76af3e09a4297671fda363e20bb9ccd774d26",
+      "observed_at": "2026-12-15T16:02:18.317958+02:00"
+    },
+    {
+      "id": "beSOaFzMfIo",
+      "title": "Maybelline Fit Me | Ascia AKF | Editing, Motion Graphics & VFX",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/beSOaFzMfIo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a622059ef467a1e799c015d74bb3d668cfb8230ef4354f75129586de486ecf7f",
+      "source_bytes": 10373,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/beSOaFzMfIo.webp",
+      "web_bytes": 11012,
+      "web_sha256": "7ab692c203f55c72ede59d0d6f1cbb79f220200d6c4305135034bb92f1d89536",
+      "observed_at": "2026-12-15T16:02:17.988116+02:00"
+    },
+    {
+      "id": "rcQgWjCqPXw",
+      "title": "Jewelry Cinemagraph #046 | Post Production Working Pass",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/rcQgWjCqPXw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "90a40482d49199712bbda252f6c3f5fd33327548b30eb0a9b51c6bd5be280c5c",
+      "source_bytes": 7398,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/rcQgWjCqPXw.webp",
+      "web_bytes": 8804,
+      "web_sha256": "136f7d69b24ff7c2f70bc61ae45a9e684892349b2301c23724e28d96a4a08054",
+      "observed_at": "2026-12-15T16:02:18.042519+02:00"
+    },
+    {
+      "id": "KqJcBcVw6uE",
+      "title": "Barakat | Everyday Goodness | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KqJcBcVw6uE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "adba293ee6261fe8faa8833fc676385ca25bf416b4667c77a1810c6c938ee77e",
+      "source_bytes": 12981,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KqJcBcVw6uE.webp",
+      "web_bytes": 18912,
+      "web_sha256": "6ed77c370e7c5d1d1a4a03fafa37f41ed30b7b963f22675c7c012625c9fc6298",
+      "observed_at": "2026-12-15T16:02:18.153683+02:00"
+    },
+    {
+      "id": "MTND4MSUnFE",
+      "title": "Noon Campaign - Women Wear",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/MTND4MSUnFE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "48c73430486ffa631b871c68b9ea0b5c690cb5f2236408c7e8ba11e79cfd8dee",
+      "source_bytes": 12045,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/MTND4MSUnFE.webp",
+      "web_bytes": 17090,
+      "web_sha256": "e097c1fa2b08463c1687e3c6fc78501987a00a7a12e0fe91610fc01d810fc96f",
+      "observed_at": "2026-12-15T16:02:18.452679+02:00"
+    },
+    {
+      "id": "xXRWLz23pDg",
+      "title": "Noon Campaign - Sex Unisex",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xXRWLz23pDg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a949aac072704ad23601d7e0504518d2171091447f12dc080c3a9016700c1387",
+      "source_bytes": 13323,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xXRWLz23pDg.webp",
+      "web_bytes": 18202,
+      "web_sha256": "45cdb3663fa1cb8ec501bbab4e581795763e9bf063ff6afe0b038d8c775b3615",
+      "observed_at": "2026-12-15T16:02:18.674098+02:00"
+    },
+    {
+      "id": "udtqKJqDmiQ",
+      "title": "Noon Campaign - men",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/udtqKJqDmiQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "cf2c4bcc3a9c097adc6fc5131dc04431c4817b267641455d4bb9ca1136493e83",
+      "source_bytes": 11084,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/udtqKJqDmiQ.webp",
+      "web_bytes": 14654,
+      "web_sha256": "ce382be181ed4ac29d500d6fee2fab745de0ac262506fa23baab9088a6ddca72",
+      "observed_at": "2026-12-15T16:02:22.790260+02:00"
+    },
+    {
+      "id": "6vrHgXfkzpU",
+      "title": "Noon Campaign - Men Wear",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/6vrHgXfkzpU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "396276c7dc8c35504a96a1794663ccd61295682d4ad4aaf37783ccf7bd47e399",
+      "source_bytes": 9031,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/6vrHgXfkzpU.webp",
+      "web_bytes": 11962,
+      "web_sha256": "29ccc2c24ac62cce215aaf2600b4ad2f4f6c0a7168af295c88f2f12956157c7c",
+      "observed_at": "2026-12-15T16:02:22.938314+02:00"
+    },
+    {
+      "id": "ryWxtIu8Do4",
+      "title": "Noon Campaign - Women",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ryWxtIu8Do4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5790e618560843d17a0d43971e95722df9b7ddba34a4b04d06b85782b7be8152",
+      "source_bytes": 9506,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ryWxtIu8Do4.webp",
+      "web_bytes": 12564,
+      "web_sha256": "5112f2cc8c0707846a14a962ded5343e8cfb3ac77140ff1a02857b308247af75",
+      "observed_at": "2026-12-15T16:02:22.848655+02:00"
+    },
+    {
+      "id": "srPc8aLN3zE",
+      "title": "Oco typo animation",
+      "collections": [
+        "brand",
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/srPc8aLN3zE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5b5b29c339fb5a2ef855e3970a593f9f026620e6817a0ad33617548f0fd893c3",
+      "source_bytes": 2432,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/srPc8aLN3zE.webp",
+      "web_bytes": 1670,
+      "web_sha256": "ee08863f9f86c0e97a804ce8a152c1fe40af2a27a8a48161eb7088a845fc1a12",
+      "observed_at": "2026-12-15T16:02:22.815206+02:00"
+    },
+    {
+      "id": "9s5rKUH-bN0",
+      "title": "Have You Met Nele? | Visual Production Archive",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/9s5rKUH-bN0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2381a19a1d5cd67cd2d304cbd6577443f60a54268083df2b65cde86363a150cc",
+      "source_bytes": 6189,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/9s5rKUH-bN0.webp",
+      "web_bytes": 6362,
+      "web_sha256": "2acca9291f811943077a13a9a8a0ff28b98558a7fb5cf5dc40a5829bd0e57922",
+      "observed_at": "2026-12-15T16:02:22.827861+02:00"
+    },
+    {
+      "id": "RPtuZf2MD2M",
+      "title": "Estee Lauder First Edit",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RPtuZf2MD2M/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "18f11b537509d3d781a69ae095b632676e1a05c7a06a75480c1759706763bf4e",
+      "source_bytes": 17171,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RPtuZf2MD2M.webp",
+      "web_bytes": 30572,
+      "web_sha256": "dcdcf096ea5f3711e25c3e724de577b948d7fe06b88a806add3929a3a4e79339",
+      "observed_at": "2026-12-15T16:02:22.794211+02:00"
+    },
+    {
+      "id": "eD97V4Ylo00",
+      "title": "The cape op1 cut _ w/Dinz sisters",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/eD97V4Ylo00/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "435e250a520ef1bc4bf2a4e65830789c8379ebf74a0a76200ae18b82ad20be27",
+      "source_bytes": 8673,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/eD97V4Ylo00.webp",
+      "web_bytes": 9370,
+      "web_sha256": "536de0bcbe7f78fd8c346a98c127781360624bf90b2b377af9d8621422c53ea8",
+      "observed_at": "2026-12-15T16:02:22.174745+02:00"
+    },
+    {
+      "id": "IGKI8jjRtGs",
+      "title": "Dubai Tourism & Culture | Ghassan Kayed | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/IGKI8jjRtGs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0cad3ceaf27624eb77f5b27160603a80b8719417d27805a9e0caeb602767ea2c",
+      "source_bytes": 12408,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/IGKI8jjRtGs.webp",
+      "web_bytes": 17992,
+      "web_sha256": "c18b11ca6759149178e7f273cb75ba6b4056d839969e57a87f92ca70b2882f98",
+      "observed_at": "2026-12-15T16:02:22.815787+02:00"
+    },
+    {
+      "id": "wb-qPpbYnb4",
+      "title": "Dubai Tourism & Culture | Nilo | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/wb-qPpbYnb4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "87b6517b2f829199c496d7e0f584bcc587b0cef7d44ffa751b8f951d50e275df",
+      "source_bytes": 10886,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/wb-qPpbYnb4.webp",
+      "web_bytes": 14462,
+      "web_sha256": "cf1a826ef40cbf3881959e012d308a6fb5d75daf2a350f943bfe6ae2739a62e4",
+      "observed_at": "2026-12-15T16:02:26.849731+02:00"
+    },
+    {
+      "id": "IU_qMlQmcm8",
+      "title": "Dubai Tourism & Culture | Tamara Jamal | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/IU_qMlQmcm8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d706cca1ee676a44c08b6ab539f189dd199192ce2a019e324e238d25970e5f52",
+      "source_bytes": 15332,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/IU_qMlQmcm8.webp",
+      "web_bytes": 22430,
+      "web_sha256": "e4fffa0e326359d9afb20e24f099e83d2d2787730b8e1a006a5a8679e839c329",
+      "observed_at": "2026-12-15T16:02:26.303999+02:00"
+    },
+    {
+      "id": "tfd3Pq3WLlI",
+      "title": "Dubai Tourism & Culture | Jumana Khan | Lookbook | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/tfd3Pq3WLlI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "771dbeeaae9215ef770e9377d7c61fbcec31de9a47fa4dee41cb1dbd110cf847",
+      "source_bytes": 15294,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/tfd3Pq3WLlI.webp",
+      "web_bytes": 21992,
+      "web_sha256": "b9d44b6268066b18a1f78d55df66ed76de6edfd2cf2dbaa97d28eb149bc89a1d",
+      "observed_at": "2026-12-15T16:02:26.136096+02:00"
+    },
+    {
+      "id": "SrX4kXUgerA",
+      "title": "Dubai Tourism & Culture | Nilo Lookbook | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/SrX4kXUgerA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d12e3b1aafae73f0b62b18b68a33b70a8788a928175b33fddac4bf32639dd6c7",
+      "source_bytes": 17168,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/SrX4kXUgerA.webp",
+      "web_bytes": 25940,
+      "web_sha256": "976d388622c034ec7098bbe82bb1134bd18b0c78fd2b2047d9d373a386917da6",
+      "observed_at": "2026-12-15T16:02:26.360326+02:00"
+    },
+    {
+      "id": "aadDW4TjQFo",
+      "title": "#Fitme MAYBELLINE w/Aseel",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/aadDW4TjQFo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1ef83522e97e4f0d28b96a0c0a6a508b60713529e578bde20f80988d75457ce7",
+      "source_bytes": 7950,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/aadDW4TjQFo.webp",
+      "web_bytes": 9430,
+      "web_sha256": "093176d1391889302bf048322f4f2df34f692b0bcf61a7f5b125a9993314db4c",
+      "observed_at": "2026-12-15T16:02:26.298719+02:00"
+    },
+    {
+      "id": "yejOu-2QO0s",
+      "title": "L'Azurde | Mall Banner | Adaptation",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/yejOu-2QO0s/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4c4aa43a6fcd453a4e4e5d03060478d6e2d8377c0da92b662ee74f09b9aa1d7c",
+      "source_bytes": 3395,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/yejOu-2QO0s.webp",
+      "web_bytes": 2162,
+      "web_sha256": "66c432df3620110b9aa1d1d34a5626d345f9ec6a9916b91fc6d84a27cbf00ede",
+      "observed_at": "2026-12-15T16:02:26.209637+02:00"
+    },
+    {
+      "id": "dNrmkv9zTCY",
+      "title": "L’Azurde | Mall Banner Adaptation | Post-Production Retouching",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/dNrmkv9zTCY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "af54604211441d9e249365c10c7087f8b369ae3329edfee9c4d3997012c6990f",
+      "source_bytes": 3831,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/dNrmkv9zTCY.webp",
+      "web_bytes": 3192,
+      "web_sha256": "d8eec5c168752b86fdb86309768154ffb1135420a595de0535d474b1affcb712",
+      "observed_at": "2026-12-15T16:02:26.449538+02:00"
+    },
+    {
+      "id": "8jGJMjvI6RY",
+      "title": "The artistic Mercedes-Benz G-Class designed for She's Mercedes Dubai",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/8jGJMjvI6RY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "9ca2f6bfd9e3c211f1795e31edf9023ba43d8e3e9ce80c5fdcfd83662afbe60a",
+      "source_bytes": 24852,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/8jGJMjvI6RY.webp",
+      "web_bytes": 18574,
+      "web_sha256": "15e5a5e67bf095953d6db6326514fc1995db455c631e537529a63c4da39abd5f",
+      "observed_at": "2026-12-15T16:02:26.403712+02:00"
+    },
+    {
+      "id": "BGcUmBZei3I",
+      "title": "Chopard Ice Cube 2017 | Teaser 02 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BGcUmBZei3I/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7d82cf03410340e3f1a15dd52740f1b6d25da914985dad2767426eddf0d89a49",
+      "source_bytes": 7632,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BGcUmBZei3I.webp",
+      "web_bytes": 8846,
+      "web_sha256": "6ac71f93d39122890309978c6d7b4a94a0fc708dd58099183f5fb9efa8f71ee3",
+      "observed_at": "2026-12-15T16:02:29.128624+02:00"
+    },
+    {
+      "id": "cCvBH8Gqlms",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 07 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/cCvBH8Gqlms/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bbaedc006e88cdfc52c500558d6a1d3c86cdc7b46bb13dbbd855e6ad94016304",
+      "source_bytes": 9404,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/cCvBH8Gqlms.webp",
+      "web_bytes": 12672,
+      "web_sha256": "5b0fa8c124f25cd9c6242d2ed2e47f22be91898630d2c04d4bd8fde1f91eeecf",
+      "observed_at": "2026-12-15T16:02:29.216406+02:00"
+    },
+    {
+      "id": "c2nF-hRVRr0",
+      "title": "Dubai Tourism & Culture | Tamara Jamal Lookbook | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/c2nF-hRVRr0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a48943cd4b284d31a4e5eb7d4474256e39d72767a76cc8e7420c790a73fba311",
+      "source_bytes": 8608,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/c2nF-hRVRr0.webp",
+      "web_bytes": 10882,
+      "web_sha256": "e23fd986373f6531f83ab83540d7832e0ab2c96528c402c4abd6085b63cd4842",
+      "observed_at": "2026-12-15T16:02:29.016106+02:00"
+    },
+    {
+      "id": "yIui0LuV2I4",
+      "title": "She's Mercedes Dubai | Mercedes-Benz | Campaign | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/yIui0LuV2I4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b1a1050cea2096850f5d4aec7b7cb56eaccf5559598baa8c3bb2392c3e47bb1d",
+      "source_bytes": 16427,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/yIui0LuV2I4.webp",
+      "web_bytes": 20846,
+      "web_sha256": "dac92922f34773ad8349b939205083ffafb36b1995158e92f3e37751dad2b963",
+      "observed_at": "2026-12-15T16:02:29.143951+02:00"
+    },
+    {
+      "id": "vDN-Alq3ClA",
+      "title": "Maybelline Fit Me | Ascia AKF | Editing, Motion Graphics & VFX",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/vDN-Alq3ClA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bbb34fcefffd80cfa2cbb44b1c2e259e064c9c0ac1275f3746e6a4e0f7c0d189",
+      "source_bytes": 9937,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/vDN-Alq3ClA.webp",
+      "web_bytes": 12950,
+      "web_sha256": "653fb611a9abd16956ee3009b75042aa13d6d0f9570cf5dd686fec34f739f258",
+      "observed_at": "2026-12-15T16:02:28.878251+02:00"
+    },
+    {
+      "id": "RBUZFhfegio",
+      "title": "NYX Arabia Face Awards Season 2",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RBUZFhfegio/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "be9369981d9c58f73195e1f842db75157a3ab37c56068bac7589ecf18837de1c",
+      "source_bytes": 11254,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RBUZFhfegio.webp",
+      "web_bytes": 14734,
+      "web_sha256": "f772c5bf65933ac425cc96ab3dfc9c58c593bd270ece986d1be8d50b1b0bc5dd",
+      "observed_at": "2026-12-15T16:02:29.116848+02:00"
+    },
+    {
+      "id": "6IVPufxZdOk",
+      "title": "Estée | Working Version 2 | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/6IVPufxZdOk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a3c0f74b5c2cbf062c2a4bdda37808b7f3e1fede853ffb20e9f3b20182f0683e",
+      "source_bytes": 7058,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/6IVPufxZdOk.webp",
+      "web_bytes": 8184,
+      "web_sha256": "41c315c1ac93ffdce4fd464fb474ae5fdacbdd9b20d7a3e894fee1d9925adb3a",
+      "observed_at": "2026-12-15T16:02:29.200274+02:00"
+    },
+    {
+      "id": "1XJL2jIgUGg",
+      "title": "#Fitme MAYBELLINE w/Maya",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/1XJL2jIgUGg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4931cd8e3a9216d8f0fe2a86696d61d9743680c30a292609b0478493b3336bff",
+      "source_bytes": 13987,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/1XJL2jIgUGg.webp",
+      "web_bytes": 18816,
+      "web_sha256": "b6d9bc9d85c97cfed22362b3265cadb95b0a8a0beaff686681193c41a0b59864",
+      "observed_at": "2026-12-15T16:02:29.402478+02:00"
+    },
+    {
+      "id": "H_mDPcMciWA",
+      "title": "#FitMe Maybelline",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/H_mDPcMciWA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "76c08327b48a5be229129246954002eb76de8d31f174e0e3f903f489e1b26621",
+      "source_bytes": 9223,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/H_mDPcMciWA.webp",
+      "web_bytes": 11730,
+      "web_sha256": "d3ed5eb034754b6e7e918789821c034e8e2120295a6f293a8a25c7d289ba4ca9",
+      "observed_at": "2026-12-15T16:02:32.208314+02:00"
+    },
+    {
+      "id": "aQ29nZ5U8D0",
+      "title": "Estée Lauder / GLAMGLOW | Instagram Edit | Post-Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/aQ29nZ5U8D0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d76b3591bf6608ef6872d507890bc108ea64bee8d26666a6ce6995c5a3a47c2a",
+      "source_bytes": 8829,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/aQ29nZ5U8D0.webp",
+      "web_bytes": 11496,
+      "web_sha256": "b5bf5f94d166b02660bb7abd76456f677ea470d94d13ee061054036e568667eb",
+      "observed_at": "2026-12-15T16:02:32.224935+02:00"
+    },
+    {
+      "id": "rUDjUbuATDg",
+      "title": "Fit me MAYBELLINE w/Aseel",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/rUDjUbuATDg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b6a1093d3f17441d9c48da34d3afd2499d6c61a20d1010489052eef7b9cb3a9b",
+      "source_bytes": 10051,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/rUDjUbuATDg.webp",
+      "web_bytes": 13130,
+      "web_sha256": "186e08f50eb8c56640af32baaf0f4f526008d9cbcfdae3d7488e96bacc05f3e1",
+      "observed_at": "2026-12-15T16:02:32.764634+02:00"
+    },
+    {
+      "id": "7Ncmevdo1WI",
+      "title": "Chopard Ice Cube 2017 | Influencer Social Cut 08 | Post Production",
+      "collections": [
+        "brand"
+      ],
+      "source_url": "https://i.ytimg.com/vi/7Ncmevdo1WI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f7ead4d22beb379dc7595fee09a3ac6dca8bff9ff0941bc0d50a617605eac165",
+      "source_bytes": 9675,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/7Ncmevdo1WI.webp",
+      "web_bytes": 13470,
+      "web_sha256": "bf7d293902e38f3e0e93ac306033e06164fb555a49e7a2c5b39702aa150b7230",
+      "observed_at": "2026-12-15T16:02:32.371332+02:00"
+    },
+    {
+      "id": "mhVmc-3_lEc",
+      "title": "Earn.Games Academy | Learn to Fly 3D Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/mhVmc-3_lEc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d0d56da15f37be7306be8c737aa305b7bb133e453f7d95383d7df7c4a893df34",
+      "source_bytes": 14553,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/mhVmc-3_lEc.webp",
+      "web_bytes": 20982,
+      "web_sha256": "caa89e2674af55c1587bdf8dc17e0c66cf5c4eb02caf421474e339c9e3d0bcc2",
+      "observed_at": "2026-12-15T16:02:31.897852+02:00"
+    },
+    {
+      "id": "FEZA6HcCqPM",
+      "title": "Daoversal Metaverse | Animation Trailer",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/FEZA6HcCqPM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "30f3e993af2fe80b232a6708c0fa42697f4399b27384380cbd8d732a5be384c6",
+      "source_bytes": 9258,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/FEZA6HcCqPM.webp",
+      "web_bytes": 11802,
+      "web_sha256": "e44f69b5d632346fade06745253d1d47fde3dcc16a2c6dc78d04173ec4a1308c",
+      "observed_at": "2026-12-15T16:02:32.687735+02:00"
+    },
+    {
+      "id": "I4TlqhBYJiU",
+      "title": "Astronaut 3D Animation Loop | Character Animation & VFX",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/I4TlqhBYJiU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1aec8844ee6f334d55ad3137a31a41c2f70812e32cb21a1f6503084f8bafc81a",
+      "source_bytes": 14851,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/I4TlqhBYJiU.webp",
+      "web_bytes": 22546,
+      "web_sha256": "fa5b72d6ab799cce3a81c1f72d9f42ed585d7692efc0ab380d87cd4918dd33a2",
+      "observed_at": "2026-12-15T16:02:32.629257+02:00"
+    },
+    {
+      "id": "1opzhAEfFVQ",
+      "title": "Chopard Girls | After Effects Rotoscoping and Compositing",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/1opzhAEfFVQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bef0e00e81a5b33e27ea45337350655526788b2163c1da423f487a93ac0ef4dc",
+      "source_bytes": 8046,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/1opzhAEfFVQ.webp",
+      "web_bytes": 7610,
+      "web_sha256": "1c8910500f24a2cdd65b265db63b224b76d3480924ef1c3907976fff1ef30a7d",
+      "observed_at": "2026-12-15T16:02:32.812365+02:00"
+    },
+    {
+      "id": "fWh4ECK2Lxk",
+      "title": "Jotun Arabia | Kat LeBrasse | Stop-Motion Ad",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/fWh4ECK2Lxk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d8fe9a36fa08ee4a4bc32041b0caf9cc51b979d35958d8c46173588512c927ab",
+      "source_bytes": 4142,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/fWh4ECK2Lxk.webp",
+      "web_bytes": 2966,
+      "web_sha256": "ae1282dd78b814642ecd3e3989f4b1db6effc17a9523deacffd3cbfae9de510c",
+      "observed_at": "2026-12-15T16:02:34.901593+02:00"
+    },
+    {
+      "id": "xkHQup-vzzA",
+      "title": "Transform Glass Into an Entertainment Unit with #Bluebeams!!! Now in Dubai.",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xkHQup-vzzA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0f9459c3815058945b4e2c489c00853f314876047faf6335aa08d3ca57f68d09",
+      "source_bytes": 13255,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xkHQup-vzzA.webp",
+      "web_bytes": 14148,
+      "web_sha256": "b5258645192e6e3292b204ef1069bce0c89bceae649cce026af11232f56098f2",
+      "observed_at": "2026-12-15T16:02:35.050014+02:00"
+    },
+    {
+      "id": "E66TU6-WjRg",
+      "title": "NYX Arabia Face Awards | Maya Bloopers Compilation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/E66TU6-WjRg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d7abf8b7830f017422e7cce8c47285d6a7ba3f2532bf5d882a1d62467fb4e37e",
+      "source_bytes": 9184,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/E66TU6-WjRg.webp",
+      "web_bytes": 10232,
+      "web_sha256": "bb58b0e7830f566ba65e6d148c8101f40307fa942e74b7affa4675588dd68460",
+      "observed_at": "2026-12-15T16:02:35.152795+02:00"
+    },
+    {
+      "id": "zNnk-JdwpiY",
+      "title": "Nadex | Animation Video",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/zNnk-JdwpiY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "76b0306abbaca1a916036504f2ff27e4589227a1303144f1244872c9dc40994e",
+      "source_bytes": 12072,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/zNnk-JdwpiY.webp",
+      "web_bytes": 17084,
+      "web_sha256": "81dda0e55048a6dccae99f8e64c250667b709860996436e272eaeb6c3ac6e465",
+      "observed_at": "2026-12-15T16:02:35.473314+02:00"
+    },
+    {
+      "id": "Wm_q07dzAJE",
+      "title": "#SaudiArabia #NoMoreSouQ Campaign",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Wm_q07dzAJE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "78ce584df9e56eb7eb64b5783189c3d2e4deee25c560e77f5b36c73054e3293a",
+      "source_bytes": 14468,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Wm_q07dzAJE.webp",
+      "web_bytes": 16966,
+      "web_sha256": "4ed26edefb188118613c197ccd93369c5fbe6e3ff6b6c05de1119414a07e30ac",
+      "observed_at": "2026-12-15T16:02:35.139122+02:00"
+    },
+    {
+      "id": "HVhPOXfT2ZU",
+      "title": "Bluebeams Social Media Motion Graphics",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/HVhPOXfT2ZU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "94018d6fbd1036dea736daabd4b3b0ce821f85fdf90ff9566126fd177e38e090",
+      "source_bytes": 19937,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/HVhPOXfT2ZU.webp",
+      "web_bytes": 28274,
+      "web_sha256": "fd38e6d9afaf6f21ca80d205ad8b1da1858dcb1ab9dd6890e935d67b7bf6091d",
+      "observed_at": "2026-12-15T16:02:35.594498+02:00"
+    },
+    {
+      "id": "KyhTnXoIf6o",
+      "title": "Smart Dubai | Infographic Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KyhTnXoIf6o/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0b74f5d17371d2391a3f708ee26cd3ed8e338beb4f437d910854a3de1ad680f2",
+      "source_bytes": 9036,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KyhTnXoIf6o.webp",
+      "web_bytes": 9022,
+      "web_sha256": "13a4dc8bbe725835baa1dd4cdc5e74d49d10a446af4c52cea6ac7fdde8ecc9f1",
+      "observed_at": "2026-12-15T16:02:35.521401+02:00"
+    },
+    {
+      "id": "DuDUKOUJANo",
+      "title": "#Bluebeams Ferrari Beirut Simulation Video",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/DuDUKOUJANo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "69ec5c0be2ce3ba7893d463921c021c9841a6139d5ae347150cef52c51451a68",
+      "source_bytes": 2011,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/DuDUKOUJANo.webp",
+      "web_bytes": 1324,
+      "web_sha256": "c520e3809762e1bd34ceee6ef37833a6d5347b160bd6a4982222f3c30a957b5d",
+      "observed_at": "2026-12-15T16:02:35.079275+02:00"
+    },
+    {
+      "id": "NQ7WfiRgq_g",
+      "title": "Leejam | Animated Infograph",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/NQ7WfiRgq_g/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "edb1af7ee832739e73adb36e0fdf931f01cba235250e509e7d82137997396256",
+      "source_bytes": 8038,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/NQ7WfiRgq_g.webp",
+      "web_bytes": 7816,
+      "web_sha256": "1780788fcd1c2a12817873cdc607b29e278b8766b1c055a9bf51a48f3ad5c325",
+      "observed_at": "2026-12-15T16:02:38.575694+02:00"
+    },
+    {
+      "id": "xjLj1AC7PBA",
+      "title": "Bluebeams the New Magic Liquid Now in UAE",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xjLj1AC7PBA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bd3781a05248d0b5f34c6e969f3eb6c85bd1a286be9b331565dcb3fce7a0886a",
+      "source_bytes": 21610,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xjLj1AC7PBA.webp",
+      "web_bytes": 29030,
+      "web_sha256": "b6cd875361f7556ee06ada4d39f5e94cb918b4424b0cdf739d723f0842675fd4",
+      "observed_at": "2026-12-15T16:02:38.890480+02:00"
+    },
+    {
+      "id": "cuoTTpz_qiI",
+      "title": "Instagram Video | Animated Infographic | #ILoveUAE43",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/cuoTTpz_qiI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b2a101c96d75fcab982dedc9088e90d98b5172249ad406029d314924f04cdbc7",
+      "source_bytes": 8903,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/cuoTTpz_qiI.webp",
+      "web_bytes": 6574,
+      "web_sha256": "8c6621b7c1266470f41e588f1f85f1b6b177d0e1d177df148f80ee2f05fdfb86",
+      "observed_at": "2026-12-15T16:02:38.515469+02:00"
+    },
+    {
+      "id": "9iKmIDVAaq4",
+      "title": "Saudi Arabia | Red Friday | Campaign Edit",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/9iKmIDVAaq4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b9f06e0e9adf0c7d35c5c82a8e172579eecca4d10205392b507a9aa479093259",
+      "source_bytes": 7475,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/9iKmIDVAaq4.webp",
+      "web_bytes": 6182,
+      "web_sha256": "a89eab7bcefb719c45e90707a0b15754ac238702c239e930b1fa595f43b4df88",
+      "observed_at": "2026-12-15T16:02:38.435721+02:00"
+    },
+    {
+      "id": "GWdWHs0Kfr4",
+      "title": "#Bluebeams Maserati Lebanon Simulation Video",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/GWdWHs0Kfr4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "74574480bf16a17528977cd4db49ef7b8a8d458b05f1a13fe1a3a1b8750a7778",
+      "source_bytes": 18145,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/GWdWHs0Kfr4.webp",
+      "web_bytes": 25634,
+      "web_sha256": "8e09bf093884c02bd037354573170116db668ede9d61db720a620b1bd87a8528",
+      "observed_at": "2026-12-15T16:02:38.486371+02:00"
+    },
+    {
+      "id": "iTx-FjPgvV8",
+      "title": "#Bluebeams Louis V Hotel Led Simulation | Beirut, Lebanon",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/iTx-FjPgvV8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3ab18af903bc7c46fcbceba59da481cb7c8d931b772d95c0354a170b8429eba2",
+      "source_bytes": 10403,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/iTx-FjPgvV8.webp",
+      "web_bytes": 13134,
+      "web_sha256": "08e412cd443f60964c958c7ac036c3aff8bb843104fde7587a27136509b305e1",
+      "observed_at": "2026-12-15T16:02:38.805850+02:00"
+    },
+    {
+      "id": "YFKLmkTwvWA",
+      "title": "All Will P Unveiled. June 3.",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/YFKLmkTwvWA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a8e774f24be5a6ac0d94fbaadada5e2a2b72485beac5441c4622464657765285",
+      "source_bytes": 6490,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/YFKLmkTwvWA.webp",
+      "web_bytes": 5934,
+      "web_sha256": "74504268e2416af69c801c1544b9b859399b30e6251e6a9179c1958b6a97dfec",
+      "observed_at": "2026-12-15T16:02:38.337593+02:00"
+    },
+    {
+      "id": "4VBOeXcjOuo",
+      "title": "The Most Debated Question of All Time...",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4VBOeXcjOuo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "326bbaba3bc106084d12ceb45621902700351a80f3551c0b2c6667b563e0b531",
+      "source_bytes": 14284,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4VBOeXcjOuo.webp",
+      "web_bytes": 20402,
+      "web_sha256": "098ef3b1a86c01bc3e60442c25cce0e6f4d7b5fbea4bfcb9a21dbecef62a4a41",
+      "observed_at": "2026-12-15T16:02:38.891820+02:00"
+    },
+    {
+      "id": "3KRTv5xkyhc",
+      "title": "Meta Race | Meta Ape 3D Game Trailer",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/3KRTv5xkyhc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bc614b56e5c571cdeb8b0d8d75452976513c25490f44d9558d653a534e0f79f3",
+      "source_bytes": 15163,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/3KRTv5xkyhc.webp",
+      "web_bytes": 22656,
+      "web_sha256": "72cd394b88adf52a29157c6947b168d2b1299ed636a38717d5015f47ceeaf289",
+      "observed_at": "2026-12-15T16:02:41.891236+02:00"
+    },
+    {
+      "id": "NEK6PraNqpg",
+      "title": "B.Game | Web3 Gaming Trailer",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/NEK6PraNqpg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "56e1f097b2a3e224fd50aecba68660e23cda45d9ea5dd800cd1aa1eaa533220c",
+      "source_bytes": 20336,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/NEK6PraNqpg.webp",
+      "web_bytes": 13756,
+      "web_sha256": "2cdcd1fd2f785fbc41533f8b184c370a413bae7244cc23bf6d540f18891471f2",
+      "observed_at": "2026-12-15T16:02:42.603963+02:00"
+    },
+    {
+      "id": "nuW5I6G2XTY",
+      "title": "Earn Games | Guild Technology | Animation Work",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nuW5I6G2XTY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e27574bf38c0d5b11a3d9de7d24017b9aeaedd370df6587772e7ec0bd759f366",
+      "source_bytes": 10853,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nuW5I6G2XTY.webp",
+      "web_bytes": 15618,
+      "web_sha256": "680a2584aae358f9c846e238f31b4670ab84d67bef460884288ce79762cea80e",
+      "observed_at": "2026-12-15T16:02:42.034724+02:00"
+    },
+    {
+      "id": "ntt9pp4EvN4",
+      "title": "B Game's Dystopian Street Ad",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ntt9pp4EvN4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7c63d75ca38c578d705a44cb062874b7b022e7d7519cc4b9eb6ccf20021df4d5",
+      "source_bytes": 15784,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ntt9pp4EvN4.webp",
+      "web_bytes": 27074,
+      "web_sha256": "9cf95dc1d3bd96ff632e6bf94b0fb3ffccaad38fa5bd852c27e4dc72b7a1bad0",
+      "observed_at": "2026-12-15T16:02:42.213340+02:00"
+    },
+    {
+      "id": "1YsqT05TZsM",
+      "title": "Earn Games | Guild Technology | Animation Work",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/1YsqT05TZsM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2d75e32a03f01d60dac15fa0ab60c3300206c15347017a9659d5a57ebd9a35a2",
+      "source_bytes": 5458,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/1YsqT05TZsM.webp",
+      "web_bytes": 5238,
+      "web_sha256": "b2846677e1079ba9b87b138a46e1c679d74002c3621fb3096cb7b1e8268f1c75",
+      "observed_at": "2026-12-15T16:02:41.493612+02:00"
+    },
+    {
+      "id": "dnlGWNE-758",
+      "title": "ApeParkDAO | Web3 GameFi Teaser",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/dnlGWNE-758/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bb02f455938414687d6c7bf8d61986b534f144dfa548540f0b45b7c042a90d88",
+      "source_bytes": 29439,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/dnlGWNE-758.webp",
+      "web_bytes": 24722,
+      "web_sha256": "95c81d888f7594f3def92bf8d1cd00ba179ab354fb52041a684a3b8d7ef4db7b",
+      "observed_at": "2026-12-15T16:02:42.016723+02:00"
+    },
+    {
+      "id": "BDotbRsjLpE",
+      "title": "Snippet of the Owl Who Wanted to Discover His Talent #Ad",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BDotbRsjLpE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ac57d18986f0fd3383d6589fe5d7627fc3fa817e1559c48c252decb697a6bb9a",
+      "source_bytes": 7390,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BDotbRsjLpE.webp",
+      "web_bytes": 10522,
+      "web_sha256": "63db1844793873ad7c2a74408da38b18154d3c5323673646eb0a8e8c0c02e6a3",
+      "observed_at": "2026-12-15T16:02:42.041820+02:00"
+    },
+    {
+      "id": "7N-86oG0xsE",
+      "title": "NFT Concept Milestone | 3D Animation & Creative Concept",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/7N-86oG0xsE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "469e35215a47b845b0bf0cf1a947f8cb3820029ff0c525e0fd3c3b78496c8eec",
+      "source_bytes": 7615,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/7N-86oG0xsE.webp",
+      "web_bytes": 9352,
+      "web_sha256": "1f7072490c48563583827437363f52af052397f7858f1edc8759a5e459f1d6b4",
+      "observed_at": "2026-12-15T16:02:41.873760+02:00"
+    },
+    {
+      "id": "nQHh-t47IFU",
+      "title": "Film Noir | Intro Bgames Parody #3Danimation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nQHh-t47IFU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f680d17b69381360f0301b10ba0f48a6fcf57267de78f9ff35f275d904d6fd3a",
+      "source_bytes": 2992,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nQHh-t47IFU.webp",
+      "web_bytes": 2650,
+      "web_sha256": "93d6392813b9d2dd8edf001f93cc1ea40b43968ba0b1b7066738f8a0e804368b",
+      "observed_at": "2026-12-15T16:02:44.120074+02:00"
+    },
+    {
+      "id": "fGRcQUpDM-4",
+      "title": "Meta Ape NFT Collection Ad in Progress #3Danimation #Blender",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/fGRcQUpDM-4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0c9344f1c119cafbc8830c83ae67497eb3240c7785ae687a8bc624c5414e221c",
+      "source_bytes": 4675,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/fGRcQUpDM-4.webp",
+      "web_bytes": 4562,
+      "web_sha256": "bf442131d1b6b109219ca325bad7f1f9e7810c1e077d2ff9cb1cf4cd744bc0f6",
+      "observed_at": "2026-12-15T16:02:44.129989+02:00"
+    },
+    {
+      "id": "r6-W8989RRk",
+      "title": "Metaverse Environment Prototype | 3D Design & Spatial Concept",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/r6-W8989RRk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7f18f7d29afa421682bd06b35db78fa3676aa2e9d734cde214230839de85d016",
+      "source_bytes": 25676,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/r6-W8989RRk.webp",
+      "web_bytes": 18202,
+      "web_sha256": "1104123cc1e508c0786358ed08fd117431a70472add0d697d2467cba7983d6f9",
+      "observed_at": "2026-12-15T16:02:45.017989+02:00"
+    },
+    {
+      "id": "nqdAL6admR0",
+      "title": "Ape Escapes: Meta Ape NFT Parody Animation! #Donkeykong",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nqdAL6admR0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "33254df175ae2bcce2b55d14d344b57b25ff362ed8b40dae3edb9f5c3bf5c14a",
+      "source_bytes": 29401,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nqdAL6admR0.webp",
+      "web_bytes": 19264,
+      "web_sha256": "fc0792305bdc9e8c8e7ce22ef2810682d8fadeb8dd628fb725ac7b3774f0dc83",
+      "observed_at": "2026-12-15T16:02:44.749789+02:00"
+    },
+    {
+      "id": "5bs7c1KCuQw",
+      "title": "Recap of the Owl's Epic Journey (16:9) #Animation #Ad",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/5bs7c1KCuQw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c06157eb1c64c47aa8926102d81b94ad58f81df84791f55512de341755976ca4",
+      "source_bytes": 32077,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/5bs7c1KCuQw.webp",
+      "web_bytes": 24802,
+      "web_sha256": "6cb213516e6e6b914f24db7ddd22e0d4dfea9b47a9b03ffb98daeae809e1a6be",
+      "observed_at": "2026-12-15T16:02:44.899822+02:00"
+    },
+    {
+      "id": "bU774MfPRxs",
+      "title": "Flight of the Owl | Earn.Games Academy 3D Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/bU774MfPRxs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8d3806208addea9d7edb0d36587de609f6e8d6936de8516ee7560132f426d2cf",
+      "source_bytes": 45147,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/bU774MfPRxs.webp",
+      "web_bytes": 41314,
+      "web_sha256": "162c685404b363e27e3183a45202b8eca05d7f24a8faa709f1e2b65be57cc4dd",
+      "observed_at": "2026-12-15T16:02:44.725368+02:00"
+    },
+    {
+      "id": "EcGfd2IhQS0",
+      "title": "Earn.Games Owl Game | Early Cinematic Prototype",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/EcGfd2IhQS0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "464f902d9ae75a262c12c1a92b71eba4a64879b0550f6c6ff073c587a0f655d8",
+      "source_bytes": 16441,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/EcGfd2IhQS0.webp",
+      "web_bytes": 26610,
+      "web_sha256": "558f86be5413030121efba8a47ead9a6c607c09c1107ddbdb9c1dbb029748d6d",
+      "observed_at": "2026-12-15T16:02:44.867736+02:00"
+    },
+    {
+      "id": "3Hivw9_JQ6o",
+      "title": "Animation Milestone | AI Awareness | First Edit",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/3Hivw9_JQ6o/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ead2c8565905d2257b71fb92234bbf2dfbbde362b643d829354f86c4c9515641",
+      "source_bytes": 33707,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/3Hivw9_JQ6o.webp",
+      "web_bytes": 29706,
+      "web_sha256": "adb5eac01678a3d5770dc8a74faf395935f02fc60d712804cc73199ec94fbafe",
+      "observed_at": "2026-12-15T16:02:45.188069+02:00"
+    },
+    {
+      "id": "mWOU4SId39A",
+      "title": "The Ultimate Simulation Game.. #3D #3Ddesign #Simulation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/mWOU4SId39A/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4e206c56fae6d871bf69db55dd9d98ec2527c277b9670de044141ecaede548af",
+      "source_bytes": 14601,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/mWOU4SId39A.webp",
+      "web_bytes": 25224,
+      "web_sha256": "3d90ba36fb46d4236b49130f758353bc518aaa27bb8fa678aa337f693d61a399",
+      "observed_at": "2026-12-15T16:02:48.067643+02:00"
+    },
+    {
+      "id": "RF3SS4k_1vg",
+      "title": "Conscious Network | 3D Logo & Hand Gesture Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RF3SS4k_1vg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5893ec201e4c4769233f32c62ee223eead9c741fb3968f44ed6e779bbca441d3",
+      "source_bytes": 3712,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RF3SS4k_1vg.webp",
+      "web_bytes": 3568,
+      "web_sha256": "2f8cba60715317332def5107668b0823b876afe7eb351ac444fb5ae5e30850fb",
+      "observed_at": "2026-12-15T16:02:47.725817+02:00"
+    },
+    {
+      "id": "BkPhcPugTrU",
+      "title": "Meta Ape NFT Collection | Web3 Promo",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BkPhcPugTrU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2a75f1a40502b295ba54b4f5616c576b91038f256a4177be23a539909f58d1d8",
+      "source_bytes": 30347,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BkPhcPugTrU.webp",
+      "web_bytes": 26400,
+      "web_sha256": "2933348086195eb74b3e7a85cbee7baf6b76a9d0e1084ca515b803402313f0b1",
+      "observed_at": "2026-12-15T16:02:48.131291+02:00"
+    },
+    {
+      "id": "_oF6aTfQDR0",
+      "title": "170910 467 Vert Edit and Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_oF6aTfQDR0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "eb5ed05e495c15ee621cc00fe93967ed6facffb22a122d55797c5ac8f8ba9ee1",
+      "source_bytes": 11125,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_oF6aTfQDR0.webp",
+      "web_bytes": 11980,
+      "web_sha256": "239cb3d06fcb3d33de725c53138a2a5db04bdb8b3f0862c1575cc0d11e41699e",
+      "observed_at": "2026-12-15T16:02:47.871907+02:00"
+    },
+    {
+      "id": "KC2WoTr82Ho",
+      "title": "Wise the Owl | Unreal Engine Game Prototype",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KC2WoTr82Ho/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0435b6910bfae2ed619c52888346fa142839bcf0e00f22b5e8e078e0f6f3221a",
+      "source_bytes": 14187,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KC2WoTr82Ho.webp",
+      "web_bytes": 23948,
+      "web_sha256": "3cb2d2afcaf1fcb9bc367ded39b4d22a6eda114e514f7caddb25c17759c2e1a1",
+      "observed_at": "2026-12-15T16:02:47.932542+02:00"
+    },
+    {
+      "id": "Fj5bmbw1vnk",
+      "title": "From Google SketchUp to Cinema 4D Using StudioBox Preset (Link in Description)",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Fj5bmbw1vnk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3ba92c14140f95aa9735a7354aa5d641aeea1d3d1d9ab1b04926d35bfe23eb2d",
+      "source_bytes": 8795,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Fj5bmbw1vnk.webp",
+      "web_bytes": 8550,
+      "web_sha256": "b21687b36dc39a6a524cbb13ec8afc0bb41d40485f7913db7b685bd157d893f3",
+      "observed_at": "2026-12-15T16:02:47.606584+02:00"
+    },
+    {
+      "id": "dSDKNJu2v9U",
+      "title": "Dubai Chamber | 3D Modeling & Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/dSDKNJu2v9U/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "cbee0a123f0fe5b58dce371e38d43b9cadd70fa05ad1ea70c8657781fcf44798",
+      "source_bytes": 10546,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/dSDKNJu2v9U.webp",
+      "web_bytes": 14000,
+      "web_sha256": "641176a3a29e347df56a5c934c718f1215ad19708e67a126cdd27d06ca6ea099",
+      "observed_at": "2026-12-15T16:02:47.832634+02:00"
+    },
+    {
+      "id": "Jrclu08YnjU",
+      "title": "First #NFT Collection",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Jrclu08YnjU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f9e17b8d6b19bb783d65a9607839d849b79ebc3642470c11a6127651dd9f6a21",
+      "source_bytes": 10003,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Jrclu08YnjU.webp",
+      "web_bytes": 11994,
+      "web_sha256": "bd8a6407228faf6489dd3ee1c61933a44f4d7bddb9954ff8dc541c773ea7a5e7",
+      "observed_at": "2026-12-15T16:02:47.761042+02:00"
+    },
+    {
+      "id": "bYuCVg7GHSg",
+      "title": "Meraas Pitch | Interior Design | Effects and Visualization",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/bYuCVg7GHSg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d4f7966524afd44f807f29318e1ae0093e4b9b01a72aad4e1c9276ad24548171",
+      "source_bytes": 10035,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/bYuCVg7GHSg.webp",
+      "web_bytes": 12176,
+      "web_sha256": "8a3831e11c91c685a491e576bbba939e31025036fce21aacca89713cd1c9effc",
+      "observed_at": "2026-12-15T16:02:51.608061+02:00"
+    },
+    {
+      "id": "NJiXp08UUJc",
+      "title": "3D Dubai | Ministry | Fly Emirates Pilot",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/NJiXp08UUJc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6922850bda9d4a23b7bc04afb6513bda37c38d018bfab14aec1d48e6c7296901",
+      "source_bytes": 10395,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/NJiXp08UUJc.webp",
+      "web_bytes": 16162,
+      "web_sha256": "920536db04dcc645e8e6f2adb0836ae7073fc67585f1db0555819302a923d729",
+      "observed_at": "2026-12-15T16:02:52.260274+02:00"
+    },
+    {
+      "id": "-NJwAHOHiPE",
+      "title": "Mohammed Bin Rashid Al Maktoum Business Awards",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-NJwAHOHiPE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f673e4f00bc1ac920a0d360b96d100096b40a315144f205d5053754b2b803c29",
+      "source_bytes": 19193,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-NJwAHOHiPE.webp",
+      "web_bytes": 11132,
+      "web_sha256": "b200002a53f87fad93ea37eef70b484688db9a884414bd14d23af42ea721fc12",
+      "observed_at": "2026-12-15T16:02:51.888961+02:00"
+    },
+    {
+      "id": "4eoeTqt9UOk",
+      "title": "Daoversal Metaverse",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4eoeTqt9UOk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "55336a92c47d9240933bcbc97f3cda92b3d696ae4bb96fb60e4efa31e659bd1b",
+      "source_bytes": 25916,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4eoeTqt9UOk.webp",
+      "web_bytes": 18438,
+      "web_sha256": "d9a4ea9d481a19209e28838334e3093b4f89bada2c9dff9a7d7ee27015060d69",
+      "observed_at": "2026-12-15T16:02:52.132329+02:00"
+    },
+    {
+      "id": "NjZgBjeUVKw",
+      "title": "MetaRace Game Snippets - 3D Characters, Animation, Promo, Gameplay #Gamedesign",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/NjZgBjeUVKw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "51081893d4955f20c7442db94accf209771d518201c94837d7026d4f87178ad1",
+      "source_bytes": 30810,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/NjZgBjeUVKw.webp",
+      "web_bytes": 26358,
+      "web_sha256": "c5c47dec94499a3bd5a86061a4044101b3fc1810befe6a1f12c2ba60a53462dd",
+      "observed_at": "2026-12-15T16:02:51.766897+02:00"
+    },
+    {
+      "id": "4-All2XR1Y0",
+      "title": "Daoversal Metaverse | 3D Animation Trailer",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4-All2XR1Y0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6b282669db0d5ced8109c4961baf41fd80e54bd3846ef94e9d1b8077fc13a003",
+      "source_bytes": 27851,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4-All2XR1Y0.webp",
+      "web_bytes": 20632,
+      "web_sha256": "72a99714fae711a1804c1dc93f3f72a53b81ec368d74d8fa2e0b6c08d36ad817",
+      "observed_at": "2026-12-15T16:02:52.171022+02:00"
+    },
+    {
+      "id": "4zOfvYwckEw",
+      "title": "Earn.Games Academy | The Owl Animation Teaser",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4zOfvYwckEw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6588b9716c7ec7c70b431e0e281a914bb78008500673b29b1f380c1d44fb8e6f",
+      "source_bytes": 17296,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4zOfvYwckEw.webp",
+      "web_bytes": 27496,
+      "web_sha256": "d12c255e8b36589fd7feae4600f4437371fddd9db6b82ca8b7e1e99677167307",
+      "observed_at": "2026-12-15T16:02:52.097327+02:00"
+    },
+    {
+      "id": "JbUDuqVrJsA",
+      "title": "The Crypto Astronaut That Went Viral #3D #3Danimation #C4D #Cryptoworld #Viral",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/JbUDuqVrJsA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "990dd3188d314a069304fde23f5bba17d62a269af5df650dba5090c2872408df",
+      "source_bytes": 10577,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/JbUDuqVrJsA.webp",
+      "web_bytes": 15694,
+      "web_sha256": "6c04b97c3f3e178f8fa3168345a6ed41423a7aedddcf270d043044aa263ff555",
+      "observed_at": "2026-12-15T16:02:52.135817+02:00"
+    },
+    {
+      "id": "TTG921WUu5E",
+      "title": "The Owl Who Didnt Know How to Fly #3Danimation #Animationshorts",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/TTG921WUu5E/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5983a4ff7346b7ce374fb0fe4ca42f68153e977a31247a9e2bd05226d094b821",
+      "source_bytes": 7324,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/TTG921WUu5E.webp",
+      "web_bytes": 10240,
+      "web_sha256": "557ce2fcf5592f52ff10f7d81fc1596e0a5df309f4e1e5801cc7f9c985a021e3",
+      "observed_at": "2026-12-15T16:02:56.254217+02:00"
+    },
+    {
+      "id": "oxNlq2PcSck",
+      "title": "3D NFT Avatar Collection | Character Design Concept",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/oxNlq2PcSck/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b96f469f522cb5dc1662954ec0ab1f0cf17edf68211f560f18213326bbfeb34f",
+      "source_bytes": 19259,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/oxNlq2PcSck.webp",
+      "web_bytes": 18266,
+      "web_sha256": "0f5976197ef628e1a608c43008db3d1226c7877b1de69c0824835a161070ee17",
+      "observed_at": "2026-12-15T16:02:56.224610+02:00"
+    },
+    {
+      "id": "quqKOnLppmo",
+      "title": "Ape NFT in Michael Bay's Movie Doing the Hero Shot! #Blender3D #Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/quqKOnLppmo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b508878c405fbe5119f966bef37c43883d1ff9bfd76b56e56ac4d44fa02584ea",
+      "source_bytes": 18484,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/quqKOnLppmo.webp",
+      "web_bytes": 16756,
+      "web_sha256": "74388b7fbe2dd25b4dbdd11144a532bcf81da9a3041033fc1662eb9b23625918",
+      "observed_at": "2026-12-15T16:02:56.313470+02:00"
+    },
+    {
+      "id": "PhLp-GlmGdM",
+      "title": "Meta Ape NFT Collection #Opensea",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/PhLp-GlmGdM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2c7616c22cc351a2e83b52f87a08fd3c45688c84a75fc5aa7a51ceed6dce6265",
+      "source_bytes": 10557,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/PhLp-GlmGdM.webp",
+      "web_bytes": 15822,
+      "web_sha256": "9e7446d891cc5edf34db0aedeb6b8af5ab98180403cdb756a28162f59490f736",
+      "observed_at": "2026-12-15T16:02:55.979944+02:00"
+    },
+    {
+      "id": "OmCLp9PBBd0",
+      "title": "NFT Collection | Visual Design Project",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/OmCLp9PBBd0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d172a8dfa2d3a156c85f76c85cb4504f70e977392a10391c6ceadf9ce13676bd",
+      "source_bytes": 5714,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/OmCLp9PBBd0.webp",
+      "web_bytes": 6126,
+      "web_sha256": "d037b9a0646703a3f571d7339ed0d18d3f69f1bbdd7f25e327db8a4faded15ef",
+      "observed_at": "2026-12-15T16:02:56.095123+02:00"
+    },
+    {
+      "id": "BR4A7BIARGk",
+      "title": "City at Night | How I Create My Scenes #Cinema4D #3D #Workflow",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BR4A7BIARGk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1a61f7ee8c8f8d662e7fec409b35af66f1df8c257a9dba6a92578375f085eb00",
+      "source_bytes": 20349,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BR4A7BIARGk.webp",
+      "web_bytes": 11564,
+      "web_sha256": "a6cd29043df2a7eb36fe883b0bbd7868e0649b78dbc209b7e2eed14e2f75afc9",
+      "observed_at": "2026-12-15T16:02:56.112276+02:00"
+    },
+    {
+      "id": "fwQiQ8eFt9o",
+      "title": "Inspiration. Sparkle. Thought. Ideas. Failure. Hope #3Danimation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/fwQiQ8eFt9o/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "15941fdc031a0006069783058c65ffcc0283eaa68b30b6ff909e79edad121650",
+      "source_bytes": 7102,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/fwQiQ8eFt9o.webp",
+      "web_bytes": 7928,
+      "web_sha256": "5ba83a433b595597ea31a92ecf20b135abf7beca2c2d38ba005a79c14be9ffee",
+      "observed_at": "2026-12-15T16:02:55.793422+02:00"
+    },
+    {
+      "id": "W20MffUAlTE",
+      "title": "Conscious Network | Blockchain & AI Animation Concept",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/W20MffUAlTE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f49e4c6446034202683bab528f8247d3cd917402304d5b98a0b088146713d4a8",
+      "source_bytes": 11502,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/W20MffUAlTE.webp",
+      "web_bytes": 15154,
+      "web_sha256": "15fa0f5b7478dbd4b6cf93218d9da9274c54878f56043613fa12ec066cdb8abd",
+      "observed_at": "2026-12-15T16:02:56.290179+02:00"
+    },
+    {
+      "id": "_fblhjK9tKo",
+      "title": "3D Model Dancing on Cinema4D | Camera Animation",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_fblhjK9tKo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ffbd5baf8ecb7948514daa4b8f065ea269d7587bb2d50db70bef6606306175d3",
+      "source_bytes": 4413,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_fblhjK9tKo.webp",
+      "web_bytes": 4296,
+      "web_sha256": "7bcc03c5720366b057010cb4882e169351243d12d0c9a7440046dfdb6ba8e60c",
+      "observed_at": "2026-12-15T16:02:58.712332+02:00"
+    },
+    {
+      "id": "K90C5VmZaTs",
+      "title": "Falling Balls in C4D #3Din4D",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/K90C5VmZaTs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "611693a6f2fa8c88095093fdd8f61de5543b50a1ef0cf0d18a5e210db59021fd",
+      "source_bytes": 4556,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/K90C5VmZaTs.webp",
+      "web_bytes": 4300,
+      "web_sha256": "097ecfb9054183eb0cf74bd666fe2f50a16f7f8c5e939d8bc4500284dcd9ad27",
+      "observed_at": "2026-12-15T16:02:58.529737+02:00"
+    },
+    {
+      "id": "2ON-S4auxxQ",
+      "title": "Simple Camera Morph | Switching Between Two Cameras in Cinema 4D",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/2ON-S4auxxQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7969c112e20c68648f91327a5eaa3edf7ef9a3d53221147a6adc6682a61e97d3",
+      "source_bytes": 4038,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/2ON-S4auxxQ.webp",
+      "web_bytes": 3468,
+      "web_sha256": "9a5cba1b95276e3def62ff2b57a2ad580499c2737bd4a11d0bacd689ccd0d998",
+      "observed_at": "2026-12-15T16:02:58.533262+02:00"
+    },
+    {
+      "id": "t_vhWPNDxqo",
+      "title": "Attach Cloth to Object Technique in Cinema4D | Create a Flag in 3D #3Din4D",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/t_vhWPNDxqo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "94d427208aae139fa5201193195ba3529c91372c961fade0be796811111f2eac",
+      "source_bytes": 10900,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/t_vhWPNDxqo.webp",
+      "web_bytes": 12376,
+      "web_sha256": "16a9a40b36885e4e7b96d23e1f514056e79d3aa165167275afffa060f6c5353d",
+      "observed_at": "2026-12-15T16:02:58.589685+02:00"
+    },
+    {
+      "id": "G4S3mh2Hjwo",
+      "title": "#3DinC4D | How to “Screw” It in 3D",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/G4S3mh2Hjwo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "066c1712593d48f4b9d36cbba8b5a8eec09bb68c1c8ef8469614ebb1a0ab641a",
+      "source_bytes": 4789,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/G4S3mh2Hjwo.webp",
+      "web_bytes": 4518,
+      "web_sha256": "a353e0f5494e3c2fd93aaee7630a34da7dd5582a9c0aa81af209d162618399c0",
+      "observed_at": "2026-12-15T16:02:58.253966+02:00"
+    },
+    {
+      "id": "sUKml4SbzZc",
+      "title": "Create a Serpent Chain in Cinema 4D - #Tutorial",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/sUKml4SbzZc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c3c5e0975df44e86585b09507fe01241b88896d2cb665fee4143662aa9c410c7",
+      "source_bytes": 10893,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/sUKml4SbzZc.webp",
+      "web_bytes": 12362,
+      "web_sha256": "de5c490abe474c6056a646da625ebbdab8639cdda66e0305e06f30607bb9e370",
+      "observed_at": "2026-12-15T16:02:58.436595+02:00"
+    },
+    {
+      "id": "m6pBAPw3h9U",
+      "title": "Create a Chain in Cinema 4D Tutorial",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/m6pBAPw3h9U/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "9f7bc44ffc9cf6a74c1c8b35a9cb41e45fb735d309a15d466ff293473836220c",
+      "source_bytes": 12597,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/m6pBAPw3h9U.webp",
+      "web_bytes": 15084,
+      "web_sha256": "9019dcc9863afac43738c968da769157246ceafc61aea9d7b4a5078c0d44fcaf",
+      "observed_at": "2026-12-15T16:02:58.570822+02:00"
+    },
+    {
+      "id": "GxFCbc5czTw",
+      "title": "The Easy Way to Screw | Cinema 4D Tutorial #3DonC4D",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/GxFCbc5czTw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "617b686b7ad7d560bb721f7835c41ef67c90ccaded670fc36dcadba720eafb3b",
+      "source_bytes": 11632,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/GxFCbc5czTw.webp",
+      "web_bytes": 12640,
+      "web_sha256": "9141cf5aeb105ffa2c8ad3e2f6d79bb13f6366c67246730dae5f5b8d6b664542",
+      "observed_at": "2026-12-15T16:02:58.527732+02:00"
+    },
+    {
+      "id": "QoyvZ2Pgfpg",
+      "title": "How to Make a Sphere in SketchUp Pro #Tutorial",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/QoyvZ2Pgfpg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7f3f62eed510d3e180bcfdbe126e131026e286edb07d2990467d1df907f71983",
+      "source_bytes": 10307,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/QoyvZ2Pgfpg.webp",
+      "web_bytes": 11288,
+      "web_sha256": "1920374951b003c03fcc2cc05171ef427f00311efd2aab19020c11be84d18c48",
+      "observed_at": "2026-12-15T16:03:01.104594+02:00"
+    },
+    {
+      "id": "U0YPG5fVHSs",
+      "title": "Emirates Government Excellence Award | Orchestral Composition | 2014",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/U0YPG5fVHSs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7e4cefee5c0fe31c594a09771fb3e096111b9fdb51d016cad4a83e7f84c2a52f",
+      "source_bytes": 13298,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/U0YPG5fVHSs.webp",
+      "web_bytes": 15750,
+      "web_sha256": "c56be983c0fad4a36ef26f846cdf6a9d3c5d5b270bb8c5513a2968143cc0ce45",
+      "observed_at": "2026-12-15T16:03:01.325006+02:00"
+    },
+    {
+      "id": "_FD4iFGqSHY",
+      "title": "Saudi German Hospital | TVC Music Composition",
+      "collections": [
+        "animation"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_FD4iFGqSHY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5bd3fd6f029a93a0f16fc4363114b88faf614aae91cf579739869a97f483344e",
+      "source_bytes": 11931,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_FD4iFGqSHY.webp",
+      "web_bytes": 10404,
+      "web_sha256": "55ed1c06b05a238a031969f8b23d1cea9f5265dda6d3b84b69b522394d5b8739",
+      "observed_at": "2026-12-15T16:03:01.157851+02:00"
+    },
+    {
+      "id": "HxQyLwk3R-w",
+      "title": "Painted on My Heart - The Cult | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/HxQyLwk3R-w/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "eff14bf328f3dd8358e15d04cac388ece742b0d14df771cc4c89ec22dd9d2808",
+      "source_bytes": 27425,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/HxQyLwk3R-w.webp",
+      "web_bytes": 20878,
+      "web_sha256": "6d388d147ebe33724f4b6b16440f78a55264a904d6e9888e3bcecf0ea4e78fd4",
+      "observed_at": "2026-12-15T16:03:01.442775+02:00"
+    },
+    {
+      "id": "xmd8KSJTr0o",
+      "title": "Victory | Two Steps From Hell | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xmd8KSJTr0o/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2aa0c46f6e368214a07dacb4bcb76bdf27f644e1ef6b51deba5fc1bd6bb6ce7e",
+      "source_bytes": 19623,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xmd8KSJTr0o.webp",
+      "web_bytes": 13290,
+      "web_sha256": "0959e7dbab43adfe3ce4f83b75f6f8163ec733c33b4b33c1b2a981a1d942c42e",
+      "observed_at": "2026-12-15T16:03:01.560233+02:00"
+    },
+    {
+      "id": "AGm32l8i_nQ",
+      "title": "Forbidden City | Marty Friedman | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/AGm32l8i_nQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c69c36a739540e8af3de3e6274ab8581d7e126b1baf1aa7b485b3cfa4ff0d2dc",
+      "source_bytes": 48869,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/AGm32l8i_nQ.webp",
+      "web_bytes": 47726,
+      "web_sha256": "800decabe0e1407bd5be9de36c681cdc352f9065e92d84266ec76bb3103b83b4",
+      "observed_at": "2026-12-15T16:03:02.072038+02:00"
+    },
+    {
+      "id": "BahcaNHs170",
+      "title": "Stratosphere | Acoustic Guitars | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BahcaNHs170/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1319271a34b24d789094ed81f55e854b57359faad26d50e99876e3fe7d77d27d",
+      "source_bytes": 29030,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BahcaNHs170.webp",
+      "web_bytes": 23550,
+      "web_sha256": "aa0b7817859100ceec3011f8e189a2093cca3acd25e3d2f82a14b80f28b7fb4c",
+      "observed_at": "2026-12-15T16:03:01.471246+02:00"
+    },
+    {
+      "id": "Nnldr7qDZs4",
+      "title": "Always - Aziza Mustafa Zadeh | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Nnldr7qDZs4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "97a4bcc2e59ca3de8e4b83922af140ad72fcb1ccd0111e72f83744c8f083a40c",
+      "source_bytes": 23439,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Nnldr7qDZs4.webp",
+      "web_bytes": 16912,
+      "web_sha256": "828fcd04c7a104128359f17ee0def0b449f3ff496dfc578488807fd528e2a27f",
+      "observed_at": "2026-12-15T16:03:01.481297+02:00"
+    },
+    {
+      "id": "jVcM2N7Zmhg",
+      "title": "7 Seconds | Youssou N'Dour feat. Neneh Cherry | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/jVcM2N7Zmhg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7ca9b8a00ac743c2930383d33b5325ef57abd2bd0b80ded2fcc52db80bb9efb8",
+      "source_bytes": 32652,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/jVcM2N7Zmhg.webp",
+      "web_bytes": 28944,
+      "web_sha256": "22031f06ed75ca9ec040cc0f1656e025069a18e90332f046a70a204f2f648361",
+      "observed_at": "2026-12-15T16:03:05.148983+02:00"
+    },
+    {
+      "id": "tr_I5iqMtgA",
+      "title": "Blue Bird | Ikimonogakari | Acoustic Guitar Rendition",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/tr_I5iqMtgA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "75abc78cc04aac18751b35f505a55765fc3542d9bd6a06abac5a54adabddb5c7",
+      "source_bytes": 22676,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/tr_I5iqMtgA.webp",
+      "web_bytes": 14596,
+      "web_sha256": "3b04f4a5b5a9e44409ec4e28341ac2c7e79471a31d6eea60da0fb6dfb4558bca",
+      "observed_at": "2026-12-15T16:03:04.847607+02:00"
+    },
+    {
+      "id": "ZDrxOlzmQqU",
+      "title": "Carnival of Rust | Poets Of The Fall | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ZDrxOlzmQqU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ba9af9a27db1974268ee7f820b6c69b60e73ba4d9551b6f29dbf6322e1340de3",
+      "source_bytes": 27020,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ZDrxOlzmQqU.webp",
+      "web_bytes": 22798,
+      "web_sha256": "8c4b2ad1ec250c6b89878ed21fcbc051318047f0e8fb5f66f3bc562c76adbd7b",
+      "observed_at": "2026-12-15T16:03:05.134724+02:00"
+    },
+    {
+      "id": "iiYL4KIbvHc",
+      "title": "Nightmare | M.S.G. | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/iiYL4KIbvHc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "21e728db9b4aff8600751009503084075ec0d48a59a39d25080c0a2b283e3873",
+      "source_bytes": 38021,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/iiYL4KIbvHc.webp",
+      "web_bytes": 26440,
+      "web_sha256": "576ba2aba6e02e2e0b4c1f98545ef204b795bd4d845593eecdfcda6887a50745",
+      "observed_at": "2026-12-15T16:03:04.787653+02:00"
+    },
+    {
+      "id": "BE3Lq3xUiUg",
+      "title": "Mawtini mawtini_ Elissa s scale version _ Cminor _ guitar instrumental",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BE3Lq3xUiUg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "76048725cb23b25ac101fba425ae4070f2c942cfcd9c6761ca18d33dffca4227",
+      "source_bytes": 36010,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BE3Lq3xUiUg.webp",
+      "web_bytes": 31810,
+      "web_sha256": "5de1f65ff75b6dd846034ce9bb1b5a8f46226d308e20739966aaa457038934e5",
+      "observed_at": "2026-12-15T16:03:04.864783+02:00"
+    },
+    {
+      "id": "ZgTuKcNRhCE",
+      "title": "Sometimes I Feel Like Screaming | Deep Purple | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ZgTuKcNRhCE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0478070948927b165154d1277b608fd182a4eff6ce7b57cb95600de968c70de4",
+      "source_bytes": 22485,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ZgTuKcNRhCE.webp",
+      "web_bytes": 17432,
+      "web_sha256": "6bd4b07da56f00aa94fae07582cdf7ca6a244d3345525ecd208bb1e962180219",
+      "observed_at": "2026-12-15T16:03:05.048007+02:00"
+    },
+    {
+      "id": "XBkZ-nMZ214",
+      "title": "Dernière Danse | Indila | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/XBkZ-nMZ214/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "219150a15c271ac236c6464f72aea3747d49eafcc0f5630c0b558532a9a95922",
+      "source_bytes": 31395,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/XBkZ-nMZ214.webp",
+      "web_bytes": 22966,
+      "web_sha256": "a01d95a66e525044023c6fb110522de7da9279d2e4dec178f189bb018dc5e362",
+      "observed_at": "2026-12-15T16:03:05.117465+02:00"
+    },
+    {
+      "id": "4NsWSbipPFo",
+      "title": "Foolish Games | Jewel | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4NsWSbipPFo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "946b39f7f833b3e2c2bcc22f777a95bdea0399c943bc6674022dc5c4c0252a70",
+      "source_bytes": 34549,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4NsWSbipPFo.webp",
+      "web_bytes": 28770,
+      "web_sha256": "6272d4ba14257efb66c98aaeae642a6853fadbcb451d989c6bd056b677bab6b3",
+      "observed_at": "2026-12-15T16:03:05.201984+02:00"
+    },
+    {
+      "id": "uR31xah3kpo",
+      "title": "Ossetna Bhal Moujtama3 | Ghassan Rahbani & Oussama Rahbani | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/uR31xah3kpo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2a2593d0efc647a200eef1b3bf237d8df64a837d7f7027a28107195b2cb4ca64",
+      "source_bytes": 24463,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/uR31xah3kpo.webp",
+      "web_bytes": 18292,
+      "web_sha256": "c071fd967a3ba4d19b4717cd8e88cf749abfbf3a247a3ade93f6e053b5cd5841",
+      "observed_at": "2026-12-15T16:03:09.065862+02:00"
+    },
+    {
+      "id": "-cKdl3O2KCI",
+      "title": "Summer's Rain Solo | Savatage | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-cKdl3O2KCI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0bc5bfceaad408d57d61fbf7f87c3563b6503deeb042f1546f0e18f01e0733ac",
+      "source_bytes": 27616,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-cKdl3O2KCI.webp",
+      "web_bytes": 21976,
+      "web_sha256": "03d98260f829415d1c3dd5d835586e1133759e9380650979c9c9c8b28d0e9e7a",
+      "observed_at": "2026-12-15T16:03:08.514438+02:00"
+    },
+    {
+      "id": "yOw-_K31stk",
+      "title": "Thank You | Dido | Guitar Chorus Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/yOw-_K31stk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "61057f2b8e6ba2064d4005c618a65376eb82d8f9702a5fc3821b6de452a9adfd",
+      "source_bytes": 33142,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/yOw-_K31stk.webp",
+      "web_bytes": 25584,
+      "web_sha256": "1cb8a2cbba6b0ade1b507cc164cf4cb3439875ea759605a0e4f4402994a76c5e",
+      "observed_at": "2026-12-15T16:03:09.166409+02:00"
+    },
+    {
+      "id": "hNbrAMRi3Tw",
+      "title": "Joe Nasr - Yngwie Malmesteen's Dreamin' (tell me) - guitar instrumental",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/hNbrAMRi3Tw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "817de1634f82b666c19567c4b670cacae88ca2cdaba2f928d2bffe7d28f7f7f4",
+      "source_bytes": 40394,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/hNbrAMRi3Tw.webp",
+      "web_bytes": 34892,
+      "web_sha256": "e8eaa7cfe815faa7e400f8675a1983715cbcb4af0ee4a7ee4c21f88647c8eca8",
+      "observed_at": "2026-12-15T16:03:09.250899+02:00"
+    },
+    {
+      "id": "RFX7eiWxTBg",
+      "title": "Nothing's Gonna Change My Love for You | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RFX7eiWxTBg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "47c1492fd91a026a8374671d3e96b2123d2730c5407cc98a67cfdef425829e28",
+      "source_bytes": 27846,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RFX7eiWxTBg.webp",
+      "web_bytes": 17536,
+      "web_sha256": "987e949e0f1b2378aa5f0b168f23a70e7c24b35674eaff7bd449c6d3e907f755",
+      "observed_at": "2026-12-15T16:03:08.687874+02:00"
+    },
+    {
+      "id": "_dENTGTI9Uc",
+      "title": "Whatever That Hurts | Tiamat | Acoustic Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_dENTGTI9Uc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "679e92f6be28c538b11798f33c457a3347f3bba29e5a2b2b917407c6a4257584",
+      "source_bytes": 28920,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_dENTGTI9Uc.webp",
+      "web_bytes": 23946,
+      "web_sha256": "e82ece71b879bc3bbf7a35e90ba0208df87ca29d38ded46cf20c562100cec7f5",
+      "observed_at": "2026-12-15T16:03:09.746312+02:00"
+    },
+    {
+      "id": "9Q4L-4me0R4",
+      "title": "What Love Can Be | Kingdom Come | Acoustic Guitar (play-along)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/9Q4L-4me0R4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d966cbf97dabf3f09355f61e735a6211e57fdcf2b3468702567c2a3729a0b1e9",
+      "source_bytes": 22496,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/9Q4L-4me0R4.webp",
+      "web_bytes": 11684,
+      "web_sha256": "b3464ba7da22c33439b858f4c5f4861a16e0d8d470bdad08376dac6d76a3571b",
+      "observed_at": "2026-12-15T16:03:08.786123+02:00"
+    },
+    {
+      "id": "KCHM1yFLO1s",
+      "title": "Carnival of Rust - Poets of the Fall | Guitar Rearrangement | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KCHM1yFLO1s/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8553428ce20ea636fb872978785f477bb2ebf3695d512c0acd05a0f764b57048",
+      "source_bytes": 27027,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KCHM1yFLO1s.webp",
+      "web_bytes": 23288,
+      "web_sha256": "82ca0fe72accce580fe99af0ccbc0778d8f6762420d43a02b33d8af5f1120685",
+      "observed_at": "2026-12-15T16:03:08.727346+02:00"
+    },
+    {
+      "id": "e0B-1oay1A0",
+      "title": "Farewell | Acoustic Threshold | Guitar Solo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/e0B-1oay1A0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d92ebf6219fa3f5798b7b549a35b35a8c371156a10b5b49137250787341dff86",
+      "source_bytes": 24974,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/e0B-1oay1A0.webp",
+      "web_bytes": 18922,
+      "web_sha256": "7c71ed610012144f941eb177d0f4cb1e496ca5da3d7dab93fdaccf6da3472a2a",
+      "observed_at": "2026-12-15T16:03:11.982013+02:00"
+    },
+    {
+      "id": "QIE8gNiBQPk",
+      "title": "Ozzy - She's Gone (guitar cover)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/QIE8gNiBQPk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b46715eb03950dc287f7f740f275d12b4975a8730fc252df58f980b6bb986376",
+      "source_bytes": 32058,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/QIE8gNiBQPk.webp",
+      "web_bytes": 29992,
+      "web_sha256": "112ea40bb427388b51f9fe33548a1472c6ce922cedcb9d8fa037a92a8bca0ab1",
+      "observed_at": "2026-12-15T16:03:11.776485+02:00"
+    },
+    {
+      "id": "C1y3wDN7HLw",
+      "title": "Dernière Danse | Indila | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/C1y3wDN7HLw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e5021426b1d2c80b2c001a47229912768774bca19386aa8a56759f46309259ca",
+      "source_bytes": 25771,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/C1y3wDN7HLw.webp",
+      "web_bytes": 20344,
+      "web_sha256": "da9afc7f5269c8728dfce16c9a9d817c0722b57a87c6de42b5f55778c81cedf7",
+      "observed_at": "2026-12-15T16:03:12.510569+02:00"
+    },
+    {
+      "id": "Po-OE16Zi7g",
+      "title": "Superdate",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Po-OE16Zi7g/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b832b26234b5f924e4937ad6d4db77a3f9c6c4a669824bb8afb41a89661cb588",
+      "source_bytes": 36578,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Po-OE16Zi7g.webp",
+      "web_bytes": 31310,
+      "web_sha256": "acf7a9515c48d7eb7165eb4c74f935b89d281193255ef3894d6f2794ebce4cb9",
+      "observed_at": "2026-12-15T16:03:12.656604+02:00"
+    },
+    {
+      "id": "_n3KubbcQBw",
+      "title": "Stratosphere | Acoustic Guitars | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_n3KubbcQBw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "aa7fc2e3af9bcc4f2ce56e1b680a42f2e8e3b61834ce6d6dddf34bff391772bf",
+      "source_bytes": 40162,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_n3KubbcQBw.webp",
+      "web_bytes": 38230,
+      "web_sha256": "52de0778193b5a7a5ccfda700259ad5545d2350d290a5fc94a5f086e0eaa84d6",
+      "observed_at": "2026-12-15T16:03:11.932477+02:00"
+    },
+    {
+      "id": "nqIqY_66Vrs",
+      "title": "Mawtini | A Soul-Stirring Hymn | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nqIqY_66Vrs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4aebb8a254f0bd4046d771b545c9dbc3f2c34f22d8d4bdd9d8d7db916ae694e4",
+      "source_bytes": 23223,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nqIqY_66Vrs.webp",
+      "web_bytes": 17928,
+      "web_sha256": "d55892c893682c052dcdcd9aa882b76777490d630eeb64a95670798aa468b47a",
+      "observed_at": "2026-12-15T16:03:12.103419+02:00"
+    },
+    {
+      "id": "rpRAI7Hqc78",
+      "title": "Painted on My Heart - The Cult | Guitar Cover | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/rpRAI7Hqc78/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "424d63ab395df01ec4e9605bdac9e0f45ab979dfd115ddcb6b7f54810a7e46e6",
+      "source_bytes": 23288,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/rpRAI7Hqc78.webp",
+      "web_bytes": 16124,
+      "web_sha256": "4c1359acfbc9eeced95f43b86d5f0147d598b8652e96e2a246cb99a502406dc7",
+      "observed_at": "2026-12-15T16:03:11.805057+02:00"
+    },
+    {
+      "id": "SPytsP6LeGI",
+      "title": "Always | Aziza Mustafa | Guitar Rendition",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/SPytsP6LeGI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f49620c0eac8233183645a36480768cf7535e11486b43a3f6d7008cdff922762",
+      "source_bytes": 35761,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/SPytsP6LeGI.webp",
+      "web_bytes": 27164,
+      "web_sha256": "250ce95dbdd48cefac459580299f2e10f1134b0ac2d05f206fd98fe140314aae",
+      "observed_at": "2026-12-15T16:03:12.703761+02:00"
+    },
+    {
+      "id": "LIllvOpN5kM",
+      "title": "Painted on My Heart - The Cult | Acoustic Guitar Rendition",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/LIllvOpN5kM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "71b060c9205e995291e84f48eb474c5b60600174929622a72da1ba571669baf1",
+      "source_bytes": 33087,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/LIllvOpN5kM.webp",
+      "web_bytes": 23854,
+      "web_sha256": "89b84743d111e595b45fdc99bcdbc5a71b9ff467c7bf20916ac25645410ed2e1",
+      "observed_at": "2026-12-15T16:03:15.621309+02:00"
+    },
+    {
+      "id": "tmK4zxJPB6M",
+      "title": "Hady Sharara - Sar el wa2et / kalam el Nas intro (Guitar Cover)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/tmK4zxJPB6M/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "13c7cbbe71b8094bf70f1b377f0c8599301cd95e5e8991b67b2090566b850a51",
+      "source_bytes": 14693,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/tmK4zxJPB6M.webp",
+      "web_bytes": 16352,
+      "web_sha256": "4b5e48b3ab5c073dbd591cdf1442319635ef8fffc96e933ca381c79b70c5dda6",
+      "observed_at": "2026-12-15T16:03:15.674803+02:00"
+    },
+    {
+      "id": "sWjvGcMS87w",
+      "title": "Joe Satriani - Always with Me Always with You #acoustic",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/sWjvGcMS87w/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bc712a7b7e13529fa1dd8c83ac3df6082c54fdb1c0a8aac76eb8e5c07dc7c832",
+      "source_bytes": 10385,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/sWjvGcMS87w.webp",
+      "web_bytes": 12342,
+      "web_sha256": "269ed1852860e3f7bae26a433796c97eb680d7969a0dab29bc1382ac9e8e2ca1",
+      "observed_at": "2026-12-15T16:03:15.380236+02:00"
+    },
+    {
+      "id": "PQgbUvz5Q0M",
+      "title": "The Madman and the King | Original Guitar Piece | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/PQgbUvz5Q0M/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "272aaf9de84332c82f7d6f43a63ef307120bcb91cad9aed0f31de3ca424d2f48",
+      "source_bytes": 31011,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/PQgbUvz5Q0M.webp",
+      "web_bytes": 23586,
+      "web_sha256": "b80dec095f9fe99b60a962227dac88e23e3bf932b353efffe7dbe06806ca8ea9",
+      "observed_at": "2026-12-15T16:03:15.308039+02:00"
+    },
+    {
+      "id": "SL44XPDj1zY",
+      "title": "\"Now That We Have Stories To Tell...\" #acoustic #guitarsolo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/SL44XPDj1zY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f3f2dadd9d106b634d88197f50d41d5afddc373686e97aacaf0f3fad4c3ca66e",
+      "source_bytes": 24678,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/SL44XPDj1zY.webp",
+      "web_bytes": 15998,
+      "web_sha256": "88a6aa98d3cbed78c5b817ba84cd8fc8629fe055f84d5bfe906ab4cf996610d7",
+      "observed_at": "2026-12-15T16:03:15.739021+02:00"
+    },
+    {
+      "id": "UNk93EkC1ag",
+      "title": "Belle - Notre Dame de Paris (guitar cover)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/UNk93EkC1ag/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "321421cba727ec3743f7251a76ffbe5d478164d92419fab870f25681399420b4",
+      "source_bytes": 6149,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/UNk93EkC1ag.webp",
+      "web_bytes": 5778,
+      "web_sha256": "e41533befc74fe6e8a6fe8049d3a4201983d2e17976df8d5ba3b3c3b1ab092ba",
+      "observed_at": "2026-12-15T16:03:15.313388+02:00"
+    },
+    {
+      "id": "1h2or1EDB7Q",
+      "title": "Adjust | Original Guitar Composition / Modal Progression",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/1h2or1EDB7Q/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e931fc01dca20ddfa5d860b605a0d3a8d4cfbb8c9948aea4c5cad8ab2842e70b",
+      "source_bytes": 23916,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/1h2or1EDB7Q.webp",
+      "web_bytes": 18578,
+      "web_sha256": "9a9a31070e2fcde1062ad06676597efae28444b6eceec079be754c4a4152eea4",
+      "observed_at": "2026-12-15T16:03:15.119529+02:00"
+    },
+    {
+      "id": "hgTMmPqxGPQ",
+      "title": "Superdate | How I Met Your Mother | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/hgTMmPqxGPQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "950011a42fc568480f05bd90d65f7c56e7ab7bf81e833f601f0354510f10055a",
+      "source_bytes": 18522,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/hgTMmPqxGPQ.webp",
+      "web_bytes": 11820,
+      "web_sha256": "0c4bcd3a7616274d0d5a4bb5f0b062d2e0fdb3fdf8ac25aaa9f28c5c2a8d3ea5",
+      "observed_at": "2026-12-15T16:03:15.799341+02:00"
+    },
+    {
+      "id": "YsWHo6CpI-M",
+      "title": "Nights in White Satin - The Moody Blues | Guitar Version | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/YsWHo6CpI-M/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b15b0bdb653ecddac005175b0da524399151201184adcf57b75e620546ef81e9",
+      "source_bytes": 10674,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/YsWHo6CpI-M.webp",
+      "web_bytes": 11950,
+      "web_sha256": "fb4820579d4c9688d3afe9ba61e4e095928b240399bde12a4c7ca0657a26c63f",
+      "observed_at": "2026-12-15T16:03:18.393079+02:00"
+    },
+    {
+      "id": "JuDoZ1tEG5Y",
+      "title": "Foolish Games - Jewel | Guitar Solo / Short Instrumental",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/JuDoZ1tEG5Y/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "434b17f753ac4564cb6d51fdcabeae76c2a4181c4e33dc9ba19f07ef9610955e",
+      "source_bytes": 13384,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/JuDoZ1tEG5Y.webp",
+      "web_bytes": 16344,
+      "web_sha256": "5735279db29e096f4490a9138c4e130fd1605aed7795ebab935b951b2a0a7bac",
+      "observed_at": "2026-12-15T16:03:18.517626+02:00"
+    },
+    {
+      "id": "YyYbGFIQcgw",
+      "title": "Steve Vai - The Crying Machine (acoustic)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/YyYbGFIQcgw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "be5c220bdb0905c77760f36780b95f87ff16434a9b1d2f1117a91d2240d49cef",
+      "source_bytes": 8174,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/YyYbGFIQcgw.webp",
+      "web_bytes": 7842,
+      "web_sha256": "785300616591228f05cef8f71d796f21928b32cfc007fb0f3cd34d70d1ef9382",
+      "observed_at": "2026-12-15T16:03:18.720164+02:00"
+    },
+    {
+      "id": "l7-VV73EFfU",
+      "title": "My All - Mariah Carey | Guitar Version | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/l7-VV73EFfU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bedacb300da93335c77ef1509948616184bf73637e613c64470212f28365707f",
+      "source_bytes": 39105,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/l7-VV73EFfU.webp",
+      "web_bytes": 37322,
+      "web_sha256": "26aa91ea7335aff85a060a57a27d68a2cf0263a4b7af55f9e9ce2468ebbac1d3",
+      "observed_at": "2026-12-15T16:03:19.355110+02:00"
+    },
+    {
+      "id": "ROlZS7WPGds",
+      "title": "Bella Poarch - build a b*tch #guitar #cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ROlZS7WPGds/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5eef34491b52b1d6dfed4b4be316411a65b2d2d9e320bd7988a154054829b7f3",
+      "source_bytes": 8413,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ROlZS7WPGds.webp",
+      "web_bytes": 8728,
+      "web_sha256": "77c09d1a931feb1585eb05b99261b7e6cec7ac254598d242482c807b72402efc",
+      "observed_at": "2026-12-15T16:03:18.395832+02:00"
+    },
+    {
+      "id": "2PvEAK27gVE",
+      "title": "Naruto Blue Bird - Guitar cover + solo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/2PvEAK27gVE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b84454831e54738f08b07bbe7160e34e148f86c124c09b085090fb0ada02d23a",
+      "source_bytes": 7773,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/2PvEAK27gVE.webp",
+      "web_bytes": 7534,
+      "web_sha256": "cba952c5c61080b3717a480646ac081b25b6c71e391e3bb9c9a49d144513d557",
+      "observed_at": "2026-12-15T16:03:18.722168+02:00"
+    },
+    {
+      "id": "KMMVzJddThc",
+      "title": "Pink Floyd - High Hopes #acoustic #instrumental  #solo (acoustic cover by Joenasr)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KMMVzJddThc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "43fce41419846c76009bb7c1090f91dfc00577cdfd581439acc951610cc33952",
+      "source_bytes": 39947,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KMMVzJddThc.webp",
+      "web_bytes": 36140,
+      "web_sha256": "92aa5f1860d41453fa36178a527aec2e12badbaefacc1bf443a16c70b7f3d66e",
+      "observed_at": "2026-12-15T16:03:18.813520+02:00"
+    },
+    {
+      "id": "kCe0cVRYm4Y",
+      "title": "Dream Theater's Space dye vest #guitarcover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/kCe0cVRYm4Y/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ca0ee86787f37d63c2330059d47dff94b392248e2a9e215da7a9ca0e851943dd",
+      "source_bytes": 8730,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/kCe0cVRYm4Y.webp",
+      "web_bytes": 8540,
+      "web_sha256": "b80c32a3d75edd04e71f237756cb136acbaaa8b1cf0cdf424ece1447a868aeb8",
+      "observed_at": "2026-12-15T16:03:19.736336+02:00"
+    },
+    {
+      "id": "8V0JVGTU8rU",
+      "title": "Acoustic Threshold - Farewell | Acoustic Guitar Solo | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/8V0JVGTU8rU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b842f13c827019aa0a08172fe1c57435c470206f2ab0786233b10182e92fdf24",
+      "source_bytes": 24931,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/8V0JVGTU8rU.webp",
+      "web_bytes": 18710,
+      "web_sha256": "3d3b592097de9937cda9d34bed1069ffbf0c8723b4799c423b619d319ae6d95b",
+      "observed_at": "2026-12-15T16:03:21.980696+02:00"
+    },
+    {
+      "id": "BoFXrzxsDaM",
+      "title": "Joe Nasr - Improvisation #guitarsolo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BoFXrzxsDaM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "444c0846ed5c3d2aa02111bebb65348e7ebbd9b0be00f0327e8999d457ee9007",
+      "source_bytes": 12570,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BoFXrzxsDaM.webp",
+      "web_bytes": 14874,
+      "web_sha256": "f37de7b66dc955d3819aca5839f0761849a09292cd10231736a6fbb45bff5d69",
+      "observed_at": "2026-12-15T16:03:22.628968+02:00"
+    },
+    {
+      "id": "hvZ3sUaTfxo",
+      "title": "Joe Nasr - Remembrance - #guitarsolo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/hvZ3sUaTfxo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "52d24796de61b67476119e16fabd184f8cc10b66b05434b25654eaa89f72e757",
+      "source_bytes": 11184,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/hvZ3sUaTfxo.webp",
+      "web_bytes": 11390,
+      "web_sha256": "78a4bd315129da7f30b4d745c73cc95f9dffc5233ee266033360fec78c7ebec9",
+      "observed_at": "2026-12-15T16:03:22.120782+02:00"
+    },
+    {
+      "id": "QbczhpinRUg",
+      "title": "Acoustic Threshold - Farewell | Acoustic Guitar Solo | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/QbczhpinRUg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2f6bc4541fd6b192e032be81873cc515ac5eca1f7ac3969394715973f9807d0c",
+      "source_bytes": 11195,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/QbczhpinRUg.webp",
+      "web_bytes": 11870,
+      "web_sha256": "4cedd4ef168f7f3cf84803288ff45784c8babc04e4affb92fd4e57dc568b1d0f",
+      "observed_at": "2026-12-15T16:03:21.931405+02:00"
+    },
+    {
+      "id": "_w3ogbGkdrM",
+      "title": "mrayti ya mrayti #remixed #guitarcover #caramel #rasharizk #nadinelabaki",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_w3ogbGkdrM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c16e13382620cfef2700911d245e4166d6b8c62957e39c7e59048bc320579e7a",
+      "source_bytes": 14323,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_w3ogbGkdrM.webp",
+      "web_bytes": 16508,
+      "web_sha256": "7cf39bc0d2755e9a8461b9fd7436cdbbdcd0d8777080cf244f890d4671f62e78",
+      "observed_at": "2026-12-15T16:03:22.115605+02:00"
+    },
+    {
+      "id": "RRcNZgVKufE",
+      "title": "Over 8 | Acoustic Guitar",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/RRcNZgVKufE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "81405952efafed9f8cabd6a11639ade95aa6f4b94dca9ff46069a9b4239e06c2",
+      "source_bytes": 27980,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/RRcNZgVKufE.webp",
+      "web_bytes": 24098,
+      "web_sha256": "85bc2f7ed77663beb164faa92bc1a6d92a39372168bfcb748ee00e60b688cac5",
+      "observed_at": "2026-12-15T16:03:22.627009+02:00"
+    },
+    {
+      "id": "q6TAXpw5NPc",
+      "title": "Over 8 | Acoustic Guitar Solo",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/q6TAXpw5NPc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c64a0128f39d98556da986619439fbb96c1d26e8319e8ea55d4e6da0d0d693ef",
+      "source_bytes": 22649,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/q6TAXpw5NPc.webp",
+      "web_bytes": 16784,
+      "web_sha256": "b9185d480400c2c88835b71d35fc8a038971acff9b7f5ee0d570a34263d3436a",
+      "observed_at": "2026-12-15T16:03:22.491215+02:00"
+    },
+    {
+      "id": "zPz2HGxVPNw",
+      "title": "Acoustic Threshold - Farewell | Acoustic Guitar Solo | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/zPz2HGxVPNw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2f6bc4541fd6b192e032be81873cc515ac5eca1f7ac3969394715973f9807d0c",
+      "source_bytes": 11195,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/zPz2HGxVPNw.webp",
+      "web_bytes": 11870,
+      "web_sha256": "4cedd4ef168f7f3cf84803288ff45784c8babc04e4affb92fd4e57dc568b1d0f",
+      "observed_at": "2026-12-15T16:03:22.251157+02:00"
+    },
+    {
+      "id": "3PpfVgkFgA4",
+      "title": "Guitar solo #nylonfetsih",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/3PpfVgkFgA4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4e15f02bc71a98b79f381b9394c14605aac3c616d7fae4d6f63127cf957fb043",
+      "source_bytes": 12209,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/3PpfVgkFgA4.webp",
+      "web_bytes": 13490,
+      "web_sha256": "0679017ad6b1633d9178ff369c35d974021ad9956058ac7de71ba4aba6bfbbfc",
+      "observed_at": "2026-12-15T16:03:26.867382+02:00"
+    },
+    {
+      "id": "lrC7UOq180w",
+      "title": "#dreamtheater #guitarcover Another Day...",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/lrC7UOq180w/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f01196beaeba287a230c0219ab78b8a89e44d1d1bcf7688ea8f09b24a305b657",
+      "source_bytes": 5375,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/lrC7UOq180w.webp",
+      "web_bytes": 5024,
+      "web_sha256": "8e8dada5b96acaf7d7d531a539873843abd357d750df7b0872f22c2030d516d7",
+      "observed_at": "2026-12-15T16:03:26.343534+02:00"
+    },
+    {
+      "id": "_TP60tozwd8",
+      "title": "Old and wise (#guitar)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_TP60tozwd8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0bb6d9a708aa92c5fb1a9561b00612c9d083fc498a38244c58a33472c49a4d9c",
+      "source_bytes": 8307,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_TP60tozwd8.webp",
+      "web_bytes": 8492,
+      "web_sha256": "f46950ca62dabd324b0a055be5dc6ded2a9052ad9772a685c1462421e6e12971",
+      "observed_at": "2026-12-15T16:03:26.083123+02:00"
+    },
+    {
+      "id": "jEnl2ELZqQw",
+      "title": "Joe Nasr - Before I go (guitar solo)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/jEnl2ELZqQw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4c913d6c5b82abcf0a87a2a3e25ee1f10d8ad8492702bd60f66e7ed68293de6a",
+      "source_bytes": 13187,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/jEnl2ELZqQw.webp",
+      "web_bytes": 15062,
+      "web_sha256": "607b5a993fcd513bda22acef191e0dfdc82f03ace7f1081cbbaf7416799d70a2",
+      "observed_at": "2026-12-15T16:03:26.573046+02:00"
+    },
+    {
+      "id": "BIHM50xkO7g",
+      "title": "Nsync - It's gonna be me (guitar version) #nylonguitar",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/BIHM50xkO7g/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7a2a0652021cb40b37bb399a78125cddd06fa0a1b828a91ad5afd9b48c8cec4a",
+      "source_bytes": 12286,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/BIHM50xkO7g.webp",
+      "web_bytes": 13532,
+      "web_sha256": "5514c0bc825b6763be1d889e510926f6444bb8f226e821dfbc474c419ec3a78f",
+      "observed_at": "2026-12-15T16:03:26.367007+02:00"
+    },
+    {
+      "id": "8MuCiHFsNnY",
+      "title": "Joe Nasr - Reflections (#guitar)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/8MuCiHFsNnY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5d3b7ef027cc35eb2d77bf9f7f0356486296825b63d66370d939b0f921aa8cb4",
+      "source_bytes": 16329,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/8MuCiHFsNnY.webp",
+      "web_bytes": 19382,
+      "web_sha256": "f7856b832c484d081bcd9dae52afd53d641e3f15fdcf50b83398ed27e8d8f6ea",
+      "observed_at": "2026-12-15T16:03:27.055707+02:00"
+    },
+    {
+      "id": "pUJae0lRwqs",
+      "title": "Aski memnu #tvseries #musiccover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/pUJae0lRwqs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2629e4b5e3cb2f7e2b21c200a716901433803bde751990f5b30c9ce4d1388604",
+      "source_bytes": 5848,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/pUJae0lRwqs.webp",
+      "web_bytes": 5936,
+      "web_sha256": "ce40c9ac07d7983174f7176aa89f53c9fb314e5cc9a161a70a6cc5baea52383d",
+      "observed_at": "2026-12-15T16:03:26.814608+02:00"
+    },
+    {
+      "id": "FXalaeLXxoM",
+      "title": "Omicron Queen - Karl Wolf | Guitar Rearrangement | Joe Nasr",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/FXalaeLXxoM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "9d06da50589a213518f45a2f5d3fdf3170896945377f01c7f15201abafd4cc75",
+      "source_bytes": 30944,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/FXalaeLXxoM.webp",
+      "web_bytes": 26360,
+      "web_sha256": "ce4da69f4f8a3202f19c546cf6f93ab770a37f21e1ac3809e6f2b8dad5d9808f",
+      "observed_at": "2026-12-15T16:03:26.971801+02:00"
+    },
+    {
+      "id": "EYSiU_mvqTM",
+      "title": "Joe Nasr - Lamma Bada Yathanna (When She Starts To Sway) #guitarcovers",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/EYSiU_mvqTM/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "b0c39433ec8b5e923cb7a96854a5fc1f8536a0e3a483d5c598f1de998ba25f41",
+      "source_bytes": 26702,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/EYSiU_mvqTM.webp",
+      "web_bytes": 20520,
+      "web_sha256": "46f846ac691cc95be14a0accb0ec5e8c21340b2509f041d17f658c246b23cc6b",
+      "observed_at": "2026-12-15T16:03:29.323214+02:00"
+    },
+    {
+      "id": "GFnobivxME0",
+      "title": "7 Rings - Ariana Grande | Guitar Rendition",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/GFnobivxME0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7f0b361ad38f57f2c8198c455d910fb8eb1b880caf3b88377b94b87041394083",
+      "source_bytes": 8607,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/GFnobivxME0.webp",
+      "web_bytes": 9102,
+      "web_sha256": "a21820d09c2fa1e346e5aa52503c8c90f4ffc4fbfd96ac2caf6da2247746a9a6",
+      "observed_at": "2026-12-15T16:03:29.103436+02:00"
+    },
+    {
+      "id": "6B17RrBgZoA",
+      "title": "Khaled Mouzanar - mrayti ya mrayti...ana meen? (cover remix)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/6B17RrBgZoA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "00772deac78343918ef7df2e9129a63bd42490625f979d48c54a35c49a9cf9c8",
+      "source_bytes": 14259,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/6B17RrBgZoA.webp",
+      "web_bytes": 16298,
+      "web_sha256": "d9437b3eaff7c5110143640931fec4198bd598272a872299671b6e166f244637",
+      "observed_at": "2026-12-15T16:03:29.094582+02:00"
+    },
+    {
+      "id": "Tsy03RMKcBI",
+      "title": "The Gypsy Jazz Revival: Bistro Fada #acousticguitar",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Tsy03RMKcBI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "749f331d8193f8eb699280bfa885189c8d112a236768ea16c8b36490e8887ceb",
+      "source_bytes": 7569,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Tsy03RMKcBI.webp",
+      "web_bytes": 7130,
+      "web_sha256": "c3e12d12b005a26f29b7f184a0506eeb8b1627dbdc92dc53fc47bfca8acb4b29",
+      "observed_at": "2026-12-15T16:03:29.444924+02:00"
+    },
+    {
+      "id": "xNyaqMNlUug",
+      "title": "Now that we have stories #original #guitar #instrumental",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xNyaqMNlUug/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7d65539734a0a29c037a7345811fd6e1e2cd84387efc6ebcb7eff13d71c14d6f",
+      "source_bytes": 11591,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xNyaqMNlUug.webp",
+      "web_bytes": 12594,
+      "web_sha256": "affbb44c37425e4999f02ecc0b81674033c54082ea42de4c77abd3304c9c1596",
+      "observed_at": "2026-12-15T16:03:29.361843+02:00"
+    },
+    {
+      "id": "h2XN5N4oqMo",
+      "title": "Now that we have stories to tell #acousticguitar #guitarsolo #original",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/h2XN5N4oqMo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "126c5c0476670cda7077cbea8daf58f298972091b301c37f672a03dc4dc03f0f",
+      "source_bytes": 24713,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/h2XN5N4oqMo.webp",
+      "web_bytes": 14522,
+      "web_sha256": "5c3431a4001c29fc7557d4d1c23a31682a60873f7728d67c040f8ef3585cd9ac",
+      "observed_at": "2026-12-15T16:03:29.635288+02:00"
+    },
+    {
+      "id": "_S3FQoaIJHQ",
+      "title": "Esmeralda - Notre Dame De Paris #guitareacoustique #guitarcovers",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_S3FQoaIJHQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4337e49faf50cb9d707323912bdf27f10ed9b4ee28f1394ec5f3c2be1537c500",
+      "source_bytes": 12702,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_S3FQoaIJHQ.webp",
+      "web_bytes": 14916,
+      "web_sha256": "5dbda3d86782b2c1fae90863d330bd700cd884436deb11ed9faa793cae4eec5e",
+      "observed_at": "2026-12-15T16:03:29.593275+02:00"
+    },
+    {
+      "id": "-b85O87LCxc",
+      "title": "Savatage - Sunmer's Rain #acousticguitar #acousticcover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-b85O87LCxc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3c7e9ddce9b1a3bfe3387fc9a877e727bc0e90a90b4532cfd7596d1eff1bb143",
+      "source_bytes": 11214,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-b85O87LCxc.webp",
+      "web_bytes": 14110,
+      "web_sha256": "edf76e045de251d4541e990276056e56731ae2bc521370e9b5f67738c027a2bd",
+      "observed_at": "2026-12-15T16:03:29.610352+02:00"
+    },
+    {
+      "id": "hXLNDkRxqkY",
+      "title": "Savatage - Summer's Rain Solo #acousticcover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/hXLNDkRxqkY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5fc5272d4a9efe7ff6a662dee7806420f57ef7b56fdddda92a33964a8af074f6",
+      "source_bytes": 7400,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/hXLNDkRxqkY.webp",
+      "web_bytes": 8472,
+      "web_sha256": "aee686ae8e9786fa6b14c918178950e7beeadd403ebdc1bc3e653881ffd4f4c7",
+      "observed_at": "2026-12-15T16:03:33.091146+02:00"
+    },
+    {
+      "id": "e2u70VTazvU",
+      "title": "Manowar - Master of the Wind #acoustic #guitars #acousticcover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/e2u70VTazvU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ea62daaee5e0588f76808d554d456590499bfbf3e041d3ff53e733f2512549a1",
+      "source_bytes": 8948,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/e2u70VTazvU.webp",
+      "web_bytes": 10726,
+      "web_sha256": "5be15674481464de2bc2d32c56219bc9125baef92ccded43e9e16bb416207f9a",
+      "observed_at": "2026-12-15T16:03:33.329782+02:00"
+    },
+    {
+      "id": "ejGMXZRVSUY",
+      "title": "Farewell #guitar #melody #original",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ejGMXZRVSUY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3904d9927faa6761dc7020795c2bd909e98598cc554273319008279ebc813bf0",
+      "source_bytes": 8274,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ejGMXZRVSUY.webp",
+      "web_bytes": 8204,
+      "web_sha256": "e9830f0f66e3a0fd213bd028a34768a1213ee002a005dc22fc2703e844a2fc81",
+      "observed_at": "2026-12-15T16:03:33.167435+02:00"
+    },
+    {
+      "id": "GqwXOEIclvo",
+      "title": "Space Dye Vest #DreamTheater #Acousticcover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/GqwXOEIclvo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d13d6c997787b4914b7b46c4518667cf0c7cc7625a149fa96881868002f1464e",
+      "source_bytes": 5986,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/GqwXOEIclvo.webp",
+      "web_bytes": 6280,
+      "web_sha256": "21a6a79bf2226364aa35bd0a4562c348e089c9b6debed49fd4417a5a8f732518",
+      "observed_at": "2026-12-15T16:03:32.779251+02:00"
+    },
+    {
+      "id": "XiKg6Nh08xU",
+      "title": "Kingdom Come . What Love Can Be #acoustic #guitarcover #playalong",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/XiKg6Nh08xU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f19c668218d4c29a63d7457f6d3e683792e777939f215e146fee3bef73d6026b",
+      "source_bytes": 10861,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/XiKg6Nh08xU.webp",
+      "web_bytes": 12850,
+      "web_sha256": "721c01a775e7442162870a43723304c85dda2af03b314f617bc4895f0f5bdccb",
+      "observed_at": "2026-12-15T16:03:32.969011+02:00"
+    },
+    {
+      "id": "YP9ObXp06_Y",
+      "title": "Don't mind the title! #guitars #originalmusic",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/YP9ObXp06_Y/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a84c70500e2e07bb881c9795d0a8be71049f7f4114b6ee231c4dca1185e0f07a",
+      "source_bytes": 24764,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/YP9ObXp06_Y.webp",
+      "web_bytes": 19470,
+      "web_sha256": "ceaecfc92034fdf12ad55175561ef3bb36e46b127554d4bd3e945fd077a989b8",
+      "observed_at": "2026-12-15T16:03:33.672053+02:00"
+    },
+    {
+      "id": "0wp0HXai5R4",
+      "title": "Angels #acousticcover #guitarsolo #instrumental",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/0wp0HXai5R4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "af6364795c9dd8a8a1180f67ec4b8eee16c38b0227754733a0dad76360884684",
+      "source_bytes": 9610,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/0wp0HXai5R4.webp",
+      "web_bytes": 10304,
+      "web_sha256": "16dcbbb7e49cafac201a692495efd7f3a14b27cf740888c7a28cbc3e2baa365e",
+      "observed_at": "2026-12-15T16:03:33.319834+02:00"
+    },
+    {
+      "id": "CEKD59tYQgk",
+      "title": "Tears in the rain #guitar #cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/CEKD59tYQgk/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "347ebd2fed21692d4f6fdf5a7e76adf1b47635174e980e1fe4627dbb46f01881",
+      "source_bytes": 10668,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/CEKD59tYQgk.webp",
+      "web_bytes": 11620,
+      "web_sha256": "5b66399b831baa37b4e6b63c8609f308abc32fc94e7ae4408de2a66517f9ec59",
+      "observed_at": "2026-12-15T16:03:33.385289+02:00"
+    },
+    {
+      "id": "tbFg6GeTIjA",
+      "title": "Now that we have stories to tell | Original | Acoustic Guitar",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/tbFg6GeTIjA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4daf1dfb5157d310a7b6c39238c5de9c5fc2a3f7011325b01741673d47cd420e",
+      "source_bytes": 24117,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/tbFg6GeTIjA.webp",
+      "web_bytes": 18352,
+      "web_sha256": "975f4131c19870dafeb0b533d3eb8412fe3efb1a9e99197b02d54900e425ad03",
+      "observed_at": "2026-12-15T16:03:36.081128+02:00"
+    },
+    {
+      "id": "ittBbTsNqT8",
+      "title": "Namida (Tears) | Marty Friedman | Acoustic Guitar",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ittBbTsNqT8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d4395589c316a4c42213e29c93afd099842ccd106f5f730c791338d5a78c23d8",
+      "source_bytes": 25587,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ittBbTsNqT8.webp",
+      "web_bytes": 19016,
+      "web_sha256": "0888cf94ee5303e9d8a2ce02308108ee85c8c65f10dfab4d25758f2e4d33f492",
+      "observed_at": "2026-12-15T16:03:36.077117+02:00"
+    },
+    {
+      "id": "7P8abJssLdY",
+      "title": "Jesus of Nazareth | Soundtrack | Guitar Cover",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/7P8abJssLdY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a2c99152c9a0a51ed4eec1e6fe8678e5e336262f150c75a6bc986a2ef6dcd7ba",
+      "source_bytes": 41068,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/7P8abJssLdY.webp",
+      "web_bytes": 39990,
+      "web_sha256": "3a452b87ea209528a1157ab8b086c0f9616d62cd838aed65c259f12469826d92",
+      "observed_at": "2026-12-15T16:03:36.408955+02:00"
+    },
+    {
+      "id": "AqRRJ9Tkf7Y",
+      "title": "Lamma Bada Yatathanna | Rendition | Logic Pro",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/AqRRJ9Tkf7Y/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "586fbc274f1c8c0053b9ca836589bca20d0a2bbfed5209de356cdfc79ce40b9a",
+      "source_bytes": 23377,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/AqRRJ9Tkf7Y.webp",
+      "web_bytes": 15458,
+      "web_sha256": "af7b822b188f9cf92a8092ef98ca30ddc1dfc64f86d79d1426018ad95ca007d3",
+      "observed_at": "2026-12-15T16:03:36.024328+02:00"
+    },
+    {
+      "id": "cJkEah6fB5k",
+      "title": "When Joe was 16-17 years old - For you to remember or I to forget (cakewalk session)",
+      "collections": [
+        "music"
+      ],
+      "source_url": "https://i.ytimg.com/vi/cJkEah6fB5k/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ebbc8f90588f5c23b522ddb7f310eaf453ef0615e1f9fe1655ab9e710f2e5fdb",
+      "source_bytes": 32726,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/cJkEah6fB5k.webp",
+      "web_bytes": 31038,
+      "web_sha256": "f41f7035496872994c9ac792baa9840b03b7ef08ec39e8fbeda125359a1c7f54",
+      "observed_at": "2026-12-15T16:03:36.111647+02:00"
+    }
+  ]
+}
