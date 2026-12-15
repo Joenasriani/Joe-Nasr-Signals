@@ -84,5 +84,23 @@
     "assets/music-featured/*.jpg",
     "assets/music-featured/manifest.json",
     "docs/MUSIC_FEATURED.md"
-  ]
+  ],
+  "version": "1.1",
+  "curved_wall": {
+    "referenceFilename": "1000579129.mp4",
+    "referenceType": "Original user-uploaded clip, directly inspected with frame sampling",
+    "referenceProperties": "1600×1200, 25 fps, duration 13.48 seconds",
+    "observed": "A dark, cylindrical/curved poster wall composed of many small artwork/video tiles, navigated horizontally; selecting a poster expands into a focused center screen and then returns to the wall.",
+    "adaptation": "The existing /music/?view=popup reveals one horizontally scrollable CSS-perspective poster wall, populated at runtime from the 82 authoritative existing archive article links (not a duplicate collection). Clicking a tile creates an embedded YouTube player in a focused layer over the wall. Close/Escape removes the iframe and returns to the poster. Full 82-record searchable archive stays below. No autoplay on entry. 4 homepage cards unchanged.",
+    "copyright": "The UI is adapted from the visual language. No source video pixels, posters, logos or music are copied into the website. Poster images are from the actual original user-published YouTube video IDs; playback via YouTube's official iframe only on user click.",
+    "scope": [
+      "music/index.html",
+      "music/popup-mode.js",
+      "music/popup-mode.css",
+      "docs/MUSIC_FEATURED.md",
+      "assets/music-featured/manifest.json"
+    ],
+    "previewOnly": true,
+    "needsVisualAcceptance": true
+  }
 }

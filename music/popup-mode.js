@@ -43,10 +43,97 @@
         controls.prepend(preview);
       }
     }
+
+    // The poster wall is generated from the ORIGINAL 82 archive articles, so no
+    // independent duplicate catalogue is created.
+    const wall=document.querySelector('[data-music-wall]');
+    const wallRail=wall?.querySelector('[data-music-wall-rail]');
+    const wallViewport=wall?.querySelector('[data-music-wall-viewport]');
+    const wallFocus=wall?.querySelector('[data-music-wall-focus]');
+    const wallFocusTitle=wall?.querySelector('[data-music-wall-title]');
+    const wallFocusClose=wall?.querySelector('[data-music-wall-close]');
+    const wallBack=wall?.querySelector('[data-music-wall-back]');
+    const wallNext=wall?.querySelector('[data-music-wall-next]');
+    const wallCount=wall?.querySelector('[data-music-wall-count]');
+    let wallOpener=null;
+    let wallFrame=null;
+    const safeImages={PQgbUvz5Q0M:'madman','1h2or1EDB7Q':'adjust','xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
+    function closeWallPlayer(restoreFocus=true){
+      if(wallFrame){wallFrame.remove();wallFrame=null}
+      if(wallFocus)wallFocus.hidden=true;
+      if(restoreFocus&&wallOpener?.isConnected)wallOpener.focus({preventScroll:true});
+      wallOpener=null;
+    }
+    function playWallVideo(id,trigger){
+      if(!wallFocus||!entries.has(id))return;
+      stopPlayback();
+      closeWallPlayer(false);
+      select(id,true,false);
+      wallOpener=trigger||null;
+      wallFocusTitle.textContent=entries.get(id).title;
+      const frame=document.createElement('iframe');
+      frame.title='Embedded music performance – '+entries.get(id).title;
+      frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.allowFullscreen=true;
+      frame.setAttribute('loading','eager');
+      wallFocus.querySelector('[data-music-wall-player]').append(frame);
+      wallFrame=frame;
+      wallFocus.hidden=false;
+      wallFocusClose.focus({preventScroll:true});
+    }
+    if(wall&&wallRail&&wallViewport){
+      const posterList=[...entries.entries()];
+      const frag=document.createDocumentFragment();
+      posterList.forEach(([id,entry],i)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='music-wall-poster';
+        button.dataset.musicWallVideo=id;
+        button.setAttribute('aria-label','Play '+entry.title);
+        const img=document.createElement('img');
+        img.alt='';
+        img.loading=i<32?'eager':'lazy';
+        img.decoding='async';
+        img.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg';
+        const span=document.createElement('span');
+        span.textContent=String(i+1).padStart(2,'0');
+        button.append(img,span);
+        button.addEventListener('click',()=>playWallVideo(id,button));
+        frag.append(button);
+      });
+      wallRail.append(frag);
+      wallCount.textContent=String(posterList.length).padStart(2,'0')+' SOURCE VIDEOS';
+      let raf=0;
+      const curve=()=>{
+        raf=0;
+        const center=wallViewport.getBoundingClientRect().left+wallViewport.clientWidth/2;
+        const half=Math.max(1,wallViewport.clientWidth/2);
+        wallRail.querySelectorAll('.music-wall-poster').forEach(button=>{
+          const rect=button.getBoundingClientRect();
+          const dist=(rect.left+rect.width/2-center)/half;
+          const bend=Math.max(-1.4,Math.min(1.4,dist));
+          button.style.setProperty('--wall-angle',(-bend*27).toFixed(1)+'deg');
+          button.style.setProperty('--wall-depth',(Math.abs(bend)*-29).toFixed(1)+'px');
+        });
+      };
+      const scheduleCurve=()=>{if(!raf)raf=requestAnimationFrame(curve)};
+      wallViewport.addEventListener('scroll',scheduleCurve,{passive:true});
+      window.addEventListener('resize',scheduleCurve,{passive:true});
+      requestAnimationFrame(curve);
+      const move=direction=>wallViewport.scrollBy({left:direction*wallViewport.clientWidth*.68,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+      wallBack?.addEventListener('click',()=>move(-1));
+      wallNext?.addEventListener('click',()=>move(1));
+      wallFocusClose?.addEventListener('click',()=>closeWallPlayer());
+      wallFocus?.addEventListener('click',e=>{if(e.target===wallFocus)closeWallPlayer()});
+    }
+
     const originals=new Set(['PQgbUvz5Q0M','1h2or1EDB7Q']);
     const stageImages={PQgbUvz5Q0M:'madman', '1h2or1EDB7Q':'adjust', 'xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
     let selected=null;
     function stopPlayback(){
+      if(wallFrame)closeWallPlayer(false);
       player.replaceChildren(stop);
       player.hidden=true;
       start.disabled=false;
@@ -83,6 +170,7 @@
     });
     stop.addEventListener('click',()=>{stopPlayback();start.focus({preventScroll:true})});
     window.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&wallFocus&&!wallFocus.hidden){e.preventDefault();e.stopImmediatePropagation();closeWallPlayer();return;}
       if(e.key==='Escape'&&!player.hidden){e.preventDefault();e.stopImmediatePropagation();stopPlayback();start.focus({preventScroll:true})}
     },true);
     select(params.get('video'),false,false);
