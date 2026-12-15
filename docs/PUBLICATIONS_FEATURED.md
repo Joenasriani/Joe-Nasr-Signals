@@ -32,3 +32,6 @@ Image provenance, exact published cover URLs and the distinction between retail 
 No changes to the protected identity fields, metadata, machine retrieval assets, existing Training/Certifications, Ventures/Interactive, or `publications/index.html`. Preserve preview-only status until separately authorized to merge.
 
 Source and deployment verification, authenticated browser checks and known limitations must be logged individually after the change.
+
+## Cover fit correction – 15 December 2026
+User screenshot showed white or empty strips inside cover placeholders, especially from the earlier JPEGs captured with CSS `object-fit:contain`. Rebuilt the same three publisher-book cover images at the exact 480×690 placeholder ratio using `object-fit:cover` and no padding. The cover artwork is source-authentic and the final files fully fill their boxes; a cover's genuine white background (notably Dorking) is not erased. The 1px wrapper border was removed. Original publication entries, art direction, type, spatial positions, popup behavior, links and all other modules remain unchanged. Await authenticated preview confirmation and visual acceptance.

@@ -29,7 +29,7 @@
 .nw-pub-book{display:block;color:#151e25;text-decoration:none;outline-offset:10px;transform:rotate(var(--pub-angle));transition:transform .55s cubic-bezier(.22,1,.36,1),filter .5s ease;filter:drop-shadow(8px 12px 9px #222a2e3a);will-change:transform}
 .nw-pub-book:hover,.nw-pub-book:focus-visible{position:relative;z-index:5;transform:translateY(-22px) rotate(0deg) scale(1.07);filter:drop-shadow(14px 27px 18px #222a2e5c)}
 .nw-pub-book:focus-visible{outline:3px solid #957100}
-.nw-pub-cover-frame{display:block;position:relative;aspect-ratio:480/690;overflow:hidden;background:#151e25;box-shadow:inset -5px 0 #0003;border:1px solid #151e2524}
+.nw-pub-cover-frame{display:block;position:relative;aspect-ratio:480/690;overflow:hidden;background:#151e25;box-shadow:inset -5px 0 #0003;border:0}
 .nw-pub-cover-frame::before{position:absolute;content:'';z-index:1;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#0007,#fff2,#0000);pointer-events:none}
 .nw-pub-cover-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .nw-pub-card-meta{display:flex;flex-direction:column;gap:6px;margin:13px 0 0;min-width:0}

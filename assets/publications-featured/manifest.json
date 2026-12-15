@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "created": "2026-12-15",
   "branch": "newwebsite",
   "module": "Featured Publications / Spatial Reading Room",
@@ -32,10 +32,15 @@
       "id": "10.5281/zenodo.23689714",
       "primaryUrl": "https://doi.org/10.5281/zenodo.23689714",
       "image": "assets/publications-featured/composers.jpg",
-      "imageBlob": "5e3b4f3a826518c5cc83db82bbe7f0114f74466b",
+      "imageBlob": "fc08e217e7248bc8ffcff02ba0956e5d5c2dd22f",
       "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/w3QmEgAAQBAJ?fife=w480-h690",
-      "imageType": "faithful public Google Play Books cover screenshot",
-      "note": "Related Google Play Books storefront and DOI refer to the same book; do not present as separate publications"
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Related Google Play Books storefront and DOI refer to the same book; do not present as separate publications",
+      "previousBlob": "5e3b4f3a826518c5cc83db82bbe7f0114f74466b",
+      "imageDimensions": [
+        480,
+        690
+      ]
     },
     {
       "key": "manipulation",
@@ -43,10 +48,15 @@
       "category": "Ebook",
       "primaryUrl": "https://play.google.com/store/books/details/J_Nasr_Manipulation_The_Fool_The_Wise?id=26EuEgAAQBAJ",
       "image": "assets/publications-featured/manipulation.jpg",
-      "imageBlob": "86a65736da3a8d60f3f819d9f31681142348bfee",
+      "imageBlob": "eacc8cbe6abe518d8d58abdafd12198a5b07641d",
       "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/26EuEgAAQBAJ?fife=w480-h690",
-      "imageType": "faithful public Google Play Books cover screenshot",
-      "note": "Non-DOI retail book listing; 404 pages from existing ONEJOE public record"
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Non-DOI retail book listing; 404 pages from existing ONEJOE public record",
+      "previousBlob": "86a65736da3a8d60f3f819d9f31681142348bfee",
+      "imageDimensions": [
+        480,
+        690
+      ]
     },
     {
       "key": "dorking",
@@ -54,10 +64,15 @@
       "category": "Ebook",
       "primaryUrl": "https://dorking-mu.vercel.app/",
       "image": "assets/publications-featured/dorking.jpg",
-      "imageBlob": "c33169ec7c53a04d1f5686b36f8b61d5f9d1f2b7",
+      "imageBlob": "915cfd49069bccefefefa4b0967b3c0e71915c9f",
       "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/cy4nEgAAQBAJ?fife=w480-h690",
-      "imageType": "faithful public Google Play Books cover screenshot",
-      "note": "Existing online reading edition and retail listing of the same book, 66 pages in public collection"
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Existing online reading edition and retail listing of the same book, 66 pages in public collection",
+      "previousBlob": "c33169ec7c53a04d1f5686b36f8b61d5f9d1f2b7",
+      "imageDimensions": [
+        480,
+        690
+      ]
     },
     {
       "key": "quest-xsa",
@@ -84,5 +99,6 @@
     "Responsive 360/390/768/desktop layout",
     "Protected preview rendering via authorized browser",
     "Unverified if no authenticated browser available"
-  ]
+  ],
+  "imageFitPolicy": "All three authentic publisher book cover images recaptured as 480x690 object-fit:cover, centered, with no containment padding/letterboxing. Covers and their placeholders share exact dimensions. White content intrinsic to Dorking cover is preserved. Removed cover-frame borders; no redesign or invented artwork."
 }
