@@ -25,7 +25,7 @@ The homepage is a curated introduction. Keep its approved four selections for ca
 | Interactive projects | `interactive-projects/projects.json` | 67 visible records; RoboSim remains a related release under RoboWebSim |
 | Publications | `publications/index.html` publication rows | 8 works; the bookstore is a separate destination |
 | Music | Existing music catalogue DOM, `music/videos.json` | 82 videos |
-| Ventures | Existing venture details | 3 ventures |
+| Ventures | Existing venture details | 4 ventures, with Apex Innovate first |
 | Credentials | `certifications/archive-manifest.json` | 65 records |
 | Training | `assets/training-monochrome/photos.json` | 38 photographs |
 

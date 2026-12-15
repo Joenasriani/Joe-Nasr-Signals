@@ -1,23 +1,26 @@
 # Ventures module
 
-The homepage Ventures strip follows the Learning strip and opens a full-page detail view for RoboMarket.ae, IdeaVent.ai or Visual Framework. It uses the existing palette, typography, gutters and expanding-dialog interaction. The original external website links remain usable without the enhancement and with modified clicks.
+The homepage Ventures module follows the separate Creative Practice silhouette strip and opens a full-page detail view for Apex Innovate, RoboMarket.ae, IdeaVent.ai or Visual Framework. Apex Innovate appears first, followed by the three existing ventures. It uses the existing palette, typography, gutters and expanding-dialog interaction. The original external website links remain usable without the enhancement and with modified clicks.
 
 ## Files
 
-- `index.html`: three homepage entries and source-readable venture details.
+- `index.html`: four homepage entries and source-readable venture details.
 - `ventures.css`: strip, screenshot and dialog presentation; responsive and reduced-motion rules.
 - `ventures.js`: opening, reverse close, keyboard handling and page/focus restoration.
-- `assets/ventures/`: faithful WebP derivatives of the three public homepage screenshots.
-- `assets/ventures/screenshots.json`: capture source, date, dimensions, file sizes and checksums.
+- `assets/ventures/`: a new Apex Innovate brand banner plus faithful WebP derivatives of the three existing public homepage screenshots.
+- `assets/ventures/screenshots.json`: existing screenshot provenance.
+- `assets/ventures/apex-innovate-banner.json`: official brand reference, generated-artwork provenance and export checksums.
+- `collection-strip.js/css`: all four ventures remain available below every selected detail, with Apex first and selection within the same viewer.
 
-The native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The two sizes per venture total 412,358 bytes.
+The existing native screenshot size is 1348 × 926. Smaller exports are 720 × 495. The full screenshot remains proportional; its website content is not recoloured, reconstructed or cropped. The six original screenshot files total 412,358 bytes and remain unchanged. Apex adds complete 1536 × 1024 and 720 × 480 WebP artwork. All four homepage image frames share the same 1348:926 ratio and use contain; no logo, lettering or screenshot is cropped. The module uses two columns above 760px and one column on mobile.
 
 ## Content sources
 
-Descriptions were checked against the following first-party sources on 11 December 2026. The descriptions explain product purpose and published scope; they do not imply a new operational audit of the external applications.
+The original three venture descriptions were checked against the following first-party sources on 11 December 2026. Apex was added from directly fetched first-party company, Services and Portfolio pages on 15 December 2026 (HTTP 200). The descriptions explain product purpose and published scope; they do not imply a new operational audit of the external applications.
 
 | Venture | Primary pages | Relationship evidence |
 | --- | --- | --- |
+| Apex Innovate | https://apexinnovate.ae/, https://apexinnovate.ae/services and https://apexinnovate.ae/portfolio | Existing approved ONEJOE role: Creative Director & Founder at Apex Innovate FZE LLC. The current company pages supply service and venture scope; they do not independently name Joe or verify his title. |
 | RoboMarket.ae | https://www.robomarket.ae/ and https://www.robomarket.ae/about | The About page identifies Joe as founder, leading vision, brand and commercial strategy; Apex Innovate FZE LLC operates the platform. |
 | IdeaVent.ai | https://ideavent.ai/, https://ideavent.ai/about and https://apexinnovate.ae/portfolio | Existing `data/projects-04.json` record `SYN-0266` identifies Co-Founder and Creative Director. |
 | Visual Framework | https://visual-framework-system.vercel.app/ and https://visual-framework-system.vercel.app/app | Existing `data/projects-04.json` record `SYN-0278` identifies System / Product Designer and Builder. The current site states support by Apex Innovate FZE LLC. |
@@ -25,3 +28,7 @@ Descriptions were checked against the following first-party sources on 11 Decemb
 IdeaVent's linked public domain is `.ai`. Visual Framework's current landing page links to its own `/app` route. The current Visual Framework description retains its early-stage MVP status and includes only the capabilities the product distinguishes as current. Its future TRACE, masking/recomputation and cognitive-simulation directions are not described as shipped features. RoboCreate is described within RoboMarket as a separate live beta, not as another venture card or a fulfilled robotics manufacturing service.
 
 The new interface does not modify the underlying project registry, credential records, training collection, identity schema or canonical origin.
+
+## Apex brand banner
+
+The banner is based on the official `https://apexinnovate.ae/apex-og.png` logo reference and current near-black, off-white and copper palette. The headline “Ideas with forward intent.” is the company’s current homepage headline. Decorative directional linework is new artwork, not a diagram of company operations. The other venture imagery, copy and URLs, the original Signals hero and the separate silhouette strip are preserved.

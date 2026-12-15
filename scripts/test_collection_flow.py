@@ -219,7 +219,7 @@ def main():
                     continue
                 native_collection(page,base,width,'[data-experience-open="brick-xr"]','#experience-gallery','#experience-continuation',67,'data-experience-detail')
                 native_collection(page,base,width,'[data-publication-open="dorking"]','#publication-gallery','#publication-continuation',8,'data-publication-detail')
-                native_collection(page,base,width,'[data-venture-open]','#venture-gallery','#venture-continuation',3,'data-venture-detail')
+                native_collection(page,base,width,'[data-venture-open]','#venture-gallery','#venture-continuation',4,'data-venture-detail')
                 brand_check(page,base,width)
                 standalone_check(page,base,width)
                 if width in [1440,390,360]:evidence_collections(page,base,width)
