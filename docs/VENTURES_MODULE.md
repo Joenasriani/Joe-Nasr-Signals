@@ -40,3 +40,5 @@ User requested the venture banners shown on apexinnovate.ae and approved visual 
 The final Apex composition keeps a small logomark over a large wordmark on the left. On the right, the established slogan sits above the progressive dots as one semantic unit, matching the supplied LinkedIn header.
 
 Alignment refinement: right-side wording is right aligned, the slogan is reduced, and frame/diagonal contrast is subdued to balance the stacked left brand. Dots remain beneath the slogan.
+
+Latest composition supersedes the split versions above: no diagonal divider; compact inline logomark and wordmark on the right, slogan and dots grouped on the left, both groups vertically centered.
