@@ -15,11 +15,11 @@
         if (!item.hidden) visible++;
       });
       group.hidden = !visible;
-      group.querySelector('.group-count').textContent = `${visible} entries`;
+      group.querySelector('.group-count').textContent = `${visible} ${visible === 1 ? "entry" : "entries"}`;
       total += visible;
       if (visible) shownGroups++;
     });
-    result.textContent = `${total} tools across ${shownGroups} disciplines`;
+    result.textContent = `${total} ${total === 1 ? "tool" : "tools"} across ${shownGroups} ${shownGroups === 1 ? "discipline" : "disciplines"}`;
     document.querySelector('#tool-empty').hidden = total !== 0;
   }
   input.addEventListener('input', filter);
