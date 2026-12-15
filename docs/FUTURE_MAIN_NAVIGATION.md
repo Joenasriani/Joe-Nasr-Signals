@@ -33,3 +33,7 @@ After the six-row legacy homepage category directory was removed, common navigat
 
 ## Test
 Check 6 menu routes, 6 visual Signal Map routes, footer routes and exact collection back links; verify target anchors unique in homepage, no missing local routes, no URL to protected preview host, and unchanged canonical/structured identity. Check representative navigation from a subpage to each homepage module, desktop and mobile. Commit only to newwebsite and distinguish source/browser evidence from Vercel READY/protected UI.
+
+## 15 December follow-up: lower-page consolidation
+
+The redundant lower modules have now been removed. About remains `/#about`; `/#practice` is a retained About anchor. The full client lists moved below Media at `/#client-bank`. Original source-record fragments route to the corresponding collections. See `HOMEPAGE_CONTENT_CONSOLIDATION.md` for the content-preservation map.

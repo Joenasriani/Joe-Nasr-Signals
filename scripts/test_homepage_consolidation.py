@@ -1,0 +1,54 @@
+"""Regression checks for the 2026-12-15 content move; requires BeautifulSoup4."""
+import re
+import json
+import subprocess
+import unittest
+from pathlib import Path
+from collections import Counter
+from bs4 import BeautifulSoup
+ROOT = Path(__file__).resolve().parents[1]
+BASE = '2fb16325f630729d224c73ab129ed8e6e745fb09'
+ROUTES = ['video-campaigns','animation-cgi','interactive-projects','music','publications','training-workshops-lectures']
+def parse(text): return BeautifulSoup(text, 'html.parser')
+def normalized(text): return re.sub(r'\s+', ' ', text).strip().lower().replace('&','and')
+class Consolidation(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  cls.old = parse(subprocess.check_output(['git','show',BASE+':index.html'],cwd=ROOT).decode())
+  cls.home = parse((ROOT/'index.html').read_text())
+  cls.docs = [cls.home]+[parse((ROOT/r/'index.html').read_text()) for r in ROUTES]
+  cls.text = normalized(' '.join(d.get_text(' ',strip=True) for d in cls.docs))
+ def test_unique_facts_preserved(self):
+  for selector in ['#practice article p','#archive .record-description','#work-credits article p','#client-bank li']:
+   for el in self.old.select(selector):
+    self.assertIn(normalized(el.get_text(' ',strip=True)),self.text)
+  for i,el in enumerate(self.old.select('#questions .faq-answer')):
+   text=el.get_text(' ',strip=True)
+   pieces=text.split('Formal education includes ') if i==3 else [text]
+   for piece in pieces:self.assertIn(normalized(piece),self.text)
+ def test_source_links_preserved(self):
+  old={a['href'] for a in self.old.select('main a[href]') if not a['href'].startswith('#')}
+  new={a['href'] for d in self.docs for a in d.select('a[href]')}
+  self.assertFalse(old-new,old-new)
+ def test_no_duplicate_ids(self):
+  for doc in self.docs:
+   ids=Counter(el['id'] for el in doc.select('[id]'))
+   self.assertFalse([key for key,count in ids.items() if count>1])
+ def test_homepage_hierarchy(self):
+  for selector in ['.practice-section','.archive-section','.faq-section','.method-section','.signal-ticker-divider','.search-profile-section','.client-bank-group-training']:
+   self.assertIsNone(self.home.select_one(selector),selector)
+  sections=[el.get('id') for el in self.home.main.find_all('section',recursive=False)]
+  self.assertEqual(sections[-3:],['music-featured','about','contact'])
+  self.assertEqual(sections[sections.index('selected-work')+1],'client-bank')
+ def test_protected_metadata(self):
+  before=json.loads(self.old.select_one('script[type="application/ld+json"]').text)
+  before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
+  self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
+  self.assertEqual([x.text for x in self.old.select('script[type="application/json"]')],[x.text for x in self.home.select('script[type="application/json"]')])
+ def test_original_module_content(self):
+  for id in ['selected-work','signal-map','training','learning','interactive-featured','featured-publications','music-featured']:
+   before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))
+   for doc in [before,after]:
+    for span in doc.select('.nw-legacy-anchor'):span.decompose()
+   self.assertEqual(str(before),str(after),id)
+if __name__=='__main__':unittest.main()
