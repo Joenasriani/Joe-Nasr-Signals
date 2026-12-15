@@ -1,0 +1,45 @@
+
+/* Query-scoped presentation of the existing /music/ source archive inside homepage modal. */
+html.music-popup,html.music-popup body{background:#111820!important;color:#e4eaf0}
+html.music-popup .site-header,html.music-popup .hero,html.music-popup .nw-featured,html.music-popup .catalog[aria-labelledby="streaming-heading"],html.music-popup .catalog[aria-labelledby="related-profiles-heading"],html.music-popup .signals-collection-footer,html.music-popup .nw-footer-index {display:none!important}
+html.music-popup .wrap{max-width:none;padding:0 clamp(18px,4vw,68px) 80px}
+html.music-popup #music-popup-intro{display:block}
+#music-popup-intro{display:none}
+.music-popup-stage{position:relative;isolation:isolate;min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:clamp(20px,4vw,70px);align-items:center;padding:clamp(38px,5vw,75px) 0;border-bottom:1px solid #465560;background:#111820;color:#e4eaf0}
+.music-popup-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 40% 60% at 75% 35%,#59637430,transparent 90%)}
+.music-popup-stage .music-popup-kicker{display:inline-block;background:#ffd21f;color:#151e25;padding:6px 9px;font:700 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.music-popup-stage h1{font:800 clamp(40px,5vw,75px)/1.03 Inter,Arial,sans-serif;letter-spacing:-.065em;margin:17px 0 19px;color:#e4eaf0;max-width:15ch;overflow-wrap:break-word}
+.music-popup-stage p{max-width:43ch;color:#b3c0c9;font:400 15px/1.75 Inter,Arial,sans-serif}
+.music-popup-kind{display:block;color:#ffd21f;font:700 11px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.music-popup-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.music-popup-actions a,.music-popup-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;font:700 12px Inter,Arial,sans-serif;text-decoration:none;background:#ffd21f;color:#151e25;border:1px solid #ffd21f;cursor:pointer}
+.music-popup-actions a{background:transparent;color:#ffd21f}
+.music-popup-actions :is(a,button):hover{background:#fff0a2;color:#151e25}
+.music-popup-art{position:relative;width:100%;aspect-ratio:16/9;background:#0d141b;overflow:hidden;border:1px solid #5b6870}
+.music-popup-art>img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.music-popup-art:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#080e147a,transparent 40%)}
+.music-popup-player{position:absolute;inset:0;background:#060b10;z-index:3}
+.music-popup-player[hidden]{display:none!important}
+.music-popup-player iframe{width:100%;height:100%;border:0}
+.music-popup-stop{position:absolute;z-index:5;right:8px;top:8px;min-height:44px;padding:6px 12px;background:#151e25;color:#f1efea;border:1px solid #9caab3}
+html.music-popup .catalog[aria-labelledby="catalog-heading"]{padding-top:50px;background:#111820;color:#e4eaf0}
+html.music-popup .catalog[aria-labelledby="catalog-heading"] :is(h2,h3,.video-title){color:#e4eaf0}
+html.music-popup .catalog[aria-labelledby="catalog-heading"] :is(.kicker,.summary,.video-meta,.video-description){color:#aebac4}
+html.music-popup .catalog .section-head,html.music-popup .catalog .video-card{border-color:#43515d}
+html.music-popup .catalog :is(input,button){color:#e4eaf0;background:#1b2732;border-color:#61707b}
+html.music-popup .catalog input::placeholder{color:#a9b7c2}
+html.music-popup .catalog button:is(:hover,:focus-visible){color:#151e25;background:#ffd21f;border-color:#ffd21f}
+html.music-popup .catalog .video-card{cursor:pointer;transition:background .18s}
+html.music-popup .catalog .video-card:is(:hover,:focus-within){background:#1b2833}
+html.music-popup .catalog .video-card[data-music-active="true"]{background:#24323b;border-left:3px solid #ffd21f}
+html.music-popup .catalog .video-card .video-links a{color:#ffd21f;border-color:#697984}
+html.music-popup .catalog .video-card .tag{color:#ffd21f;border-color:#596976}
+html.music-popup .catalog .video-card :is(a,button):focus-visible{outline-color:#ffd21f}
+html.music-popup .catalog .filters label{color:#b9c6ce}
+html.music-popup #video-list .video-card{scroll-margin-top:20px}
+@media(max-width:760px){.music-popup-stage{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}.music-popup-stage h1{font-size:clamp(40px,9vw,58px)}.music-popup-art{max-width:650px}.music-popup-stage p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html.music-popup *,html.music-popup *:before,html.music-popup *:after{animation:none!important;transition:none!important}}
+
+html.music-popup .catalog .video-card .music-popup-select{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 8px 8px 0;padding:8px 12px;border:1px solid #ffd21f;background:#ffd21f;color:#151e25;font:700 11px/1.4 Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+html.music-popup .catalog .video-card .music-popup-select:hover{background:#fff0a2;border-color:#fff0a2;color:#151e25}
+html.music-popup .catalog .video-card .music-popup-select:focus-visible{outline:2px solid #ffd21f;outline-offset:3px}
