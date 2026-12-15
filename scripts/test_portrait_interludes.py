@@ -89,7 +89,7 @@ def main():
             expect(page.locator("[data-portrait-scene]")).to_have_count(1)
             expect(page.locator("#creative-practice [data-portrait-image]")).to_have_count(1)
             expect(page.locator("#about img")).to_have_count(0)
-            assert page.locator("#creative-practice").evaluate("el=>el.nextElementSibling.id") == "ventures"
+            assert page.locator("#creative-practice").evaluate("el=>el.previousElementSibling.id") == "ventures"
             assert page.locator("#about").get_attribute("data-portrait-scene") is None
             assert page.locator("#creative-practice img").get_attribute("src") == "/assets/portrait-banners/onejoe-creating-silhouette.webp"
             title = page.locator("#creative-practice .nw-practice-caption p")
@@ -123,7 +123,7 @@ def main():
                 assert page.locator("#background").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
                 check_overflow(width)
                 page.locator("#background>summary").click()
-                print(f"PASS {width}px: one banner before Ventures, actual Anton, text/image bounds, About details, no new overflow", flush=True)
+                print(f"PASS {width}px: one banner after Ventures, actual Anton, text/image bounds, About details, no new overflow", flush=True)
                 if overflow:
                     print(f"NOTE {width}px: existing document overflow {overflow}px matches baseline; banner itself stays in bounds", flush=True)
             page.set_viewport_size({"width": 1440, "height": 1000})

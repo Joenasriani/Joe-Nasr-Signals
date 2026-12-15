@@ -11,7 +11,7 @@
 ## Protected anchors and neighboring sections
 
 - Preserve `#client-bank` and `#nw-clients-title`; the group headings add `#nw-brand-clients-title` and `#nw-production-clients-title` for accessible labeling.
-- Preserve the original hero, homepage featured selections, existing section order, and the silhouette strip immediately before Ventures. The client change does not rewrite those sections.
+- Preserve the original hero, homepage featured selections, existing section order, and the silhouette strip immediately after Ventures. The client change does not rewrite those sections.
 - The narrow Selected Work caption fix is limited to 601–860px: the text flex item may shrink and wrap, keeping its arrow inside the existing card. It does not hide overflow or alter artwork.
 
 ## Homepage and detail-view flow
@@ -43,7 +43,7 @@ These numbers describe the source at this revision; the runtime shelves derive t
 ## Protected visual and content decisions
 
 - The original hero is the first section at `/#top`. Its image `/assets/newwebsite-hero(1).webp`, approved markup, headline and motion remain protected.
-- The yellow-scribble silhouette is its own `#creative-practice` strip immediately before Ventures, titled “IDEAS / IN PROGRESS.” About retains its heading and biography without a portrait banner.
+- The yellow-scribble silhouette is its own `#creative-practice` strip immediately after Ventures, titled “IDEAS / IN PROGRESS.” About retains its heading and biography without a portrait banner.
 - Use the existing Anton / Inter hierarchy and cream, charcoal, white and yellow palette. New navigation should look like part of Signals, while the collection-specific presentations carry the creative character.
 - Keep Selected Clients prominent and visible, not an accordion, footer note or duplicate six-name summary.
 - Changes remain on `newwebsite` for review. Do not merge to `main` without the user's explicit instruction.

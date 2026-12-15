@@ -1,6 +1,6 @@
 # Hero-style image banners – newwebsite only
 
-15 December 2026, Asia/Beirut. Current direction: one full-width silhouette banner before Ventures, with “IDEAS / IN PROGRESS.” in the original hero's Anton typeface. About keeps its heading and biography without an image. The original yellow-scribbled-jacket hero remains unchanged. Preview only; no merge to main.
+15 December 2026, Asia/Beirut. Current direction: one full-width silhouette banner after Ventures, with “IDEAS / IN PROGRESS.” in the original hero's Anton typeface. About keeps its heading and biography without an image. The original yellow-scribbled-jacket hero remains unchanged. Preview only; no merge to main.
 
 ## Correction of the first pass
 
@@ -32,7 +32,7 @@ The artwork fills the viewport width, without side panels or contained portrait 
 
 `python scripts/test_homepage_consolidation.py` checks content/link/metadata preservation from the prior consolidation.
 
-`CHROMIUM_EXECUTABLE=/path/to/chromium python scripts/test_portrait_interludes.py` runs local browser checks at 1440, 900, 768, 651, 650, 390 and 360 px: one loaded banner before Ventures, actual Anton font, title framing, full viewport width, overflow, text-only About, disclosure/keyboard/deep links, dynamic reduced motion and parallax. Set SCREENSHOT_DIR for screenshots. FONT_CACHE can point to a manifest of unchanged official font bytes when the isolated browser cannot reach the font CDN; this checks typography without claiming live CDN delivery. PORTRAIT_BASELINE_HTML enables exact preservation checks outside the two authorized sections. Requires Python Playwright and BeautifulSoup4.
+`CHROMIUM_EXECUTABLE=/path/to/chromium python scripts/test_portrait_interludes.py` runs local browser checks at 1440, 900, 768, 651, 650, 390 and 360 px: one loaded banner after Ventures, actual Anton font, title framing, full viewport width, overflow, text-only About, disclosure/keyboard/deep links, dynamic reduced motion and parallax. Set SCREENSHOT_DIR for screenshots. FONT_CACHE can point to a manifest of unchanged official font bytes when the isolated browser cannot reach the font CDN; this checks typography without claiming live CDN delivery. PORTRAIT_BASELINE_HTML enables exact preservation checks outside the two authorized sections. Requires Python Playwright and BeautifulSoup4.
 
 The protected Vercel deployment and local browser validation are separate stages. Source-backed tests do not establish authenticated live preview rendering.
 
@@ -45,3 +45,8 @@ The editable overlay reads “IDEAS / IN PROGRESS.” in the original hero's Ant
 The original hero, Ventures content, Music and all other approved modules remain unchanged. Tests should use the same actual Anton font when checking typographic fit, preserving the existing production font import. Final visual acceptance remains Joe's preview review.
 
 Final scoped checks passed at all seven widths with actual Anton 400: one banner before Ventures, title/image bounds, unchanged About facts/links and exact markup outside the two authorized sections, parallax, reduced motion, disclosure/deep link/keyboard, and zero JavaScript errors. No new horizontal overflow. An existing `.nw-work-arrow` overflow remains OPEN in the unchanged work module: 651px viewport/666px document and 650px viewport/665px document, reproduced identically against v2.9. This banner task does not alter that module. Official font bytes were cached for isolated-browser typography checks; live font-CDN delivery is not established by those checks.
+
+
+## Placement correction – 15 December 2026
+
+Joe explicitly requested moving “IDEAS / IN PROGRESS.” after Ventures. The intact `#creative-practice` section now immediately follows `#ventures`, before the Interactive Experiences anchors/section. Earlier before-Ventures entries above are historical. Banner artwork, copy, framing, motion and original hero remain unchanged.
