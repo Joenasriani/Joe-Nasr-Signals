@@ -39,6 +39,67 @@
       }
     }
 
+    // The opening is deliberately a brief, accessible cinematic transition:
+    // an existing book cover, a blank paper leaf and a cut into the factual reading room.
+    // No imaginary book pages or invented publication imagery.
+    const opening = document.createElement('div');
+    opening.className = 'nw-pub-opening';
+    opening.setAttribute('aria-hidden', 'true');
+    opening.hidden = true;
+    opening.innerHTML = '<div class="nw-pub-opening-light"></div><div class="nw-pub-opening-scene"><span class="nw-pub-opening-pages" aria-hidden="true"></span><div class="nw-pub-opening-front" aria-hidden="true"></div><span class="nw-pub-opening-leaf" aria-hidden="true"></span></div><div class="nw-pub-opening-caption"><span>THE READING ROOM</span><span data-pub-opening-label></span></div>';
+    dialog.append(opening);
+    const openingFront = opening.querySelector('.nw-pub-opening-front');
+    const openingLeaf = opening.querySelector('.nw-pub-opening-leaf');
+    const openingScene = opening.querySelector('.nw-pub-opening-scene');
+    const openingCaption = opening.querySelector('[data-pub-opening-label]');
+    let openingToken = 0;
+    let openingAnimations = [];
+
+    function stopOpening() {
+      ++openingToken;
+      openingAnimations.forEach(animation => { try { animation.cancel(); } catch { /* Already ended */ } });
+      openingAnimations = [];
+      opening.hidden = true;
+      openingFront.replaceChildren();
+    }
+
+    async function playOpening(article, anchor) {
+      stopOpening();
+      if (!anchor || reduced.matches || typeof opening.animate !== 'function') return;
+      const source = article.querySelector('.nw-pub-detail-cover > img, .nw-pub-detail-cover > .nw-pub-report-sheet');
+      if (!source) return;
+      const cover = source.cloneNode(true);
+      cover.removeAttribute('loading');
+      cover.removeAttribute('decoding');
+      if (cover.tagName === 'IMG') cover.alt = '';
+      openingFront.replaceChildren(cover);
+      const index = Array.from(details.values()).indexOf(article) + 1;
+      openingCaption.textContent = 'VOLUME ' + String(index).padStart(2, '0') + ' / 04';
+      opening.hidden = false;
+      const token = ++openingToken;
+      const duration = 1220;
+      const ease = 'cubic-bezier(.22,1,.36,1)';
+      openingAnimations = [
+        opening.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .71 }, { opacity: 0, offset: 1 }], { duration, fill: 'both' }),
+        openingScene.animate([
+          { transform: 'translateY(26px) rotateX(8deg) rotateY(-17deg) scale(.86)', opacity: 0 },
+          { transform: 'translateY(0px) rotateX(0deg) rotateY(-9deg) scale(1)', opacity: 1, offset: .32 },
+          { transform: 'translateY(-3px) rotateX(1deg) rotateY(7deg) scale(1.07)', opacity: 1, offset: .72 },
+          { transform: 'translateY(-5px) rotateY(15deg) scale(1.12)', opacity: 1 }
+        ], { duration, easing: ease, fill: 'both' }),
+        openingLeaf.animate([
+          { transform: 'rotateY(0deg)', opacity: 0 },
+          { transform: 'rotateY(0deg)', opacity: 0, offset: .15 },
+          { transform: 'rotateY(-8deg)', opacity: .98, offset: .35 },
+          { transform: 'rotateY(-160deg)', opacity: .85, offset: .82 },
+          { transform: 'rotateY(-178deg)', opacity: .1 }
+        ], { duration: 770, delay: 340, easing: 'cubic-bezier(.35,.07,.2,1)', fill: 'both' })
+      ];
+      try { await Promise.allSettled(openingAnimations.map(animation => animation.finished)); }
+      catch { /* Optional cinematic motion never blocks the native dialog. */ }
+      if (token === openingToken && dialog.open && phase !== 'closing') stopOpening();
+    }
+
     const root = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let phase = 'closed';
@@ -145,6 +206,9 @@
       lockPage(position);
       phase = 'opening';
       closeButton.focus({ preventScroll: true });
+      // Run the cover-to-pages opening alongside the standard viewport expansion.
+      // Deep-linked dialogs and reduced-motion settings skip it.
+      playOpening(article, anchor);
       reveal(bounds);
       return true;
     }
@@ -152,6 +216,7 @@
     async function close() {
       if (!dialog.open || phase === 'closing') return;
       phase = 'closing';
+      stopOpening();
       const token = ++transitionToken;
       const bounds = visibleBounds(origin);
       const clip = getComputedStyle(dialog).clipPath;
@@ -179,6 +244,7 @@
     }
 
     function cleanUp() {
+      stopOpening();
       ++transitionToken;
       clearTransitions();
       phase = 'closed';
@@ -215,13 +281,17 @@
     }));
     switchers.forEach(button => button.addEventListener('click', () => {
       if (!dialog.open || phase === 'closing') return;
+      stopOpening();
       selectPublication(button.dataset.publicationSwitch);
     }));
     closeButton.addEventListener('click', close);
     dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
     dialog.addEventListener('close', cleanUp);
     reduced.addEventListener('change', event => {
-      if (event.matches) transitions.forEach(animation => { try { animation.finish(); } catch { /* Already completed. */ } });
+      if (event.matches) {
+        stopOpening();
+        transitions.forEach(animation => { try { animation.finish(); } catch { /* Already completed. */ } });
+      }
     });
 
     function openFragment() {

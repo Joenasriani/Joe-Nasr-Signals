@@ -145,3 +145,60 @@
  .nw-pub-books,.nw-pub-book,.nw-publication-dialog,.nw-publication-dialog::backdrop{transition:none!important;animation:none!important}
  .nw-publications-stage.is-visible .nw-pub-cover-frame{animation:none!important}
 }
+
+/* Cinematic publication opening. Inspired by the user's 1000579128.mp4 reference:
+   brief dark macro/paper movement into the existing light reading room.
+   Does not play the reference itself or invent book text. */
+.nw-publication-dialog { position:relative; }
+.nw-publication-dialog-header { position:relative; z-index:5; }
+.nw-pub-opening[hidden] {display:none!important}
+.nw-pub-opening {
+  position:absolute;inset:64px 0 0;z-index:4;pointer-events:none;overflow:hidden;
+  display:grid;place-items:center;background:#10151b;color:#f1efea;isolation:isolate;
+}
+.nw-pub-opening::before {
+  content:'';position:absolute;inset:0;opacity:.26;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#adb6bb10 4px 5px);
+}
+.nw-pub-opening-light {
+  position:absolute;inset:-30%;pointer-events:none;
+  background:radial-gradient(ellipse 40% 45% at 56% 34%,#7d859235,transparent 75%);
+}
+.nw-pub-opening-scene {
+  position:relative;width:min(38vw,300px);aspect-ratio:480/690;
+  transform-style:preserve-3d;perspective:1300px;
+  filter:drop-shadow(22px 31px 30px #0009);
+}
+.nw-pub-opening-front {
+  position:absolute;inset:0;z-index:2;overflow:hidden;background:#171f27;
+  border:1px solid #b6b3a055;backface-visibility:hidden;
+}
+.nw-pub-opening-front>img,.nw-pub-opening-front>.nw-pub-report-sheet {
+  display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:480/690;
+}
+.nw-pub-opening-front>.nw-pub-report-sheet .nw-pub-report-hero {
+  font-size:clamp(42px,4vw,65px)
+}
+.nw-pub-opening-pages {
+  position:absolute;top:1.5%;bottom:1.5%;left:97%;width:12%;
+  transform-origin:left center;transform:rotateY(82deg);
+  background:repeating-linear-gradient(to right,#f0ead9 0 1px,#8d8980 2px,#f9f5e7 3px);
+  box-shadow:3px 1px 9px #0005;
+}
+.nw-pub-opening-leaf {
+  position:absolute;inset:0;z-index:3;transform-origin:0% 50%;
+  transform-style:preserve-3d;backface-visibility:hidden;
+  background:linear-gradient(90deg,#191d22 0 3%,#d3caba 3.5%,#ede9de 7%,#fffefa 54%,#eee6d6 100%);
+  border:1px solid #eee8d9;
+  box-shadow:5px 0 12px #0007;
+}
+.nw-pub-opening-caption {
+  position:absolute;left:clamp(22px,4vw,64px);right:clamp(22px,4vw,64px);
+  bottom:clamp(25px,4vh,52px);display:flex;justify-content:space-between;gap:18px;
+  color:#a9b2b8;font:600 10px/1.3 Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+}
+@media(max-width:760px){
+ .nw-pub-opening{inset:60px 0 0}
+ .nw-pub-opening-scene{width:min(61vw,245px)}
+}
+@media(prefers-reduced-motion:reduce) { .nw-pub-opening {display:none!important} }

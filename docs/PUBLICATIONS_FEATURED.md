@@ -35,3 +35,9 @@ Source and deployment verification, authenticated browser checks and known limit
 
 ## Cover fit correction – 15 December 2026
 User screenshot showed white or empty strips inside cover placeholders, especially from the earlier JPEGs captured with CSS `object-fit:contain`. Rebuilt the same three publisher-book cover images at the exact 480×690 placeholder ratio using `object-fit:cover` and no padding. The cover artwork is source-authentic and the final files fully fill their boxes; a cover's genuine white background (notably Dorking) is not erased. The 1px wrapper border was removed. Original publication entries, art direction, type, spatial positions, popup behavior, links and all other modules remain unchanged. Await authenticated preview confirmation and visual acceptance.
+
+
+## Book-opening sequence (15 December 2026)
+Reference directly inspected: original user upload `1000579128.mp4`, 1600×1200, 10.72 seconds. It shows a dark, cinematic close-up of physical book pages, edges and opening motion inside a fullscreen presentation, alternating with a dark contextual portfolio page. The ONEJOE adaptation is an original CSS/Web Animations transition, not a reuse of the video: a faithful cover from the selected publication floats into view, a blank paper leaf swings on its hinge, then the light reading room appears. No fake written pages, book-inside content or fabricated author artwork.
+
+The sequence is triggered only on deliberate homepage card selection; deep links and `prefers-reduced-motion` skip it. Closing during the sequence cancels animation; switchers cancel it too. It is a 1.22-second optional visual on top of the existing native modal, preserving close button, focus, history and links. Playback is never required to read a publication. It is implemented solely in `publications-featured.js` and `publications-featured.css`; all earlier content/assets and the 8-item archive remain unchanged.
