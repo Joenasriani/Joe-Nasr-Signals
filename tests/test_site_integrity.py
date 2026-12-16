@@ -28,7 +28,7 @@ class SiteIntegrityTests(unittest.TestCase):
         p=self.root/'.vercelignore';p.write_text(p.read_text().replace('docs\n',''))
         self.check_failure('Maintenance files deployed')
     def test_broken_navigation_fragment(self):
-        p=self.root/'index.html';p.write_text(p.read_text().replace('href="#signal-map"','href="#missing-work"',1))
+        p=self.root/'index.html';p.write_text(p.read_text().replace('href="#selected-work"','href="#missing-work"',1))
         self.check_failure('Missing fragment')
 
     def test_profile_date_requires_recorded_time(self):

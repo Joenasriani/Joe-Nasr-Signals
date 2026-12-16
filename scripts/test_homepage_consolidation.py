@@ -45,10 +45,11 @@ class Consolidation(unittest.TestCase):
   before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
   self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
   self.assertEqual([x.text for x in self.old.select('script[type="application/json"]')],[x.text for x in self.home.select('script[type="application/json"]')])
- def test_signal_map_destinations(self):
-  before=self.old.select('#signal-map a.nw-node')
-  after=self.home.select('#signal-map a.signal-card')
-  self.assertEqual([(a['href'],a['aria-label']) for a in before],[(a['href'],a.select_one('span').text) for a in after])
+ def test_signal_map_removed(self):
+  self.assertIsNone(self.home.select_one('#signal-map'))
+  for doc in self.docs:self.assertIsNone(doc.select_one('a[href="/#signal-map"]'))
+  for destination in ['about','selected-work','interactive-featured','music-featured','featured-publications','learning']:
+   self.assertIsNotNone(self.home.select_one('#'+destination))
  def test_original_module_content(self):
   for id in ['selected-work','training','learning','interactive-featured','featured-publications','music-featured']:
    before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))

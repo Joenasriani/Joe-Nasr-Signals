@@ -17,10 +17,6 @@
 .spatial-flight{position:fixed;object-fit:contain;pointer-events:none;z-index:9;max-width:none!important;max-height:none!important}
 .spatial-dialog :focus-visible{outline:2px solid #ffd21f;outline-offset:4px}
 .spatial-controls{display:flex;gap:10px;justify-content:flex-end;margin:20px 0}.spatial-controls button{min-width:48px;min-height:44px;background:transparent;border:1px solid #7a8991;color:inherit;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
-/* Spatial index: selection previews the area; the destination stays explicit. */
-.signal-network[data-spatial-index]{perspective:1200px;padding-top:40px}.signal-network[data-spatial-index] .signal-wires,.signal-network[data-spatial-index] .signal-hub{display:none}
-.signal-focus{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:28px;border-left:1px solid #ffd21f;padding-left:24px}.signal-focus img{display:block;width:100%;height:190px;object-fit:contain;background:#10191f;box-shadow:12px 16px 0 #0b121855}.signal-focus strong{display:block;font:700 clamp(28px,3vw,45px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.04em}.signal-focus a{display:inline-flex;min-height:44px;align-items:center;color:#ffd21f;font:600 13px Inter,Arial,sans-serif;text-underline-offset:6px;margin-top:14px}
-[data-spatial-index] .signal-cards{gap:12px}[data-spatial-index] .signal-card{cursor:pointer;text-align:left;transition:transform .4s,border-color .3s,background .3s;transform:rotateY(-7deg);border-color:#475862}[data-spatial-index] .signal-card img{height:70px;aspect-ratio:auto}[data-spatial-index] .signal-card[aria-pressed=true]{transform:translateZ(24px);border-color:#ffd21f;background:#263640}
 /* Book depth, using real covers without adding invented cover information. */
 .reading-cover .spatial-open{position:relative;width:auto;height:100%;max-width:100%;transform:perspective(1100px) rotateY(-12deg);transform-style:preserve-3d;transition:transform .5s}.reading-cover .spatial-open::after{content:'';position:absolute;left:100%;top:1%;width:9px;height:98%;background:repeating-linear-gradient(#d9d4c7 0 1px,#f1efea 1px 3px);transform:rotateY(75deg);transform-origin:left}.reading-cover .spatial-open img{transform:none!important;max-height:100%}.reading-cover .spatial-open:hover,.reading-cover .spatial-open:focus-visible{transform:perspective(1100px) rotateY(0deg) translateY(-6px)}
 /* Real film frames sit on a shallow arc; native scrolling and explicit controls work on touch. */
@@ -30,8 +26,8 @@
 /* Preserve certificate content and selection geometry; add physical paper edges. */
 .ca-tile{box-shadow:4px 4px 0 #d8d5cc,8px 8px 0 #e4e0d6,10px 12px 20px #151e2520}.ca-tile img{transition:filter .3s}.ca-tile:focus-visible{outline:2px solid #b28d00;outline-offset:5px}
 .nw-training-caption{border-left:2px solid #ffd21f;padding-left:16px}.nw-training-caption h3{color:#ffd21f}
-@media(max-width:700px){.spatial-detail{grid-template-columns:1fr;padding:20px;gap:24px}.spatial-art{width:100%;max-height:42dvh;aspect-ratio:auto;height:42dvh}.spatial-art img{max-height:100%}.spatial-dialog{width:96vw;max-height:94dvh}.spatial-dialog header{padding:10px 16px}.signal-focus{gap:16px;padding-left:14px}.signal-focus img{height:140px}.signal-focus strong{font-size:26px}[data-spatial-index] .signal-card{transform:none}.spatial-reel .anim-reel-item{flex-basis:78%;min-width:0}.tool-orbit{max-width:100%}.tool-orbit svg{max-width:260px;margin:auto}.tool-orbit-nav{max-width:360px;margin:auto}}
-@media(prefers-reduced-motion:reduce){.spatial-open img,.reading-cover .spatial-open,.spatial-reel .anim-reel-item,[data-spatial-index] .signal-card{transition:none!important;transform:none!important}}
+@media(max-width:700px){.spatial-detail{grid-template-columns:1fr;padding:20px;gap:24px}.spatial-art{width:100%;max-height:42dvh;aspect-ratio:auto;height:42dvh}.spatial-art img{max-height:100%}.spatial-dialog{width:96vw;max-height:94dvh}.spatial-dialog header{padding:10px 16px}.spatial-reel .anim-reel-item{flex-basis:78%;min-width:0}.tool-orbit{max-width:100%}.tool-orbit svg{max-width:260px;margin:auto}.tool-orbit-nav{max-width:360px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.spatial-open img,.reading-cover .spatial-open,.spatial-reel .anim-reel-item{transition:none!important;transform:none!important}}
 .project-art .spatial-open{height:100%}.project-art .spatial-open img{width:100%;height:100%;object-fit:contain}.spatial-text-open{margin:0 22px;width:calc(100% - 44px);padding:14px 0;border-bottom:1px solid #ad8a00;font:600 12px Inter,Arial,sans-serif}.spatial-dialog .spatial-copy .release-note a{padding:0;border:0}
 /* Square artwork across the Interactive module, archive and continuation shelf. */
 .nw-experience-card .nw-experience-image-wrap{aspect-ratio:1!important;height:auto!important;display:grid;place-items:center;padding:18px;box-sizing:border-box}.nw-experience-card .nw-experience-image-wrap img{width:100%;height:100%;object-fit:contain}
@@ -41,7 +37,6 @@
 .cinema-placeholder{display:grid;place-items:center;aspect-ratio:16/9;font:600 12px Inter,Arial,sans-serif;color:#ffd21f;background:#17232b}.cinema-screen::before{content:attr(data-label);position:absolute;max-width:70%;font:700 clamp(20px,3vw,42px)/1.2 Inter,Arial,sans-serif;text-align:center;color:#e4eaf0}.cinema-screen>img[hidden]{display:none}
 .tool-related[hidden]{display:none}
 .spatial-actions svg{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
-[data-spatial-index] .signal-card[aria-pressed=true]{box-shadow:0 -3px 0 #ffd21f}
 
 /* Contain portrait covers inside the mobile art panel. */
 .spatial-art{box-sizing:border-box;min-height:0;overflow:hidden}.spatial-art img{min-height:0;min-width:0;max-width:100%;max-height:100%}

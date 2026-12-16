@@ -21,9 +21,11 @@ with sync_playwright() as p:
    page.goto(base+'/'+slug,wait_until='networkidle');page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(slug,width,'overflow')
    if slug=='':
-    assert page.locator('.nw-hero').evaluate('e=>e.nextElementSibling.id')=='signal-map'
-    page.locator('#signal-map').scroll_into_view_if_needed();page.locator('button.signal-card').nth(2).click();assert 'Interactivity' in page.locator('.signal-focus strong').inner_text()
-    page.locator('#signal-map').screenshot(path=str(OUT/f'map-{width}.png'))
+    assert page.locator('#signal-map').count()==0
+    assert page.locator('.nw-cta').first.get_attribute('href')=='#selected-work'
+    for selector in ['#client-bank','#featured-publications']:
+     assert page.locator(selector).evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(21, 30, 37)'
+     page.locator(selector).scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'{selector[1:]}-{width}.png'))
    elif slug=='interactive-projects/':
     assert page.locator('#projects>.record').count()==67
     page.locator('#project-search').fill('Ascension');assert page.locator('#projects>.record:visible').count()==1

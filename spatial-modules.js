@@ -41,15 +41,6 @@
    button.addEventListener('click',()=>open(record,button));
   });
  }
- // Six destinations stay links when JS is unavailable; explicit buttons preview when enhanced.
- const network=document.querySelector('.signal-network');
- if(network){
-  const links=[...network.querySelectorAll('.signal-card')];network.dataset.spatialIndex='';
-  const focus=node('div','signal-focus'),image=node('img'),info=node('div'),title=node('strong'),go=node('a');info.append(title,go);focus.append(image,info);network.prepend(focus);
-  const buttons=[];
-  function select(i){const a=links[i];image.src=a.querySelector('img').src;image.alt=a.querySelector('img').alt;title.textContent=a.querySelector('span').textContent;go.textContent='Explore '+title.textContent+' ↗';go.href=a.href;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(!reduced.matches)image.animate([{opacity:.4,transform:'perspective(800px) rotateY(-12deg) translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});}
-  links.forEach((a,i)=>{const b=node('button','signal-card');b.type='button';b.innerHTML=a.innerHTML;b.setAttribute('aria-label','Preview '+a.querySelector('span').textContent);b.addEventListener('click',()=>select(i));a.replaceWith(b);buttons.push(b);});select(0);
- }
  const reel=document.querySelector('.anim-feature-reel');
  if(reel){
   reel.classList.add('spatial-reel');const items=[...reel.querySelectorAll('[data-anim-featured]')],controls=node('div','spatial-controls');
