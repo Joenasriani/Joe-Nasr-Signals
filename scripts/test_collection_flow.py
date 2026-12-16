@@ -25,7 +25,7 @@ def source_checks():
     if baseline:
         old = BeautifulSoup(Path(baseline).read_text(), 'html.parser')
         assert str(old.select_one('.nw-hero')) == str(current.select_one('.nw-hero')), 'Original hero changed'
-        for selector in ['#selected-work','#interactive-featured','#featured-publications','#music-featured','#creative-practice','#about']:
+        for selector in ['#selected-work','#interactive-featured','#featured-publications','#music-featured','#about']:
             assert str(old.select_one(selector)) == str(current.select_one(selector)), selector
         old_groups = [[x.get_text(' ',strip=True) for x in g.select('li')] for g in old.select('#client-bank .client-bank-group')]
         new_groups = [[x.get_text(' ',strip=True) for x in g.select('li')] for g in current.select('#client-bank .nw-client-group')]

@@ -50,3 +50,7 @@ Final scoped checks passed at all seven widths with actual Anton 400: one banner
 ## Placement correction – 15 December 2026
 
 Joe explicitly requested moving “IDEAS / IN PROGRESS.” after Ventures. The intact `#creative-practice` section now immediately follows `#ventures`, before the Interactive Experiences anchors/section. Earlier before-Ventures entries above are historical. Banner artwork, copy, framing, motion and original hero remain unchanged.
+
+## Removal requested – 2026-12-16
+
+Joe requested removing the entire Ideas in Progress image strip. Removed #creative-practice from design/spatial-modules; Ventures now leads directly into Interactive Experiences. Prior placement and styling entries above are historical. Artwork retained as an unused asset. No merge to newwebsite or main.
