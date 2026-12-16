@@ -137,6 +137,13 @@
       phase = 'opening';
       closeButton.focus({ preventScroll: true });
       reveal(bounds);
+      const from=anchor?.querySelector('img'),to=article.querySelector('img');
+      if(from&&to&&!reduced.matches){
+        const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),f=from.cloneNode();
+        f.className='spatial-flight';f.alt='';f.setAttribute('aria-hidden','true');
+        Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',transformOrigin:'0 0'});dialog.append(f);
+        f.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width},${b.height/a.height})`}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'}).finished.catch(()=>{}).finally(()=>f.remove());
+      }
       return true;
     }
 
