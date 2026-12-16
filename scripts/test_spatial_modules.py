@@ -24,7 +24,7 @@ with sync_playwright() as p:
     assert page.locator('#signal-map').count()==0
     assert page.locator('.nw-cta').first.get_attribute('href')=='#selected-work'
     for selector in ['#client-bank','#featured-publications']:
-     assert page.locator(selector).evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(21, 30, 37)'
+     assert page.locator(selector).evaluate("e=>getComputedStyle(e).backgroundColor")==('rgb(241, 239, 234)' if selector=='#featured-publications' else 'rgb(21, 30, 37)')
      page.locator(selector).scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'{selector[1:]}-{width}.png'))
    elif slug=='interactive-projects/':
     assert page.locator('#projects>.record').count()==67

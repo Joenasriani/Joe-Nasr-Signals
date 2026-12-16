@@ -15,11 +15,11 @@
   shelf.classList.add('library-shelf');shelf.setAttribute('aria-label','Book shelf. Swipe or use the arrow buttons to browse.');
   const items=[...shelf.children];let active=0,frame=0;
   const controls=el('div','library-controls'),status=el('span','library-status');status.setAttribute('aria-live','polite');
-  function paint(){frame=0;const r=shelf.getBoundingClientRect(),center=r.left+r.width/2;let nearest=0,distance=Infinity;
+  function paint(){frame=0;const r=shelf.getBoundingClientRect(),center=r.left+parseFloat(getComputedStyle(shelf).paddingLeft)+items[0].offsetWidth/2;let nearest=0,distance=Infinity;
    items.forEach((item,i)=>{const box=item.getBoundingClientRect(),d=(box.left+box.width/2-center)/Math.max(box.width,1);if(Math.abs(d)<distance){distance=Math.abs(d);nearest=i;}item.style.setProperty('--book-turn',Math.max(-22,Math.min(22,-d*18))+'deg');item.style.setProperty('--book-depth',String(Math.max(.84,1-Math.abs(d)*.09)));});
    active=nearest;items.forEach((item,i)=>{item.classList.toggle('is-current',i===active);item.querySelector('a').setAttribute('aria-current',String(i===active));});status.textContent=`${active+1} / ${items.length} · Swipe or drag to browse`;prev.disabled=active===0;next.disabled=active===items.length-1;
   }
-  selectShelf=(index,instant=false)=>{const item=items[Math.max(0,Math.min(items.length-1,index))];shelf.scrollTo({left:item.offsetLeft-(shelf.clientWidth-item.offsetWidth)/2,behavior:instant||reduced.matches?'instant':'smooth'});};
+  selectShelf=(index,instant=false)=>{const item=items[Math.max(0,Math.min(items.length-1,index))];shelf.scrollTo({left:item.offsetLeft-parseFloat(getComputedStyle(shelf).paddingLeft),behavior:instant||reduced.matches?'instant':'smooth'});};
   const prev=el('button','','←'),next=el('button','','→');prev.type=next.type='button';prev.setAttribute('aria-label','Previous book');next.setAttribute('aria-label','Next book');prev.addEventListener('click',()=>selectShelf(active-1));next.addEventListener('click',()=>selectShelf(active+1));controls.append(status,prev,next);stage.append(controls);
   shelf.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});
   shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=items.findIndex(item=>item.contains(e.target));const n=Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowRight'?1:-1)));selectShelf(n);items[n].querySelector('a').focus({preventScroll:true});}});

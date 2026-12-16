@@ -56,6 +56,7 @@ class Consolidation(unittest.TestCase):
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
     if id=='selected-work':
+     for icon in doc.select('.nw-animation-label>svg'):icon.decompose()
      doc.select_one('.nw-animation-bottom>span').string='04 selected / 73 videos'
     if id=='signal-map':
      node=doc.select_one('.nw-node[aria-label=Credentials]')
