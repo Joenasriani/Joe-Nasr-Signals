@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  if(document.body.classList.contains('faq-page')){
-  if(window.self!==window.top){document.body.classList.add('faq-embedded');document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({type:'faq-close'},location.origin);});}
+  if(window.self!==window.top){document.body.classList.add('faq-embedded');document.querySelector('.faq-end a').addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();parent.postMessage({type:'faq-about'},location.origin);});document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({type:'faq-close'},location.origin);});}
   const items=[...document.querySelectorAll('.faq-item')],search=document.querySelector('#faq-search'),expand=document.querySelector('#faq-expand'),count=document.querySelector('#faq-count');
   document.querySelector('.faq-controls').hidden=false;
   const visible=()=>items.filter(x=>!x.hidden);
@@ -17,5 +17,5 @@
  document.body.append(dialog);const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');let origin,overflow;
  triggers.forEach(a=>a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();origin=a;overflow=document.body.style.overflow;document.body.style.overflow='hidden';if(!frame.hasAttribute('src'))frame.src='/faq/';dialog.showModal();close.focus();}));
  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;origin?.focus({preventScroll:true});});
- window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='faq-close'&&dialog.open)dialog.close();});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;if(e.data?.type==='faq-close')dialog.close();if(e.data?.type==='faq-about'){dialog.close();requestAnimationFrame(()=>{location.hash='about';document.querySelector('#about')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}});
 })();
