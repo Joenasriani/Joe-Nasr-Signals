@@ -3,12 +3,12 @@
   "date": "2026-12-15",
   "scope": "Experimental newwebsite homepage interactive strip and project collection; no production merge",
   "selection": [
-    "RoboWebSim",
+    "Diorama",
     "Ascension",
     "Spatial Tetris XR",
     "Brick XR Builder"
   ],
-  "imagePolicy": "Compact 1:1 homepage cards: four across desktop, two across mobile. Original cover compositions replace wide derivatives. AR Tetris and Brick XR source art is square; Ascension original 315x250 cover uses a centered square viewport with title and architectural subject visible. RoboWebSim uses its existing authentic screenshot.",
+  "imagePolicy": "Compact 1:1 homepage cards: four across desktop, two across mobile. Original cover compositions replace wide derivatives. AR Tetris and Brick XR source art is square; Ascension original 315x250 cover uses a centered square viewport with title and architectural subject visible. Diorama replaces RoboWebSim in the featured selection using its existing original cover.",
   "images": [
     {
       "key": "robowebsim",
@@ -59,22 +59,22 @@
     }
   ],
   "launchLinks": {
-    "robowebsim": "https://robo-web-sim.vercel.app/",
     "ascension": "https://joenasriani.github.io/ascension-opt/",
     "spatial-tetris": "https://artetris.vercel.app/",
-    "brick-xr": "https://legocraftvr.vercel.app/"
+    "brick-xr": "https://legocraftvr.vercel.app/",
+    "diorama": "https://diorama-game.vercel.app/"
   },
   "limits": [
     "Live browser XR hardware and camera permissions not verified",
     "Ascension and XR published covers are not active gameplay screenshots",
     "Public launch links should remain external to avoid iframe restrictions"
   ],
-  "thumbnail_policy": "Compact 1:1 homepage cards: four across desktop, two across mobile. Original cover compositions replace wide derivatives. AR Tetris and Brick XR source art is square; Ascension original 315x250 cover uses a centered square viewport with title and architectural subject visible. RoboWebSim uses its existing authentic screenshot.",
+  "thumbnail_policy": "Compact 1:1 homepage cards: four across desktop, two across mobile. Original cover compositions replace wide derivatives. AR Tetris and Brick XR source art is square; Ascension original 315x250 cover uses a centered square viewport with title and architectural subject visible. Diorama replaces RoboWebSim in the featured selection using its existing original cover.",
   "thumbnails": [
     {
-      "key": "robowebsim",
-      "path": "assets/interactive-featured/robowebsim.jpg",
-      "type": "Existing authentic screenshot"
+      "key": "diorama",
+      "path": "assets/newwebsite/diorama.jpg",
+      "type": "Existing original published cover; see collectionArtwork provenance"
     },
     {
       "key": "ascension",

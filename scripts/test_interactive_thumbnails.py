@@ -35,7 +35,7 @@ with sync_playwright() as p:
    page.wait_for_timeout(100)
    page.screenshot(path=str(Path(os.environ['SCREENSHOT_DIR'])/f'interactive-wide-{width}.png'))
   print('PASS frame, image, hover, columns and overflow:',width)
- for key in ['robowebsim','ascension','spatial-tetris','brick-xr']:
+ for key in ['diorama','ascension','spatial-tetris','brick-xr']:
   opener=page.locator('[data-experience-open="'+key+'"]')
   opener.click();page.locator('#experience-gallery').wait_for(state='visible')
   page.keyboard.press('Escape');page.locator('#experience-gallery').wait_for(state='hidden')

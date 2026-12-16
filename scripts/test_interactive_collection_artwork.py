@@ -37,7 +37,7 @@ try:
         page.route('https://**/*',lambda route: route.abort())
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='domcontentloaded')
-        page.locator('[data-experience-open="robowebsim"]').click()
+        page.locator('[data-experience-open="diorama"]').click()
         shelf=page.locator('#experience-continuation')
         expect(shelf.locator('[data-collection-item]')).to_have_count(67)
         expect(shelf.locator('img')).to_have_count(28)
@@ -66,7 +66,7 @@ try:
             assert detail.get_by_text('Recorded demo URL ↗',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
         print('PASS 24 restored artwork details, 28 shelf images decoded, 67 unique projects and three dated 404 fallbacks',flush=True)
         page.keyboard.press('Escape')
-        expect(page.locator('[data-experience-open="robowebsim"]')).to_be_focused()
+        expect(page.locator('[data-experience-open="diorama"]')).to_be_focused()
         page.goto(f'http://127.0.0.1:{server.server_port}/interactive-projects/',wait_until='domcontentloaded')
         for width in [1440,390,360]:
             page.set_viewport_size({'width':width,'height':1000})

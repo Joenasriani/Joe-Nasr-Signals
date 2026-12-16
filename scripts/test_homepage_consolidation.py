@@ -29,7 +29,7 @@ class Consolidation(unittest.TestCase):
  def test_source_links_preserved(self):
   old={a['href'] for a in self.old.select('main a[href]') if not a['href'].startswith('#')}
   new={a['href'] for d in self.docs for a in d.select('a[href]')}
-  self.assertFalse(old-new,old-new)
+  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new})
  def test_no_duplicate_ids(self):
   for doc in self.docs:
    ids=Counter(el['id'] for el in doc.select('[id]'))
@@ -71,7 +71,8 @@ class Consolidation(unittest.TestCase):
      stage_index=doc.select_one('.nw-pub-stage-index')
      if stage_index:stage_index.decompose()
     if id=='interactive-featured':
-     doc.select_one('[data-experience-open=robowebsim] img')['alt']='RoboWebSim landing page with simulator and lesson links'
+     for featured in doc.select('[data-experience-open=robowebsim], [data-experience-open=diorama]'):featured.find_parent('li').decompose()
+     doc.select_one('.nw-experiences-heading>p').decompose()
      doc.select_one('#nw-experiences-title').string='Interactive work.'
      for key in ['ascension','spatial-tetris','brick-xr']:
       img=doc.select_one('[data-experience-open="'+key+'"] img')

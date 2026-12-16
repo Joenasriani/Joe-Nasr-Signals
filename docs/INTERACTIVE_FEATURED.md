@@ -33,3 +33,5 @@ The preceding December 11 thumbnail policy is historical. Current homepage thumb
 ## Compact original artwork – 2026-12-16
 
 User rejected wide banners inside oversized square frames. Homepage cards now max 250px square, four columns on desktop and two on mobile. AR Tetris/Brick XR use original 1254px square artwork. Ascension uses original creator-published cover in a centered square window; its title and main architecture remain visible. RoboWebSim keeps authentic screenshot. Wide derivatives remain unused historical assets. Preview branch only.
+
+2026-12-16: Joe requested replacing featured RoboWebSim with Diorama. First homepage card, popup, cover and launch links now use Diorama’s existing source record and original cover. Intro now describes four games. RoboWebSim remains in the complete project archive. Separate preview branch only.
