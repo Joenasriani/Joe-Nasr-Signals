@@ -106,7 +106,7 @@
           if (artwork.size) [image.width, image.height] = artwork.size;
           image.addEventListener('error', () => figure.remove(), { once: true });
           figure.append(image);
-          if (artwork.caption && !/^published .*cover$/i.test(artwork.caption)) figure.append(node('figcaption', '', artwork.caption));
+          if (artwork.caption && !/^published .*cover[.]?$/i.test(artwork.caption)) figure.append(node('figcaption', '', artwork.caption));
           intro.append(figure);
         }
         article.append(artwork ? intro : copy);

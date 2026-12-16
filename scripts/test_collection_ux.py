@@ -48,6 +48,7 @@ with sync_playwright() as p:
   urls=pathway.locator('a').evaluate_all(r'(es)=>es.map(e=>e.href.replace(/\/$/,""))')
   assert len(urls)==len(set(urls))
   assert not pathway.locator('details').evaluate('e=>e.open')
+  assert pathway.locator('figcaption').count()==0
   page.goto(base+'/publications/');page.evaluate('document.fonts.ready')
   records=page.locator('#publications>.pub').evaluate_all('(es)=>es.map(e=>({id:e.id,cover:!!e.querySelector(".reading-cover")}))')
   assert all(r['cover'] for r in records[:6]) and not any(r['cover'] for r in records[6:])
