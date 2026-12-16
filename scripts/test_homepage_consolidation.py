@@ -61,6 +61,15 @@ class Consolidation(unittest.TestCase):
      node=doc.select_one('.nw-node[aria-label=Credentials]')
      for el in node.select('image'):el.decompose()
      for el in node.select('text[y="202"]'):el.decompose()
+    if id=='featured-publications':
+     for added in doc.select('[data-library-added]'):added.decompose()
+     for number in doc.select('.nw-pub-card-number'):number.decompose()
+     books=doc.select_one('.nw-pub-books')
+     if books:books['aria-label']='Four selected publications'
+     footer=doc.select_one('.nw-pub-strip-footer>span')
+     if footer:footer.string='Four selected works / Books + Research'
+     stage_index=doc.select_one('.nw-pub-stage-index')
+     if stage_index:stage_index.decompose()
     if id=='interactive-featured':
      doc.select_one('[data-experience-open=robowebsim] img')['alt']='RoboWebSim landing page with simulator and lesson links'
      doc.select_one('#nw-experiences-title').string='Interactive work.'

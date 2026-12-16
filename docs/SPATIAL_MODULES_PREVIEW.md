@@ -8,7 +8,7 @@ Review branch only. No merge into newwebsite or main is authorized.
 
 - Explore Signals was removed at Joe’s request after preview review. Hero CTA goes directly to Selected Work; obsolete Signal Map footer links are removed throughout. Legacy archive/method fragment anchors remain invisible navigation targets.
 - Interactive artwork frames are square on the homepage, continuation shelf and 67-record archive. Original artwork is contained rather than cropped. Selecting archive artwork opens its original content and launch links with an image transition; closing returns focus and scroll position.
-- Three publication covers have modest CSS book depth and open flat reading details. Research paper records remain editorial records.
+- Publications now uses a persistent swipe/drag shelf. Picking a cover lifts it into a hinged opening; closing returns it to its original place. Desktop shows a paper spread; mobile keeps a full-width readable page. Research references remain separately labelled.
 - Campaigns has a screening area, related-film strip and one player loaded on demand. Selecting another film removes the previous player. All 200 visible campaign records now have local thumbnails. The 70 additional thumbnails came directly from their original YouTube IDs, decoded without cropping; provenance and hashes are in `assets/media-thumbnails/campaign-extension.json`.
 - Animation's existing featured selection uses a shallow curved reel with drag, swipe and arrow controls. Its existing playback selection remains in place.
 - Tools discipline controls filter the existing inventory and link to relevant existing collections. These are discipline-level collection links, not assertions that particular tools produced particular projects.
@@ -26,3 +26,11 @@ Local browser tests block remote media. They establish interface behavior, not Y
 ## Review correction
 
 2026-12-16: User rejected the Explore Signals strip and consecutive pale module backgrounds. Removed the complete strip and its enhancement code. Clients and homepage Publications now use charcoal with light text, muted supporting text and existing yellow accents. Campaigns/Animation remain one light media area, followed by dark Clients, light Training, dark Credentials and light Ventures. The approved Music gallery remains unchanged. 28 unit tests, seven consolidation checks and site integrity pass; mobile and desktop spatial checks rerun.
+
+## Book shelf and Reasoning & Logic additions
+
+2026-12-16: Replaced the ambiguous introductory book animation with a persistent five-volume shelf, native touch scrolling, mouse drag, keyboard and arrow controls. Selection carries the actual cover into a hinged opening, then retains the description and original destination links. Closing reverses the sequence and restores scroll and focus. Reduced motion keeps the complete content without animation. This presents publication information, not invented interior pages or full book text.
+
+Verified the public Reasoning & Logic collection and its three additional destinations by direct HTTP. Added Mamdani: From Zero to Hero, Generative Music Systems (research study) and ICF-AI (Research Reference Edition v1.0.1). Existing Composer’s Prompt, Manipulation and Dorking are not duplicated. ICF-AI’s reference edition is distinct from the existing DOI protocol record, which is preserved unchanged. Homepage: five actual-cover volumes plus two separately presented research references. Archive: eleven records, retaining all six DOI records. Original image sources and hashes: assets/publications-featured/reasoning-library-sources.json.
+
+Book lifecycle tests cover 1440/768/390/360, pointer drag, dispatched mobile touch swipe, pick/open/close, rapid cancellation, same-position and focus return, reduced motion, archive covers and no horizontal overflow. Local emulation is not a physical-phone test. Music remains unchanged. Preview branch only; no merge authorized.

@@ -35,7 +35,7 @@ with sync_playwright() as p:
     page.locator('#clear').click();assert page.locator('#projects>.record:visible').count()==67
     page.locator('#projects').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'projects-{width}.png'))
    elif slug=='publications/':
-    page.locator('.reading-cover .spatial-open').first.click();assert page.locator('.spatial-dialog a').count()>=1;page.screenshot(path=str(OUT/f'books-{width}.png'));page.keyboard.press('Escape');expect(page.locator('.spatial-dialog')).not_to_be_visible()
+    page.locator('.library-archive-pick').first.click();assert page.locator('.library-reader a').count()>=1;page.screenshot(path=str(OUT/f'books-{width}.png'));page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
    elif slug=='video-campaigns/':
     expect(page.locator('.cinema-stage')).to_be_visible();assert page.locator('.video-card').count()==200
     assert page.locator('.cinema-screen iframe').count()==0

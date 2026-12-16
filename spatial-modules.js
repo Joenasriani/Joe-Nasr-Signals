@@ -14,7 +14,7 @@
   try{await img.animate([{transform:'none'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`}],{duration:reverse?280:480,easing:'cubic-bezier(.22,1,.36,1)'}).finished;}catch{}finally{img.remove();target.style.visibility='';}
  }
  // One dialog, original record content, explicit launch links, no preloaded games.
- const records=[...document.querySelectorAll('#projects.project-grid>.record,#publications>.pub[data-publication-kind="book"]')];
+ const records=[...document.querySelectorAll('#projects.project-grid>.record')];
  if(records.length&&typeof HTMLDialogElement!=='undefined'){
   const dialog=node('dialog','spatial-dialog');dialog.setAttribute('aria-labelledby','spatial-detail-title');
   const head=node('header');head.append(node('span','','Explore the work'));const close=node('button','spatial-close','Close ×');close.type='button';head.append(close);
