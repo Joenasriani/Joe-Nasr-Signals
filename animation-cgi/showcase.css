@@ -123,3 +123,6 @@ button:disabled{cursor:default}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.anim-play[hidden]{display:none!important}
+.anim-stage-actions>a.anim-play{color:var(--ink);border-color:var(--yellow)}

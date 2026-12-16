@@ -34,7 +34,8 @@ with sync_playwright() as p:
     assert page.locator('.cinema-thumb').first.evaluate('e=>e===document.activeElement')
    if slug=='animation-cgi/':
     page.locator('[data-anim-search]').fill('Astronaut');assert page.locator('[data-anim-tile]:visible').count()==2
-    page.locator('[data-anim-tile]:visible').first.click();page.locator('[data-anim-play]').click();assert page.locator('[data-anim-player] iframe').count()==1
+    page.locator('[data-anim-tile]:visible').first.click();assert not page.locator('[data-anim-play]').is_visible();assert 'Watch on YouTube' in page.locator('[data-anim-original]').inner_text()
+    page.locator('[data-anim-tile]:visible').nth(1).click();page.locator('[data-anim-play]').click();assert page.locator('[data-anim-player] iframe').count()==1
     page.locator('[data-anim-player-close]').click();assert page.locator('[data-anim-player] iframe').count()==0
     assert page.locator('[data-anim-search]').input_value()=='Astronaut'
    if slug=='':

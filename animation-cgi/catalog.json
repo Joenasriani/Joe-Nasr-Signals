@@ -45,7 +45,9 @@
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=I4TlqhBYJiU",
       "featured": true,
-      "recordedRole": null
+      "recordedRole": null,
+      "playback": "external",
+      "playbackEvidence": "YouTube embed displayed: Playback on other websites has been disabled by the video owner. Observed 2026-12-16."
     },
     {
       "position": 4,

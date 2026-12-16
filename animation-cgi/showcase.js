@@ -57,6 +57,10 @@
         : '/assets/media-thumbnails/' + encodeURIComponent(key) + '.webp';
       image.alt = 'Published video thumbnail for ' + title.textContent;
       original.href = tile.href;
+      const externalOnly = tile.dataset.animPlayback === 'external';
+      playButton.hidden = externalOnly;
+      original.classList.toggle('anim-play', externalOnly);
+      original.textContent = externalOnly ? 'Watch on YouTube ↗' : 'Original on YouTube ↗';
       selectedLinks.forEach(link => {
         if (link.dataset.animFeatured === key) link.setAttribute('aria-current','true');
         else link.removeAttribute('aria-current');
@@ -81,7 +85,7 @@
       }
     }
     function play() {
-      if (!currentId) return;
+      if (!currentId || byId.get(currentId)?.dataset.animPlayback === 'external') return;
       stopVideo();
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(currentId) + '?autoplay=1&rel=0';
