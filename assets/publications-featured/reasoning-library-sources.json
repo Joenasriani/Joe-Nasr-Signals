@@ -38,7 +38,10 @@
       "details": "Research Reference Edition v1.0.1 \u00b7 PDF + EPUB \u00b7 fillable workbook \u00b7 AI-ready project-source pack",
       "id": "icf-ai",
       "url": "https://icf-ai.vercel.app/icf-ai",
-      "source": "https://reasoning-and-logic.vercel.app/"
+      "source": "https://reasoning-and-logic.vercel.app/",
+      "image": "/assets/publications-featured/icf-ai.png",
+      "source_cover": "Original .icf-cover HTML and styles.css?v=26 from Reasoning & Logic, rendered unchanged at 3x pixel density",
+      "web_sha256": "cb39f2ce277cba7e26e97ba8cae82d701a1e442f600fc6ea7655d58ef31f84c2"
     }
   ]
 }

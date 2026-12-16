@@ -17,7 +17,7 @@ with sync_playwright() as p:
    elif u in fonts['fonts']:r.fulfill(path=fonts['fonts'][u]['path'],content_type='font/woff2')
    else:r.abort()
   page.route('https://**/*',route);page.goto(base,wait_until='networkidle');page.evaluate('document.fonts.ready')
-  shelf=page.locator('.library-shelf');expect(shelf.locator('li')).to_have_count(5);expect(page.locator('.library-research li')).to_have_count(2)
+  shelf=page.locator('.library-shelf');expect(shelf.locator('li')).to_have_count(6);expect(page.locator('.library-research li')).to_have_count(1)
   shelf.scroll_into_view_if_needed();page.get_by_role('button',name='Next book',exact=True).click();page.wait_for_function("document.querySelectorAll('.library-shelf .is-current')[0]?.querySelector('a').dataset.publicationOpen==='manipulation'")
   origin=shelf.locator('[data-publication-open="manipulation"]');origin.scroll_into_view_if_needed();page.wait_for_function("[...document.querySelectorAll('.library-shelf img')].filter(i=>i.getBoundingClientRect().left<innerWidth&&i.getBoundingClientRect().right>0).every(i=>i.complete&&i.naturalWidth>0)")
   page.screenshot(path=str(OUT/f'shelf-{width}.png'));position=shelf.evaluate('e=>e.scrollLeft');y=page.evaluate('scrollY')
@@ -40,7 +40,7 @@ with sync_playwright() as p:
    assert shelf.evaluate('e=>e.scrollLeft')>before+30,'Touch swipe must browse the shelf'
    assert not page.locator('.library-reader').is_visible();cdp.detach()
   # Archive uses the same book reader, with all original and new records.
-  page.goto(base+'/publications/',wait_until='networkidle');expect(page.locator('#publications>.pub')).to_have_count(11);expect(page.locator('.library-archive-pick')).to_have_count(5)
+  page.goto(base+'/publications/',wait_until='networkidle');expect(page.locator('#publications>.pub')).to_have_count(11);expect(page.locator('.library-archive-pick')).to_have_count(6)
   page.locator('.library-archive-pick').last.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');assert page.locator('.library-reading-links a').count()>0;page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors
   page.emulate_media(reduced_motion='reduce');page.locator('.library-archive-pick').first.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
