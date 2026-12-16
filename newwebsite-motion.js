@@ -251,7 +251,7 @@
         return control;
       }
 
-      const playlistVideos = readData('nw-brand-playlist-data', 'videoId').filter(video => isVideoId(video.videoId));
+      const playlistVideos = readData('nw-brand-archive-data', 'videoId').filter(video => isVideoId(video.videoId));
       const featuredByVideo = new Map(projects.map(project => [project.videoId, project]));
       function selectFilm(video, focus = true) {
         const original = featuredByVideo.get(video.videoId);
@@ -277,7 +277,7 @@
         }
       }
       if (playlist && playlistVideos.length && window.OneJoeCollectionStrip) {
-        // The 60-film brand collection retains its supplied order and source links.
+        // The brand shelf and archive share the same explicit selection.
         playlist.replaceChildren();
         playlist.classList.add('nw-project-collection-host');
         collection = window.OneJoeCollectionStrip.mount({

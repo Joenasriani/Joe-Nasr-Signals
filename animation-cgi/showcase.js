@@ -111,6 +111,7 @@
         stopVideo(); playButton.focus({preventScroll:true});
       }
     });
+    window.addEventListener('pagehide', stopVideo);
     window.addEventListener('popstate', () => {
       const url = new URL(location.href);
       select(url.searchParams.get('project'),false,false);
@@ -150,7 +151,7 @@
           format: 'landscape'
         })),
         activeId: safeId(new URL(location.href).searchParams.get('project')),
-        onSelect: item => select(item.id,true,false),
+        onSelect: item => select(item.id,true,true),
         archiveHref: '#archive',
         archiveLabel: 'Search the full collection'
       });

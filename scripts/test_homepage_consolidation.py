@@ -44,7 +44,11 @@ class Consolidation(unittest.TestCase):
   before=json.loads(self.old.select_one('script[type="application/ld+json"]').text)
   before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
   self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
-  self.assertEqual([x.text for x in self.old.select('script[type="application/json"]')],[x.text for x in self.home.select('script[type="application/json"]')])
+  for x in self.old.select('script[type="application/json"]'):
+   self.assertEqual(x.text,self.home.find('script',id=x.get('id')).text)
+  source=json.loads((ROOT/'video-campaigns/videos.json').read_text())
+  shelf=json.loads(self.home.select_one('#nw-brand-archive-data').text)
+  self.assertEqual({x['videoId'] for x in shelf},set(source['campaignArchiveIds']))
  def test_signal_map_removed(self):
   self.assertIsNone(self.home.select_one('#signal-map'))
   for doc in self.docs:self.assertIsNone(doc.select_one('a[href="/#signal-map"]'))

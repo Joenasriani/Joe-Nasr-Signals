@@ -10,10 +10,13 @@ const empty=document.querySelector('#empty');
 let catalog;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sortedVideos=()=>catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).sort((a,b)=>(a.editorialOrder??a._sourceOrder)-(b.editorialOrder??b._sourceOrder));
-function draw(){
+function filteredVideos(){
  const category=categorySelect.value;
  const query=searchInput.value.trim().toLocaleLowerCase();
- const items=sortedVideos().filter(v=>(!category||v.categories.includes(category))&&(!query||[v.title,v.displayTitle,v.publicDescription??'',v.videoId,...v.categories].join(' ').toLocaleLowerCase().includes(query)));
+ return sortedVideos().filter(v=>(!category||v.categories.includes(category))&&(!query||[v.title,v.displayTitle,v.publicDescription??'',v.videoId,...v.categories].join(' ').toLocaleLowerCase().includes(query)));
+}
+function draw(){
+ const items=filteredVideos();
  list.innerHTML=items.map((v,i)=>`<article class="video-card">
    <div class="number">${String(i+1).padStart(3,'0')}<button type="button" class="cinema-thumb" data-cinema-id="${esc(v.videoId)}" aria-label="Preview ${esc(v.displayTitle||v.title)}">${cinemaImage(v.videoId)}</button></div>
    <div><h3 class="video-title">${esc(v.displayTitle||v.title)}</h3>
@@ -29,6 +32,7 @@ function draw(){
  empty.hidden=items.length!==0;
  list.querySelectorAll('[data-cinema-id]').forEach(b=>b.addEventListener('click',()=>screenFilm(b.dataset.cinemaId,b)));
  if(!cinemaReady)setupCinema();
+ else if(cinemaCurrent&&!items.some(v=>v.videoId===cinemaCurrent.videoId)){stopCinema();cinemaStage.hidden=true;cinemaOrigin=null;}
 }
 async function init(){
  try{
@@ -38,7 +42,7 @@ async function init(){
   catalog.videos.forEach((v,i)=>v._sourceOrder=i);
   for(const c of catalog.categories.filter(c=>sortedVideos().some(v=>v.categories.includes(c)))){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${sortedVideos().filter(v=>v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
   draw();
- }catch(e){summary.textContent=e.message;list.innerHTML='';}
+ }catch(e){summary.textContent='Search is temporarily unavailable. Browse the complete list below.';}
 }
 function syncChips(){for(const b of categoryIndex.children)b.setAttribute('aria-pressed',String(categorySelect.value&&b.textContent.startsWith(categorySelect.value+' ·')))}
 searchInput.addEventListener('input',draw);
@@ -55,7 +59,7 @@ function screenFilm(id,origin){
  const image=cinemaScreen.querySelector('img');image.hidden=!cinemaImages.has(film.videoId);if(!image.hidden)image.src=cinemaHeroImages[film.videoId]||'/assets/media-thumbnails/'+film.videoId+'.webp';else image.removeAttribute('src');cinemaScreen.dataset.label=image.hidden?(film.displayTitle||film.title):'';image.alt=film.displayTitle||film.title;
  cinemaTitle.textContent=film.displayTitle||film.title;cinemaDescription.textContent=film.publicDescription||'';
  cinemaStage.querySelector('.cinema-original').href=film.url;
- const related=sortedVideos().filter(v=>v.videoId!==id&&v.categories.some(c=>film.categories.includes(c))).slice(0,12);
+ const related=filteredVideos().filter(v=>v.videoId!==id&&v.categories.some(c=>film.categories.includes(c))).slice(0,12);
  cinemaStrip.innerHTML=related.map(v=>`<button type="button" data-film="${esc(v.videoId)}">${cinemaImage(v.videoId)}${esc(v.displayTitle||v.title)}</button>`).join('');
  cinemaStrip.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>screenFilm(b.dataset.film)));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.3,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
@@ -67,9 +71,9 @@ function setupCinema(){
  document.querySelector('.nw-featured').after(cinemaStage);document.querySelector('.nw-featured').hidden=true;
  cinemaScreen=cinemaStage.querySelector('.cinema-screen');cinemaTitle=cinemaStage.querySelector('h2');cinemaDescription=cinemaStage.querySelector('p');cinemaStrip=cinemaStage.querySelector('.cinema-strip');cinemaPlay=cinemaStage.querySelector('.cinema-play');
  cinemaPlay.addEventListener('click',()=>{stopCinema();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(cinemaCurrent.videoId)+'?autoplay=1&rel=0';f.title=cinemaCurrent.displayTitle||cinemaCurrent.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;cinemaScreen.append(f);cinemaPlay.hidden=true;});
- cinemaStage.querySelector('.cinema-close').addEventListener('click',()=>{stopCinema();if(cinemaOrigin){window.scrollTo({top:cinemaY,behavior:'instant'});cinemaOrigin.focus({preventScroll:true});}});
+ cinemaStage.querySelector('.cinema-close').addEventListener('click',()=>{stopCinema();cinemaStage.hidden=true;if(cinemaOrigin){window.scrollTo({top:cinemaY,behavior:'instant'});cinemaOrigin.focus({preventScroll:true});}});
  cinemaStage.querySelectorAll('.spatial-controls button').forEach((b,i)=>b.addEventListener('click',()=>cinemaStrip.scrollBy({left:(i?1:-1)*cinemaStrip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})));
- window.addEventListener('keydown',e=>{if(e.key==='Escape')stopCinema();});window.addEventListener('pagehide',stopCinema);
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cinemaStage.hidden)cinemaStage.querySelector('.cinema-close').click();});window.addEventListener('pagehide',stopCinema);
  screenFilm(sortedVideos()[0].videoId);
 }
 init();
