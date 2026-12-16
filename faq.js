@@ -17,5 +17,5 @@
  document.body.append(dialog);const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');let origin,overflow;
  triggers.forEach(a=>a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();origin=a;overflow=document.body.style.overflow;document.body.style.overflow='hidden';if(!frame.hasAttribute('src'))frame.src='/faq/';dialog.showModal();close.focus();}));
  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;origin?.focus({preventScroll:true});});
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;if(e.data?.type==='faq-close')dialog.close();if(e.data?.type==='faq-about'){dialog.close();requestAnimationFrame(()=>{location.hash='about';document.querySelector('#about')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;if(e.data?.type==='faq-close')dialog.close();if(e.data?.type==='faq-about'){dialog.close();requestAnimationFrame(()=>{window.onejoeNavigate?.('#about');});}});
 })();
