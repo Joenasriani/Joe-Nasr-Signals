@@ -64,3 +64,22 @@ body::before{z-index:9998;background:rgba(224,218,206,.05);-webkit-backdrop-filt
 body::after{z-index:9999;opacity:.079;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");background-size:180px 180px}
 @media(max-width:720px){.hero{padding-top:42px;padding-bottom:30px}h1{font-size:clamp(51px,13.3vw,90px);line-height:.88;letter-spacing:-.064em;margin:19px 0 24px}.lead{font-size:clamp(19px,5.2vw,28px)}.section-head{display:block}.summary{text-align:left;margin-top:14px}.filters{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.filters button{min-height:46px}.video-card{grid-template-columns:34px minmax(0,1fr);gap:12px}.video-links{grid-column:2;flex-direction:row;flex-wrap:wrap;padding-top:0}.video-links a{font-size:10px}.external-card{grid-template-columns:1fr;gap:8px}footer{display:block}footer span{display:block;margin-top:5px}}
 @media(max-width:420px){h1{font-size:clamp(47px,12.8vw,58px);line-height:.88;letter-spacing:-.064em}.video-card{grid-template-columns:26px minmax(0,1fr)}.filters{grid-template-columns:1fr}.search-field{grid-column:auto}#playlist-counts{grid-template-columns:1fr}.category-index{gap:6px}}
+
+/* Each preview owns a real grid column; never let it spill out of the number gutter. */
+.onejoe-library #video-list .video-card{grid-template-columns:160px minmax(0,1fr) minmax(140px,180px);gap:24px}
+.onejoe-library #video-list .video-card>div{min-width:0}
+.onejoe-library #video-list .number{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0}
+.onejoe-library #video-list .cinema-thumb{display:block;width:100%;max-width:160px;flex:none;overflow:hidden}
+.onejoe-library #video-list .cinema-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.onejoe-library #video-list .video-links{grid-column:auto}
+@media(max-width:1000px){
+ .onejoe-library #video-list .video-card{grid-template-columns:150px minmax(0,1fr);gap:16px 24px}
+ .onejoe-library #video-list .video-links{grid-column:2;flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .onejoe-library #video-list .video-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0}
+ .onejoe-library #video-list .number{flex-direction:row;align-items:center;gap:16px}
+ .onejoe-library #video-list .cinema-thumb{width:min(160px,55vw)}
+ .onejoe-library #video-list .video-links{grid-column:1;padding:0}
+ .onejoe-library #video-list .video-links a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4}
+}
