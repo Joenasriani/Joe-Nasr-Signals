@@ -29,7 +29,7 @@ with sync_playwright() as p:
    elif slug=='interactive-projects/':
     assert page.locator('#projects>.record').count()==67
     page.locator('#project-search').fill('Ascension');assert page.locator('#projects>.record:visible').count()==1
-    art=page.locator('#ascension .project-art');r=art.bounding_box();assert abs(r['width']-r['height'])<2,(width,r)
+    art=page.locator('#ascension .project-art');r=art.bounding_box();assert art.locator('img').evaluate('e=>Math.abs(e.clientWidth/e.clientHeight-e.naturalWidth/e.naturalHeight)<.02'),(width,r)
     origin=page.locator('#ascension .spatial-open');origin.scroll_into_view_if_needed();y=page.evaluate('scrollY');origin.click();expect(page.locator('.spatial-dialog')).to_be_visible();assert page.locator('.spatial-dialog iframe').count()==0
     page.screenshot(path=str(OUT/f'project-open-{width}.png'));page.locator('.spatial-close').click();assert abs(page.evaluate('scrollY')-y)<3;assert page.locator('#ascension .spatial-open').evaluate('e=>e===document.activeElement')
     page.locator('#clear').click();assert page.locator('#projects>.record:visible').count()==67
@@ -60,7 +60,7 @@ with sync_playwright() as p:
  origin=page.locator('#ascension .spatial-open');origin.click();page.keyboard.press('Escape');expect(page.locator('.spatial-dialog')).not_to_be_visible();origin.click();expect(page.locator('.spatial-dialog')).to_be_visible();page.locator('.spatial-close').click();expect(page.locator('.spatial-dialog')).not_to_be_visible()
  expect(page.locator('.spatial-flight')).to_have_count(0);assert page.evaluate('document.body.style.overflow')!='hidden'
  page.goto(base,wait_until='networkidle');page.locator('[data-experience-open]').first.click()
- shelf=page.locator('#experience-continuation .oj-collection-art').first;expect(shelf).to_be_visible();rect=shelf.bounding_box();assert abs(rect['width']-rect['height'])<2,rect
+ shelf=page.locator('#experience-continuation .oj-collection-art').first;expect(shelf).to_be_visible();rect=shelf.bounding_box();assert shelf.locator('img').evaluate('e=>Math.abs(e.clientWidth/e.clientHeight-e.naturalWidth/e.naturalHeight)<.02'),rect
  page.keyboard.press('Escape')
  page.locator('[data-venture-open]').first.click();expect(page.locator('#venture-gallery')).to_be_visible();page.locator('[data-venture-close]').click();expect(page.locator('#venture-gallery')).not_to_be_visible()
  page.close();print('PASS normal motion, Interactive shelf, Ventures',flush=True)

@@ -845,6 +845,21 @@
       "sha256": "9ebe14b4795dfc82f477ab799405cd7c7dce9fe8fe6ad08a70dedbacd2630f46",
       "alt": "Visual Framework website",
       "caption": "Visual Framework website."
+    },
+    {
+      "path": "assets/interactive-featured/robowebsim.jpg",
+      "blob_sha": "0a242afcb929697be8f676d9e4ed693cad7f3c52",
+      "source": "https://robo-web-sim.vercel.app/",
+      "type": "live browser screenshot",
+      "size": [
+        1100,
+        690
+      ],
+      "id": "robowebsim",
+      "title": "RoboWebSim",
+      "alt": "RoboWebSim landing page with simulator and lesson links",
+      "caption": "RoboWebSim landing page",
+      "sha256": "ace65a4cb28ef9a67e2e88a369b35a2f613fac7a24d70cfd593f307b1b1bf1ee"
     }
   ],
   "collectionArtworkPolicy": "The continuation shelf and its detail views use existing featured media first, then the per-project assets recorded here. Original published covers are converted for delivery without cropping or enlargement. No cover is invented for a record without suitable source imagery. Project facts and ordering remain solely in interactive-projects/projects.json.",

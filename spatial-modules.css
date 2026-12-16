@@ -53,3 +53,14 @@
 @media(max-width:600px){#interactive-featured .nw-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}#interactive-featured .nw-experience-discipline{font-size:8px;letter-spacing:.02em}#interactive-featured .nw-experience-card p{font-size:11px}#interactive-featured .nw-experience-number{font-size:9px;top:8px;left:8px}}
 
 #interactive-featured .nw-experience-number{display:none}
+
+/* Artwork determines its own thumbnail proportions: no empty surround. */
+#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art{display:block;aspect-ratio:auto!important;height:auto!important;padding:0;background:transparent}
+#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+#experience-continuation .oj-collection-position,#experience-continuation .oj-collection-current{display:none}
+#projects.project-grid .project-art{aspect-ratio:auto;padding:0;background:transparent}
+#projects.project-grid .project-art .spatial-open{height:auto}
+#projects.project-grid .project-art img,#projects.project-grid .project-art .spatial-open img{width:100%;height:auto;object-fit:contain;transform:none}
+.spatial-dialog .spatial-art:has(img){aspect-ratio:auto;height:auto;padding:0;background:transparent}
+.spatial-dialog .spatial-art img{width:100%;height:auto;max-height:none}
+#selected-work>.nw-gallery-footer,#animation-cgi-featured>.nw-animation-bottom{border-top:0}
