@@ -5,7 +5,7 @@
   function init() {
     const dialog=document.getElementById('music-gallery');
     if(!document.body.classList.contains('nw-home')||!dialog||typeof dialog.showModal!=='function')return;
-    const iframe=dialog.querySelector('[data-music-frame]');
+    let iframe=dialog.querySelector('[data-music-frame]');
     const closeButton=dialog.querySelector('[data-music-close]');
     const loading=dialog.querySelector('[data-music-loading]');
     const openers=[...document.querySelectorAll('a[data-music-open]')];
@@ -41,7 +41,10 @@
       iframe.setAttribute('aria-hidden','true');
       iframe.setAttribute('inert','');
       iframe.tabIndex=-1;
-      iframe.src='/music/?view=popup&video='+encodeURIComponent(id);
+      const freshFrame=iframe.cloneNode(false);
+      freshFrame.src='/music/?view=popup&video='+encodeURIComponent(id);
+      iframe.replaceWith(freshFrame);iframe=freshFrame;iframe.addEventListener('load',frameLoaded);
+      dialog.dataset.panelItem=id;
       try{dialog.showModal()}catch{iframe.removeAttribute('src');return false}
       document.body.style.overflow='hidden';
       root.classList.add('nw-dialog-open');
@@ -77,7 +80,8 @@
       b.style.overflow=position?.overflow||'';
       b.style.paddingRight=position?.padding||'';
       root.classList.remove('nw-dialog-open');
-      iframe.removeAttribute('src'); // unload any running media
+      const emptyFrame=iframe.cloneNode(false);emptyFrame.removeAttribute('src');
+      iframe.replaceWith(emptyFrame);iframe=emptyFrame; // unload media without adding iframe history
       iframe.setAttribute('aria-hidden','true');
       iframe.setAttribute('inert','');
       loading.hidden=false;
@@ -109,14 +113,15 @@
         iframe.tabIndex=0;
       }
     });
-    iframe.addEventListener('load',()=>{
+    function frameLoaded(){
       if(!dialog.open)return;
       // Source page is same-origin; load event is a fallback if the ready message races.
       loading.hidden=true;
       iframe.removeAttribute('inert');
       iframe.setAttribute('aria-hidden','false');
       iframe.tabIndex=0;
-    });
+    }
+    iframe.addEventListener('load',frameLoaded);
     reduced.addEventListener('change',e=>{
       if(e.matches&&dialog.open&&phase==='opening'){
         animations.forEach(a=>{try{a.finish()}catch{}});

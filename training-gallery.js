@@ -234,23 +234,12 @@
         if (!dialog.open || session !== currentSession) return;
         photos = items;
         active = 0;
-        scrubber = document.createElement('input');
-        scrubber.type = 'range';
-        scrubber.className = 'nw-training-scrubber';
-        scrubber.min = '0';
-        scrubber.max = String(photos.length - 1);
-        scrubber.step = '1';
-        scrubber.value = '0';
-        scrubber.disabled = true;
-        scrubber.setAttribute('aria-label', 'Browse the photographic collection');
-        scrubber.setAttribute('aria-controls', stage.id);
-        scrubber.addEventListener('input', () => select(Number(scrubber.value)));
-        index.replaceChildren(scrubber);
+        index.hidden = true;
         const view = await module.createTrainingScene(stage, photos, number => select(number), () => dialog.open && session === currentSession);
         if (!dialog.open || session !== currentSession) { view.dispose(); return; }
         controller = view;
         controller.select(active);
-        scrubber.disabled = false;
+        if (scrubber) scrubber.disabled = false;
         loading.hidden = true;
         updateControls();
       } catch {
@@ -280,7 +269,7 @@
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
-      if (!anchor || anchor.closest('dialog') || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+      if (!anchor || !anchor.hasAttribute('data-training-open') || anchor.closest('dialog') || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname !== '/training-workshops-lectures/' || url.search || url.hash) return;
       if (open(anchor)) event.preventDefault();

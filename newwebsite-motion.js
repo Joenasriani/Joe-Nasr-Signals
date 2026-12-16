@@ -386,6 +386,7 @@
       }
 
       function fillDialog(project) {
+        dialog.dataset.panelItem=project.videoId||project.id;
         stopActiveVideo();
         setText(dialog, '[data-project-title]', project.title);
         setText(dialog, '[data-project-category]', project.category);

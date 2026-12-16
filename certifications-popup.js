@@ -26,7 +26,7 @@
     let loadingTimer = 0;
 
     function archiveLink(anchor) {
-      if (!anchor || anchor.closest('dialog') || anchor.hasAttribute('download') || anchor.hasAttribute('data-certifications-fallback')) return false;
+      if (!anchor || !anchor.closest('#learning') || anchor.closest('dialog') || anchor.hasAttribute('download') || anchor.hasAttribute('data-certifications-fallback')) return false;
       const target = anchor.getAttribute('target');
       if (target && target !== '_self') return false;
       try {

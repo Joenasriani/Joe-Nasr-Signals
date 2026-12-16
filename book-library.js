@@ -66,6 +66,7 @@
   const switching=phase==='open'&&dialog.open;
   if((!switching&&(phase!=='closed'||document.querySelector('dialog[open]')))||!record||switching&&button===selectedButton)return;
   if(switching){cancel();setPhase('closing');const turn=token;await animate(cover,[{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],{duration:380,easing:ease,fill:'both'});if(turn!==token)return;origin?.classList.remove('book-picked');origin?.setAttribute('aria-expanded','false');}
+  dialog.dataset.panelItem=button.dataset.publicationOpen||record.id;
   selectedButton=button;choices.forEach(c=>c.pick.setAttribute('aria-pressed',String(c.button===button)));
   origin=button;source=button.querySelector('img');if(!source)return;
   cancel();const mine=token;setPhase('lifting');if(!switching){scrollYBefore=window.scrollY;oldOverflow=document.body.style.overflow;oldPadding=document.body.style.paddingRight;}
@@ -110,7 +111,7 @@
  archiveBooks.forEach(record=>{const figure=record.querySelector('.reading-cover');if(!figure)return;const b=el('button','library-archive-pick');b.type='button';b.setAttribute('aria-label','Pick up '+record.querySelector('h3').textContent);b.setAttribute('aria-haspopup','dialog');while(figure.firstChild)b.append(figure.firstChild);figure.append(b);b.addEventListener('click',()=>openBook(b,record,false));});
  function addChoice(button,record,home){
   if(!record||!button.querySelector('img'))return;
-  const pick=el('button','library-reader-pick');pick.type='button';pick.setAttribute('aria-pressed','false');
+  const pick=el('button','library-reader-pick');pick.type='button';pick.dataset.panelItem=button.dataset.publicationOpen||record.id;pick.setAttribute('aria-pressed','false');
   const title=record.querySelector('h2,h3').textContent;pick.setAttribute('aria-label','Open '+title);
   const image=button.querySelector('img').cloneNode();image.removeAttribute('id');image.alt='';image.loading='eager';
   pick.append(image,el('span','',title));pick.addEventListener('click',()=>openBook(button,record,home,pick));rail.append(pick);choices.push({button,pick});

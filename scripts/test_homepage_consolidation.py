@@ -55,6 +55,12 @@ class Consolidation(unittest.TestCase):
    before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
+    for link in doc.select('[data-training-open]'):del link['data-training-open']
+    labels={'Explore all campaigns & videos':'View all campaigns & videos','Explore all animation & CGI works':'View all animation & CGI works','Explore all interactive projects':'View all interactive projects','Explore the complete publication archive':'View all publications','Explore the full music collection':'Open music collection','View all organizations & photographs':'Open training gallery','Explore the collection':'Open credentials'}
+    for text in list(doc.find_all(string=True)):
+     value=str(text)
+     for old,new in labels.items():value=value.replace(old,new)
+     if value!=str(text):text.replace_with(value)
     for heading in doc.select('h2.art-title'):
      heading.string=heading.get_text()
      del heading['class']
