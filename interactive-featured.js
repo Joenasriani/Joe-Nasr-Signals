@@ -42,7 +42,8 @@
         const url = new URL(record.url, location.href);
         if (!['https:', 'http:'].includes(url.protocol)) return null;
         const unavailable = unavailableLinks.get(record.url);
-        const link = node('a', 'nw-experience-secondary', (unavailable ? 'Recorded demo URL' : record.label) + ' ↗');
+        const link = node('a', 'nw-experience-secondary', (unavailable ? 'Recorded demo URL' : record.label));
+        link.insertAdjacentHTML('beforeend', ' <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg>');
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -56,7 +57,7 @@
         if (Array.isArray(value)) value = value.join(' · ');
         if (value) facts.append(node('dt', '', label), node('dd', '', value));
       };
-      fact('Project status', record.status);
+      if (record.status !== 'Published / source listing') fact('Project status', record.status);
       fact('Format', record.type);
       fact('Disciplines', record.disciplines);
       fact('Also listed as', record.alternate_titles);
@@ -105,7 +106,7 @@
           if (artwork.size) [image.width, image.height] = artwork.size;
           image.addEventListener('error', () => figure.remove(), { once: true });
           figure.append(image);
-          if (artwork.caption) figure.append(node('figcaption', '', artwork.caption));
+          if (artwork.caption && !/^published .*cover$/i.test(artwork.caption)) figure.append(node('figcaption', '', artwork.caption));
           intro.append(figure);
         }
         article.append(artwork ? intro : copy);
@@ -118,9 +119,10 @@
       source.append(node('summary', '', 'Project record & source links'));
       source.append(recordFacts(record));
       const links = node('div', 'nw-experience-links');
-      (record.links || []).forEach(item => { const link = sourceLink(item); if (link) links.append(link); });
+      const displayed = new Set(Array.from(article.querySelectorAll('a[href]'), a => a.href.replace(/\/$/, '')));
+      (record.links || []).forEach(item => { const link = sourceLink(item); if (link && !displayed.has(link.href.replace(/\/$/, ''))) { links.append(link); displayed.add(link.href.replace(/\/$/, '')); } });
       source.append(links);
-      if (article.classList.contains('nw-experience-catalogue-detail')) source.open = true;
+      // Supporting evidence stays collapsed until requested.
       article.append(source);
       return {
         id: key, title: record.title, meta: record.category,

@@ -395,6 +395,7 @@
         if (role) role.hidden = !project.role;
         const link = dialog.querySelector('[data-project-link]');
         const href = safeURL(project.href);
+        if (link) link.hidden = !href || new URL(href, location.href).pathname === '/video-campaigns/';
         if (link && href) {
           link.setAttribute('href', href);
           link.textContent = project.cta || 'Explore the project';

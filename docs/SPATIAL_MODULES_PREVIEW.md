@@ -56,3 +56,17 @@ Joe approved the remaining UX refinements, explicitly excluding photograph enlar
 Homepage dialogs and the book/project archive dialogs share browser-history handling: opening adds one step, changing the selected item replaces it, Back closes and Forward restores. Book/project selection survives a refreshed shared URL. Existing close cleanup retains focus/scroll return. Project archive details provide previous/next navigation. Music layout is unchanged; its iframe is replaced when opening/closing to prevent embedded navigation from adding unwanted history steps and to unload playback.
 
 Local Chromium navigation checks passed at 1440, 768, 390 and 360 pixels; book lifecycle checks also passed at all four widths, including animated cancellation, selection and return behavior. Site integrity and seven homepage consolidation checks passed. These are local/emulated results, not physical-device or hosted-preview verification. Production main remains unchanged; hosted preview access still requires authentication.
+
+## Live-audit corrections – 2026-12-16
+
+The authenticated desktop audit of e1d0570 identified UX01–08 in the ONEJOE living register. This pass fixes the approved findings on `newwebsite` only:
+
+- Archive previous/next stays within the visible search/discipline results. Closing preserves the original result and focus.
+- Full-screen archive project details use the selected-project visual language. Diorama, Ascension, Spatial Tetris XR and Brick XR Builder carry the existing homepage launch destinations into both archive HTML and the JSON catalogue.
+- Campaign detail has one archive action below its collection. Project source disclosures omit links already shown as actions, start collapsed, and omit generic cover/source-listing labels; evidence remains in source records.
+- Six covered volumes precede five distinct DOI research records. Navigation targets real group headings. Scholarly labels, original IDs, DOI links and full structured titles remain; ItemList order follows the visible order.
+- Publication verification notes move into Background, credits & sources. Manipulation's title is shortened visually without losing its subtitle or structured full title. Archive covers use their actual dimensions and modest paper edges.
+- Contact offers the established Joe account, joenasr@gmail.com, alongside LinkedIn. No account/profile changes or messages sent.
+- Project action and archive-index arrows use SVG rather than relying on a font glyph. Music and small training photo presentation remain unchanged.
+
+Verification: `test_collection_ux.py` and `test_popup_navigation.py` pass at 1440/768/390/360. Animated `test_book_library.py` passes at 1440/390, covering cancellation, switching, resize and return. Seven consolidation tests, JS syntax, whitespace and site integrity pass (13 pages, 9 canonical routes, 274 internal targets). Local screenshots reviewed for desktop covers and mobile project detail. These tests do not establish physical-device performance or game playback. Hosted deployment verification is recorded separately in the living register after publication.

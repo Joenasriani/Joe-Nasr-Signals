@@ -55,6 +55,10 @@
       "type": "Game",
       "links": [
         {
+          "label": "Launch experience",
+          "url": "https://legocraftvr.vercel.app/"
+        },
+        {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/brickxr"
         },
@@ -90,6 +94,10 @@
       "type": "Game",
       "links": [
         {
+          "label": "Launch game",
+          "url": "https://diorama-game.vercel.app/"
+        },
+        {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/diorama"
         },
@@ -112,6 +120,10 @@
       "status": "Published / source listing",
       "type": "Game",
       "links": [
+        {
+          "label": "Launch experience",
+          "url": "https://joenasriani.github.io/ascension-opt/"
+        },
         {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/ascension"
@@ -162,6 +174,10 @@
       "status": "In development / public itch.io listing",
       "type": "Game",
       "links": [
+        {
+          "label": "Launch experience",
+          "url": "https://artetris.vercel.app/"
+        },
         {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/artetris"

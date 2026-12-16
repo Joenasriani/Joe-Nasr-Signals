@@ -24,3 +24,17 @@
 @media(max-width:1000px){#publications{grid-template-columns:repeat(2,minmax(0,1fr))}#publications .pub,#publications .pub[data-publication-kind=book],#publications .pub:last-child{grid-column:span 1}.reading-cover{aspect-ratio:1/1.05}}
 @media(max-width:600px){#publications{grid-template-columns:minmax(0,1fr);gap:24px}.reading-cover{max-height:400px;padding:32px 46px}#publications h3{font-size:26px}#publications .pub{padding:24px}#publications .pub[data-publication-kind=book]{padding:0 24px 24px}}
 @media(prefers-reduced-motion:reduce){.reading-cover img{transition:none;transform:none!important}}
+
+/* Distinct collections; cover-shaped objects rather than padded display boards. */
+#publications .publication-group{grid-column:1/-1;scroll-margin-top:100px;padding:16px 0 4px}
+#publications .publication-group h2{font:700 clamp(28px,3vw,42px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+#publications .publication-group p{font:400 14px/1.6 Inter,Arial,sans-serif;margin:0;color:#56636c}
+#publications .pub:has(.reading-cover){grid-column:span 2;padding:0 24px 28px}
+#publications .pub:last-child{grid-column:span 3}
+#publications .reading-cover{margin:0 0 12px;padding:28px 0 20px;aspect-ratio:auto;background:transparent;border:0;min-height:350px}
+#publications .reading-cover .library-archive-pick{position:relative;width:fit-content;max-width:100%;height:300px;min-height:0;box-shadow:4px 2px 0 #ded8c7,6px 4px 0 #6c6a61;transform:perspective(1000px) rotateY(-5deg);transition:transform .35s ease}
+#publications .reading-cover .library-archive-pick img{width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:none;box-shadow:8px 12px 18px #1a211e25}
+#publications .library-archive-pick:hover,#publications .library-archive-pick:focus-visible{transform:perspective(1000px) rotateY(0) translateY(-4px)}
+@media(max-width:1000px){#publications .pub:has(.reading-cover),#publications .pub:last-child{grid-column:span 1}}
+@media(max-width:600px){#publications .reading-cover{min-height:330px;max-height:none;padding:24px 0 20px}#publications .reading-cover .library-archive-pick{height:280px}}
+@media(prefers-reduced-motion:reduce){#publications .reading-cover .library-archive-pick{transition:none;transform:none}}
