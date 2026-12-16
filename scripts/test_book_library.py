@@ -9,7 +9,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,direc
 fpath=os.environ.get('ONEJOE_FONT_CACHE');fonts=json.loads(Path(fpath).read_text()) if fpath else {'fonts':{}}
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE','/tmp/chromium'),args=['--no-sandbox'])
- for width in [1440,768,390,360]:
+ for width in json.loads(os.environ.get('BOOK_WIDTHS','[1440,768,390,360]')):
   page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='no-preference',has_touch=width<500);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   def route(r):
    u=r.request.url
@@ -27,6 +27,26 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Close book and return to shelf').click();expect(page.locator('.library-reader')).not_to_be_visible();assert abs(shelf.evaluate('e=>e.scrollLeft')-position)<2;assert abs(page.evaluate('scrollY')-y)<3;assert origin.evaluate('e=>e===document.activeElement');expect(page.locator('.library-flight')).to_have_count(0)
   # Cancel while the cover is being lifted, then reopen it.
   origin.click();page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible();origin.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
+  # Every real cover must retain readable content and settle without leftover animations.
+  if width in [1440,390]:
+   for item in shelf.locator('a').all():
+    item.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)
+    assert page.locator('.library-turn-cover').evaluate('e=>!e.hidden')
+    assert page.locator('.library-reading-page').evaluate('e=>!e.inert&&e.scrollWidth<=e.clientWidth+1')
+    assert page.locator('.library-reader').evaluate('e=>e.getAnimations({subtree:true}).length===0')
+    page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible();expect(page.locator('.library-flight')).to_have_count(0)
+   origin.click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='opening'")
+   page.wait_for_timeout(220);page.screenshot(path=str(OUT/f'hinge-{width}.png'))
+   if width>=700:assert page.locator('.library-turn-cover').bounding_box()['y']>=page.locator('.library-reader-bar').bounding_box()['height']-1
+   page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible();assert origin.evaluate('e=>e===document.activeElement')
+   # Resize during lift/turn and while open: no stale flight or stuck dialog.
+   origin.click();page.set_viewport_size({'width':390 if width==1440 else 900,'height':700})
+   expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');expect(page.locator('.library-flight')).to_have_count(0)
+   assert page.locator('.library-reading-page').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+   page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
+   page.set_viewport_size({'width':width,'height':900})
+   # Switching motion preference mid-turn must finish cleanly.
+   origin.click();page.emulate_media(reduced_motion='reduce');expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible();page.emulate_media(reduced_motion='no-preference')
   # Desktop drag changes browse position without opening a book.
   shelf.scroll_into_view_if_needed();box=shelf.bounding_box();page.mouse.move(box['x']+box['width']*.75,box['y']+100);page.mouse.down();page.mouse.move(box['x']+box['width']*.25,box['y']+100,steps=15);page.mouse.up();assert not page.locator('.library-reader').is_visible()
   if width<500:

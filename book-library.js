@@ -36,44 +36,67 @@
  const header=el('header','library-reader-bar'),close=el('button','','Close & return ×');close.type='button';close.setAttribute('aria-label','Close book and return to shelf');header.append(el('span','','The reading room'),close);
  const viewport=el('div','library-reader-scroll'),spread=el('div','library-spread'),left=el('div','library-page library-title-page'),right=el('div','library-page library-reading-page');
  const cover=el('div','library-turn-cover'),front=el('div','library-cover-front'),back=el('div','library-cover-back');cover.setAttribute('aria-hidden','true');cover.append(front,back);spread.append(left,right,cover);viewport.append(spread);dialog.append(header,viewport);document.body.append(dialog);
- let origin=null,source=null,oldOverflow='',scrollYBefore=0,phase='closed',token=0,animations=[],fly=null;
- function cancel(){token++;animations.forEach(a=>a.cancel());animations=[];fly?.remove();fly=null;}
- async function animate(node,frames,options){if(reduced.matches)return;const a=node.animate(frames,options);animations.push(a);try{await a.finished;}catch{} }
+ let origin=null,source=null,oldOverflow='',oldPadding='',scrollYBefore=0,phase='closed',token=0,animations=new Set(),fly=null;
  const ease='cubic-bezier(.22,1,.36,1)';
+ // Travel between the visible image bounds, preserving the cover's proportions.
+ function imageBounds(image){const r=image.getBoundingClientRect(),ratio=(image.naturalWidth||source.naturalWidth)/(image.naturalHeight||source.naturalHeight);if(!ratio)return r;const width=Math.min(r.width,r.height*ratio),height=width/ratio;return {left:r.left+(r.width-width)/2,top:r.top+(r.height-height)/2,width,height};}
+ const cloneCover=()=>{const image=source.cloneNode();image.removeAttribute('loading');image.removeAttribute('id');image.decoding='sync';return image;};
+ function cancel(){token++;animations.forEach(a=>a.cancel());animations.clear();}
+ async function animate(node,frames,options){
+  if(reduced.matches)return;
+  const a=node.animate(frames,options);animations.add(a);
+  try{await a.finished;}catch{}finally{animations.delete(a);a.cancel();}
+ }
  async function travel(from,to,returning=false){
   if(reduced.matches||!from.width||!to.width)return;
-  fly=source.cloneNode();fly.className='library-flight';fly.alt='';Object.assign(fly.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});dialog.append(fly);
-  await animate(fly,[{transform:'none'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`}],{duration:returning?340:460,easing:ease,fill:'both'});fly?.remove();fly=null;
+  const image=cloneCover();fly=image;image.className='library-flight';image.alt='';
+  Object.assign(image.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});dialog.append(image);
+  await animate(image,[{transform:'none'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`}],{duration:returning?340:420,easing:ease,fill:'both'});
+  image.remove();if(fly===image)fly=null;
  }
+ function setPhase(value){phase=value;dialog.dataset.phase=value;right.inert=value!=='open';}
+ function opened(){cover.style.transform='rotateY(-180deg)';spread.style.visibility='';setPhase('open');}
  async function openBook(button,record,home){
-  if(phase!=='closed'||document.querySelector('dialog[open]'))return;
+  if(phase!=='closed'||document.querySelector('dialog[open]')||!record)return;
   origin=button;source=button.querySelector('img');if(!source)return;
-  cancel();const mine=token;phase='opening';scrollYBefore=window.scrollY;oldOverflow=document.body.style.overflow;
-  const start=source.getBoundingClientRect();left.replaceChildren();right.replaceChildren();front.replaceChildren();back.replaceChildren();
+  cancel();const mine=token;setPhase('lifting');scrollYBefore=window.scrollY;oldOverflow=document.body.style.overflow;oldPadding=document.body.style.paddingRight;
+  const start=imageBounds(source);left.replaceChildren();right.replaceChildren();front.replaceChildren();back.replaceChildren();
   const title=record.querySelector('h2,h3').textContent;
-  const plate=source.cloneNode();plate.removeAttribute('loading');left.append(plate,el('span','library-plate-label','Published cover'));
+  left.append(cloneCover(),el('span','library-plate-label','Published cover'));
   right.append(el('span','library-page-label','About this publication'));const heading=el('h2','',title);heading.id='library-title';right.append(heading);
   const selectors=home?'.nw-pub-overline,.nw-pub-deck,.nw-pub-description,.nw-pub-reference':'.meta,.intro,.doi';
   record.querySelectorAll(selectors).forEach(n=>right.append(n.cloneNode(true)));
   const links=el('div','library-reading-links');record.querySelectorAll(home?'.nw-pub-actions a':'.actions a').forEach(a=>links.append(a.cloneNode(true)));right.append(links);
-  front.append(source.cloneNode());back.append(left.cloneNode(true));
-  dialog.showModal();document.body.style.overflow='hidden';viewport.scrollTop=0;close.focus({preventScroll:true});origin.setAttribute('aria-expanded','true');origin.classList.add('book-picked');
-  dialog.dataset.phase='opening';cover.hidden=false;cover.style.transform='rotateY(0deg)';spread.style.visibility='hidden';
-  const end=cover.getBoundingClientRect();await travel(start,end);if(mine!==token)return;
-  spread.style.visibility='';
-  const angle=matchMedia('(max-width:700px)').matches?-110:-180;
-  await animate(cover,[{transform:'rotateY(0deg)'},{transform:`rotateY(${angle}deg)`}],{duration:650,easing:'cubic-bezier(.4,0,.18,1)',fill:'both'});if(mine!==token)return;
-  cover.style.transform=`rotateY(${angle}deg)`;cover.hidden=true;phase='open';dialog.dataset.phase='open';
+  front.append(cloneCover());back.append(left.cloneNode(true));
+  const gap=window.innerWidth-document.documentElement.clientWidth;
+  if(gap)document.body.style.paddingRight=(parseFloat(getComputedStyle(document.body).paddingRight)+gap)+'px';
+  document.body.style.overflow='hidden';dialog.showModal();viewport.scrollTop=0;close.focus({preventScroll:true});origin.setAttribute('aria-expanded','true');origin.classList.add('book-picked');
+  cover.hidden=false;cover.style.transform='rotateY(0deg)';spread.style.visibility='hidden';
+  await travel(start,imageBounds(front.querySelector('img')));if(mine!==token)return;
+  spread.style.visibility='';setPhase('opening');
+  await animate(cover,[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:850,easing:'cubic-bezier(.32,.02,.2,1)',fill:'both'});if(mine!==token)return;
+  opened();
  }
  async function shut(){
-  if(phase==='closed'||phase==='closing')return;cancel();const mine=token;phase='closing';dialog.dataset.phase='closing';spread.style.visibility='';viewport.scrollTop=0;
-  cover.hidden=false;const angle=matchMedia('(max-width:700px)').matches?-110:-180;
-  await animate(cover,[{transform:`rotateY(${angle}deg)`},{transform:'rotateY(0deg)'}],{duration:420,easing:ease,fill:'both'});if(mine!==token)return;
-  cover.style.transform='rotateY(0deg)';const from=cover.getBoundingClientRect(),to=source.getBoundingClientRect();spread.style.visibility='hidden';await travel(from,to,true);if(mine===token)dialog.close();
+  if(phase==='closed'||phase==='closing')return;
+  const inFlight=fly?.getBoundingClientRect();
+  const current=phase==='open'?'rotateY(-180deg)':getComputedStyle(cover).transform;
+  cover.style.transform=current;cancel();const mine=token;setPhase('closing');
+  if(inFlight){
+   spread.style.visibility='hidden';await travel(inFlight,imageBounds(source),true);
+  }else{
+   // Reverse the current hinge position, including a partially opened cover.
+   spread.style.visibility='';
+   await animate(cover,[{transform:current},{transform:'rotateY(0deg)'}],{duration:560,easing:ease,fill:'both'});if(mine!==token)return;
+   cover.style.transform='rotateY(0deg)';const from=imageBounds(front.querySelector('img'));spread.style.visibility='hidden';await travel(from,imageBounds(source),true);
+  }
+  if(mine===token)dialog.close();
  }
  close.addEventListener('click',shut);dialog.addEventListener('cancel',e=>{e.preventDefault();shut();});
- dialog.addEventListener('close',()=>{cancel();phase='closed';document.body.style.overflow=oldOverflow;origin?.classList.remove('book-picked');origin?.setAttribute('aria-expanded','false');window.scrollTo({top:scrollYBefore,behavior:'instant'});origin?.focus({preventScroll:true});spread.style.visibility='';});
+ dialog.addEventListener('close',()=>{cancel();fly?.remove();fly=null;setPhase('closed');document.body.style.overflow=oldOverflow;document.body.style.paddingRight=oldPadding;origin?.classList.remove('book-picked');origin?.setAttribute('aria-expanded','false');window.scrollTo({top:scrollYBefore,behavior:'instant'});origin?.focus({preventScroll:true});spread.style.visibility='';});
  reduced.addEventListener('change',()=>{if(reduced.matches)animations.forEach(a=>a.finish());});
+ // Orientation/window changes must not leave a cover flying to stale geometry.
+ window.addEventListener('resize',()=>{if(phase==='lifting'||phase==='opening'){cancel();fly?.remove();fly=null;opened();}else if(phase==='closing'){cancel();dialog.close();}});
  homeBooks.forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','library-reader');a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();openBook(a,document.querySelector(`[data-publication-detail="${a.dataset.publicationOpen}"]`),true);},true);});
  archiveBooks.forEach(record=>{const figure=record.querySelector('.reading-cover');if(!figure)return;const b=el('button','library-archive-pick');b.type='button';b.setAttribute('aria-label','Pick up '+record.querySelector('h3').textContent);b.setAttribute('aria-haspopup','dialog');while(figure.firstChild)b.append(figure.firstChild);figure.append(b);b.addEventListener('click',()=>openBook(b,record,false));});
 })();

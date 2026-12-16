@@ -27,3 +27,22 @@
 .library-research ul{display:flex;flex-wrap:wrap;gap:30px}.library-research li{flex:1;min-width:220px}#publications .pub[data-library-volume]{grid-column:span 2;padding:0 24px 28px}@media(max-width:1000px){#publications .pub[data-library-volume]{grid-column:span 1}}
 
 .reading-cover .library-archive-pick{width:100%;height:auto;min-height:240px}.reading-cover .library-archive-pick img{width:100%;height:320px;max-height:100%;object-fit:contain}
+
+/* Keep the hinged cover present: its inside becomes the left page of the open book. */
+.library-spread{width:min(100%,960px);filter:none;box-shadow:0 22px 35px #0008;isolation:isolate;transform-style:preserve-3d}
+.library-spread>.library-title-page{visibility:hidden}
+.library-turn-cover{will-change:transform;transform:rotateY(0deg)}
+.library-cover-front,.library-cover-back{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.library-cover-front{transform:translateZ(1px);box-shadow:inset 5px 0 9px #0005}
+.library-cover-back{transform:rotateY(180deg) translateZ(1px);border-color:#bfb6a2}
+.library-cover-back>.library-title-page{visibility:visible;background:linear-gradient(90deg,#f2eee2 85%,#cdc4b1)}
+.library-turn-cover::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,transparent 10%);backface-visibility:hidden}
+.library-reader[data-phase="lifting"] .library-reader-scroll,.library-reader[data-phase="opening"] .library-reader-scroll,.library-reader[data-phase="closing"] .library-reader-scroll{overflow:hidden}
+.library-reader[data-phase="open"] .library-turn-cover{will-change:auto}
+.library-cover-front img{display:block;object-fit:contain}
+.library-reader-scroll{scroll-behavior:auto;overflow-x:hidden}
+@media(max-width:700px){.library-spread{width:100%}.library-cover-back>.library-title-page{display:flex}.library-turn-cover{transform-origin:left center}.library-reading-page{overflow-wrap:anywhere}}
+
+.library-spread{border:0;box-shadow:none;perspective:3200px}.library-reading-page{border:3px solid #29271f;border-left:0}.library-cover-back{box-shadow:0 14px 24px #0005}.library-cover-front{box-shadow:4px 14px 24px #0005,inset 5px 0 9px #0005}
+
+.library-reader-scroll{perspective:none}
