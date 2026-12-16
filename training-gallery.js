@@ -36,7 +36,6 @@
     let scenePromise;
     let openedFromFragment = false;
     let scrubber = null;
-    let collectionShelf = null;
     let phase = 'closed';
     let transitions = [];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -166,7 +165,6 @@
       }
       stage.setAttribute('aria-label', `${photo.title}. Use Left and Right Arrow keys to browse.`);
       stage.dataset.activePhoto = photo.id;
-      collectionShelf?.setActive(photo.id);
     }
 
     function select(number) {
@@ -236,28 +234,6 @@
         if (!dialog.open || session !== currentSession) return;
         photos = items;
         active = 0;
-        if (!collectionShelf && window.OneJoeCollectionStrip) {
-          const shelfContainer = document.createElement('div');
-          shelfContainer.className = 'nw-training-collection';
-          dialog.querySelector('.nw-training-photos').append(shelfContainer);
-          collectionShelf = window.OneJoeCollectionStrip.mount({
-            container: shelfContainer,
-            id: 'training-photo-collection',
-            title: 'Explore the photographs',
-            items: photos.map(photo => ({
-              id: photo.id, title: photo.title, meta: photo.alt,
-              image: photo.src_small || photo.src, href: photo.src, format: 'landscape'
-            })),
-            activeId: photos[0].id,
-            onSelect(item) {
-              const number = photos.findIndex(photo => photo.id === item.id);
-              if (number < 0) return false;
-              select(number);
-              stage.scrollIntoView({ block: 'start', behavior: 'instant' });
-              stage.focus({ preventScroll: true });
-            }
-          });
-        }
         scrubber = document.createElement('input');
         scrubber.type = 'range';
         scrubber.className = 'nw-training-scrubber';
