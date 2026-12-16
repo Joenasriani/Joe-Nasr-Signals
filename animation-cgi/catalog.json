@@ -2,8 +2,8 @@
   "schema": "onejoe.animation-cgi.catalog.v1",
   "generatedOn": "2026-12-15",
   "sourcePath": "video-campaigns/videos.json",
-  "sourceScope": "Unique source video IDs tagged 3D, Animation or Motion Graphics with status OK. These categories overlap. Includes technical studies, tutorial/process pieces and campaigns as classified in source; roles are source-dependent, not assumed.",
-  "count": 73,
+  "sourceScope": "Source records tagged 3D, Animation or Motion Graphics, excluding two recordings documented as music-composition contributions. Includes animation, CGI, motion work and related technical studies.",
+  "count": 71,
   "featuredIds": [
     "mhVmc-3_lEc",
     "FEZA6HcCqPM",
@@ -880,30 +880,6 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=QoyvZ2Pgfpg",
       "featured": false,
       "recordedRole": null
-    },
-    {
-      "position": 72,
-      "id": "U0YPG5fVHSs",
-      "title": "Emirates Government Excellence Award | Orchestral Composition | 2014",
-      "description": "Original music and orchestral composition by Joe Nasr for the 2014 Emirates Government Excellence Award ceremony.",
-      "categories": [
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=U0YPG5fVHSs",
-      "featured": false,
-      "recordedRole": "Orchestral composition for the Khalifa International Awards of Excellence."
-    },
-    {
-      "position": 73,
-      "id": "_FD4iFGqSHY",
-      "title": "Saudi German Hospital | TVC Music Composition",
-      "description": "Saudi German Hospital - television commercial music composition from Joe Nasr’s historical advertising-music archive.",
-      "categories": [
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=_FD4iFGqSHY",
-      "featured": false,
-      "recordedRole": "Music for a commercial. The linked recording is a composition demo."
     }
   ]
 }

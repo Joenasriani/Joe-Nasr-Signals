@@ -9,7 +9,7 @@ const summary=document.querySelector('#inventory-summary');
 const empty=document.querySelector('#empty');
 let catalog;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sortedVideos=()=>catalog.videos.filter(v=>!v.excludeFromCampaignViewer).sort((a,b)=>(a.editorialOrder??a._sourceOrder)-(b.editorialOrder??b._sourceOrder));
+const sortedVideos=()=>catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).sort((a,b)=>(a.editorialOrder??a._sourceOrder)-(b.editorialOrder??b._sourceOrder));
 function draw(){
  const category=categorySelect.value;
  const query=searchInput.value.trim().toLocaleLowerCase();
@@ -25,7 +25,7 @@ function draw(){
    </div>
    <div class="video-links"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open on YouTube <span class="link-arrow" aria-hidden="true">↗</span></a></div>
  </article>`).join('');
- summary.textContent=`${items.length} of ${catalog.videos.filter(v=>!v.excludeFromCampaignViewer).length} videos`;
+ summary.textContent=`${items.length} of ${catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).length} videos`;
  empty.hidden=items.length!==0;
  list.querySelectorAll('[data-cinema-id]').forEach(b=>b.addEventListener('click',()=>screenFilm(b.dataset.cinemaId,b)));
  if(!cinemaReady)setupCinema();
@@ -36,7 +36,7 @@ async function init(){
   if(!response.ok)throw new Error('Inventory could not be loaded.');
   catalog=await response.json();
   catalog.videos.forEach((v,i)=>v._sourceOrder=i);
-  for(const c of catalog.categories){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${catalog.videos.filter(v=>!v.excludeFromCampaignViewer&&v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
+  for(const c of catalog.categories.filter(c=>sortedVideos().some(v=>v.categories.includes(c)))){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${sortedVideos().filter(v=>v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
   draw();
  }catch(e){summary.textContent=e.message;list.innerHTML='';}
 }

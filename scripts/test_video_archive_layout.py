@@ -23,7 +23,7 @@ with sync_playwright() as p:
   page.goto(base+'/video-campaigns/')
   page.locator('.cinema-thumb').first.wait_for()
   page.evaluate('document.fonts.ready')
-  assert page.locator('.video-card').count()==200
+  assert page.locator('.video-card').count()==len(json.loads((ROOT/'video-campaigns/videos.json').read_text())['campaignArchiveIds'])
   problems=page.locator('.video-card').evaluate_all("""cards=>cards.flatMap((c,i)=>{
    const thumb=c.querySelector('.cinema-thumb').getBoundingClientRect();
    const content=c.children[1].getBoundingClientRect(), links=c.querySelector('.video-links').getBoundingClientRect();
