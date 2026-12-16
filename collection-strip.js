@@ -58,7 +58,7 @@
     items.forEach((item, index) => {
       const key = String(item.id);
       const card = node('li', 'oj-collection-item');
-      card.dataset.format = ['portrait', 'document'].includes(item.format) ? item.format : 'landscape';
+      card.dataset.format = ['portrait', 'document', 'artwork'].includes(item.format) ? item.format : 'landscape';
       const button = node(onSelect ? 'button' : 'a', 'oj-collection-select');
       if (onSelect) button.type = 'button';
       else button.href = safeURL(item.href) || '#';

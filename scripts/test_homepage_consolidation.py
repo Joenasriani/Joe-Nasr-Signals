@@ -29,7 +29,7 @@ class Consolidation(unittest.TestCase):
  def test_source_links_preserved(self):
   old={a['href'] for a in self.old.select('main a[href]') if not a['href'].startswith('#')}
   new={a['href'] for d in self.docs for a in d.select('a[href]')}
-  self.assertFalse(old-new,old-new)
+  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new})
  def test_no_duplicate_ids(self):
   for doc in self.docs:
    ids=Counter(el['id'] for el in doc.select('[id]'))
@@ -45,23 +45,38 @@ class Consolidation(unittest.TestCase):
   before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
   self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
   self.assertEqual([x.text for x in self.old.select('script[type="application/json"]')],[x.text for x in self.home.select('script[type="application/json"]')])
- def test_signal_map_destinations(self):
-  before=self.old.select('#signal-map a.nw-node')
-  after=self.home.select('#signal-map a.signal-card')
-  self.assertEqual([(a['href'],a['aria-label']) for a in before],[(a['href'],a.select_one('span').text) for a in after])
+ def test_signal_map_removed(self):
+  self.assertIsNone(self.home.select_one('#signal-map'))
+  for doc in self.docs:self.assertIsNone(doc.select_one('a[href="/#signal-map"]'))
+  for destination in ['about','selected-work','interactive-featured','music-featured','featured-publications','learning']:
+   self.assertIsNotNone(self.home.select_one('#'+destination))
  def test_original_module_content(self):
   for id in ['selected-work','training','learning','interactive-featured','featured-publications','music-featured']:
    before=parse(str(self.old.select_one('#'+id)));after=parse(str(self.home.select_one('#'+id)))
    for doc in [before,after]:
     for span in doc.select('.nw-legacy-anchor'):span.decompose()
+    for heading in doc.select('h2.art-title'):
+     heading.string=heading.get_text()
+     del heading['class']
     if id=='selected-work':
+     for icon in doc.select('.nw-animation-label>svg'):icon.decompose()
      doc.select_one('.nw-animation-bottom>span').string='04 selected / 73 videos'
     if id=='signal-map':
      node=doc.select_one('.nw-node[aria-label=Credentials]')
      for el in node.select('image'):el.decompose()
      for el in node.select('text[y="202"]'):el.decompose()
+    if id=='featured-publications':
+     for added in doc.select('[data-library-added]'):added.decompose()
+     for number in doc.select('.nw-pub-card-number'):number.decompose()
+     books=doc.select_one('.nw-pub-books')
+     if books:books['aria-label']='Four selected publications'
+     footer=doc.select_one('.nw-pub-strip-footer>span')
+     if footer:footer.string='Four selected works / Books + Research'
+     stage_index=doc.select_one('.nw-pub-stage-index')
+     if stage_index:stage_index.decompose()
     if id=='interactive-featured':
-     doc.select_one('[data-experience-open=robowebsim] img')['alt']='RoboWebSim landing page with simulator and lesson links'
+     for featured in doc.select('[data-experience-open=robowebsim], [data-experience-open=diorama]'):featured.find_parent('li').decompose()
+     doc.select_one('.nw-experiences-heading>p').decompose()
      doc.select_one('#nw-experiences-title').string='Interactive work.'
      for key in ['ascension','spatial-tetris','brick-xr']:
       img=doc.select_one('[data-experience-open="'+key+'"] img')

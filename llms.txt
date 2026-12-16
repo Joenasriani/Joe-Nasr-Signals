@@ -31,6 +31,7 @@ DOI-linked technical report: Tongue as Trackpad: Conceptual Design and Proposed 
 Training, workshops and lectures chronology: https://joenasr.me/training-workshops-lectures/
 Interactive Experiences & Digital Projects: https://joenasr.me/interactive-projects/
 Tools & Technologies (selected technical inventory organized by application area): https://joenasr.me/tools-technologies/
+Questions & answers (professional identity, background, training and creative work): https://joenasr.me/faq/
 Historical game evidence data (preserved): https://joenasr.me/games.json
 Historical development evidence (20 records): https://joenasr.me/games-development.json
 Development archive data: https://joenasr.me/games-development.json

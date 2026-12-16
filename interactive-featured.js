@@ -125,7 +125,7 @@
       return {
         id: key, title: record.title, meta: record.category,
         image: article.querySelector('img')?.getAttribute('src'),
-        href: '/interactive-projects/', format: 'landscape'
+        href: '/interactive-projects/', format: article.querySelector('img') ? 'artwork' : 'landscape'
       };
     }
 

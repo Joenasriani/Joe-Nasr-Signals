@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://joenasr.me'
 ALIASES = {'joenasr.me', 'www.joenasr.me', 'joe-nasr-signals.vercel.app'}
 INDEXABLE = {'/', '/training-workshops-lectures/', '/publications/', '/certifications/',
-             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/'}
+             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/', '/faq/'}
 # These isolated previews deliberately do not claim a public canonical URL.
 PREVIEW_ONLY = {'/animation-cgi/'}
 

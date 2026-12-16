@@ -16,7 +16,7 @@ manifest = json.loads((ROOT/'assets/interactive-featured/manifest.json').read_te
 records = json.loads((ROOT/'interactive-projects/projects.json').read_text())['projects']
 visible = {r['id']: r for r in records if r.get('visible_in_collection') is not False}
 artwork = manifest['collectionArtwork']
-assert len(artwork) == len({item['id'] for item in artwork}) == 24
+assert len(artwork) == len({item['id'] for item in artwork}) == 25
 for item in artwork:
     assert item['id'] in visible
     path = ROOT/item['path']
@@ -37,7 +37,7 @@ try:
         page.route('https://**/*',lambda route: route.abort())
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='domcontentloaded')
-        page.locator('[data-experience-open="robowebsim"]').click()
+        page.locator('[data-experience-open="diorama"]').click()
         shelf=page.locator('#experience-continuation')
         expect(shelf.locator('[data-collection-item]')).to_have_count(67)
         expect(shelf.locator('img')).to_have_count(28)
@@ -54,6 +54,11 @@ try:
                 assert image.evaluate('(e)=>getComputedStyle(e).objectFit==="contain" && e.naturalWidth>0')
                 assert detail.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),(width,key)
                 expect(detail.locator('h2')).to_be_focused()
+            assert shelf.locator('img').evaluate_all('(images)=>images.every(i=>Math.abs(i.clientWidth/i.clientHeight-i.naturalWidth/i.naturalHeight)<.02 && Math.abs(i.parentElement.clientHeight-i.clientHeight)<2)'),width
+            shelf.locator('input').fill('Pathway')
+            shelf.scroll_into_view_if_needed()
+            page.screenshot(path=f'/tmp/pathway-native-{width}.png')
+            shelf.locator('input').fill('')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
             print('PASS actual Diorama/Pathway covers, in-place detail, focus, contain and overflow:',width,flush=True)
         for item in artwork:
@@ -64,9 +69,9 @@ try:
             expect(detail.locator('.nw-experience-availability')).to_contain_text('15 December 2026')
             assert detail.locator('.nw-experience-site').get_attribute('href').startswith('https://github.com/Joenasriani/')
             assert detail.get_by_text('Recorded demo URL ↗',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
-        print('PASS 24 restored artwork details, 28 shelf images decoded, 67 unique projects and three dated 404 fallbacks',flush=True)
+        print('PASS 25 catalogue artwork details, 28 shelf images decoded, 67 unique projects and three dated 404 fallbacks',flush=True)
         page.keyboard.press('Escape')
-        expect(page.locator('[data-experience-open="robowebsim"]')).to_be_focused()
+        expect(page.locator('[data-experience-open="diorama"]')).to_be_focused()
         page.goto(f'http://127.0.0.1:{server.server_port}/interactive-projects/',wait_until='domcontentloaded')
         for width in [1440,390,360]:
             page.set_viewport_size({'width':width,'height':1000})

@@ -29,3 +29,11 @@ Diorama and Pathway now display their actual creator-published itch.io covers in
 Generated collection details include the authentic illustration when available, their existing description, a direct source/demo action, and the complete original source record. The three demo URLs returning HTTP 404 on 15 December 2026 (IntelliCourse Creator, ShopToPost and Personafolio) retain their recorded URLs and receive a dated availability note; their repository becomes the primary action. The same dated notes and repository-first links are present in the three archive rows; project facts, source URLs and all other archive rows remain unchanged. This does not repair or change the external projects. Four approved homepage selections and their full narratives remain untouched.
 
 The preceding December 11 thumbnail policy is historical. Current homepage thumbnails use the preserved wide adaptations documented in manifest version 1.2; collection completion does not generate or replace those images.
+
+## Compact original artwork – 2026-12-16
+
+User rejected wide banners inside oversized square frames. Homepage cards now max 250px square, four columns on desktop and two on mobile. AR Tetris/Brick XR use original 1254px square artwork. Ascension uses original creator-published cover in a centered square window; its title and main architecture remain visible. RoboWebSim keeps authentic screenshot. Wide derivatives remain unused historical assets. Preview branch only.
+
+2026-12-16: Joe requested replacing featured RoboWebSim with Diorama. First homepage card, popup, cover and launch links now use Diorama’s existing source record and original cover. Intro now describes four games. RoboWebSim remains in the complete project archive. Separate preview branch only.
+
+2026-12-16 artwork-ratio correction: User rejected unfilled thumbnail frames, specifically Pathway in the continuation shelf. Illustrated continuation cards and full-archive artwork now follow their source image proportions instead of forcing non-square designs into square frames. No padding or letterboxing; square assets remain square. Replaced baked letterboxed selected-game assets in popup/archive with original cover delivery copies. Compact homepage cards retained. Removed only the two marked top rules above Campaigns and Animation footer links. Preview only.

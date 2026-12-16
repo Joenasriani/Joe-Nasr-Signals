@@ -155,7 +155,7 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
         assert urlparse(unquote(link.group(1))).geturl() == item["url"], f"Publication {index} DOI link mismatch"
     else:
         # Dorking is a separate book with no established DOI, not a seventh Zenodo record.
-        assert item["@type"] == "Book", "Non-DOI publication must be explicitly typed as Book"
+        assert item["@type"] in {"Book", "Report"}, "Non-DOI publication must retain its verified type"
         assert "data-doi=" not in card and "VIEW PUBLICATION" not in card, "Non-DOI book misrepresented as DOI work"
         assert item["url"] in card, "Non-DOI book distribution URL mismatch"
         reading_page = item.get("subjectOf", {}).get("url")
@@ -166,10 +166,10 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
         non_doi_titles.append(item["name"])
 
 assert len(doi_seen) == 6, "Expected six unique Zenodo DOI works"
-assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence"], "Non-DOI book inventory mismatch"
-assert len(items) == 8, "Expected eight visible publications (six DOI works + two non-DOI books)"
+assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence", "Mamdani: From Zero to Hero", "Generative Music Systems", "ICF-AI"], "Non-DOI publication inventory mismatch"
+assert len(items) == 11, "Expected eleven visible publications (six DOI works + five non-DOI publications)"
 assert [entry["item"]["name"] for entry in items][1].startswith("Manipulation: The Fool & The Wise"), "Manipulation must be second"
 assert [entry["item"]["name"] for entry in items][-1].startswith("Tongue as Trackpad"), "Tongue as Trackpad must be last"
 assert "https://joenasr.me/publications/" in (ROOT / "llms.txt").read_text()
 assert "https://joenasr.me/publications/" in (ROOT / "sitemap.xml").read_text()
-print(f"Publication catalogue validated: {len(items)} visible records; {len(doi_seen)} DOI works; {len(non_doi_titles)} non-DOI book.")
+print(f"Publication catalogue validated: {len(items)} visible records; {len(doi_seen)} DOI works; {len(non_doi_titles)} non-DOI publications.")
