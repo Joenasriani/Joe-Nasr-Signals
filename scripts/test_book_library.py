@@ -24,6 +24,15 @@ with sync_playwright() as p:
   origin.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000);expect(page.locator('#publication-gallery')).not_to_be_visible();assert 'Manipulation' in page.locator('#library-title').inner_text();assert page.locator('.library-reading-links a').count()>0
   assert page.locator('.library-reading-page').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
   page.screenshot(path=str(OUT/f'open-{width}.png'))
+  # Browse and switch without dismissing the reader; the selected cover is explicit.
+  picks=page.locator('.library-reader-pick');expect(picks).to_have_count(6)
+  picks.last.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)
+  expect(picks.last).to_have_attribute('aria-pressed','true');assert 'ICF-AI' in page.locator('#library-title').inner_text()
+  assert page.locator('.library-reader-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+  page.locator('.library-reader-browse').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'reader-shelf-{width}.png'))
+  picks.nth(1).click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)
+  assert 'Manipulation' in page.locator('#library-title').inner_text()
+
   page.get_by_role('button',name='Close book and return to shelf').click();expect(page.locator('.library-reader')).not_to_be_visible();assert abs(shelf.evaluate('e=>e.scrollLeft')-position)<2;assert abs(page.evaluate('scrollY')-y)<3;assert origin.evaluate('e=>e===document.activeElement');expect(page.locator('.library-flight')).to_have_count(0)
   # Cancel while the cover is being lifted, then reopen it.
   origin.click();page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible();origin.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open');page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()
