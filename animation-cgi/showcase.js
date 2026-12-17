@@ -137,29 +137,6 @@
     }
     filters.forEach(button => button.addEventListener('click',() => {chosenFilter=button.dataset.animFilter;filter();}));
     search.addEventListener('input',filter);
-    // Reuse the authoritative archive tiles; this shelf introduces no catalogue.
-    if (window.OneJoeCollectionStrip) {
-      const container = document.createElement('div');
-      container.className = 'anim-continuation';
-      hero.after(container);
-      continuation = window.OneJoeCollectionStrip.mount({
-        container,
-        id: 'animation-continuation',
-        title: 'Animation & CGI',
-        items: [...byId].map(([id,tile]) => ({
-          id,
-          title: tile.dataset.animTitle,
-          meta: (tile.dataset.animCategories || '').replaceAll('|',' / '),
-          image: tile.querySelector('img')?.getAttribute('src'),
-          href: tile.href,
-          format: 'landscape'
-        })),
-        activeId: safeId(new URL(location.href).searchParams.get('project')),
-        onSelect: item => select(item.id,true,true),
-        archiveHref: '#archive',
-        archiveLabel: 'Search the full collection'
-      });
-    }
     const url = new URL(location.href);
     select(url.searchParams.get('project'),false,false);
     filter();
