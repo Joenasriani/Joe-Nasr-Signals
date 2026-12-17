@@ -1,0 +1,2195 @@
+{
+ "captured_utc": "2026-12-17T19:59:56Z",
+ "commit": "4eaca5baa6b2cded81afeefbd1e57594fe771927",
+ "working_tree_clean": true,
+ "browser": "158.0.8127.107",
+ "fonts_available": {
+  "Inter": true,
+  "Anton": true,
+  "Courier New": true,
+  "Georgia": true,
+  "Arial": true
+ },
+ "third_party_requests": "blocked",
+ "method": "v2: finite animations finished, looping animations paused, page and same-origin frames",
+ "viewports": {
+  "1440": [
+   1440,
+   900
+  ],
+  "768": [
+   768,
+   1024
+  ],
+  "390": [
+   390,
+   844
+  ],
+  "360": [
+   360,
+   780
+  ],
+  "600": [
+   600,
+   960
+  ],
+  "680": [
+   680,
+   1000
+  ],
+  "1024": [
+   1024,
+   768
+  ],
+  "1280": [
+   1280,
+   800
+  ],
+  "1920": [
+   1920,
+   1080
+  ]
+ },
+ "records": [
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 1440,
+   "file": "page-home-1440.png",
+   "height": 14729,
+   "sha256": "de2c85263190c786b02a6369b91be674bcd32b00602b3ca03b7b880539455a94"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 1440,
+   "file": "page-training-1440.png",
+   "height": 4442,
+   "sha256": "85617645c1f8beccf0f0b437d4b93acf2988387ca7cb9b5cc61dc915426fedb6"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 1440,
+   "file": "page-publications-1440.png",
+   "height": 4574,
+   "sha256": "d0eb82fc03aba9498fea6277201540380a7b0eb555674528c20ee11e412dbaa5"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 1440,
+   "file": "page-certifications-1440.png",
+   "height": 1310,
+   "sha256": "162f0c75cad40b3a517bfdc66c922d9bd254e3a03465c4593c95c25d86429ce9"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 1440,
+   "file": "page-interactive-1440.png",
+   "height": 14601,
+   "sha256": "32a9fc273ef3fad5d813ca4ee519d042ba075300c5a937f36542900d69600751"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 1440,
+   "file": "page-video-1440.png",
+   "height": 19206,
+   "sha256": "cc051460669b510ff87d3188351e994b9233f183cbcab47c55fe9243e17042ff"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 1440,
+   "file": "page-music-1440.png",
+   "height": 19437,
+   "sha256": "c99bed7ebfe58cc3cb992ffd0183390f3575f5449e1fedac80bf56df47a4a37b"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 1440,
+   "file": "page-tools-1440.png",
+   "height": 4285,
+   "sha256": "5fd2973a685891e10fef5a086029c9e32e922b7fd5e3d7680193ea12d3a2c4e4"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 1440,
+   "file": "page-animation-1440.png",
+   "height": 5565,
+   "sha256": "7876043f6bbb9b0fd4a986c1b94aaa5491a13a760edc743730e963cff64179a6"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 1440,
+   "file": "page-faq-1440.png",
+   "height": 1582,
+   "sha256": "e4c79cb6a9972f2de25c34db9452c106ffd91170d8c99d61cb6f201aa96a0e7f"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 1440,
+   "file": "page-terms-1440.png",
+   "height": 1193,
+   "sha256": "b9b3aff67d43828aaeebf9ccc23a0ae314c6a62650a32ad464a9571005f5c655"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 1440,
+   "file": "page-itchio-1440.png",
+   "height": 2610,
+   "sha256": "1addc70aa811c5a2e9e6a226c222f94b8d792ac53ad35f15f0b91dcc0d517799"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-project-top-1440.png",
+   "sha256": "b1a5a92c14d3a22151cb359921e00df169ec0083f46dc83f24877b6ebee50ace"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 1440,
+   "file": "popup-project-end-1440.png",
+   "sha256": "f8cb77d0ed677b0dbb8a6a0eeb7d933f1a5e4f00b06e35bc7e2e28f0d06b4745"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-experience-top-1440.png",
+   "sha256": "7c6bbc85114ee7ac814256be419526bde012464df5ed5063276733315741415d"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 1440,
+   "file": "popup-experience-end-1440.png",
+   "sha256": "2910ff083f1964f1b536c64773d9d45ed193b48c607090a5a1d6f45dcb41a264"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-publication-top-1440.png",
+   "sha256": "e2649eea38419dbfc625f5094a759b1737a30e0f8fb04cfd663cd1cfe6bd885b"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 1440,
+   "file": "popup-publication-end-1440.png",
+   "sha256": "d8670e65e53b0bec050ce9ef2af42ecb77dc826926538a36d9bea1adeb6d9b98"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-venture-top-1440.png",
+   "sha256": "9c8c0e28bbba5a58c4d236969b4eeba28e87f947b44cd6af047d3b7dfa0955c0"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 1440,
+   "file": "popup-venture-end-1440.png",
+   "sha256": "96b7350c21b410a4b4db0bcd7ab6cdf4a1b3fe255105d1f5cf4db3ccc209d8b6"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-music-top-1440.png",
+   "sha256": "00ec0ddfe1fc2e92e7b06496302af8eabf6e1e19e24e69e0c4c4a8190844be19"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-training-top-1440.png",
+   "sha256": "77af43a94a30ee4c188764015b7c07f5f983a323aa9960d470477b3ab04d09a0"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 1440,
+   "file": "popup-training-end-1440.png",
+   "sha256": "65bf3ac0272365b8df467e0b39888fa7c2bcbb88883c560637a7dbc0ad3801c6"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 1440,
+   "file": "popup-certifications-top-1440.png",
+   "sha256": "7e8907ac9dd42d269b25b9973c08c3e18727a24d8c984e816ec8923f7768d992"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 768,
+   "file": "page-home-768.png",
+   "height": 12085,
+   "sha256": "26e0894f02c29ef4d19d554b24b5fa4398e4152958bcb381d0aa1822db3de542"
+  },
+  {
+   "kind": "state",
+   "name": "home",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-home-768.png",
+   "sha256": "911bd081dde1d7da32956caa35278c45f707be109159de9254bb8f42ace5f499"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 768,
+   "file": "page-training-768.png",
+   "height": 4118,
+   "sha256": "19f2f47eaca43bab6d8f98eb5a9bca8770831fcbe711fac836fef97050b8339e"
+  },
+  {
+   "kind": "state",
+   "name": "training",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-training-768.png",
+   "sha256": "f4340be05bfa307323c6b29e3ba82de0a7bc625ed24654d85bcca1178a7e91c2"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 768,
+   "file": "page-publications-768.png",
+   "height": 5184,
+   "sha256": "1c42d966623696bf68e228e34d99431f0293a65270dfb1f4f33716079d989396"
+  },
+  {
+   "kind": "state",
+   "name": "publications",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-publications-768.png",
+   "sha256": "04f0f7cd39010ca32f98e75cad264d0c4e5c71c8f2325fd2dc7674792107e809"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 768,
+   "file": "page-certifications-768.png",
+   "height": 1435,
+   "sha256": "0964d08c345f58cf44efdd73f6d6901b0353854c10458cd0f28d841beef828c0"
+  },
+  {
+   "kind": "state",
+   "name": "certifications",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-certifications-768.png",
+   "sha256": "2c7c2a00d8bb566244dc86792b23b7a03dd25282025ab80c077c6268b67966ad"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 768,
+   "file": "page-interactive-768.png",
+   "height": 18936,
+   "sha256": "42c4f042784bf5f4eaa14ac8993e6f20c3222fefd00132fa2067ad51a9d6b450"
+  },
+  {
+   "kind": "state",
+   "name": "interactive",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-interactive-768.png",
+   "sha256": "2cb629222b94d6872077fb76b76fcc6e1cee841bdae19e8633469062948aca2e"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 768,
+   "file": "page-video-768.png",
+   "height": 25981,
+   "sha256": "55bb31919c42dce39f3b25d457affc38d649677e4f8cbfca9ec15bdfa7ff8d65"
+  },
+  {
+   "kind": "state",
+   "name": "video",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-video-768.png",
+   "sha256": "1f10402c40d1d2c7332da2f4638193d1e1dd5397fa0d9b948ac06a3fb56e126a"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 768,
+   "file": "page-music-768.png",
+   "height": 23775,
+   "sha256": "f82dddae1b45b7c63a58b25aaaa9315b438410cbf2d705083c5109ab76b4efee"
+  },
+  {
+   "kind": "state",
+   "name": "music",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-music-768.png",
+   "sha256": "3b695e889e5e48d95eb758c00d683868c6536423cc4bea17512c6cd394439671"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 768,
+   "file": "page-tools-768.png",
+   "height": 4569,
+   "sha256": "a59027d5e2cca904b9f59f6d27ce50a182b70466700f3a3711da1448ddd25d45"
+  },
+  {
+   "kind": "state",
+   "name": "tools",
+   "state": "menu-open",
+   "width": 768,
+   "file": "state-menu-open-tools-768.png",
+   "sha256": "3bff0f303c202fcf092f1574d2d5fbad5b277a5614541f55508c0ba55dac71cc"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 768,
+   "file": "page-animation-768.png",
+   "height": 8928,
+   "sha256": "2a0c3498b8bbca1c259812b85d8904908f85e1abf3fed4002bb3bcc7552e022d"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 768,
+   "file": "page-faq-768.png",
+   "height": 1503,
+   "sha256": "fb74a453b7ecf4f5702664a814d21463a99cb0b364ad1e4b42112889bc92c9e7"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 768,
+   "file": "page-terms-768.png",
+   "height": 1155,
+   "sha256": "e37a3cd9dbc52700d265fd9e08a432c805c2d5e9203856ba22e91d60df48f388"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 768,
+   "file": "page-itchio-768.png",
+   "height": 2485,
+   "sha256": "248b39c05299377a3c9427dc3bc01dd66ff05ed8c68b8ff19a9edc41f6b545b1"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 768,
+   "file": "popup-project-top-768.png",
+   "sha256": "7b8d2d707c8dcf1d747c8c7d65d69df67348746c995d37d80b85e2c4bea88e5a"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 768,
+   "file": "popup-project-end-768.png",
+   "sha256": "b3485775291583ffcf1e994fd6d990c1d20bd24707eed8fb0049288bc781ee47"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 768,
+   "file": "popup-experience-top-768.png",
+   "sha256": "a5b6fc7ee74ef96abd696a8b891d4307f1e7bc2f774a1ff1b4b10e7093121dd1"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 768,
+   "file": "popup-experience-end-768.png",
+   "sha256": "be8d84e7c8c5c4bb411372d728c42362d2d1c032ce0ea15543aff52f3bd46f41"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 768,
+   "file": "popup-publication-top-768.png",
+   "sha256": "c0404d4da50fe6e8ffc3b431d65f4f0e907b9f1965dba3c1fe117627a2029f11"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 768,
+   "file": "popup-publication-end-768.png",
+   "sha256": "f2e7683a4cd7f37a363cec88f3a87856d27ff5f23780471dbd78d540ba931563"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 768,
+   "file": "popup-venture-top-768.png",
+   "sha256": "a2ff00791408531d39f0213a351fa9d8eeca7f41c7a13a0941db24041fe39aa0"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 768,
+   "file": "popup-venture-end-768.png",
+   "sha256": "d594c76b798e47477ce6a8afd05b6e01e962e9b7feee68864eb5b0e4397a92b6"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 768,
+   "file": "popup-music-top-768.png",
+   "sha256": "3cb87f64d7679ae03f156665ea97810e74b2ec005855380f8c593c93ef05b763"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 768,
+   "file": "popup-training-top-768.png",
+   "sha256": "1a77426a9d6ece2109cfd112d30963461a31f1c5f4a4a837b92985f0a52abb7f"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 768,
+   "file": "popup-certifications-top-768.png",
+   "sha256": "1aa7976e5d7118916f30888dd4bfc1642b4ddecdc0fba870594f66946c81053a"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 390,
+   "file": "page-home-390.png",
+   "height": 14148,
+   "sha256": "1ae39c7a13b09723484fe37361c9e00cf154cbcc55e6376fde6c7420c27794d8"
+  },
+  {
+   "kind": "state",
+   "name": "home",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-home-390.png",
+   "sha256": "f2e3056bb63f3fc1bbcca96c4273246509da52f452f976e81931e47e7635767f"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 390,
+   "file": "page-training-390.png",
+   "height": 4416,
+   "sha256": "1897a8424be78c3e0629eef754f67d7e73af5093282281403a32c768bdd32a7f"
+  },
+  {
+   "kind": "state",
+   "name": "training",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-training-390.png",
+   "sha256": "f3ba8578641e0b45c80ca4b7096b16dba023d64cc8a7ab0214d20a13eddb4e6a"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 390,
+   "file": "page-publications-390.png",
+   "height": 8399,
+   "sha256": "aafbabe2247a6aa55df16960a9cda7293f594f18be71e075901e90c18af0da29"
+  },
+  {
+   "kind": "state",
+   "name": "publications",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-publications-390.png",
+   "sha256": "427b32ad21d7a917ec54719403dc36079a806a943f2005ef9a07abcddaff7ae0"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 390,
+   "file": "page-certifications-390.png",
+   "height": 1448,
+   "sha256": "5cc225e12becff78588a061bfc316e4f4eaf8f2c190d905cf1b749d3d587d9a3"
+  },
+  {
+   "kind": "state",
+   "name": "certifications",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-certifications-390.png",
+   "sha256": "dbe713343eacd924d461671b302620b17331a81234672c77eb9e04897a19316e"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 390,
+   "file": "page-interactive-390.png",
+   "height": 33146,
+   "sha256": "908469bd6ea78885777c14a3d2149fa5c4f0387806043f5378254aa9aa37cd59"
+  },
+  {
+   "kind": "state",
+   "name": "interactive",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-interactive-390.png",
+   "sha256": "7a4dfe322e10fd03ec47862fd34b4b3354cfca9dbeb73e562de2dd17708a5bc8"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 390,
+   "file": "page-video-390.png",
+   "height": 38665,
+   "sha256": "8b4a0295a6fba732cd56ec4ab800d1f77ba4cf9f58e2107e9d2c6c900a5d4ab0"
+  },
+  {
+   "kind": "state",
+   "name": "video",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-video-390.png",
+   "sha256": "17393cca8ff4a2357d9bee6a3e8bddfa82d8217c73728ec3b3f71a1b9d249cc6"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 390,
+   "file": "page-music-390.png",
+   "height": 28150,
+   "sha256": "8010b43be0cea340c8e5bcb154a27a78021c8e6ff22cbe510815f46e8467636e"
+  },
+  {
+   "kind": "state",
+   "name": "music",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-music-390.png",
+   "sha256": "902369d6e495c96903202dbabacb7109f9a81d39ae6390bc6d8821f6f4d06a09"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 390,
+   "file": "page-tools-390.png",
+   "height": 5967,
+   "sha256": "5e51afc4060c3d4e5dee9d055dcfa0032dc6d4de6653d84252dc7eb4a2b0cad7"
+  },
+  {
+   "kind": "state",
+   "name": "tools",
+   "state": "menu-open",
+   "width": 390,
+   "file": "state-menu-open-tools-390.png",
+   "sha256": "0c960feb88a7379fa0d06c33481aea4d4cfda95354a7158b86d59e64888addfa"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 390,
+   "file": "page-animation-390.png",
+   "height": 6796,
+   "sha256": "6ca70da527af59e70fcac9503bd2e714c5f1725ec5fbd9ea942b3897309b6c9f"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 390,
+   "file": "page-faq-390.png",
+   "height": 1532,
+   "sha256": "13051e21dc21f1ecf33dad7040f2c0dd29cc206089b682cf8f8a9a71dc847573"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 390,
+   "file": "page-terms-390.png",
+   "height": 1465,
+   "sha256": "a1c65580d1924ed4e133911c1b45152b692f5ff47e03d65f2baab26a81da2c05"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 390,
+   "file": "page-itchio-390.png",
+   "height": 3669,
+   "sha256": "d4bb9e7b1bd30ff954c69075e7fdbc20b12d96c1302076e466ae0468a249e582"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 390,
+   "file": "popup-project-top-390.png",
+   "sha256": "b784b590cf7a31a9aac29eeddd9abb0f8a224bf32bd26106e8e765f2b6aa4f11"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 390,
+   "file": "popup-project-end-390.png",
+   "sha256": "8d5e3843a4b1d3f4b18b7c8b33ab6e63bd130f9066d0185a158d8d62f0ae4b90"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 390,
+   "file": "popup-experience-top-390.png",
+   "sha256": "2e58c0119e22a91f49a66593bb13ea49be0b70b612b133e0efd59795be7b687b"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 390,
+   "file": "popup-experience-end-390.png",
+   "sha256": "5ab3d38ed86b9327c02b9062467b411a0c7a77225420c8cf3b70ce0a9568492a"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 390,
+   "file": "popup-publication-top-390.png",
+   "sha256": "499834c62718102ea41f45e785d0c058bbbd0fdd562ef8c50d9427e1676939a7"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 390,
+   "file": "popup-publication-end-390.png",
+   "sha256": "20aa9dcfbd1d226afd35fcc6a53d0019c33eac18a1b3a46cca5c6af8e839e802"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 390,
+   "file": "popup-venture-top-390.png",
+   "sha256": "727aab62e3c899cfab8b1b84e15ceae0868608827e19ca317dec9972ea7c7e36"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 390,
+   "file": "popup-venture-end-390.png",
+   "sha256": "b3a880302ff91c4f33bf1354c91040269081ce04b3c75faa0a1be826f293a5a9"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 390,
+   "file": "popup-music-top-390.png",
+   "sha256": "6f9ca56e09c218168def168ad9cc60474deeffa19a4a6955dd6df41d2b6a3286"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 390,
+   "file": "popup-training-top-390.png",
+   "sha256": "a29c2b9fc4067de4d561a49128d11d9dd6d03247bf95924096893c45ebc1790c"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 390,
+   "file": "popup-training-end-390.png",
+   "sha256": "3b60e466a2c7d31d52b5b761842c6552fa3ae07101f2154ca7c258ddf1c4c880"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 390,
+   "file": "popup-certifications-top-390.png",
+   "sha256": "fa3bdf40d10bed57dbd5accae596d2b374265c79682bf092edc1b11a424943b7"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 360,
+   "file": "page-home-360.png",
+   "height": 13931,
+   "sha256": "37797552159e397ae96e39d06f36c9acc3120e305f3eeb376437bae4275c4fb8"
+  },
+  {
+   "kind": "state",
+   "name": "home",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-home-360.png",
+   "sha256": "08edbc0234eb7c7017b71d4e988a5972360c785a0d6a14aa9850b4953c500abf"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 360,
+   "file": "page-training-360.png",
+   "height": 4595,
+   "sha256": "24bdf94262e812287bdc6f0f3aabf9f847c1b2c3055839da89f0fee26215fcd8"
+  },
+  {
+   "kind": "state",
+   "name": "training",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-training-360.png",
+   "sha256": "9299909ab688d9a1232132d8e8cd7c75c3a6f26781f3ef000adeb8b2b778356b"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 360,
+   "file": "page-publications-360.png",
+   "height": 8617,
+   "sha256": "d3f9de12f55bef3f1d85bbd52d50017f5c39772d1f1852c5369809127d54d845"
+  },
+  {
+   "kind": "state",
+   "name": "publications",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-publications-360.png",
+   "sha256": "006592ef94d76bac99df9d52383d7290f58931f9f3ef073e98c19a4e9e6a3a65"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 360,
+   "file": "page-certifications-360.png",
+   "height": 1520,
+   "sha256": "0d794e8b8e23d42aac7253b469a3b455279c6dd32648d5680cf3157b8a69f006"
+  },
+  {
+   "kind": "state",
+   "name": "certifications",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-certifications-360.png",
+   "sha256": "2938e1e4e2dc55c1a199ee8adbc17fe609bcf7f5c4965f59cb8da031f16b6b22"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 360,
+   "file": "page-interactive-360.png",
+   "height": 33280,
+   "sha256": "3cc35efabb284e616af49b9dd59d120b40a4ef24a34869e2760b81300ce7b610"
+  },
+  {
+   "kind": "state",
+   "name": "interactive",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-interactive-360.png",
+   "sha256": "2c7f7bc3b5aabc6cf12444c743c8ae01e557f7de88428cd51a9c16decf238c92"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 360,
+   "file": "page-video-360.png",
+   "height": 39401,
+   "sha256": "8ab8e7aa25a627bc02e1a265a3038c5412e6e323ea8af936d2689aa6b1cd26d9"
+  },
+  {
+   "kind": "state",
+   "name": "video",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-video-360.png",
+   "sha256": "f4d35ba6c30ffbe0d4454120a117e32dbd5e679e1e550da51cc28ee2b6ffba0e"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 360,
+   "file": "page-music-360.png",
+   "height": 28798,
+   "sha256": "b62c0477d4975f9bc36ff0c7cfc14bdfad71d0e8c65cdc9ebd978b9f45e8fb59"
+  },
+  {
+   "kind": "state",
+   "name": "music",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-music-360.png",
+   "sha256": "da03ee3833d1b676969b1724755c84ccb9dbd1cb233080f5c48c97b951f4bbd2"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 360,
+   "file": "page-tools-360.png",
+   "height": 6177,
+   "sha256": "203f4c6600e30c2c65cef953d5d69601a6c9d4ca2e391326e6d83d9fa01b7c8f"
+  },
+  {
+   "kind": "state",
+   "name": "tools",
+   "state": "menu-open",
+   "width": 360,
+   "file": "state-menu-open-tools-360.png",
+   "sha256": "97e802413ca19d15464ee182104c3a00eaa7436503416fa5b48639ca89d81fa4"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 360,
+   "file": "page-animation-360.png",
+   "height": 6732,
+   "sha256": "e6033af548ec5ac9b6630bbf9d0a406a1fba967ea423a46ba2676b6b0825c7a7"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 360,
+   "file": "page-faq-360.png",
+   "height": 1596,
+   "sha256": "ef5752d42c0bcbf0fcf69d18436358814f845cbdc269c4f847f14b298aaed1ae"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 360,
+   "file": "page-terms-360.png",
+   "height": 1544,
+   "sha256": "878785a67762099eb9fae37647ed64fde590504c119965b3a12a780f05425f13"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 360,
+   "file": "page-itchio-360.png",
+   "height": 3746,
+   "sha256": "1440da7536d6c8a57a5166314613837dd77c1f989f4e0e4727bf13fc9aa4ab6e"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 360,
+   "file": "popup-project-top-360.png",
+   "sha256": "eb7b38109003dfc4ddc4a2fae723f9524820f955c70d840a47c8f4948b324719"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 360,
+   "file": "popup-project-end-360.png",
+   "sha256": "1419b4e737c364300c7535d97adf912c1c4b2e3c8037cd0fd613f4d332a104dd"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 360,
+   "file": "popup-experience-top-360.png",
+   "sha256": "45527a98b07bca2ad657b18dc8919aac6463904441ba2f2d58e4f1eca11ec521"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 360,
+   "file": "popup-experience-end-360.png",
+   "sha256": "f7b1a1274e95209b9c5ee5e307ae10783f3faf9585095944a2fcd31265959699"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 360,
+   "file": "popup-publication-top-360.png",
+   "sha256": "6655eefe12cab0bfc339d879c54934a69cdacfbf8c9c4ed0628f281aaa1d1d47"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 360,
+   "file": "popup-publication-end-360.png",
+   "sha256": "49fb78e1a02d81d4c377c22473e392763f722395a1c44d589df2779e2b4e88da"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 360,
+   "file": "popup-venture-top-360.png",
+   "sha256": "8adc6a5183942e182fef9d20acbad7d928d9a44737f28ebdfd456f7b05ae717d"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 360,
+   "file": "popup-venture-end-360.png",
+   "sha256": "9142cfcad950ed9aa7222e956fbac342a244229db93b24d1926e30737749706d"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 360,
+   "file": "popup-music-top-360.png",
+   "sha256": "0bd99b126cd926ef84572300df55b409b13e4befd4cfbc5f123a53642dba3cff"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 360,
+   "file": "popup-training-top-360.png",
+   "sha256": "751c280aed38dcc89cdfe314a882794e15f6b845ec375261784bddda3a3ecccd"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 360,
+   "file": "popup-training-end-360.png",
+   "sha256": "161e7f5ecc5c4c136bb9cc582aa1b637e0e7db3182bdc3ab81965c5008baeec7"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 360,
+   "file": "popup-certifications-top-360.png",
+   "sha256": "add07030fd65f389a3f2c2353bf869093e47b72214d6a3b8d3a07be8b51c6f8d"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 600,
+   "file": "page-home-600.png",
+   "height": 15056,
+   "sha256": "21d3e02dbbc7ad53c8b00c62b47d90b2f681a7dd1fedcf2ad957ec5b21cbc3f8"
+  },
+  {
+   "kind": "state",
+   "name": "home",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-home-600.png",
+   "sha256": "801115d20c2dfcc476214dbdcde3c80ea6ca1fbe06fcdf38f9f0e92db0b56458"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 600,
+   "file": "page-training-600.png",
+   "height": 4110,
+   "sha256": "1bcfefa839174132680d3c74b7fc219011a63fa3848bcf99351079ce57f431a6"
+  },
+  {
+   "kind": "state",
+   "name": "training",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-training-600.png",
+   "sha256": "ccbfeb3798da66b10b264809d56c5e46ea2e377cda38ff9ed4ec2b9b1cc199b1"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 600,
+   "file": "page-publications-600.png",
+   "height": 7366,
+   "sha256": "45157466e6ef99e9c6d6fe03bfe473f513a0d6579e706c2431b8e4de43e81e28"
+  },
+  {
+   "kind": "state",
+   "name": "publications",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-publications-600.png",
+   "sha256": "4c77f90c966bb45d4803320794417b60eb934e47328f74c6481445f7c55074bf"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 600,
+   "file": "page-certifications-600.png",
+   "height": 1491,
+   "sha256": "8314524bb8bb636e9ef495fd25b24c8b5f51a45e1cab7d17d5b5d9cc14f12be8"
+  },
+  {
+   "kind": "state",
+   "name": "certifications",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-certifications-600.png",
+   "sha256": "d6b687572a726543804365d39da3472228be6fc8d6bca8f7a503a20a6a43f045"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 600,
+   "file": "page-interactive-600.png",
+   "height": 36159,
+   "sha256": "eb96b25d2fbb71e6aad56342454f9d73180f336d9eb43033209dec44e3fa8733"
+  },
+  {
+   "kind": "state",
+   "name": "interactive",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-interactive-600.png",
+   "sha256": "c41e1e2e8b160f8f6f44e31374c1e44cd36003752588d98105841cd318de0ef3"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 600,
+   "file": "page-video-600.png",
+   "height": 35614,
+   "sha256": "5cc143694475adf4c1d36105be3b7369fc88c7d7c46be55b96060c54e61cd359"
+  },
+  {
+   "kind": "state",
+   "name": "video",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-video-600.png",
+   "sha256": "772829aa021d203cfb6d17d07968b86e2c34f4ae88a970e4fe1e4331014752f4"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 600,
+   "file": "page-music-600.png",
+   "height": 25905,
+   "sha256": "a191bca31edf531c727a734533fa42276ac7f1af54dad6bb2af4ea25eadd0ea2"
+  },
+  {
+   "kind": "state",
+   "name": "music",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-music-600.png",
+   "sha256": "29c6ac835a5de8af10794c7d6ce949a44bf282640d3da024d8001d9a965ce80e"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 600,
+   "file": "page-tools-600.png",
+   "height": 5760,
+   "sha256": "841bae2e1d0a94191eb783bef8f303ddd1e3fc3e19537ddb01a44bc965bb0619"
+  },
+  {
+   "kind": "state",
+   "name": "tools",
+   "state": "menu-open",
+   "width": 600,
+   "file": "state-menu-open-tools-600.png",
+   "sha256": "d5d2c142d33154415cf7cc2f47c699f2f29c275c6de18f4c3ef80d63315adc2c"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 600,
+   "file": "page-animation-600.png",
+   "height": 7967,
+   "sha256": "8446c14035d4f6bfe41b4bb081eda54d9f03e3790f16e0eed21e88b300706852"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 600,
+   "file": "page-faq-600.png",
+   "height": 1409,
+   "sha256": "fbd708feb7032475d6ac5f9f56a1cae4c9303241afdd5a125fa18bf7d31faff7"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 600,
+   "file": "page-terms-600.png",
+   "height": 1203,
+   "sha256": "24267ca8eee4e9f9fedb7b3257f9c4a200ae4865ddf17ebbf0f2dd516fa1c3ff"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 600,
+   "file": "page-itchio-600.png",
+   "height": 3569,
+   "sha256": "9f42b1b263244c26dec8c7709e641541f423c20ebea2fd024330dda47f85af1c"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 600,
+   "file": "popup-project-top-600.png",
+   "sha256": "53ee2a3994617dd1b54f77454e4549c8a0ad7122bedd77a5a46ff94e24c3fce0"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 600,
+   "file": "popup-project-end-600.png",
+   "sha256": "67bb0bfd43edecf585554637b5f52e7dd155227c6ce4314aabfecbb05c1f0c76"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 600,
+   "file": "popup-experience-top-600.png",
+   "sha256": "283b710f8cc2c42f12dc6fdff136bda929d3342e12542285f1ccc389ec3aff57"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 600,
+   "file": "popup-experience-end-600.png",
+   "sha256": "57291b3b76dc7eaafb728a04549a3a9597dc34e35ec4eb4109d7639965de85e4"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 600,
+   "file": "popup-publication-top-600.png",
+   "sha256": "e817e913ac98263b84e053fc48ffba2f32606ec050b2871a13603f1973a17717"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 600,
+   "file": "popup-publication-end-600.png",
+   "sha256": "dd692ba6518354d4f06fd9259784d0d0d6d3be8a1237572a1e127d37a8b1a5cc"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 600,
+   "file": "popup-venture-top-600.png",
+   "sha256": "99a66eb330edc9223f10f41d165eec1e0cfbb93eacfc8a566f71746f2f6ee8b5"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 600,
+   "file": "popup-venture-end-600.png",
+   "sha256": "525726b2f53ef66b5f85eba933db6123add1b810521816becb1e9b7755bf04c7"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 600,
+   "file": "popup-music-top-600.png",
+   "sha256": "26ae3a7e3f12bdeb7ab82ac1c2e566f775cb95b574bf8cab3cb3b429195fec37"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 600,
+   "file": "popup-training-top-600.png",
+   "sha256": "adb116a4b6005b6e76fb33e8d94c60ed66ec98c1f893aab202d8dc1256be57c0"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 600,
+   "file": "popup-training-end-600.png",
+   "sha256": "f1bbba1c9d9af203b96b3bda70935787f54a9dd93693da11e48f9b10a741f6e9"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 600,
+   "file": "popup-certifications-top-600.png",
+   "sha256": "bddf068d4a340135b829ba73d0fdf512b6b8fe2a1d638fbbbf406e7a428c9ac4"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 680,
+   "file": "page-home-680.png",
+   "height": 13232,
+   "sha256": "de30f35bdb25c9fec71658b1a41a95c8830c6a3424663700099fce2b9646d26d"
+  },
+  {
+   "kind": "state",
+   "name": "home",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-home-680.png",
+   "sha256": "dc53b48bf1824b0a14d6e47b8674356c4a879d246088d938b330a5b8847bdf9d"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 680,
+   "file": "page-training-680.png",
+   "height": 4102,
+   "sha256": "be3b4312fb1487c6ab8ab88cece2f27d3a9de473bd20c8be7edd2093413c822a"
+  },
+  {
+   "kind": "state",
+   "name": "training",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-training-680.png",
+   "sha256": "6af8f95fd274eb52ad1521ccebaebe4312f37922850e37c75236f7803cd3730e"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 680,
+   "file": "page-publications-680.png",
+   "height": 5406,
+   "sha256": "a3ef2c3b69cddfa2597844e190f0f1392f329ddb37a1e7b9ee726fa9dfd30456"
+  },
+  {
+   "kind": "state",
+   "name": "publications",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-publications-680.png",
+   "sha256": "d6186cfc7421e239d529ab4c6d2bc75ecede2bc6d14c3a6591141fcfe4f93c2b"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 680,
+   "file": "page-certifications-680.png",
+   "height": 1522,
+   "sha256": "208cf0f6e96530833765e352c278c6b7803dff91142f14e0e1b9295177c53753"
+  },
+  {
+   "kind": "state",
+   "name": "certifications",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-certifications-680.png",
+   "sha256": "d6428949e0ba2bc10bb6f0d3c9e46d12afb619f1e465d9cf114c4d70fcc342bb"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 680,
+   "file": "page-interactive-680.png",
+   "height": 18501,
+   "sha256": "f2af7cce949a377b678363b4cb88c9806b56800fc01fc20cb959ed3c38be9e6b"
+  },
+  {
+   "kind": "state",
+   "name": "interactive",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-interactive-680.png",
+   "sha256": "713f0c0fea72a48bafbce9e878c31c39c14255b525f622a60b817bd04ae145f8"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 680,
+   "file": "page-video-680.png",
+   "height": 26972,
+   "sha256": "056327ac4178724a047233e7267912f85e0a906a0b3225d7ed7f29d1f1ce5fb6"
+  },
+  {
+   "kind": "state",
+   "name": "video",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-video-680.png",
+   "sha256": "20dac65872db46ec4d1eaa9ea381604083ac9854ef08abe56640a4e3896f3310"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 680,
+   "file": "page-music-680.png",
+   "height": 24665,
+   "sha256": "2c6dec3072ab30c9f1bb31645df59a1011d6a190b1464618e445a9585d84d7ff"
+  },
+  {
+   "kind": "state",
+   "name": "music",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-music-680.png",
+   "sha256": "7407cdc734827f7c08d07e5befc1e53544bd60574645757cc66e85c73d6f969b"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 680,
+   "file": "page-tools-680.png",
+   "height": 4531,
+   "sha256": "2560485081760304f141b0c9eb9612a830deb58de80270575a9dbd748cc31684"
+  },
+  {
+   "kind": "state",
+   "name": "tools",
+   "state": "menu-open",
+   "width": 680,
+   "file": "state-menu-open-tools-680.png",
+   "sha256": "812c42e23ab9203646e018e969e19f7de45eb9a4e0b464ec723badd6a9b8e8fc"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 680,
+   "file": "page-animation-680.png",
+   "height": 8402,
+   "sha256": "b68f6aeab093712067763aa3b4ead48b6de7e08481e7b27dbdc0be0c963d34d8"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 680,
+   "file": "page-faq-680.png",
+   "height": 1409,
+   "sha256": "a39517609beb5baaad88226fc39c080db56f879c2084932a02ad9279bca04f40"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 680,
+   "file": "page-terms-680.png",
+   "height": 1191,
+   "sha256": "0ad4c35c5d09227b4d20b8f000dce6e1d2379171e9effe4e8b07a753cc94024f"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 680,
+   "file": "page-itchio-680.png",
+   "height": 2503,
+   "sha256": "a687ab8b268b63bebbc2f2d8c31a2c36c9810267489972386f2175bab8ae8573"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 680,
+   "file": "popup-project-top-680.png",
+   "sha256": "4841dbe434e2048258f34d0b4ad411b864f3eb4de22d94e376c55c8269bffa31"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 680,
+   "file": "popup-project-end-680.png",
+   "sha256": "336f3d294bc63d325b83aa79bd327ff3ef4f60db906be28a3d8a1aaa49271a6f"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 680,
+   "file": "popup-experience-top-680.png",
+   "sha256": "439b8f88369bbeb168835be39ecd999c65a6d23119c98c0af3c4e7e5d629f27a"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 680,
+   "file": "popup-experience-end-680.png",
+   "sha256": "38150d9070d3b2fbf85fd0932a625d022997c164cf986fc045b1098b0b4af0c5"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 680,
+   "file": "popup-publication-top-680.png",
+   "sha256": "490abad67cab642d818e57849a77b3cc626919425153a42cd60e479939039657"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 680,
+   "file": "popup-venture-top-680.png",
+   "sha256": "43d22246eec3164386cd40c236ff9738382b673fd6106a95278f03fef70916cf"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 680,
+   "file": "popup-venture-end-680.png",
+   "sha256": "4ef0a267fe00fbdc1facfb2f404f89ebe4f60db0b69c253fb1f9361836e50d6a"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 680,
+   "file": "popup-music-top-680.png",
+   "sha256": "bdbb2b4d04f84b907e6bcc8ed77591e31c2d542291c9f79ee87e0ed0d9a7bd44"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 680,
+   "file": "popup-training-top-680.png",
+   "sha256": "1189f0fa560677b00c78fc00456c87f67806e521fe81509f330fa629776f7f11"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 680,
+   "file": "popup-training-end-680.png",
+   "sha256": "83555df25d15e05a7e83343a368167e6ae73f4d17f16e417e1f09489af5e88f2"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 680,
+   "file": "popup-certifications-top-680.png",
+   "sha256": "1d9de6391086fcf6bfc4acbd608080cba46d34aeec71ff28aae6c157e422a348"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 1024,
+   "file": "page-home-1024.png",
+   "height": 11813,
+   "sha256": "8be0620f26341bd17bb4aa823b49208c47370c72d0881a2f6f205c645b381a4c"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 1024,
+   "file": "page-training-1024.png",
+   "height": 4017,
+   "sha256": "8b71320624e6c3db94cdb2b5e98acd0a807f2c2e2c4b7bb4bcc6235aab5f1b77"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 1024,
+   "file": "page-publications-1024.png",
+   "height": 4517,
+   "sha256": "364acc83e85b5f92b7e5083d344e21452769ea1737231003f4857585c27c62e4"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 1024,
+   "file": "page-certifications-1024.png",
+   "height": 1236,
+   "sha256": "974b7d96b6fbc332097430ac6ae59b34c9ef2193f5ad0c802dbf954716d4e3ea"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 1024,
+   "file": "page-interactive-1024.png",
+   "height": 13534,
+   "sha256": "fa43ab54b0f4728efc487cd0cf5409f6604d47e70c199fdb57d0a6cf24d147b2"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 1024,
+   "file": "page-video-1024.png",
+   "height": 21130,
+   "sha256": "4565cc15621d721a3e460c3ef8f4596965ea36fdafdbcb05f66c3e7e768c021b"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 1024,
+   "file": "page-music-1024.png",
+   "height": 20571,
+   "sha256": "dfb07d93248b0ceab5aeb79d907742112bb50886d30dd13729f12dffce418cea"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 1024,
+   "file": "page-tools-1024.png",
+   "height": 4089,
+   "sha256": "6b1798b52eca363a482d72cd7e532fc2b9b5b388c360eb7994cbeefd222ed935"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 1024,
+   "file": "page-animation-1024.png",
+   "height": 5849,
+   "sha256": "faac23bb31d1c4698c099ec291a29019ad04749028cbe859bd554fc338184f2e"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 1024,
+   "file": "page-faq-1024.png",
+   "height": 1529,
+   "sha256": "e1f175d7ad03d94ea2dc32139cb7f87321c90bd86837d5df2adca178d9b11871"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 1024,
+   "file": "page-terms-1024.png",
+   "height": 1188,
+   "sha256": "391eff24e892ccec62daeb67a4ae2290eed99636bfb367025cc5ba88bbc45b1a"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 1024,
+   "file": "page-itchio-1024.png",
+   "height": 2513,
+   "sha256": "259722bf157e595b9e8343d5d5e5187c4f926cd87a710eb5dbfec495c5a5f463"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-project-top-1024.png",
+   "sha256": "25d05e8841f0f3782e0e9583d2fadffcef0d8f1ecd9c669a0e901e3b6972b6bb"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 1024,
+   "file": "popup-project-end-1024.png",
+   "sha256": "f68547d7106060c62f6c125d8445bee3199b9be7664378eacb3dbd9d8515d2f0"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-experience-top-1024.png",
+   "sha256": "adbe9b95a5082ef222676204739a70f67b2b202f937ef93d06d4d5f25d38d276"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 1024,
+   "file": "popup-experience-end-1024.png",
+   "sha256": "1143cba92a307a7640121e9b490a16ad4549a5b5f0952b277dc87db9622a4b8d"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-publication-top-1024.png",
+   "sha256": "a3dcd1ea443f3be6cb5cca6e266289d8186da977d4a24ece8eb4d3de5c92d788"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 1024,
+   "file": "popup-publication-end-1024.png",
+   "sha256": "7b740a139e1401f160afe216d5c91ef8b18ea2c4729c961d98bbe642f6b42c1c"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-venture-top-1024.png",
+   "sha256": "33689f9cec33d25af0ee124b3ca09b4659d906bc0dac00ac71cee60534c4815e"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 1024,
+   "file": "popup-venture-end-1024.png",
+   "sha256": "68fd4f9e58f95af7a6c14183241e4fd9eba71e267eb3ed28e65bcb5332bbefd5"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-music-top-1024.png",
+   "sha256": "43969ed38b0030e52e4fccdd36acf0a6158184271723a351eab626c0db7663ac"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-training-top-1024.png",
+   "sha256": "a1721782b196106678f2d8442936d11946884cfcc6755233ed7e25e7251f8d89"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 1024,
+   "file": "popup-training-end-1024.png",
+   "sha256": "16cddff878d648e4e5c8598b79f04e76cc3ed9935b6947ba6d18211d6aca45fa"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 1024,
+   "file": "popup-certifications-top-1024.png",
+   "sha256": "c3051af1f03352d05d0d92ddfdc156ac57e59127783b5661ec8da61428eddffb"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 1280,
+   "file": "page-home-1280.png",
+   "height": 13535,
+   "sha256": "6f7c4c14e1f257d6cc51afdc1a00cd7ab5e46d06add61b18134d67995ccc44ae"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 1280,
+   "file": "page-training-1280.png",
+   "height": 4220,
+   "sha256": "ad72355045f1d53029a9e35ecfe8702ffdcaba0e89b8af1436509f3a847d009c"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 1280,
+   "file": "page-publications-1280.png",
+   "height": 4470,
+   "sha256": "ff50c665b01826c8559868c69754b55a028a497d19983f01ff04f16a1611478a"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 1280,
+   "file": "page-certifications-1280.png",
+   "height": 1244,
+   "sha256": "1fa4aec2fe9de7b16486a2456ac36d4ea3c5e5ef36353f756e7faeef1bf40b41"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 1280,
+   "file": "page-interactive-1280.png",
+   "height": 13934,
+   "sha256": "3f2b22ffe61467fe092f03c594796a91aaa5772b79fb5e7e378aca365cd716b7"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 1280,
+   "file": "page-video-1280.png",
+   "height": 19757,
+   "sha256": "f51aefae99ce1b5a40a56f98af78d74e8ebdfae10fa4b64823de807b12f05574"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 1280,
+   "file": "page-music-1280.png",
+   "height": 19416,
+   "sha256": "477bd33019f03ee005c2438423ffe0be48b8ee46d18a275d88d1fd298e076dc2"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 1280,
+   "file": "page-tools-1280.png",
+   "height": 4234,
+   "sha256": "f0568d73f21ce54929955bbd5501c9618443b7bd1609fb8b78c8fff627627aef"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 1280,
+   "file": "page-animation-1280.png",
+   "height": 5131,
+   "sha256": "4864548e7c8aac374815816e671387f3edd8d1968ffdba1879d38e4548e123ce"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 1280,
+   "file": "page-faq-1280.png",
+   "height": 1576,
+   "sha256": "b7a1bb046ee44b41f4ab3340abcd20643d7dc0d1a71443d540e3872eee41edf0"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 1280,
+   "file": "page-terms-1280.png",
+   "height": 1193,
+   "sha256": "992752d274ed454cd7ad8e07a9ec986861601efccd18d006fc5cd04754217225"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 1280,
+   "file": "page-itchio-1280.png",
+   "height": 2589,
+   "sha256": "895a6c0f204eeaa3fc603f9f096fc50aba6cec9219bbef6494cc695309229e24"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-project-top-1280.png",
+   "sha256": "57a94b505a36c987d87d4a717ad988000701ea0d8866bdeea6f4a8b4320d75b4"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 1280,
+   "file": "popup-project-end-1280.png",
+   "sha256": "19ba85444d584968a0e57783e068a33842af71eae9456186c2bd410bee845c36"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-experience-top-1280.png",
+   "sha256": "02cf27c32622e2a54ce1cce8cf8a459bb38767680dd51bec307ef3961a253c85"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 1280,
+   "file": "popup-experience-end-1280.png",
+   "sha256": "d2e5e2d5e4b67b64719b86e1179e29ddb507006f787bad3899337c43866c5346"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-publication-top-1280.png",
+   "sha256": "7712bb11f72476a5d2db02139a0bd0b83f4bc7928d77e92958a89d289d4c7ee4"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 1280,
+   "file": "popup-publication-end-1280.png",
+   "sha256": "a6d6bbdbe6626c44cbed0e9e7cfd2cbad6712e226fe88057431ac29b9269c9c0"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-venture-top-1280.png",
+   "sha256": "7f48a1d816ac66fd6ff29c92ce861914a9d83817496d74708b0b3567d2304fcd"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 1280,
+   "file": "popup-venture-end-1280.png",
+   "sha256": "3a2af78060cafa16d747da8a4013a8a565ee2431c83d31e0410e9b0a90da8aaf"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-music-top-1280.png",
+   "sha256": "1edaad116643b24a433abd3cd2af11cae816fa287abb42698a8d24e94967e18a"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-training-top-1280.png",
+   "sha256": "fbfa9412185385b707f06a49d9ee216155f90c1dee124f1ececfa9983279d0c4"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 1280,
+   "file": "popup-training-end-1280.png",
+   "sha256": "0d3dd834fc85d6b4212a345b0f517507a36b1741856e63a7f835ff2149d0c3e9"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 1280,
+   "file": "popup-certifications-top-1280.png",
+   "sha256": "2b89ebb61f6720b8277fb75c6454d2e1c9bc89fab3f4ba7a95d6e366a6b2ab03"
+  },
+  {
+   "kind": "page",
+   "name": "home",
+   "path": "/",
+   "width": 1920,
+   "file": "page-home-1920.png",
+   "height": 16633,
+   "sha256": "e1dfbbd2afcc958678146ddcc850acbba1050473657264bbe185173a930fa06c"
+  },
+  {
+   "kind": "page",
+   "name": "training",
+   "path": "/training-workshops-lectures/",
+   "width": 1920,
+   "file": "page-training-1920.png",
+   "height": 4537,
+   "sha256": "05b94ab53fdd86a85d3ceb27d1f33ff22390316a5a748b789a0d16bffe9e897c"
+  },
+  {
+   "kind": "page",
+   "name": "publications",
+   "path": "/publications/",
+   "width": 1920,
+   "file": "page-publications-1920.png",
+   "height": 4601,
+   "sha256": "bfdae73a4579d20849090055b9fcb39a66194323af9883663497cb5293b672dd"
+  },
+  {
+   "kind": "page",
+   "name": "certifications",
+   "path": "/certifications/",
+   "width": 1920,
+   "file": "page-certifications-1920.png",
+   "height": 1511,
+   "sha256": "21b95eaecbf52470403a460faf71c01bde1b10e0c61f46a49c6387840b74c9d6"
+  },
+  {
+   "kind": "page",
+   "name": "interactive",
+   "path": "/interactive-projects/",
+   "width": 1920,
+   "file": "page-interactive-1920.png",
+   "height": 14889,
+   "sha256": "0df9cb94f2d4253208e9226ebb7d0bcee8f8a499094edfff14f0b35a3f866e80"
+  },
+  {
+   "kind": "page",
+   "name": "video",
+   "path": "/video-campaigns/",
+   "width": 1920,
+   "file": "page-video-1920.png",
+   "height": 19322,
+   "sha256": "4c36563ffd24804e3e4f3c4dd3d7d0ac6bab006e9bf1e89cc2e900ccadb9cf30"
+  },
+  {
+   "kind": "page",
+   "name": "music",
+   "path": "/music/",
+   "width": 1920,
+   "file": "page-music-1920.png",
+   "height": 19665,
+   "sha256": "6002e7218f80defc9ef5929cb7c49c3ca5a3cec455400a11b7e7009aab723e20"
+  },
+  {
+   "kind": "page",
+   "name": "tools",
+   "path": "/tools-technologies/",
+   "width": 1920,
+   "file": "page-tools-1920.png",
+   "height": 4304,
+   "sha256": "43c7bec4df0a7e89749f8146ad7b257378ea8a864f2d0f2acf334fc4644c3e74"
+  },
+  {
+   "kind": "page",
+   "name": "animation",
+   "path": "/animation-cgi/",
+   "width": 1920,
+   "file": "page-animation-1920.png",
+   "height": 6113,
+   "sha256": "1556e3bbc91971527deb8ffd2830cb51f32b7de9771a8061eec825249498c706"
+  },
+  {
+   "kind": "page",
+   "name": "faq",
+   "path": "/faq/",
+   "width": 1920,
+   "file": "page-faq-1920.png",
+   "height": 1582,
+   "sha256": "57736448f5803c35086c5fc29aa91a1f2da0493ddaa2bbd8f190a93a26ed8d08"
+  },
+  {
+   "kind": "page",
+   "name": "terms",
+   "path": "/terms/",
+   "width": 1920,
+   "file": "page-terms-1920.png",
+   "height": 1193,
+   "sha256": "e4f8d752eb00579c90fa62cc714b13221efd2b14e5d065d742c1553f0bd5abeb"
+  },
+  {
+   "kind": "page",
+   "name": "itchio",
+   "path": "/games/itchio/",
+   "width": 1920,
+   "file": "page-itchio-1920.png",
+   "height": 2610,
+   "sha256": "6c3aec980b5dd18ddc687f249db6d179cc157751eef062d3d70d128d31a96763"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-project-top-1920.png",
+   "sha256": "ea19cc5cffcad2da5030dbd786b15dd7282ea54fcd71127837e2cdf4bf644d59"
+  },
+  {
+   "kind": "popup",
+   "name": "project",
+   "state": "end",
+   "width": 1920,
+   "file": "popup-project-end-1920.png",
+   "sha256": "df35a075fe23ebf73c5b2db5176ce006b71ce2cf4ea90e2cfe89a649061e577a"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-experience-top-1920.png",
+   "sha256": "33cb08f5e88fa136a64f181382a01207a5bf518cb95bbbf555ac4d92f8ee64e5"
+  },
+  {
+   "kind": "popup",
+   "name": "experience",
+   "state": "end",
+   "width": 1920,
+   "file": "popup-experience-end-1920.png",
+   "sha256": "dbabea6d08295ce842ce39095b24887cecac01d70758b1d187566b66c92af565"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-publication-top-1920.png",
+   "sha256": "dc88ca3230b36a1cd2542553f9374bbfbde1a9383a5449d30f3c4bd1633f449a"
+  },
+  {
+   "kind": "popup",
+   "name": "publication",
+   "state": "end",
+   "width": 1920,
+   "file": "popup-publication-end-1920.png",
+   "sha256": "b5ccb82bf87d9850fe6f617d7e98209a9f89fc97fca1b4d2388fa34efe273bb8"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-venture-top-1920.png",
+   "sha256": "c45640e071d8f53476dbd9ea74387126a016728f17604dbd6a16e81db6cf42b2"
+  },
+  {
+   "kind": "popup",
+   "name": "venture",
+   "state": "end",
+   "width": 1920,
+   "file": "popup-venture-end-1920.png",
+   "sha256": "d4666ff03c61f1322bf0634d49c89a26a89897508fde312668a7e0b0913b3393"
+  },
+  {
+   "kind": "popup",
+   "name": "music",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-music-top-1920.png",
+   "sha256": "7196faccc8e42dc4556d7ba554cc1af678919fdd6dd70407f42a543f674af020"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-training-top-1920.png",
+   "sha256": "8492ab56c23da6e9263da803e8f87b26dff4eb706ddc1e7a2d2a36c859ec9ffa"
+  },
+  {
+   "kind": "popup",
+   "name": "training",
+   "state": "end",
+   "width": 1920,
+   "file": "popup-training-end-1920.png",
+   "sha256": "ed3fa309fd1f2e215b519e09d7ff2e72d0c9eb7528073666ce5fd5ec4333ada7"
+  },
+  {
+   "kind": "popup",
+   "name": "certifications",
+   "state": "top",
+   "width": 1920,
+   "file": "popup-certifications-top-1920.png",
+   "sha256": "98b604797840043a96ea77b557e6ca21421ece41275359267a195db4d46a2d4d"
+  }
+ ]
+}
