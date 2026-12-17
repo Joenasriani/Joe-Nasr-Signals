@@ -22,6 +22,8 @@ on:
       - "certifications/**"
       - "interactive-projects/**"
       - "video-campaigns/**"
+      - "animation-cgi/**"
+      - "faq/**"
       - "music/**"
       - "training-workshops-lectures/**"
       - "tools-technologies/**"
@@ -92,6 +94,12 @@ jobs:
                 ;;
               interactive-projects/*)
                 add_url "https://joenasr.me/interactive-projects/"
+                ;;
+              animation-cgi/*)
+                add_url "https://joenasr.me/animation-cgi/"
+                ;;
+              faq/*)
+                add_url "https://joenasr.me/faq/"
                 ;;
               video-campaigns/*)
                 add_url "https://joenasr.me/video-campaigns/"

@@ -10,9 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://joenasr.me'
 ALIASES = {'joenasr.me', 'www.joenasr.me', 'joe-nasr-signals.vercel.app'}
 INDEXABLE = {'/', '/training-workshops-lectures/', '/publications/', '/certifications/',
-             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/', '/faq/'}
-# These isolated previews deliberately do not claim a public canonical URL.
-PREVIEW_ONLY = {'/animation-cgi/'}
+             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/', '/faq/', '/animation-cgi/'}
+PREVIEW_ONLY = set()  # Preview indexing protection belongs to the deployment host.
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -80,6 +79,15 @@ def validate(root=ROOT):
             for node in nodes:
                 if node.get('@type') == 'ProfilePage' and 'dateModified' in node:
                     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})', node['dateModified']), 'ProfilePage dateModified requires a recorded datetime'
+    animation = (root / 'animation-cgi/index.html').read_text()
+    animation_schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', animation, re.S).group(1))
+    from bs4 import BeautifulSoup
+    tiles = BeautifulSoup(animation, 'html.parser').select('[data-anim-tile]')
+    listing = animation_schema['mainEntity']
+    assert listing['numberOfItems'] == len(tiles) == len(listing['itemListElement']), 'Animation schema count mismatch'
+    for position, (tile, entry) in enumerate(zip(tiles, listing['itemListElement']), 1):
+        assert (entry['position'], entry['name'], entry['url']) == (position, tile['data-anim-title'], tile['href']), 'Animation schema record mismatch'
+    assert animation_schema['about']['@id'] == ORIGIN + '/#joe-nasr'
     def values(value):
         if isinstance(value, dict):
             for v in value.values(): yield from values(v)

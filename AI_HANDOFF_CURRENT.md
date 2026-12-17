@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-12-08
+**Updated:** 2026-12-17
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -15,26 +15,26 @@ Joe Nasr (Joseph Ribal Nasr) maintains a canonical identity and work archive lin
 - Project catalogue: `projects.json` and the five detail files in `data/`
 - AI-readable identity guide: `llms.txt`
 - Credential evidence catalog: `certifications/credentials.json`; collection schema: `certifications/collection-schema.json`
-- Public collections: `training-workshops-lectures/`, `publications/`, `certifications/`, `interactive-projects/`, `video-campaigns/`, `music/`, `tools-technologies/`
+- Public collections: `training-workshops-lectures/`, `publications/`, `certifications/`, `interactive-projects/`, `video-campaigns/`, `music/`, `tools-technologies/`, `animation-cgi/`, `faq/`
 - Canonical discovery: `sitemap.xml` and `robots.txt`
 - Repository directory and inventory: `README.md`
 
 ## Website directory
 
-The canonical Signals website contains eight indexable pages. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
+The prepared newwebsite release contains ten indexable routes. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
 | Signals | https://joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
 | Training, Workshops & Lectures | https://joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
-| Research & Publications | https://joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
+| Research & Publications | https://joenasr.me/publications/ | 11 catalogue entries: six DOI records and five non-DOI editions |
 | Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
 | Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
+| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 91 brand campaign viewer entries; 201 source video records retained |
 | Music & Performance | https://joenasr.me/music/ | 82 video records and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
@@ -70,9 +70,9 @@ Confirm the saved source, CI results, deployment and live production response as
 - 25 canonical delivered-training organization records.
 - 51 broader project evidence records.
 - 67 interactive showcase entries and 68 interactive machine-readable collection records.
-- Eight publication entries: six Zenodo DOI works and two separately listed books.
+- 11 publication entries: six DOI records and five non-DOI editions; the ICF-AI edition and protocol are related records.
 - 65 documented credential records across nine disciplines.
-- 200 campaign viewer entries and 201 video source records.
+- 91 campaign viewer entries and 71 animation entries; 201 original video source records retained.
 - 82 music video records.
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
@@ -106,3 +106,7 @@ Run `python scripts/validate_site_integrity.py` alongside the existing synchroni
 ### Google live inspection follow-up – 2026-12-08
 
 Search Console live homepage test succeeded and read https://joenasr.me/ as the declared canonical, with crawl and indexing allowed. The saved Google Index report still uses the November 30 redirect crawl; a new homepage indexing request was accepted, not proof of indexing. Google detected one valid ProfilePage and one valid Dataset. The optional day-only ProfilePage `dateModified` value was removed because Google expects a DateTime; no historical clock time was invented. The original date remains in prior source history. Dataset optional `creator` and `license` warnings remain pending authoritative attribution/licensing evidence; do not invent them.
+
+## Release preparation – 17 December 2026
+
+Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 71 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.

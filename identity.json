@@ -2406,6 +2406,10 @@
     "role": "Subject libraries consolidated under the canonical Signals routes.",
     "libraries": [
       {
+        "name": "Animation & CGI",
+        "url": "https://joenasr.me/animation-cgi/"
+      },
+      {
         "name": "Campaigns & Video Productions",
         "url": "https://joenasr.me/video-campaigns/"
       },

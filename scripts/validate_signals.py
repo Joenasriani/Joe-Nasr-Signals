@@ -139,7 +139,12 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     title = re.search(r'<h3>(.*?)</h3>', card, re.S)
     assert number and title, f"Incomplete publication card {index}"
     assert int(number.group(1)) == index and entry["position"] == index, "Publication order mismatch"
-    assert unescape(title.group(1)).strip() == item["name"], f"Publication {index} title mismatch"
+    display_title = unescape(title.group(1)).strip()
+    if item["name"] == "Manipulation: The Fool & The Wise: A study of influence, deception, power and AI":
+        assert display_title == "Manipulation: The Fool & The Wise", "Manipulation display title mismatch"
+        assert "A study of influence, deception, power and AI" in unescape(card), "Missing publication subtitle"
+    else:
+        assert display_title == item["name"], f"Publication {index} title mismatch"
     assert item["@type"] in {"ScholarlyArticle", "Book", "Report", "CreativeWork"}, "Unsupported publication type"
     assert item["author"]["@id"] == "https://joenasr.me/#joe-nasr"
 
