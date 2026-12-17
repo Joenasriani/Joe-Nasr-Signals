@@ -19,6 +19,8 @@ Before edits, identity.json, projects.json, all five data/projects files, robots
 
 ## Verification
 
-Static archive synchronization, publication validation, public graph, training alignment, site integrity and 28 unit tests pass. Site integrity checks 13 HTML pages, ten canonical routes and 273 internal targets. Browser navigation passed at 360, 390, 768 and 1440 CSS pixels using local Chromium; these are emulated viewports, not physical-device tests. Player playback and every third-party destination are not certified by these checks. The Astronaut external-only playback fallback is preserved.
+Static archive synchronization, publication validation, public graph, training alignment, site integrity and 30 unit tests pass. Site integrity checks 13 HTML pages, ten canonical routes and 273 internal targets. Browser navigation passed at 360, 390, 768 and 1440 CSS pixels using local Chromium; these are emulated viewports, not physical-device tests. Player playback and every third-party destination are not certified by these checks. The Astronaut external-only playback fallback is preserved.
 
 The existing preview returns X-Robots-Tag: noindex at the hosting layer. Production search indexing and post-merge publication are separate checks after an approved merge. No public indexing request was made from newwebsite.
+
+GitHub run 50101624274 exposed a legacy FAQ synchronizer selector. Updated it to validate the current FAQ page and homepage role summary, preserving valid rich-text FAQ answers and every other schema node. Added two FAQ drift regression tests and the missing HTML-parser CI dependency. Navigation run 50101624349 passed before this CI-only follow-up.
