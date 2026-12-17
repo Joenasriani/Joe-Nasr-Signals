@@ -1,6 +1,6 @@
 # ONEJOE design system — Phase 1: baseline, inventory and proposal
 
-Status: Phase 1 complete for review. **Nothing in the served site has changed.** No deployment, no merge.
+Status: Phase 1 complete; decisions partly approved (17 Dec 2026, see section 10). **Nothing in the served site has changed.** No deployment, no merge.
 Branch: `newwebsite` · Baseline commit: `80a885943f146b6236cae151206603a6f7a3c7bd` (17 Dec 2026)
 Scope: the 12 served pages, the 7 homepage popups, every served stylesheet, inline style block and style attribute.
 
@@ -29,7 +29,7 @@ Tools (read-only, under `scripts/`, excluded from deployment):
 - `design_system/render_inventory.py BASE_URL OUT.json` — computed styles, controls, media frames and popups per page and width.
 - `design_system/rule_match.py BASE_URL` — per page, the style rules that match no element; a rule counts as unmatched when it matches nothing on every page that loads its source.
 
-Storage of the 79 MB PNG set needs a decision (section 9, D13). Until then it is held in the working session only.
+The full PNG set, manifest, checksums and determinism report are preserved on the separate `design-baseline` branch (commit `12b43e4`, approved as D13), with the source commit `80a8859` recorded.
 
 Caveats: Chromium emulation at three widths, not physical devices; WebGL and embedded players are captured in their static first state; the browser is Chrome 158.
 
@@ -403,3 +403,31 @@ Every step stays on `newwebsite`; nothing merges until Phase 5 sign-off.
 | D16 | Interactive Projects media | Fixed 4:3 frame, contain, neutral matte |
 | D17 | Section heading sizing | One formula with a per-heading optical-fit modifier bounded to ±12% |
 | D18 | Visible YouTube IDs | Remove from interface; keep in data and links (approved in principle; confirm scope) |
+
+---
+
+## 10. Decision log
+
+Recorded 17 December 2026.
+
+| # | Status | Kind | Note |
+| --- | --- | --- | --- |
+| D1 | Approved on condition | Design change | Subject to the footer typography comparison (current Inter 950 outline; Anton at the same size; Anton scaled to the current line width) |
+| D2 | Approved | Design change | JetBrains Mono replaces Courier New |
+| D3 | Approved | Design change | Georgia intros retired to Inter |
+| D4 | Pending | Design change | |
+| D5 | Approved | Design change | How the homepage satisfies the slate/ink-800 rule is a separate choice (D5a) |
+| D6 | Not approved now | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
+| D7–D12 | Pending | Design change (D9: refactor with responsive risk) | |
+| D13 | Approved, done | Process | `design-baseline` branch, commit `12b43e4`, verified from a fresh clone |
+| D14–D16 | Pending | Process / design change | |
+| D17 | Pending | Split | Phase 2 records each current heading size as a module token (no visual change); any normalisation is a later design decision |
+| D18 | Approved in principle (audit review, 17 Dec) | Content | Hide on Video and Music records; keep IDs in data and links |
+
+Rules carried into Phase 2:
+
+- Phase 2 is architectural refactoring only: rendered appearance, functionality, content, SEO configuration and responsive behaviour stay identical. The gate is zero changed captures against the baseline, plus the existing validators.
+- Approved design changes (D1 after the comparison, D2, D3, D5) are applied in Phase 3, one decision per step, each with before/after captures for sign-off.
+- Enforcement is automated with documented, narrowly scoped exceptions.
+- Work continues on `newwebsite` only; no production merge or deployment.
+- The objective is a coherent system that keeps each module's creative individuality, not a standardised template.
