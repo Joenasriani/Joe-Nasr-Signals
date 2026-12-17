@@ -72,7 +72,7 @@ Confirm the saved source, CI results, deployment and live production response as
 - 67 interactive showcase entries and 68 interactive machine-readable collection records.
 - 11 publication entries: six DOI records and five non-DOI editions; the ICF-AI edition and protocol are related records.
 - 65 documented credential records across nine disciplines.
-- 91 campaign viewer entries and 54 animation entries; 201 original video source records retained.
+- 91 campaign viewer entries and 45 animation entries; 201 original video source records retained.
 - 82 music video records.
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
@@ -109,4 +109,4 @@ Search Console live homepage test succeeded and read https://joenasr.me/ as the 
 
 ## Release preparation – 17 December 2026
 
-Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 54 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 45 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.

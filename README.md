@@ -35,7 +35,7 @@ The prepared newwebsite release contains ten indexable routes. The eight-route i
 | Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
 | Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
 | Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 91 brand campaign viewer entries; 201 source video records retained |
-| Animation & CGI | https://joenasr.me/animation-cgi/ | 54 animation, CGI and motion source videos |
+| Animation & CGI | https://joenasr.me/animation-cgi/ | 45 animation, CGI and motion source videos |
 | FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
 | Music & Performance | https://joenasr.me/music/ | 82 video records and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
@@ -284,4 +284,4 @@ Search Console live homepage test succeeded and read https://joenasr.me/ as the 
 
 ## Release preparation – 17 December 2026
 
-Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 54 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 45 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
