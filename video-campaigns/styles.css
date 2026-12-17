@@ -83,3 +83,16 @@ body::after{z-index:9999;opacity:.079;mix-blend-mode:multiply;background-image:u
  .onejoe-library #video-list .video-links{grid-column:1;padding:0}
  .onejoe-library #video-list .video-links a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4}
 }
+
+/* Continuous charcoal opening; the catalogue retains its light background. */
+body.onejoe-library main.wrap > .hero,
+body.onejoe-library main.wrap > .cinema-stage {
+  background: #151e25;
+  box-shadow: 0 0 0 100vmax #151e25;
+  clip-path: inset(0 -100vmax);
+}
+body.onejoe-library main.wrap > .cinema-stage {
+  margin-top: 0;
+  padding-bottom: 36px;
+}
+body.onejoe-library main.wrap > .hero::after { content: none; }
