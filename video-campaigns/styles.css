@@ -96,3 +96,19 @@ body.onejoe-library main.wrap > .cinema-stage {
   padding-bottom: 36px;
 }
 body.onejoe-library main.wrap > .hero::after { content: none; }
+
+/* Keep related-film artwork and title starts aligned across unequal title lengths. */
+body.onejoe-library .cinema-strip { align-items: stretch; }
+body.onejoe-library .cinema-strip > button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+body.onejoe-library .cinema-strip > button > img {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
