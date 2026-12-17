@@ -1,0 +1,620 @@
+{
+ "home:inline#0": {
+  "rules": 306,
+  "unmatched_plain": 196,
+  "unmatched_state": 2,
+  "pages": 1,
+  "examples": [
+   "#work-credits",
+   "#work-credits, #diff-2016-editor, #brick-xr-builder",
+   ".archive-controls",
+   ".archive-group-label",
+   ".archive-group-label strong",
+   ".archive-heading",
+   ".archive-heading h2",
+   ".archive-heading p"
+  ]
+ },
+ "/newwebsite.css": {
+  "rules": 275,
+  "unmatched_plain": 83,
+  "unmatched_state": 1,
+  "pages": 8,
+  "examples": [
+   ".nw-about-source-links",
+   ".nw-about-source-links a",
+   ".nw-about-source-links a:focus-visible",
+   ".nw-about-source-links a:hover",
+   ".nw-chapterlinks",
+   ".nw-chapterlinks a",
+   ".nw-constellation",
+   ".nw-core"
+  ]
+ },
+ "/training-gallery.css": {
+  "rules": 119,
+  "unmatched_plain": 23,
+  "unmatched_state": 7,
+  "pages": 1,
+  "examples": [
+   ".nw-training-collection",
+   ".nw-training-collection .oj-collection",
+   ".nw-training-dialog .nw-training-frame-number::after",
+   ".nw-training-dialog .nw-training-scrubber",
+   ".nw-training-dialog .nw-training-scrubber::-webkit-slider-thumb",
+   ".nw-training-field",
+   ".nw-training-frame",
+   ".nw-training-frame img"
+  ]
+ },
+ "/certifications-popup.css": {
+  "rules": 44,
+  "unmatched_plain": 0,
+  "unmatched_state": 5,
+  "pages": 1,
+  "examples": []
+ },
+ "/ventures.css": {
+  "rules": 71,
+  "unmatched_plain": 1,
+  "unmatched_state": 5,
+  "pages": 1,
+  "examples": [
+   ".nw-venture-sections a"
+  ]
+ },
+ "/interactive-featured.css": {
+  "rules": 111,
+  "unmatched_plain": 13,
+  "unmatched_state": 4,
+  "pages": 1,
+  "examples": [
+   ".nw-experience-card-image",
+   ".nw-experience-catalogue-detail",
+   ".nw-experience-catalogue-detail .nw-experience-copy > p",
+   ".nw-experience-catalogue-detail .nw-experience-copy h2",
+   ".nw-experience-collection-status",
+   ".nw-experience-collection-status a",
+   ".nw-experience-record",
+   ".nw-experience-record .nw-experience-links"
+  ]
+ },
+ "/publications-featured.css": {
+  "rules": 153,
+  "unmatched_plain": 14,
+  "unmatched_state": 10,
+  "pages": 1,
+  "examples": [
+   ".nw-pub-opening",
+   ".nw-pub-opening-caption",
+   ".nw-pub-opening-front",
+   ".nw-pub-opening-front > .nw-pub-report-sheet .nw-pub-report-hero",
+   ".nw-pub-opening-front > img, .nw-pub-opening-front > .nw-pub-report-sheet",
+   ".nw-pub-opening-leaf",
+   ".nw-pub-opening-light",
+   ".nw-pub-opening-pages"
+  ]
+ },
+ "/music-featured.css": {
+  "rules": 66,
+  "unmatched_plain": 0,
+  "unmatched_state": 4,
+  "pages": 1,
+  "examples": []
+ },
+ "/animation-featured.css": {
+  "rules": 46,
+  "unmatched_plain": 1,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".nw-animation-label em"
+  ]
+ },
+ "/content-notes.css": {
+  "rules": 29,
+  "unmatched_plain": 4,
+  "unmatched_state": 1,
+  "pages": 7,
+  "examples": [
+   ".nw-client-groups .client-bank-group",
+   ".nw-client-groups li",
+   ".nw-client-groups ul",
+   ".nw-client-shortlist"
+  ]
+ },
+ "/portrait-interludes.css": {
+  "rules": 34,
+  "unmatched_plain": 11,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".nw-portrait-interlude",
+   ".nw-portrait-rule",
+   ".nw-portrait-window",
+   ".nw-portrait-window img",
+   ".nw-practice-caption",
+   ".nw-practice-caption .nw-kicker",
+   ".nw-practice-caption p",
+   ".nw-practice-caption p em"
+  ]
+ },
+ "/collection-strip.css": {
+  "rules": 58,
+  "unmatched_plain": 1,
+  "unmatched_state": 6,
+  "pages": 4,
+  "examples": [
+   ".nw-project-source-links"
+  ]
+ },
+ "/clients-featured.css": {
+  "rules": 26,
+  "unmatched_plain": 0,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": []
+ },
+ "/preview-refinements.css": {
+  "rules": 18,
+  "unmatched_plain": 4,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".nw-experience-image-wrap img[src$=\"robowebsim.jpg\"]",
+   ".nw-experience-image-wrap:has(img[src$=\"robowebsim.jpg\"])",
+   ".nw-experience-screenshot img[src$=\"robowebsim.jpg\"]",
+   ".nw-experience-screenshot:has(img[src$=\"robowebsim.jpg\"])"
+  ]
+ },
+ "/spatial-modules.css": {
+  "rules": 132,
+  "unmatched_plain": 28,
+  "unmatched_state": 8,
+  "pages": 7,
+  "examples": [
+   "#experience-continuation .oj-collection-art",
+   "#experience-continuation .oj-collection-position, #experience-continuation .oj-collection-current",
+   ".anim-feature-reel + .spatial-controls",
+   ".anim-feature-reel.spatial-reel",
+   ".cinema-placeholder",
+   ".cinema-screen > iframe",
+   ".reading-cover .spatial-open",
+   ".reading-cover .spatial-open img"
+  ]
+ },
+ "/book-library.css": {
+  "rules": 113,
+  "unmatched_plain": 18,
+  "unmatched_state": 5,
+  "pages": 2,
+  "examples": [
+   ".book-picked img",
+   ".library-cover-back > .library-title-page",
+   ".library-cover-front img",
+   ".library-flight",
+   ".library-page-label",
+   ".library-plate-label",
+   ".library-reader[data-phase=\"lifting\"] .library-reader-scroll, .library-reader[data-phase=\"opening\"] .library-reader-scro",
+   ".library-reader[data-phase=\"open\"] .library-turn-cover"
+  ]
+ },
+ "/strip-consistency.css": {
+  "rules": 83,
+  "unmatched_plain": 0,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": []
+ },
+ "/faq.css": {
+  "rules": 84,
+  "unmatched_plain": 2,
+  "unmatched_state": 8,
+  "pages": 2,
+  "examples": [
+   ".faq-embedded .faq-main",
+   ".faq-embedded .faq-top"
+  ]
+ },
+ "/ux-refinements.css": {
+  "rules": 20,
+  "unmatched_plain": 5,
+  "unmatched_state": 3,
+  "pages": 3,
+  "examples": [
+   ".panel-item-navigation",
+   ".panel-item-navigation :focus-visible",
+   ".panel-item-navigation button",
+   ".panel-item-navigation button:disabled",
+   ".panel-item-navigation span"
+  ]
+ },
+ "training:inline#0": {
+  "rules": 90,
+  "unmatched_plain": 18,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".back-link",
+   ".back-link:hover, .back-link:focus-visible",
+   ".brand",
+   ".brand-copy",
+   ".brand-copy small",
+   ".brand-copy strong",
+   ".brand-mark",
+   ".confirmed-grid"
+  ]
+ },
+ "/collection-visual.css": {
+  "rules": 20,
+  "unmatched_plain": 2,
+  "unmatched_state": 0,
+  "pages": 7,
+  "examples": [
+   "body .site-header .brand-copy, body.onejoe-library .site-header .brand-copy",
+   "body .site-header .brand-mark, body.onejoe-library .site-header .brand-mark"
+  ]
+ },
+ "training:inline#2(training-visual-alignment)": {
+  "rules": 2,
+  "unmatched_plain": 0,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": []
+ },
+ "training:inline#3(training-hierarchy)": {
+  "rules": 19,
+  "unmatched_plain": 1,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".hero:has(+ .companies)"
+  ]
+ },
+ "publications:inline#0": {
+  "rules": 46,
+  "unmatched_plain": 7,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".brand",
+   ".brand-copy",
+   ".brand-copy small",
+   ".brand-copy strong",
+   ".brand-mark",
+   ".note",
+   ".verification"
+  ]
+ },
+ "publications:inline#1(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "/publications/reading-room.css": {
+  "rules": 44,
+  "unmatched_plain": 1,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   "#publications .verification"
+  ]
+ },
+ "certifications:inline#0": {
+  "rules": 76,
+  "unmatched_plain": 17,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": [
+   ".archive-list",
+   ".archive-list li",
+   ".archive-list li:last-child",
+   ".controls",
+   ".eyebrow",
+   ".hero .intro",
+   ".hero .return",
+   ".index"
+  ]
+ },
+ "/onejoe-library-v1.2.css": {
+  "rules": 80,
+  "unmatched_plain": 8,
+  "unmatched_state": 0,
+  "pages": 4,
+  "examples": [
+   ".onejoe-library .archive-list > li",
+   ".onejoe-library .hero .onejoe-back",
+   ".onejoe-library .hero .onejoe-back-row",
+   ".onejoe-library .onejoe-back-row",
+   ".onejoe-library .onejoe-back-row .onejoe-back",
+   ".onejoe-library .onejoe-back-row .onejoe-back:focus-visible",
+   ".onejoe-library .onejoe-brand",
+   ".onejoe-library header .wrap"
+  ]
+ },
+ "certifications:inline#2(onejoe-publications-header)": {
+  "rules": 17,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".onejoe-library .site-header .brand",
+   ".onejoe-library .site-header .brand-copy",
+   ".onejoe-library .site-header .brand-copy small",
+   ".onejoe-library .site-header .brand-copy strong",
+   ".onejoe-library .site-header .brand-mark"
+  ]
+ },
+ "certifications:inline#3(credential-cards)": {
+  "rules": 13,
+  "unmatched_plain": 0,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": []
+ },
+ "certifications:inline#4(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "certifications:inline#6(credentials-visual-alignment)": {
+  "rules": 4,
+  "unmatched_plain": 0,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": []
+ },
+ "/certifications/archive.css": {
+  "rules": 142,
+  "unmatched_plain": 13,
+  "unmatched_state": 2,
+  "pages": 1,
+  "examples": [
+   ".ca-detail-facts dd",
+   ".ca-detail-facts dt",
+   ".ca-detail-facts dt, .ca-detail-facts dd",
+   ".ca-detail-facts dt:first-child",
+   ".ca-document-viewport[data-zoomed=\"true\"]",
+   ".ca-document-viewport[data-zoomed=\"true\"] .ca-detail-image",
+   ".ca-flight",
+   ".ca-viewport[data-dragging=\"true\"], .ca-viewport[data-dragging=\"true\"] *"
+  ]
+ },
+ "interactive:inline#0": {
+  "rules": 89,
+  "unmatched_plain": 14,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": [
+   ".brand",
+   ".brand small",
+   ".filters .count",
+   ".hero .lead",
+   ".hero .note",
+   ".lead",
+   ".note",
+   ".note a"
+  ]
+ },
+ "interactive:inline#2(onejoe-publications-header)": {
+  "rules": 17,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".onejoe-library .site-header .brand",
+   ".onejoe-library .site-header .brand-copy",
+   ".onejoe-library .site-header .brand-copy small",
+   ".onejoe-library .site-header .brand-copy strong",
+   ".onejoe-library .site-header .brand-mark"
+  ]
+ },
+ "interactive:inline#3(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "/interactive-projects/gallery.css": {
+  "rules": 27,
+  "unmatched_plain": 0,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": []
+ },
+ "/video-campaigns/styles.css": {
+  "rules": 101,
+  "unmatched_plain": 14,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   "#playlist-counts",
+   ".brand",
+   ".coverage-note",
+   ".external-card",
+   ".external-card .source-link",
+   ".external-card h3",
+   ".external-card p",
+   ".external-list"
+  ]
+ },
+ "video:inline#2(onejoe-publications-header)": {
+  "rules": 17,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".onejoe-library .site-header .brand",
+   ".onejoe-library .site-header .brand-copy",
+   ".onejoe-library .site-header .brand-copy small",
+   ".onejoe-library .site-header .brand-copy strong",
+   ".onejoe-library .site-header .brand-mark"
+  ]
+ },
+ "video:inline#3(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "/music/styles.css": {
+  "rules": 91,
+  "unmatched_plain": 14,
+  "unmatched_state": 2,
+  "pages": 1,
+  "examples": [
+   "#playlist-counts",
+   ".brand",
+   ".category-chip",
+   ".category-index",
+   ".coverage-note",
+   ".external-list",
+   ".header-inner",
+   ".hero-note"
+  ]
+ },
+ "/music/popup-mode.css": {
+  "rules": 136,
+  "unmatched_plain": 16,
+  "unmatched_state": 24,
+  "pages": 1,
+  "examples": [
+   ".music-focus-collection",
+   ".music-focus-collection .oj-collection",
+   ".music-stage-collection",
+   ".music-wall-flight",
+   ".music-wall-focus[data-opening=\"closing\"]",
+   ".music-wall-focus[data-opening] .music-wall-focus-inner",
+   ".music-wall-player > img",
+   ".music-wall-player iframe"
+  ]
+ },
+ "music:inline#4(onejoe-publications-header)": {
+  "rules": 17,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".onejoe-library .site-header .brand",
+   ".onejoe-library .site-header .brand-copy",
+   ".onejoe-library .site-header .brand-copy small",
+   ".onejoe-library .site-header .brand-copy strong",
+   ".onejoe-library .site-header .brand-mark"
+  ]
+ },
+ "music:inline#5(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "tools:inline#0": {
+  "rules": 205,
+  "unmatched_plain": 86,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": [
+   ".brand",
+   ".brand small",
+   ".empty",
+   ".filter-field",
+   ".filter-label",
+   ".filters",
+   ".filters .count",
+   ".filters input, .filters select"
+  ]
+ },
+ "tools:inline#1(signals-header-return)": {
+  "rules": 5,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".site-header .signals-return-nav",
+   ".site-header .signals-return-nav a",
+   ".site-header .signals-return-nav a::after",
+   ".site-header .signals-return-nav a:focus-visible",
+   ".site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after"
+  ]
+ },
+ "/tools-technologies/toolkit.css": {
+  "rules": 44,
+  "unmatched_plain": 0,
+  "unmatched_state": 1,
+  "pages": 1,
+  "examples": []
+ },
+ "/animation-cgi/showcase.css": {
+  "rules": 117,
+  "unmatched_plain": 14,
+  "unmatched_state": 3,
+  "pages": 1,
+  "examples": [
+   ".anim-continuation",
+   ".anim-feature-reel",
+   ".anim-player iframe",
+   ".anim-reel-head",
+   ".anim-reel-head h3",
+   ".anim-reel-head small",
+   ".anim-reel-item",
+   ".anim-reel-item .anim-reel-image"
+  ]
+ },
+ "terms:inline#0": {
+  "rules": 11,
+  "unmatched_plain": 0,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": []
+ },
+ "itchio:inline#0": {
+  "rules": 26,
+  "unmatched_plain": 5,
+  "unmatched_state": 0,
+  "pages": 1,
+  "examples": [
+   ".card",
+   ".card a",
+   ".card h2",
+   ".card p",
+   ".cards"
+  ]
+ }
+}
