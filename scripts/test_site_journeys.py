@@ -33,11 +33,11 @@ with sync_playwright() as p:
     page.locator('.cinema-close').click();assert page.locator('.cinema-screen iframe').count()==0;assert not page.locator('.cinema-stage').is_visible();assert page.locator('#search').input_value()=='Adidas'
     assert page.locator('.cinema-thumb').first.evaluate('e=>e===document.activeElement')
    if slug=='animation-cgi/':
-    page.locator('[data-anim-search]').fill('Astronaut');assert page.locator('[data-anim-tile]:visible').count()==2
+    page.locator('[data-anim-search]').fill('Astronaut');assert page.locator('[data-anim-tile]:visible').count()==1
     page.locator('[data-anim-tile]:visible').first.click();assert not page.locator('[data-anim-play]').is_visible();assert 'Watch on YouTube' in page.locator('[data-anim-original]').inner_text()
-    page.locator('[data-anim-tile]:visible').nth(1).click();page.locator('[data-anim-play]').click();assert page.locator('[data-anim-player] iframe').count()==1
+    page.locator('[data-anim-search]').fill('Earn.Games Academy');page.locator('[data-anim-tile]:visible').first.click();page.locator('[data-anim-play]').click();assert page.locator('[data-anim-player] iframe').count()==1
     page.locator('[data-anim-player-close]').click();assert page.locator('[data-anim-player] iframe').count()==0
-    assert page.locator('[data-anim-search]').input_value()=='Astronaut'
+    assert page.locator('[data-anim-search]').input_value()=='Earn.Games Academy'
    if slug=='':
     page.locator('[data-project]').first.click();page.locator('#brand-film-collection .oj-collection-item').first.wait_for();assert page.locator('#brand-film-collection .oj-collection-item').count()==91
     page.go_back();page.wait_for_function('!document.querySelector(".nw-project-dialog").open')
