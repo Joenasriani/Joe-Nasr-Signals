@@ -1,0 +1,21 @@
+name: Design system
+on:
+  push:
+    branches: [newwebsite, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Design-system validation (ratchet and hard rules)
+        run: python scripts/validate_design_system.py
+      - name: Design-system tests
+        run: python -m unittest tests.test_design_system -v

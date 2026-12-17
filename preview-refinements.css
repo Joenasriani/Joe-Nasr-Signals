@@ -1,21 +1,21 @@
 /* Scoped corrections; the Music gallery retains its approved styling. */
-.nw-animation-bottom>a,.nw-pub-strip-footer a,.nw-experience-footer>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid #ffd21f;font:600 14px/1.5 Inter,Arial,sans-serif}
+.nw-animation-bottom>a,.nw-pub-strip-footer a,.nw-experience-footer>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--oj-accent);font:600 14px/1.5 var(--oj-font-sans)}
 .nw-experience-image-wrap:has(img[src$="robowebsim.jpg"]){overflow:hidden}
 .nw-experience-image-wrap img[src$="robowebsim.jpg"]{transform:scale(1.045)}
 .nw-experience-screenshot:has(img[src$="robowebsim.jpg"]){overflow:hidden}
 .nw-experience-screenshot img[src$="robowebsim.jpg"]{clip-path:inset(0 2% 0 0)}
 
 /* Break up the long pale sections without changing the approved Music gallery. */
-.nw-home .nw-clients-featured{background:#151e25;color:#e4eaf0}
-.nw-home .nw-clients-featured h2,.nw-clients-featured .nw-client-group-heading h3,.nw-clients-featured .nw-client-grid>.nw-client-name-featured{color:#e4eaf0}
+.nw-home .nw-clients-featured{background:var(--oj-ink-800);color:var(--oj-text-light)}
+.nw-home .nw-clients-featured h2,.nw-clients-featured .nw-client-group-heading h3,.nw-clients-featured .nw-client-grid>.nw-client-name-featured{color:var(--oj-text-light)}
 .nw-clients-featured .nw-client-group-heading{border-bottom:1px solid #697780}
 .nw-clients-featured .nw-client-group-heading>span{color:#b5c1c9}
 .nw-clients-featured .nw-client-grid>li{color:#c3cdd3;border-bottom-color:#43515b}
-.nw-home .nw-publications{background:#151e25;color:#e4eaf0}
-.nw-home .nw-publications-heading h2{color:#e4eaf0}
+.nw-home .nw-publications{background:var(--oj-ink-800);color:var(--oj-text-light)}
+.nw-home .nw-publications-heading h2{color:var(--oj-text-light)}
 .nw-home .nw-publications-heading p,.nw-home .nw-pub-strip-footer>span{color:#b5c1c9}
-.nw-home .nw-publications-stage{background:radial-gradient(ellipse at center,#26353f,#10191f);border-color:#465761}
-.nw-home .nw-pub-book,.nw-home .nw-pub-stage-index span{color:#e4eaf0}
+.nw-home .nw-publications-stage{background:radial-gradient(ellipse at center,#26353f,var(--oj-legacy-10191f));border-color:#465761}
+.nw-home .nw-pub-book,.nw-home .nw-pub-stage-index span{color:var(--oj-text-light)}
 .nw-home .nw-pub-stage-index,.nw-home .nw-pub-stage-floor,.nw-home .nw-pub-card-number{color:#b5c1c9}
-.nw-home .nw-pub-strip-footer a{color:#ffd21f}
-.nw-home .nw-pub-strip-footer a:hover{color:#151e25}
+.nw-home .nw-pub-strip-footer a{color:var(--oj-accent)}
+.nw-home .nw-pub-strip-footer a:hover{color:var(--oj-ink-800)}

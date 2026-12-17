@@ -1,10 +1,10 @@
 /* Interactive credential archive. The source documents retain their own colour and proportions. */
 body.nw-certifications {
-  --ca-ink: #151e25;
-  --ca-muted: #56636c;
-  --ca-paper: #f1efea;
+  --ca-ink: var(--oj-ink-800);
+  --ca-muted: var(--oj-muted-light);
+  --ca-paper: var(--oj-paper);
   --ca-line: #c9cbc5;
-  --ca-yellow: #ffd21f;
+  --ca-yellow: var(--oj-accent);
   background: var(--ca-paper);
   color: var(--ca-ink);
 }
@@ -21,12 +21,12 @@ body.nw-certifications .hero .wrap {
 body.nw-certifications.onejoe-library .hero .kicker {
   grid-column: 1 / -1; justify-self: start; padding: 5px 8px;
   background: var(--ca-yellow); color: var(--ca-ink) !important;
-  font: 600 10px/1.3 Inter, Arial, sans-serif; letter-spacing: .1em;
+  font: 600 10px/1.3 var(--oj-font-sans); letter-spacing: .1em;
 }
 body.nw-certifications.onejoe-library .hero h1 {
   margin: 0 !important; max-width: none;
   color: var(--ca-ink) !important;
-  font: 650 clamp(30px, 3.7vw, 58px)/1.04 Inter, Arial, sans-serif !important;
+  font: 650 clamp(30px, 3.7vw, 58px)/1.04 var(--oj-font-sans) !important;
   letter-spacing: -.055em !important;
 }
 body.nw-certifications.onejoe-library .hero h1 span {
@@ -35,11 +35,11 @@ body.nw-certifications.onejoe-library .hero h1 span {
 body.nw-certifications .hero h1 span + span { margin-left: .16em; }
 body.nw-certifications.onejoe-library .hero .wrap .onejoe-intro {
   max-width: 48ch; margin: 0; justify-self: end;
-  color: var(--ca-muted) !important; font: 400 13px/1.6 Inter, Arial, sans-serif;
+  color: var(--ca-muted) !important; font: 400 13px/1.6 var(--oj-font-sans);
 }
 body.nw-certifications .nw-section-index {
   padding: 0 var(--nw-gutter) 16px; gap: 12px 26px; border: 0;
-  font: 400 11px/1.5 Inter, Arial, sans-serif;
+  font: 400 11px/1.5 var(--oj-font-sans);
 }
 body.nw-certifications .nw-section-index a { text-underline-offset: 4px; }
 body.nw-certifications .library {
@@ -52,28 +52,28 @@ body.nw-certifications.onejoe-library .filters {
 }
 body.nw-certifications.onejoe-library .field { gap: 6px; min-width: 0; }
 body.nw-certifications.onejoe-library .field .label {
-  color: var(--ca-muted); font: 600 9px/1.2 Inter, Arial, sans-serif; letter-spacing: .12em;
+  color: var(--ca-muted); font: 600 9px/1.2 var(--oj-font-sans); letter-spacing: .12em;
 }
 body.nw-certifications.onejoe-library .filters input,
 body.nw-certifications.onejoe-library .filters select {
   height: 44px; min-height: 44px; padding: 0 12px; background: #ffffff3b;
-  border-color: var(--ca-line); font: 400 13px/1.4 Inter, Arial, sans-serif;
+  border-color: var(--ca-line); font: 400 13px/1.4 var(--oj-font-sans);
 }
 body.nw-certifications.onejoe-library .filters #clear {
   min-height: 44px; padding: 0 12px; color: var(--ca-ink);
   background: transparent; border: 1px solid var(--ca-line);
-  font: 500 11px/1.4 Inter, Arial, sans-serif; cursor: pointer;
+  font: 500 11px/1.4 var(--oj-font-sans); cursor: pointer;
 }
 body.nw-certifications.onejoe-library #count {
   margin: 12px 0 0; text-align: left; color: var(--ca-muted);
-  font: 400 11px/1.5 Inter, Arial, sans-serif; letter-spacing: 0;
+  font: 400 11px/1.5 var(--oj-font-sans); letter-spacing: 0;
 }
 body.nw-certifications :is(input, select, button, a, [tabindex]):focus-visible {
-  outline: 2px solid #806000; outline-offset: 4px;
+  outline: 2px solid var(--oj-accent-deep); outline-offset: 4px;
 }
 #ca-archive, #ca-archive *, .ca-dialog, .ca-dialog * { box-sizing: border-box; }
 #ca-archive[hidden], #ca-archive [hidden], .ca-dialog [hidden] { display: none !important; }
-#ca-archive { position: relative; margin-top: 8px; font-family: Inter, Arial, sans-serif; }
+#ca-archive { position: relative; margin-top: 8px; font-family: var(--oj-font-sans); }
 #ca-archive button, .ca-dialog button {
   font-family: inherit; color: inherit; cursor: pointer; border-radius: 0;
   letter-spacing: 0; text-transform: none;
@@ -99,7 +99,7 @@ body.nw-certifications :is(input, select, button, a, [tabindex]):focus-visible {
 .ca-zoom-controls .ca-reset { padding-inline: 12px; font-size: 11px; }
 .ca-zoom-level { min-width: 48px; text-align: center; font-size: 10px; font-variant-numeric: tabular-nums; }
 .ca-hint {
-  margin: 0 0 12px; color: var(--ca-muted); font: 400 11px/1.5 Inter, Arial, sans-serif;
+  margin: 0 0 12px; color: var(--ca-muted); font: 400 11px/1.5 var(--oj-font-sans);
 }
 .ca-viewport {
   position: relative; isolation: isolate; height: clamp(500px, calc(100svh - 340px), 820px);
@@ -137,14 +137,14 @@ body.nw-certifications :is(input, select, button, a, [tabindex]):focus-visible {
 .ca-tile-label small { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; line-height: 1.4; }
 .ca-tile-number {
   position: absolute; top: 7px; left: 7px; padding: 3px 5px; color: var(--ca-ink);
-  background: var(--ca-paper); font: 500 8px/1.2 Inter, Arial, sans-serif;
+  background: var(--ca-paper); font: 500 8px/1.2 var(--oj-font-sans);
   font-variant-numeric: tabular-nums; opacity: 0;
 }
 .ca-tile:hover .ca-tile-number, .ca-tile:focus-visible .ca-tile-number { opacity: 1; }
 .ca-intro {
   position: absolute; z-index: 4; inset: 0; display: grid; place-content: center;
   justify-items: center; gap: 22px; pointer-events: none; color: var(--ca-ink);
-  animation: ca-intro-out 600ms cubic-bezier(.22,1,.36,1) 1500ms both;
+  animation: ca-intro-out 600ms var(--oj-ease-out) 1500ms both;
 }
 .ca-intro strong {
   position: relative; display: block; font-size: clamp(58px, 10.5vw, 176px);
@@ -168,7 +168,7 @@ body.nw-certifications #records { padding-top: 24px; }
 .ca-dialog {
   width: 100%; max-width: none; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain;
-  color: var(--ca-ink); background: var(--ca-paper); font-family: Inter, Arial, sans-serif;
+  color: var(--ca-ink); background: var(--ca-paper); font-family: var(--oj-font-sans);
 }
 .ca-dialog::backdrop { background: transparent; }
 .ca-detail-shell {

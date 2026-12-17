@@ -29,7 +29,7 @@ Tools (read-only, under `scripts/`, excluded from deployment):
 - `design_system/render_inventory.py BASE_URL OUT.json` — computed styles, controls, media frames and popups per page and width.
 - `design_system/rule_match.py BASE_URL` — per page, the style rules that match no element; a rule counts as unmatched when it matches nothing on every page that loads its source.
 
-The full PNG set, manifest, checksums and determinism report are preserved on the separate `design-baseline` branch (commit `12b43e4`, approved as D13), with the source commit `80a8859` recorded.
+The baseline is preserved on the separate `design-baseline` branch (approved as D13). Phase 2 extended it to nine widths and open-menu states and made the capture timing-independent; the authoritative set is `2026-12-17-v2/` (see that branch's README).
 
 Caveats: Chromium emulation at three widths, not physical devices; WebGL and embedded players are captured in their static first state; the browser is Chrome 158.
 
@@ -410,19 +410,29 @@ Every step stays on `newwebsite`; nothing merges until Phase 5 sign-off.
 
 Recorded 17 December 2026.
 
+Updated after the second review on 17 December 2026.
+
 | # | Status | Kind | Note |
 | --- | --- | --- | --- |
-| D1 | Approved on condition | Design change | Subject to the footer typography comparison (current Inter 950 outline; Anton at the same size; Anton scaled to the current line width) |
-| D2 | Approved | Design change | JetBrains Mono replaces Courier New |
-| D3 | Approved | Design change | Georgia intros retired to Inter |
-| D4 | Pending | Design change | |
-| D5 | Approved | Design change | How the homepage satisfies the slate/ink-800 rule is a separate choice (D5a) |
-| D6 | Not approved now | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
-| D7–D12 | Pending | Design change (D9: refactor with responsive risk) | |
-| D13 | Approved, done | Process | `design-baseline` branch, commit `12b43e4`, verified from a fresh clone |
-| D14–D16 | Pending | Process / design change | |
-| D17 | Pending | Split | Phase 2 records each current heading size as a module token (no visual change); any normalisation is a later design decision |
-| D18 | Approved in principle (audit review, 17 Dec) | Content | Hide on Video and Music records; keep IDs in data and links |
+| D1 | **Decided: keep the current footer** | — | Footer stays the outlined Inter 950 (option A) with its current composition. Anton remains the hero signature typeface only |
+| D2 | Approved | Design change | JetBrains Mono replaces Courier New (Phase 3; `--oj-font-mono` token) |
+| D3 | Approved | Design change | Georgia intros retired to Inter (Phase 3) |
+| D4 | Approved | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired (Phase 3; `--oj-legacy-f7f7f5` remap) |
+| D5 | Approved | Design change | Three darks; slate never directly next to ink-800 |
+| D5a | Approved: option (i) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
+| D6 | Deferred | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
+| D7 | Approved | Design change | 11 px uppercase meta/labels, 12 px mixed case |
+| D8 | Approved | Design change | 44 px controls, 24 px standalone links, inline links exempt |
+| D9 | Approved as a target | Refactor with responsive risk | 600 / 980 / 1280 is a target, not a rigid constraint; the breakpoint rule reports only |
+| D10 | Approved | Design change | One primary, one secondary, one text-arrow action |
+| D11 | Approved | Design and function | One sticky 44 px Close |
+| D12 | Visual review required | Design change | Show the Project and Training popups with the bar before approval |
+| D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
+| D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
+| D15 | Approved | Design change | itch.io: shared shell only, content frozen |
+| D16 | Proposal required before implementation | Design change | Must keep original artwork proportions and the approved square homepage thumbnails; present the collection grid first |
+| D17 | Approved (split) | Refactor now, design later | Current heading sizes recorded as module values; normalisation only by later decision |
+| D18 | Approved | Content | Hide on both Video and Music records; keep IDs in data and links |
 
 Rules carried into Phase 2:
 

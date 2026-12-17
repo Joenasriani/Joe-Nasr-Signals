@@ -10,17 +10,17 @@
   
   <meta property="og:title" content="Campaigns &amp; Video Productions | Joe Nasr" />
 <link rel="canonical" href="https://joenasr.me/video-campaigns/">
-  <link rel="stylesheet" href="/video-campaigns/styles.css">
+  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/video-campaigns/styles.css">
 <link rel="stylesheet" href="/onejoe-library-v1.2.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://joenasr.me/video-campaigns/","name":"Campaigns & Video Productions | Joe Nasr","about":{"@type":"Person","name":"Joe Nasr","alternateName":["Joseph Ribal Nasr"],"url":"https://joenasr.me/","@id":"https://joenasr.me/#joe-nasr"},"mainEntity":{"@type":"ItemList","numberOfItems":91}}</script>
 <style id="onejoe-publications-header">
 /* Approved Publications header. Scoped to this header only. */
 .onejoe-library .site-header {
-  --ink: #101317;
-  --paper: #f7f7f5;
-  --muted: #6c6b66;
+  --ink: var(--oj-legacy-101317);
+  --paper: var(--oj-legacy-f7f7f5);
+  --muted: var(--oj-legacy-6c6b66);
   --line-strong: rgba(16, 19, 23, 0.42);
   --pad: clamp(18px, 3.4vw, 58px);
-  font: 400 16px/1.5 Arial, Helvetica, sans-serif;
+  font: 400 16px/1.5 var(--oj-font-arial-legacy);
   color: var(--ink);
 }
 .onejoe-library .site-header,
@@ -65,8 +65,8 @@
 @media(max-width:980px){.onejoe-library .site-header{grid-template-columns:auto minmax(0,1fr);gap:16px}}@media(max-width:680px){.onejoe-library .site-header{--pad:18px}.onejoe-library .site-header{height:66px;gap:10px}.onejoe-library .site-header .brand-copy{display:none}.onejoe-library .site-header .brand-copy small{display:none}.onejoe-library .site-header .brand-mark{width:36px;height:36px}}</style>
 <style id="signals-header-return">
 .site-header .signals-return-nav { grid-column: -2 / -1; justify-self: end; display: flex; align-items: center; min-width: 0; }
-.site-header .signals-return-nav a { color: #101317; font: 800 11px/1.5 Arial, Helvetica, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; position: relative; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
-.site-header .signals-return-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 7px; height: 2px; background: #d9ff4f; transition: right .2s ease; }
+.site-header .signals-return-nav a { color: var(--oj-legacy-101317); font: 800 11px/1.5 var(--oj-font-arial-legacy); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; position: relative; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.site-header .signals-return-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 7px; height: 2px; background: var(--oj-legacy-d9ff4f); transition: right .2s ease; }
 .site-header .signals-return-nav a:hover::after, .site-header .signals-return-nav a:focus-visible::after { right: 0; }
 .site-header .signals-return-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>

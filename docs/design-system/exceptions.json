@@ -1,0 +1,12 @@
+{
+ "about": "Documented, narrowly scoped exceptions to scripts/validate_design_system.py. Each entry covers one rule in one file, limited by a selector or enclosing at-rule pattern. Permanent exceptions only: temporary debt is tracked by the ratchet baseline instead. Review each entry by its review date.",
+ "exceptions": [
+  {"id": "artwork-pub-books", "rule": "colour-literal", "path": "publications-featured.css", "selector": "\\.nw-pub-(opening|book|report|cover|stage|reference)", "category": "artwork", "reason": "CSS-built book covers, opening pages and reading-room stage: paper, ink and shadow tones are part of the illustration.", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "artwork-library-books", "rule": "colour-literal", "path": "book-library.css", "selector": "\\.library-(page|reading-page|shelf|title-page|cover|spread)", "category": "artwork", "reason": "Shelf and open-book illustration (covers, pages, spine shadows).", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "experience-music-wall", "rule": "colour-literal", "path": "music/popup-mode.css", "selector": "\\.music-wall", "category": "interactive-experience", "reason": "3D music wall: poster lighting and depth tones are part of the experience.", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "experience-training-stage", "rule": "colour-literal", "path": "training-gallery.css", "selector": "\\.nw-training-stage", "category": "interactive-experience", "reason": "Three.js training gallery stage lighting.", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "artwork-tools-orbit", "rule": "colour-literal", "path": "tools-technologies/toolkit.css", "selector": "\\.tool-orbit", "category": "artwork", "reason": "Orbital tools graphic.", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "technical-reduced-motion", "rule": "important", "path": "*", "selector": "prefers-reduced-motion", "category": "technical", "reason": "Reduced-motion overrides must win over every animation and transition.", "added": "2026-12-17", "review_by": "2027-06-30"},
+  {"id": "technical-hidden", "rule": "important", "path": "*", "selector": "\\[hidden\\]", "category": "technical", "reason": "Elements with the hidden attribute must stay hidden whatever their component display value.", "added": "2026-12-17", "review_by": "2027-06-30"}
+ ]
+}

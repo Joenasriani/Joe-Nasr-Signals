@@ -1,16 +1,16 @@
 /* Shared homepage rhythm. The approved Music section and banner assets are untouched. */
 .nw-home{--strip-title:clamp(40px,5.6vw,82px);--strip-space:clamp(64px,6vw,96px)}
-.nw-home :is(#nw-selected-title,#nw-animation-act-title,#nw-clients-title,#nw-training-shortlist-title,#nw-learning-title,#nw-ventures-title,#nw-experiences-title,#nw-pub-section-title,#heroTitle){font:750 var(--strip-title)/1.04 Inter,Arial,sans-serif;letter-spacing:-.055em;max-width:none;margin:20px 0 0}
-.nw-home #nw-clients-title span{display:block;font:400 clamp(20px,2.2vw,30px)/1.3 Inter,Arial,sans-serif;letter-spacing:-.025em;margin-top:12px}
-.nw-home :is(.nw-section-heading,.nw-animation-head,.nw-clients-heading,.nw-training-shortlist-heading,.nw-learning-copy,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading,.nw-about-banner-title) .nw-kicker{display:inline-block;background:#ffd21f;color:#151e25;padding:7px 10px;font:700 10px/1.3 Inter,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;margin:0}
+.nw-home :is(#nw-selected-title,#nw-animation-act-title,#nw-clients-title,#nw-training-shortlist-title,#nw-learning-title,#nw-ventures-title,#nw-experiences-title,#nw-pub-section-title,#heroTitle){font:750 var(--strip-title)/1.04 var(--oj-font-sans);letter-spacing:-.055em;max-width:none;margin:20px 0 0}
+.nw-home #nw-clients-title span{display:block;font:400 clamp(20px,2.2vw,30px)/1.3 var(--oj-font-sans);letter-spacing:-.025em;margin-top:12px}
+.nw-home :is(.nw-section-heading,.nw-animation-head,.nw-clients-heading,.nw-training-shortlist-heading,.nw-learning-copy,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading,.nw-about-banner-title) .nw-kicker{display:inline-block;background:var(--oj-accent);color:var(--oj-ink-800);padding:7px 10px;font:700 10px/1.3 var(--oj-font-sans);letter-spacing:.11em;text-transform:uppercase;margin:0}
 .nw-home :is(#client-bank,#training,#ventures,#interactive-featured,#featured-publications){padding-block:var(--strip-space)}
 .nw-home :is(.nw-section-heading,.nw-animation-head,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading){display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:32px;align-items:end;margin-bottom:48px}
-.nw-home :is(.nw-section-heading,.nw-animation-head,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading)>p{max-width:36ch;justify-self:end;margin:0;font:400 15px/1.65 Inter,Arial,sans-serif}
+.nw-home :is(.nw-section-heading,.nw-animation-head,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading)>p{max-width:36ch;justify-self:end;margin:0;font:400 15px/1.65 var(--oj-font-sans)}
 /* Animation has a level screening grid, distinct from Campaigns' editorial arrangement. */
 .nw-home #selected-work{padding-bottom:0}
-.nw-home #animation-cgi-featured{background:#263740;color:#e4eaf0;border-top:0;margin-top:var(--strip-space);padding-block:var(--strip-space)}
+.nw-home #animation-cgi-featured{background:var(--oj-slate);color:var(--oj-text-light);border-top:0;margin-top:var(--strip-space);padding-block:var(--strip-space)}
 #animation-cgi-featured .nw-animation-head>p,#animation-cgi-featured .nw-animation-bottom>span{color:#c3cdd3}
-#animation-cgi-featured .nw-animation-bottom>a,#animation-cgi-featured .nw-animation-label small{color:#ffd21f}
+#animation-cgi-featured .nw-animation-bottom>a,#animation-cgi-featured .nw-animation-label small{color:var(--oj-accent)}
 #animation-cgi-featured .nw-animation-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
 #animation-cgi-featured .nw-animation-works li:nth-child(n){grid-column:auto;margin:0}
 #animation-cgi-featured .nw-animation-shot,#animation-cgi-featured .nw-animation-shot img{border-radius:0}
@@ -20,25 +20,25 @@
 .nw-home :is(.nw-work-arrow,.nw-venture-card-label>svg){width:24px;height:24px;font-size:24px;flex:none}
 .nw-home .nw-work-open{display:none}
 .nw-home .nw-work-label h3{font-size:clamp(20px,2vw,29px);letter-spacing:-.04em}
-.nw-home .nw-gallery-footer>a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid #a98a00;font:600 14px/1.5 Inter,Arial,sans-serif;text-decoration:none}
+.nw-home .nw-gallery-footer>a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid #a98a00;font:600 14px/1.5 var(--oj-font-sans);text-decoration:none}
 /* A warm reading surface separates Interactive from the approved Music gallery. */
-.nw-home #featured-publications{background:#f1efea;color:#151e25}
-.nw-home #featured-publications .nw-publications-heading h2{color:#151e25}
+.nw-home #featured-publications{background:var(--oj-paper);color:var(--oj-ink-800)}
+.nw-home #featured-publications .nw-publications-heading h2{color:var(--oj-ink-800)}
 .nw-home #featured-publications :is(.nw-publications-heading p,.nw-pub-strip-footer>span){color:#52616b}
-.nw-home #featured-publications .nw-pub-strip-footer a{color:#151e25}
+.nw-home #featured-publications .nw-pub-strip-footer a{color:var(--oj-ink-800)}
 .nw-home #featured-publications .library-stage{background:#e4e0d7;border:0}
 #featured-publications .nw-pub-stage-lines{display:none}
-.nw-home #featured-publications :is(.nw-pub-book,.nw-pub-stage-index span){color:#151e25}
+.nw-home #featured-publications :is(.nw-pub-book,.nw-pub-stage-index span){color:var(--oj-ink-800)}
 .nw-home #featured-publications :is(.nw-pub-stage-index,.nw-pub-stage-floor,.nw-pub-card-number,.library-status){color:#465660}
 #featured-publications .library-shelf{padding-left:28px!important;padding-right:calc(100% - var(--shelf-card) - 28px)!important;scroll-padding-inline:28px}
 #featured-publications .library-shelf .nw-pub-item{scroll-snap-align:start}
-#featured-publications .library-controls button{color:#151e25;border-color:#68747b}
+#featured-publications .library-controls button{color:var(--oj-ink-800);border-color:#68747b}
 #featured-publications .library-research{border-color:#b6b6ad}
 #featured-publications .library-research>span{color:#645100}
 /* One continuous About panel, aligned with the other section gutters. */
-.nw-home #about,.nw-home #about .nw-about-banner{background:#f1efea;color:#151e25}
+.nw-home #about,.nw-home #about .nw-about-banner{background:var(--oj-paper);color:var(--oj-ink-800)}
 .nw-home #about .nw-about-banner-title{padding-top:var(--strip-space);padding-bottom:0}
-.nw-home #about #heroTitle{color:#151e25;text-shadow:none}
+.nw-home #about #heroTitle{color:var(--oj-ink-800);text-shadow:none}
 .nw-home #about :is(.nw-about-copy,.nw-about-background){max-width:none;margin-inline:0}
 .nw-home #about .nw-about-copy{padding-top:32px}
 @media(max-width:780px){
@@ -61,7 +61,7 @@
 .nw-home #nw-clients-title{font-size:clamp(60px,6.8vw,100px);line-height:.94;width:fit-content;letter-spacing:-.055em}
 .nw-home #nw-clients-title .title-line{font:inherit;letter-spacing:inherit;margin:0}
 .nw-home #nw-clients-title .title-lead{font-size:.52em;line-height:1.1;letter-spacing:-.04em;margin-bottom:.13em}
-.nw-home #nw-clients-title .title-note{display:block;font:400 clamp(20px,2vw,28px)/1.35 Inter,Arial,sans-serif;letter-spacing:-.025em;margin:18px 0 0}
+.nw-home #nw-clients-title .title-note{display:block;font:400 clamp(20px,2vw,28px)/1.35 var(--oj-font-sans);letter-spacing:-.025em;margin:18px 0 0}
 .nw-home #nw-training-shortlist-title{font-size:clamp(64px,7.6vw,112px);line-height:.9;letter-spacing:-.065em;width:fit-content}
 .nw-home #nw-training-shortlist-title .title-lead{font-size:.62em;line-height:1;margin-bottom:.14em}
 .nw-home #nw-training-shortlist-title .title-focus{margin-left:.38em}

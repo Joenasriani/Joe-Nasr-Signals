@@ -6,7 +6,8 @@ site files. Re-run with the same browser and fonts to compare against a stored
 baseline (see compare_design_baseline.py).
 
 Usage:
-  python scripts/capture_design_baseline.py OUTPUT_DIR
+  python scripts/capture_design_baseline.py OUTPUT_DIR [--widths 1440,768,390]
+Widths available: 360, 390, 600, 680, 768, 1024, 1280, 1440, 1920
 Environment:
   CHROMIUM_EXECUTABLE  optional browser binary (same convention as the browser tests)
 """
@@ -40,7 +41,11 @@ PAGES = {
     'itchio': '/games/itchio/',
 }
 
-VIEWPORTS = {'1440': (1440, 900), '768': (768, 1024), '390': (390, 844)}
+# Core review widths first, then the responsive in-between widths.
+ALL_VIEWPORTS = {'1440': (1440, 900), '768': (768, 1024), '390': (390, 844),
+                 '360': (360, 780), '600': (600, 960), '680': (680, 1000),
+                 '1024': (1024, 768), '1280': (1280, 800), '1920': (1920, 1080)}
+DEFAULT_WIDTHS = ['1440', '768', '390']
 
 # Homepage popups and the first control that opens each one.
 POPUPS = {
@@ -72,6 +77,28 @@ def serve():
     return server, f'http://127.0.0.1:{server.server_port}'
 
 
+SETTLE_JS = '''() => {
+  // Finish one-off animations (entrances, intros) and freeze looping ones, in the page and in
+  // same-origin frames, so the captured frame never depends on timing.
+  const docs = [document];
+  for (const f of document.querySelectorAll('iframe')) { try { if (f.contentDocument) docs.push(f.contentDocument); } catch (e) {} }
+  for (const d of docs) {
+    for (const a of d.getAnimations ? d.getAnimations() : []) {
+      const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+      if (t && Number.isFinite(t.endTime)) { try { a.finish(); } catch (e) {} } else { a.pause(); }
+    }
+    if (d !== document && d.head && !d.getElementById('capture-freeze')) {
+      const s = d.createElement('style'); s.id = 'capture-freeze'; s.textContent = FREEZE; d.head.append(s);
+    }
+  }
+}'''
+
+
+def stabilise(page):
+    page.evaluate(SETTLE_JS.replace('FREEZE', json.dumps(FREEZE_CSS)))
+    page.wait_for_timeout(150)
+
+
 def settle(page, height):
     total = page.evaluate('document.documentElement.scrollHeight')
     y = 0
@@ -83,6 +110,7 @@ def settle(page, height):
     page.evaluate('window.scrollTo(0,0)')
     page.wait_for_timeout(1500)
     page.evaluate('document.fonts && document.fonts.ready')
+    stabilise(page)
     page.add_style_tag(content=FREEZE_CSS)
     page.wait_for_timeout(200)
 
@@ -92,9 +120,18 @@ def sha(path):
 
 
 def main():
-    if len(sys.argv) != 2:
+    import argparse
+    ap = argparse.ArgumentParser(usage=__doc__)
+    ap.add_argument('output')
+    ap.add_argument('--widths', default=','.join(DEFAULT_WIDTHS))
+    ap.add_argument('--states-only', action='store_true', help='capture only interaction states (open mobile menu)')
+    ns = ap.parse_args()
+    widths = ns.widths.split(',')
+    if any(w not in ALL_VIEWPORTS for w in widths):
         sys.exit(__doc__)
-    out = Path(sys.argv[1]).resolve()
+    VIEWPORTS = {w: ALL_VIEWPORTS[w] for w in widths}
+    args = [ns.output]
+    out = Path(args[0]).resolve()
     out.mkdir(parents=True, exist_ok=True)
     server, base = serve()
     records = []
@@ -118,11 +155,23 @@ def main():
                     settle(page, h)
                     if not fonts:
                         fonts = page.evaluate('names => Object.fromEntries(names.map(n => [n, document.fonts.check(`16px "${n}"`)]))', FONT_PROBES)
-                    file = out / f'page-{name}-{vp_name}.png'
-                    page.screenshot(path=str(file), full_page=True)
-                    records.append({'kind': 'page', 'name': name, 'path': path, 'width': w, 'file': file.name,
-                                    'height': page.evaluate('document.documentElement.scrollHeight'), 'sha256': sha(file)})
-                for name, selector in POPUPS.items():
+                    if not ns.states_only:
+                        file = out / f'page-{name}-{vp_name}.png'
+                        page.screenshot(path=str(file), full_page=True)
+                        records.append({'kind': 'page', 'name': name, 'path': path, 'width': w, 'file': file.name,
+                                        'height': page.evaluate('document.documentElement.scrollHeight'), 'sha256': sha(file)})
+                    toggle = page.locator('[data-menu-toggle]')
+                    if toggle.count() and toggle.first.is_visible():
+                        # Interaction state: the compact menu opened (shown below ~860px).
+                        toggle.first.click()
+                        page.wait_for_timeout(400)
+                        stabilise(page)
+                        file = out / f'state-menu-open-{name}-{vp_name}.png'
+                        page.screenshot(path=str(file))
+                        records.append({'kind': 'state', 'name': name, 'state': 'menu-open', 'width': w, 'file': file.name, 'sha256': sha(file)})
+                        toggle.first.click()
+                        page.wait_for_timeout(300)
+                for name, selector in ({} if ns.states_only else POPUPS).items():
                     page.goto(base + '/', wait_until='load')
                     page.wait_for_timeout(400)
                     opener = page.locator(selector).first
@@ -131,6 +180,7 @@ def main():
                     opener.click(timeout=5000)
                     page.wait_for_selector('dialog[open]', timeout=5000)
                     page.wait_for_timeout(1500)
+                    stabilise(page)
                     page.add_style_tag(content=FREEZE_CSS)
                     for state in ('top', 'end'):
                         if state == 'end':
@@ -140,6 +190,7 @@ def main():
                             if not moved:
                                 continue
                             page.wait_for_timeout(600)
+                            stabilise(page)
                         file = out / f'popup-{name}-{state}-{vp_name}.png'
                         page.screenshot(path=str(file))
                         records.append({'kind': 'popup', 'name': name, 'state': state, 'width': w, 'file': file.name, 'sha256': sha(file)})
@@ -151,7 +202,7 @@ def main():
         server.server_close()
     manifest = {'captured_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'commit': commit,
                 'working_tree_clean': not dirty, 'browser': version, 'fonts_available': fonts,
-                'third_party_requests': 'blocked', 'viewports': VIEWPORTS, 'records': records}
+                'third_party_requests': 'blocked', 'method': 'v2: finite animations finished, looping animations paused, page and same-origin frames', 'viewports': VIEWPORTS, 'records': records}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=1))
     print(f'{len(records)} captures -> {out}')
 

@@ -5,7 +5,7 @@
 .nw-venture-dialog * { box-sizing: border-box; }
 .nw-ventures {
   margin: 0; padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
-  background: var(--nw-paper, #f1efea); color: var(--nw-dark, #151e25);
+  background: var(--nw-paper, var(--oj-paper)); color: var(--nw-dark, var(--oj-ink-800));
   scroll-margin-top: 78px;
 }
 .nw-ventures-heading {
@@ -13,16 +13,16 @@
 }
 .nw-ventures-heading .nw-kicker {
   display: inline-block; padding: 6px 10px;
-  background: var(--nw-yellow, #ffd21f); color: var(--nw-dark, #151e25);
+  background: var(--nw-yellow, var(--oj-accent)); color: var(--nw-dark, var(--oj-ink-800));
 }
 .nw-ventures h2 {
   max-width: 12ch; margin: 0; color: inherit;
-  font: 700 clamp(42px, 5.6vw, 84px)/1.02 Inter, Arial, sans-serif;
+  font: 700 clamp(42px, 5.6vw, 84px)/1.02 var(--oj-font-sans);
   letter-spacing: -.06em;
 }
 .nw-ventures-heading > p {
-  max-width: 62ch; margin: 0; color: #56636c;
-  font: 400 14px/1.65 Inter, Arial, sans-serif;
+  max-width: 62ch; margin: 0; color: var(--oj-muted-light);
+  font: 400 14px/1.65 var(--oj-font-sans);
 }
 .nw-venture-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -33,7 +33,7 @@
 .nw-venture-card figure { margin: 0; }
 .nw-venture-card-image {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: contain;
-  background: #fff; border: 1px solid var(--nw-yellow, #ffd21f);
+  background: #fff; border: 1px solid var(--nw-yellow, var(--oj-accent));
 }
 .nw-venture-card[data-venture-open="apex-innovate"] .nw-venture-card-image {
   background: #0a0c0b;
@@ -43,12 +43,12 @@
   align-items: start; gap: 12px; margin-top: 20px;
 }
 .nw-venture-card h3 {
-  margin: 0; color: inherit; font: 700 clamp(24px, 2.2vw, 34px)/1.12 Inter, Arial, sans-serif;
+  margin: 0; color: inherit; font: 700 clamp(24px, 2.2vw, 34px)/1.12 var(--oj-font-sans);
   letter-spacing: -.045em; overflow-wrap: anywhere;
 }
 .nw-venture-card p {
-  margin: 9px 0 0; color: #56636c;
-  font: 400 13px/1.55 Inter, Arial, sans-serif;
+  margin: 9px 0 0; color: var(--oj-muted-light);
+  font: 400 13px/1.55 var(--oj-font-sans);
 }
 .nw-venture-card svg {
   width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: currentColor;
@@ -57,18 +57,18 @@
 }
 .nw-venture-card::after {
   content: ''; display: block; height: 3px; margin-top: 22px;
-  background: var(--nw-yellow, #ffd21f); transform: scaleX(0);
-  transform-origin: left; transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  background: var(--nw-yellow, var(--oj-accent)); transform: scaleX(0);
+  transform-origin: left; transition: transform 280ms var(--oj-ease-out);
 }
 .nw-venture-card:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .nw-venture-card:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-.nw-venture-card:focus-visible { outline: 3px solid #806000; outline-offset: 6px; }
+.nw-venture-card:focus-visible { outline: 3px solid var(--oj-accent-deep); outline-offset: 6px; }
 
 .nw-venture-dialog {
   width: 100%; max-width: none; height: 100dvh; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: #10171d; color: var(--nw-light, #e4eaf0);
-  font-family: Inter, Arial, sans-serif; overscroll-behavior: contain;
+  background: var(--oj-ink-900); color: var(--nw-light, var(--oj-text-light));
+  font-family: var(--oj-font-sans); overscroll-behavior: contain;
 }
 .nw-venture-dialog[open] { display: grid; grid-template-rows: 64px minmax(0, 1fr); }
 .nw-venture-dialog [hidden] { display: none !important; }
@@ -79,17 +79,17 @@
 .nw-venture-bar {
   position: relative; z-index: 2; display: flex; align-items: center;
   justify-content: space-between; gap: 20px; padding: 8px var(--nw-gutter, 32px);
-  border-bottom: 1px solid #46545e; background: #10171d;
+  border-bottom: 1px solid var(--oj-legacy-46545e); background: var(--oj-ink-900);
 }
-.nw-venture-bar > span { font: 600 10px/1.4 Inter, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.nw-venture-bar > span { font: 600 10px/1.4 var(--oj-font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .nw-venture-bar button {
   display: inline-flex; align-items: center; justify-content: center; gap: 16px;
   min-height: 44px; padding: 9px 16px; border: 1px solid #5e6a73;
-  background: #10171d; color: var(--nw-light, #e4eaf0);
-  font: 600 12px/1.2 Inter, Arial, sans-serif; cursor: pointer;
+  background: var(--oj-ink-900); color: var(--nw-light, var(--oj-text-light));
+  font: 600 12px/1.2 var(--oj-font-sans); cursor: pointer;
 }
-.nw-venture-bar button:hover { color: var(--nw-yellow, #ffd21f); border-color: var(--nw-yellow, #ffd21f); }
-.nw-venture-dialog :is(a, button):focus-visible { outline: 2px solid var(--nw-yellow, #ffd21f); outline-offset: 4px; }
+.nw-venture-bar button:hover { color: var(--nw-yellow, var(--oj-accent)); border-color: var(--nw-yellow, var(--oj-accent)); }
+.nw-venture-dialog :is(a, button):focus-visible { outline: 2px solid var(--nw-yellow, var(--oj-accent)); outline-offset: 4px; }
 .nw-venture-content {
   min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
   padding: clamp(32px, 4.5vw, 72px) var(--nw-gutter, 32px) clamp(40px, 5vw, 80px);
@@ -100,31 +100,31 @@
   display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: start; gap: clamp(28px, 4.5vw, 76px);
 }
-.nw-venture-copy .nw-kicker { color: var(--nw-yellow, #ffd21f); }
+.nw-venture-copy .nw-kicker { color: var(--nw-yellow, var(--oj-accent)); }
 .nw-venture-copy h2 {
   margin: 0 0 24px; color: inherit;
-  font: 700 clamp(42px, 5.2vw, 82px)/1.02 Inter, Arial, sans-serif;
+  font: 700 clamp(42px, 5.2vw, 82px)/1.02 var(--oj-font-sans);
   letter-spacing: -.06em; overflow-wrap: anywhere;
 }
-.nw-venture-copy > p { max-width: 44ch; margin: 0 0 20px; color: #bac5ce; font: 400 16px/1.65 Inter, Arial, sans-serif; }
-.nw-venture-copy .nw-venture-role { padding-top: 20px; margin-top: 26px; border-top: 1px solid #46545e; font-size: 12px; }
+.nw-venture-copy > p { max-width: 44ch; margin: 0 0 20px; color: var(--oj-legacy-bac5ce); font: 400 16px/1.65 var(--oj-font-sans); }
+.nw-venture-copy .nw-venture-role { padding-top: 20px; margin-top: 26px; border-top: 1px solid var(--oj-legacy-46545e); font-size: 12px; }
 .nw-venture-site {
   display: inline-flex; align-items: center; gap: 20px; min-height: 44px;
   margin-top: 8px; padding-block: 8px; border-bottom: 1px solid #ffd21f80;
-  color: var(--nw-yellow, #ffd21f); text-decoration: none; font: 600 14px/1.5 Inter, Arial, sans-serif;
+  color: var(--nw-yellow, var(--oj-accent)); text-decoration: none; font: 600 14px/1.5 var(--oj-font-sans);
 }
-.nw-venture-site:hover { border-bottom-color: var(--nw-yellow, #ffd21f); }
+.nw-venture-site:hover { border-bottom-color: var(--nw-yellow, var(--oj-accent)); }
 .nw-venture-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
 .nw-venture-screenshot { min-width: 0; margin: 0; }
-.nw-venture-screenshot img { display: block; width: 100%; height: auto; object-fit: contain; border: 1px solid #46545e; background: #fff; }
-.nw-venture-screenshot figcaption { margin-top: 12px; color: #a9b6c0; font: 400 11px/1.5 Inter, Arial, sans-serif; }
+.nw-venture-screenshot img { display: block; width: 100%; height: auto; object-fit: contain; border: 1px solid var(--oj-legacy-46545e); background: #fff; }
+.nw-venture-screenshot figcaption { margin-top: 12px; color: var(--oj-muted-dark); font: 400 11px/1.5 var(--oj-font-sans); }
 .nw-venture-sections {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px);
-  padding-top: 30px; border-top: 1px solid #46545e;
+  padding-top: 30px; border-top: 1px solid var(--oj-legacy-46545e);
 }
-.nw-venture-sections h3 { margin: 0 0 14px; color: var(--nw-light, #e4eaf0); font: 600 18px/1.3 Inter, Arial, sans-serif; letter-spacing: -.02em; }
-.nw-venture-sections p { margin: 0; color: #bac5ce; font: 400 14px/1.7 Inter, Arial, sans-serif; }
+.nw-venture-sections h3 { margin: 0 0 14px; color: var(--nw-light, var(--oj-text-light)); font: 600 18px/1.3 var(--oj-font-sans); letter-spacing: -.02em; }
+.nw-venture-sections p { margin: 0; color: var(--oj-legacy-bac5ce); font: 400 14px/1.7 var(--oj-font-sans); }
 .nw-venture-sections a { color: inherit; text-underline-offset: 4px; }
 @keyframes nw-venture-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes nw-venture-backdrop-out { from { opacity: var(--venture-backdrop-opacity, 1); } to { opacity: 0; } }
@@ -154,7 +154,7 @@
 
 /* Compact supporting context beneath the venture banners. */
 .nw-ventures .nw-venture-background { margin:24px 0 0; padding:0; border:0; max-width:none; }
-.nw-ventures .nw-venture-background > summary { justify-content:flex-start; gap:12px; width:fit-content; padding:10px 0; min-height:44px; color:#56636c; font-size:13px; font-weight:500; }
+.nw-ventures .nw-venture-background > summary { justify-content:flex-start; gap:12px; width:fit-content; padding:10px 0; min-height:44px; color:var(--oj-muted-light); font-size:13px; font-weight:500; }
 .nw-ventures .nw-venture-background > summary span { font-size:18px; line-height:1; }
 .nw-ventures .nw-venture-background[open] > summary span { transform:rotate(45deg); }
 .nw-ventures .nw-venture-background .nw-detail-body { padding-top:16px; padding-bottom:0; }
