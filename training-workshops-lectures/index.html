@@ -62,7 +62,7 @@
       --line: rgba(16, 19, 23, 0.18);
       --line-strong: rgba(16, 19, 23, 0.42);
       --max: 1520px;
-      --pad: var(--oj-gutter);
+      --pad: clamp(18px, 3.4vw, 58px);
     }
 
     * { box-sizing: border-box; }
@@ -400,7 +400,7 @@
 </style>
 <link rel="stylesheet" href="/collection-visual.css">
 <style id="training-visual-alignment">@layer legacy{
-main#top {max-width:var(--collection-max);--collection-notes-inset:var(--oj-gutter)}
+main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
 }/* end legacy layer */
 </style>
 

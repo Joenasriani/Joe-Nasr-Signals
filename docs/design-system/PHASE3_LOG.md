@@ -217,3 +217,16 @@ Not changed, reported: the Animation page uses its own gutter (`clamp(20px, 4vw,
 | Experiences, 24 scenarios | 24/24 pass. 20 open states identical. Music wall and video cinema differ only by the page column (2 px each side); their composition and behaviour are unchanged |
 | Reduced motion | Interface transitions are 0 s with `prefers-reduced-motion: reduce` |
 | Music wall, video archive layout, collection UX tests; validators; unit tests | Pass |
+
+## Correction pass, 18 Dec (Joe's review: no redesign)
+
+Joe asked to restore the original creative layout and rhythm of every module, keeping the architecture and the genuine defect fixes.
+
+| Item | Detail |
+| --- | --- |
+| Motion and Clients | Clients is back on its original ink-800; Animation keeps slate. The gutter rule added for D5a is removed (D5a superseded) |
+| Homepage strip labels | 20 sizes that group 3 raised from 10 px to 11–12 px are back to 10 px. Labels that were 8–9 px on phones keep 11–12 px (defect CD-06) |
+| Group 6 reverted | Page-edge alignment (collection columns, Training, Certifications index, Video/Music hero, header and footer at tablet width), phone client rows (back to 72 px) and the new interface transitions are all back to their earlier values. Kept: “Background, credits & sources” closes each collection with one rule |
+| Module action links | One rule in `modules/home.css` for the six homepage links (“View all …”, “Open training gallery”, “Open music collection”): Inter 600 14 px, 12 px gap to the arrow, 44 px target, 1 px rule, right-aligned at the module foot; each keeps its module colours. Gallery, Animation and Music arrows now use the same `aria-hidden` span as the others |
+
+Verified: desktop module heights match the original baseline (±3 px; Music +11 px from its 44 px link target). Phones +164 px in total, mostly the 8 px Interactive labels now readable. Thumbnails and titles align within every row as in the baseline. All six links navigate or open and close their popups at 1440 and 390 px with no script errors. Experiences 24/24, identical to the group 5 state. Validators and unit tests pass.

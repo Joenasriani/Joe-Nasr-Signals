@@ -11,7 +11,6 @@
     text-decoration: none; white-space: normal; text-align: center;
   }
   .oj-btn--primary { background: var(--oj-ink-800); color: var(--oj-accent); border-color: var(--oj-ink-800); }
-  .oj-btn { transition: background-color var(--oj-dur-fast), color var(--oj-dur-fast), border-color var(--oj-dur-fast); }
   .oj-btn--primary:hover { background: var(--oj-accent); color: var(--oj-ink-800); border-color: var(--oj-accent); }
   .oj-btn--secondary { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
   .oj-btn--secondary:hover { border-color: currentColor; }

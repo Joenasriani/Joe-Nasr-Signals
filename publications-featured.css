@@ -6,7 +6,7 @@
   scroll-margin-top:78px;isolation:isolate;
 }
 .nw-publications-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(28px,4vw,60px)}
-.nw-pub-kicker{display:inline-block;background:var(--oj-accent);color:var(--oj-ink-800);padding:7px 10px;font:700 var(--oj-text-meta)/1.2 var(--oj-font-sans);letter-spacing:.1em;text-transform:uppercase}
+.nw-pub-kicker{display:inline-block;background:var(--oj-accent);color:var(--oj-ink-800);padding:7px 10px;font:700 10px/1.2 var(--oj-font-sans);letter-spacing:.1em;text-transform:uppercase}
 .nw-publications-heading h2 {font:700 clamp(46px,6vw,94px)/.98 var(--oj-font-sans);letter-spacing:-.065em;margin:18px 0 0;max-width:10ch}
 .nw-publications-heading p {max-width:29ch;margin:0 0 7px;font:400 15px/1.7 var(--oj-font-sans);color:var(--oj-muted-light)}
 .nw-publications-stage{
@@ -44,7 +44,7 @@
 .nw-pub-report-subtitle{font:600 clamp(10px,.9vw,14px)/1.4 var(--oj-font-sans);letter-spacing:.01em}
 .nw-pub-report-footer{font:500 clamp(8px,.7vw,11px)/1.6 var(--oj-font-sans);letter-spacing:.075em;color:#abb4b9}
 .nw-pub-strip-footer{max-width:1660px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:24px auto 0}
-.nw-pub-strip-footer>span{color:#607079;font:600 var(--oj-text-meta)/1.4 var(--oj-font-sans);letter-spacing:.06em;text-transform:uppercase}
+.nw-pub-strip-footer>span{color:#607079;font:600 10px/1.4 var(--oj-font-sans);letter-spacing:.06em;text-transform:uppercase}
 .nw-pub-strip-footer a{font:600 14px/1.4 var(--oj-font-sans);color:var(--oj-ink-800);text-decoration:none;border-bottom:2px solid var(--oj-accent);padding:7px 0}
 .nw-pub-strip-footer a:hover{background:var(--oj-accent)}
 .nw-pub-book .nw-pub-cover-frame{animation:none}

@@ -63,15 +63,8 @@
 
     /* Motion */
     --oj-ease-out: cubic-bezier(.22, 1, .36, 1);   /* signature curve */
-    --oj-dur-fast: 160ms;      /* interface feedback: colour, border, underline */
-    --oj-dur-base: 260ms;      /* interface movement: underline sweeps, disclosure icons */
-    /* Creative experiences (strips, stages, 3D, galleries) keep their own timings. */
 
     /* Breakpoints (reference only; CSS custom properties cannot be used in media queries).
        Target: 600 / 980 / 1280 px with fluid values between — a target, not a rigid constraint (D9). */
-  }
-  /* Interface motion stops for people who ask for reduced motion, on every page. */
-  @media (prefers-reduced-motion: reduce) {
-    :root { --oj-dur-fast: 0ms; --oj-dur-base: 0ms; }
   }
 }

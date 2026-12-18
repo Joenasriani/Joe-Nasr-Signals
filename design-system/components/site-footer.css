@@ -58,12 +58,12 @@
   .nw-footer-index a:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
 
   @media (max-width: 860px) {
-    .nw-footer-index { padding: 28px var(--oj-gutter); }
-    footer.signals-collection-footer { padding: 0 var(--oj-gutter); }
+    .nw-footer-index { padding: 28px 20px; }
+    footer.signals-collection-footer { padding: 0 20px; }
   }
   /* Phones: two even columns on the gutter, each link a 36 px row (D8: standalone links ≥ 24 px). */
   @media (max-width: 600px) {
-    .nw-footer-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; justify-items: stretch; padding: 20px var(--oj-gutter) 24px; }
+    .nw-footer-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; justify-items: stretch; padding: 20px 20px 24px; }
     .nw-footer-index a { min-height: 36px; }
   }
 

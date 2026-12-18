@@ -419,7 +419,7 @@ Updated after the second review on 17 December 2026.
 | D3 | Approved, done (group 3) | Design change | Georgia intros (and Arial body text, CD-12) retired to Inter |
 | D4 | Approved, done (group 2) | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired |
 | D5 | Approved, done (group 2) | Design change | Three darks; slate never directly next to ink-800. Darks inside protected experiences keep their exact values |
-| D5a | Approved: option (i), done (group 2) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
+| D5a | Superseded (Joe, 18 Dec) | Design change | Clients keeps its original ink-800 and Animation its slate, so the two modules stay distinct |
 | D6 | Deferred | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
 | D7 | Approved, done (group 3) | Design change | 11 px uppercase meta/labels, 12 px mixed case; protected experiences excluded |
 | D8 | Approved, done (group 4) | Design change | 44 px controls, 24 px standalone links, inline links exempt; 48 px filter fields |

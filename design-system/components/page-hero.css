@@ -1,13 +1,12 @@
 /* Collection page hero: the dark title band under the shared header.
    The band always reaches both edges of the window, whatever container the page puts it in;
    the extension is painted with border-image outset, which neither moves the content nor
-   creates horizontal scrolling. The text starts on the page gutter: a hero placed inside an
-   already padded page column sets --page-hero-inset: 0px. Typography of the
+   creates horizontal scrolling. The content keeps the page's own column. Typography of the
    title, intro and meta stays with the pages until group 3. */
 @layer components {
   .oj-page-hero {
     margin: 0;
-    padding: clamp(40px, 7vw, 110px) var(--page-hero-inset, var(--oj-gutter));
+    padding: clamp(40px, 7vw, 110px) var(--oj-gutter);
     border: 0;
     border-radius: 0;
     background: var(--oj-ink-800);
