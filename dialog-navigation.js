@@ -17,6 +17,9 @@
  const state=()=>{const p=new URLSearchParams(location.hash.slice(1));return {name:p.get('panel'),item:p.get('item')||''};};
  const address=(name,item)=>location.pathname+location.search+'#'+new URLSearchParams({panel:name,...(item?{item}: {})});
  const finish=()=>{const fn=callback;callback=null;fn?.();};
+ // Closing steps back one history entry; the browser may restore an older scroll position for it.
+ // Keep the visitor where the popup was opened (the position the popup itself restored on close).
+ const keep=()=>{const x=scrollX,y=scrollY;addEventListener('popstate',()=>{scrollTo(x,y);requestAnimationFrame(()=>scrollTo(x,y));},{once:true});};
  function sync(def,dialog){
   if(restoring||!dialog.open)return;
   const item=def[3](dialog),s=state(),url=address(def[0],item);
@@ -26,7 +29,7 @@
  }
  function bind(){for(const def of definitions){const d=document.querySelector(def[1]);if(!d||bound.has(d))continue;bound.add(d);
   new MutationObserver(()=>sync(def,d)).observe(d,{attributes:true,attributeFilter:['open','hidden','src','data-panel-item','data-active-photo','aria-pressed'],childList:true,subtree:true});
-  d.addEventListener('close',()=>{if(restoring)return;if(state().name===def[0]){if(history.state?.onejoePanel)history.back();else{history.replaceState(history.state,'',baseURL);finish();}}else finish();});
+  d.addEventListener('close',()=>{if(restoring)return;if(state().name===def[0]){if(history.state?.onejoePanel){keep();history.back();}else{history.replaceState(history.state,'',baseURL);finish();}}else finish();});
  }}
  function opener(def,item){const all=[...document.querySelectorAll(def[2])].filter(x=>!x.closest('dialog'));return all.find(x=>def[4]?x.getAttribute(def[4])===item:(x.dataset.publicationOpen||x.closest('.pub,.record')?.id)===item)||all[0];}
  async function waitFor(test){for(let n=0;n<100;n++){if(test())return true;await new Promise(r=>setTimeout(r,30));}return false;}

@@ -32,6 +32,9 @@
   ['wheel','touchstart','pointerdown'].forEach(type=>window.addEventListener(type,cancel,{passive:true}));
   window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))cancel();});
   reduced.addEventListener('change',cancel);
-  window.addEventListener('hashchange',()=>navigate(location.hash,false));
+  // A popup is a history step (#panel=…). Leaving or entering it must not scroll the page:
+  // the visitor stays where the popup was opened.
+  const isPanel=hash=>/(^#|&)panel=/.test(hash||'');
+  window.addEventListener('hashchange',e=>{if(isPanel(new URL(e.oldURL).hash)||isPanel(location.hash))return;navigate(location.hash,false);});
   window.addEventListener('load',()=>navigate(location.hash,false,false),{once:true});
 })();
