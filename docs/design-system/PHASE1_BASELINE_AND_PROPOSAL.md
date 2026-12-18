@@ -415,13 +415,13 @@ Updated after the second review on 17 December 2026.
 | # | Status | Kind | Note |
 | --- | --- | --- | --- |
 | D1 | **Decided: keep the current footer** | — | Footer stays the outlined Inter 950 (option A) with its current composition. Anton remains the hero signature typeface only |
-| D2 | Approved | Design change | JetBrains Mono replaces Courier New (Phase 3; `--oj-font-mono` token) |
-| D3 | Approved | Design change | Georgia intros retired to Inter (Phase 3) |
+| D2 | Approved, done (group 3) | Design change | JetBrains Mono replaces Courier New, self-hosted; itch.io snapshot frozen |
+| D3 | Approved, done (group 3) | Design change | Georgia intros (and Arial body text, CD-12) retired to Inter |
 | D4 | Approved, done (group 2) | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired |
 | D5 | Approved, done (group 2) | Design change | Three darks; slate never directly next to ink-800. Darks inside protected experiences keep their exact values |
 | D5a | Approved: option (i), done (group 2) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
 | D6 | Deferred | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
-| D7 | Approved | Design change | 11 px uppercase meta/labels, 12 px mixed case |
+| D7 | Approved, done (group 3) | Design change | 11 px uppercase meta/labels, 12 px mixed case; protected experiences excluded |
 | D8 | Approved | Design change | 44 px controls, 24 px standalone links, inline links exempt |
 | D9 | Approved as a target | Refactor with responsive risk | 600 / 980 / 1280 is a target, not a rigid constraint; the breakpoint rule reports only |
 | D10 | Approved | Design change | One primary, one secondary, one text-arrow action |
@@ -455,8 +455,8 @@ Phase 3 progress (updated after each verified component group; details in `PHASE
 | Step 0, legacy cascade layer | Done 18 Dec, 0 changed captures | — |
 | 1. Shared header and footer | Done and approved 18 Dec | D15; D5 colours inside the new components; D1 untouched |
 | 2. Surfaces and section transitions | Done 18 Dec | D4, D5, D5a; Training and Music hero corners |
-| 3. Typography and hierarchy | Next | D2, D3, D7, D17 |
-| 4. Buttons, controls, carousels, popups | Pending | D8, D10, D11, D12 once approved; D6 stays deferred |
+| 3. Typography and hierarchy | Done 18 Dec | D2, D3, D7, D17 (recorded); notes component; footer readability |
+| 4. Buttons, controls, carousels, popups | Next | D8, D10, D11, D12 once approved; D6 stays deferred |
 | 5. Collection grids and artwork | Pending | D16 once approved, D18 |
 | 6. Optical alignment, spacing, responsive, motion | Pending | D9 |
 | 7. Superseded CSS removal and final validation | Pending | — |

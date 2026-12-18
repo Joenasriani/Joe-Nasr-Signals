@@ -3,7 +3,7 @@
 :root{--ink:var(--oj-ink-800);--paper:var(--oj-paper);--yellow:var(--oj-accent);--mist:#b8c3cb;--line:var(--oj-line-dark);--gutter:clamp(20px,4vw,72px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--oj-ink-900);color:var(--paper);font:400 15px/1.55 var(--oj-font-sans);overflow-x:hidden}
+body{margin:0;background:var(--oj-ink-900);color:var(--paper);--collection-notes-inset:var(--oj-gutter);font:400 15px/1.55 var(--oj-font-sans);overflow-x:hidden}
 button,input,a{font:inherit}
 a{color:inherit}
 button{cursor:pointer}
@@ -11,7 +11,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 button:disabled{cursor:default}
 .anim-top{padding:clamp(66px,7.6vw,135px) var(--gutter) 40px;max-width:1680px;margin:auto;position:relative;overflow:hidden}
 .anim-top::after{content:'ANIMATION';font:800 clamp(100px,17vw,275px)/.8 var(--oj-font-sans);letter-spacing:-.1em;color:#ffffff08;position:absolute;right:6%;top:14%;z-index:-1;pointer-events:none}
-.anim-kicker{display:inline-block;padding:6px 9px;background:var(--yellow);color:var(--ink);font:800 10px/1.3 var(--oj-font-sans);letter-spacing:.12em;text-transform:uppercase}
+.anim-kicker{display:inline-block;padding:6px 9px;background:var(--yellow);color:var(--ink);font:800 var(--oj-text-meta)/1.3 var(--oj-font-sans);letter-spacing:.12em;text-transform:uppercase}
 .anim-top h1{font:800 clamp(54px,8.7vw,145px)/.94 var(--oj-font-sans);letter-spacing:-.078em;margin:20px 0;max-width:12ch}
 .anim-top h1 span{color:var(--yellow)}
 .anim-lead{display:flex;justify-content:space-between;align-items:end;gap:20px}
@@ -62,9 +62,9 @@ button:disabled{cursor:default}
 .anim-control{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:17px;align-items:center;margin-bottom:28px}
 .anim-search{width:100%;border:1px solid #9ba2a5;border-radius:0;background:#fffdf8;padding:14px 15px;min-height:49px;color:var(--oj-ink-800);font:500 14px var(--oj-font-sans)}
 .anim-filters{display:flex;gap:6px;flex-wrap:wrap}
-.anim-filters button{background:transparent;color:#3d4a52;border:1px solid #a9afb0;padding:11px 12px;min-height:44px;font:700 11px var(--oj-font-sans)}
+.anim-filters button{background:transparent;color:#3d4a52;border:1px solid #a9afb0;padding:11px 12px;min-height:44px;font:700 var(--oj-text-small) var(--oj-font-sans)}
 .anim-filters button[aria-pressed="true"]{background:var(--ink);color:var(--oj-paper);border-color:var(--ink)}
-.anim-count{font:700 10px var(--oj-font-sans);letter-spacing:.1em;color:#52636c;margin:0 0 18px}
+.anim-count{font:700 var(--oj-text-small) var(--oj-font-sans);letter-spacing:.1em;color:#52636c;margin:0 0 18px}
 .anim-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px clamp(14px,2vw,32px);padding:0;margin:0}
 .anim-grid li[hidden]{display:none!important}
 .anim-tile{display:block;color:inherit;text-decoration:none}
@@ -72,9 +72,9 @@ button:disabled{cursor:default}
 .anim-tile-image{position:relative;aspect-ratio:16/9;background:var(--oj-ink-800);overflow:hidden;border:1px solid #bec0ba}
 .anim-tile-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--oj-ease-out)}
 .anim-tile:is(:hover,:focus-visible) img{transform:scale(1.06)}
-.anim-tile-image span{position:absolute;top:10px;left:10px;background:#151e25dc;color:var(--yellow);font:700 10px var(--oj-font-sans);padding:5px 7px;letter-spacing:.07em}
+.anim-tile-image span{position:absolute;top:10px;left:10px;background:#151e25dc;color:var(--yellow);font:700 var(--oj-text-meta) var(--oj-font-sans);padding:5px 7px;letter-spacing:.07em}
 .anim-tile h3{font:700 clamp(15px,1.4vw,20px)/1.3 var(--oj-font-sans);letter-spacing:-.035em;margin:13px 0 6px}
-.anim-tile p{margin:0;color:#586772;font:500 11px/1.4 var(--oj-font-sans)}
+.anim-tile p{margin:0;color:#586772;font:500 var(--oj-text-small)/1.4 var(--oj-font-sans)}
 .anim-no-results{padding:30px 0;color:#59656f;font-weight:600}
 .anim-no-results[hidden]{display:none!important}
 @media(min-width:901px){.anim-stage-info{justify-content:space-between}}
@@ -107,7 +107,7 @@ button:disabled{cursor:default}
  .anim-grid{gap:24px 13px}
  .anim-tile h3{font-size:14px}
  .anim-archive-heading h2{font-size:clamp(48px,13vw,66px)}
- .anim-filters button{font-size:10px;padding:10px}
+ .anim-filters button{font-size:var(--oj-text-small);padding:10px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}

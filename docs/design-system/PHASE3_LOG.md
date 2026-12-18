@@ -107,3 +107,35 @@ Creative experiences are protected: every value inside an experience stays exact
 - `scripts/design_system/who_sets.py URL SELECTOR props` lists every rule that competes for a property on an element, with its layer and media query.
 - `scripts/design_system/remove_decls.py FILE SELECTOR props` deletes those declarations from a source and prints each removal.
 - `scripts/design_system/test_experiences.py OUT --base URL` is the functional and visual regression for the protected experiences.
+
+## Group 3 — typography, hierarchy and readability
+
+Decisions: D2, D3, D7, D17. Corrections requested 18 Dec: one “Background, credits & sources” component; footer readability and index spacing. CD-12 (unplanned face mixing) closed.
+
+### What changed
+
+| Item | Detail |
+| --- | --- |
+| Metadata face (D2) | JetBrains Mono, self-hosted (`assets/fonts/jetbrains-mono/`, SIL OFL, latin + latin-ext variable files, 55 KB), preloaded on the eight pages that use it; `--oj-font-mono` now points to it. Courier New retired everywhere except the frozen itch.io snapshot |
+| Intros (D3) and body text | Georgia intros and Arial body text on the collection pages now use Inter (`--oj-font-sans`); the two legacy font tokens are deleted. Sizes unchanged. itch.io keeps its frozen typography in page-scoped values (D15) |
+| Text floors (D7) | Tokens `--oj-text-meta` (11 px, uppercase or numeric meta and labels) and `--oj-text-small` (12 px, mixed case). `scripts/design_system/text_floors.py` found 5,918 text elements under their floor at 1440/1024/768/390/360; 85 source rules in 23 owning files were raised in place. 0 remain. Protected experiences and artwork (certificate tiles, bookshelf and book covers, music wall, tools orbit, training stage, film strip, cinema) are excluded and unchanged |
+| Section index | `design-system/components/section-index.css`: one treatment (Inter 600 13 px, sentence case, as the header navigation) on Training, Certifications, Interactive and Publications; it was 13 px, 11 px uppercase tracked, and 11/10 px |
+| Background, credits & sources | `design-system/components/collection-notes.css` on six pages. One box on the page column (aligned with the footer; it was centred at 1200 px on four pages and full column on two), sentence-case summary in Inter 600 15 px (Video and Music were uppercase tracked), the indicator a static icon with the same stroke at the right edge (two pages had a text glyph, four a runtime SVG), two note columns open, one on phones. Video and Music notes no longer inherit record styling (stray rules and 58 px gaps when open). The footer rule closes the box, so there is no double line |
+| Footer readability | Credit 12 px mono; links 12 px on a 24 px line; website index Inter 500 14 px (was 400 12 px) with even 34 px spacing on desktop, and two left-aligned columns of 36 px rows on phones instead of three centred, uneven rows |
+| Headings (D17) | Recorded, not normalised: collection H1 104/700 on six pages; Animation 125/800, FAQ 112/800, Certifications 53/650, Terms 48/700 keep their module scale. Collection section H2s range 34–52 px at 700–900; normalisation stays a later decision |
+| Validation | Font literals 27 → 12 (the rest are inside the bookshelf experience and the film strip, plus the `@font-face` rules) |
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Captures, group 2 commit vs group 3, 95 captures at 1440 / 768 / 390 | Changes on every page where type changed, as intended. Homepage: strip labels and counters 8–10 px → 11 px, website index; nothing else. One capture showed the training photography popup without its photographs: a capture-timing artefact (WebGL textures still loading); a direct check shows both trees render it identically |
+| Text floors after the change | 0 elements under floor at 1440 and 390 |
+| Creative experiences, 12 scenarios × 2 widths | 24/24 pass. Open-state screenshots identical except: certifications popup (its search and zoom controls use the floors, so the certificate field starts 4 px lower; the field is unchanged), FAQ popup (labels), video cinema on phones (player buttons in JetBrains Mono, intro reflow above) |
+| Shell test, navigation test, validators, 33 unit tests, book library, shelf layout, collection UX, music wall, video archive tests | Pass |
+
+### Noted for later groups
+
+- Homepage interactive cards on phones: discipline labels at the 11 px floor now wrap to two lines; titles still align in each row. Card spacing and alignment are reviewed in groups 5 and 6.
+- Video and Music: the last record's rule and the notes rule sit 25 px apart (also before this change). Group 6.
+- Page columns: content on Training, Interactive, Video and Music starts 1.4 px left of the header gutter (48.96 vs 50.4 px); on phones 18 vs 20 px. Group 6.

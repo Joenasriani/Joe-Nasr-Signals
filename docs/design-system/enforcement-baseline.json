@@ -16,7 +16,8 @@
    "clients-featured.css": 15,
    "collection-strip.css": 12,
    "collection-visual.css": 2,
-   "content-notes.css": 3,
+   "content-notes.css": 2,
+   "design-system/components/collection-notes.css": 1,
    "design-system/components/site-footer.css": 2,
    "design-system/components/site-header.css": 14,
    "faq.css": 19,
@@ -85,12 +86,7 @@
   },
   "font-literal": {
    "book-library.css": 11,
-   "certifications/index.html": 5,
-   "collection-strip.css": 1,
-   "games/itchio/index.html": 1,
-   "interactive-projects/index.html": 2,
-   "newwebsite.css": 5,
-   "tools-technologies/index.html": 2
+   "collection-strip.css": 1
   },
   "important": {
    "book-library.css": 19,

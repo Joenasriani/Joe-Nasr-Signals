@@ -51,7 +51,7 @@
 #interactive-featured .nw-experience-card h3{font-size:clamp(17px,1.6vw,23px)}
 #interactive-featured .nw-experience-card svg{width:20px;height:20px}
 @media(max-width:899px){#interactive-featured .nw-experience-grid{grid-template-columns:repeat(2,minmax(0,250px));justify-content:start;gap:28px 20px}}
-@media(max-width:600px){#interactive-featured .nw-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}#interactive-featured .nw-experience-discipline{font-size:8px;letter-spacing:.02em}#interactive-featured .nw-experience-card p{font-size:11px}#interactive-featured .nw-experience-number{font-size:9px;top:8px;left:8px}}
+@media(max-width:600px){#interactive-featured .nw-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}#interactive-featured .nw-experience-discipline{font-size:var(--oj-text-meta);letter-spacing:.02em}#interactive-featured .nw-experience-card p{font-size:var(--oj-text-small)}#interactive-featured .nw-experience-number{font-size:9px;top:8px;left:8px}}
 
 #interactive-featured .nw-experience-number{display:none}
 

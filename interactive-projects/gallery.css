@@ -10,7 +10,7 @@
 .onejoe-library .project-grid .project-art+.num{padding-top:0}
 .onejoe-library .project-grid .record>div:not(.num),.onejoe-library .project-grid .record>p{margin-inline:22px}
 .onejoe-library .project-grid h2{font:700 clamp(21px,2vw,29px)/1.12 var(--oj-font-sans);letter-spacing:-.035em;margin:0 0 12px;overflow-wrap:anywhere}
-.onejoe-library .project-grid .meta{font-size:10px;line-height:1.5;letter-spacing:.035em}
+.onejoe-library .project-grid .meta{font-size:var(--oj-text-meta);line-height:1.5;letter-spacing:.035em}
 .onejoe-library .project-grid .record>p{font:400 14px/1.65 var(--oj-font-sans);margin-top:18px;margin-bottom:24px;color:var(--oj-muted-light);max-width:none}
 .onejoe-library .project-grid .record-links{margin-top:auto;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid var(--oj-legacy-c8cbc7)}
 .onejoe-library .project-grid .record-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:none;text-align:left;white-space:normal;font:700 11px/1.4 var(--oj-font-sans);letter-spacing:.02em;border-bottom:1px solid #b18b00;padding:6px 0}

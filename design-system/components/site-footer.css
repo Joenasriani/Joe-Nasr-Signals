@@ -3,6 +3,8 @@
    Reference for the index: the homepage. The collection footer had four arrangements
    (inline, stacked, centred, inset); it now has one: credit on the left, links and the
    return link at the end, on the page gutter.
+   Type: credit in the mono metadata voice at 12 px, links 12 px tracked capitals on a 24 px line,
+   index links Inter 500 14 px on 32 px rows (36 px on phones, in two columns).
    Surface: light by default; data-surface="dark" for pages that end on a dark field
    (Animation), where the links take the accent as they did before. */
 
@@ -17,7 +19,7 @@
     --footer-text: var(--oj-muted-light); --footer-link: var(--oj-ink-800); --footer-line: var(--oj-line-light);
     background: transparent; color: var(--footer-text);
     border: 0; border-radius: 0; box-shadow: none;
-    font: 400 11px/1.5 var(--oj-font-mono); letter-spacing: .05em; text-transform: none; text-align: start;
+    font: 400 12px/1.6 var(--oj-font-mono); letter-spacing: .02em; text-transform: none; text-align: start;
   }
   .signals-footer-inner {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px;
@@ -34,30 +36,35 @@
   footer.signals-collection-footer a {
     display: inline-block; margin: 0; padding: 0; background: none; border: 0;
     color: var(--footer-link);
-    font: 800 11px/1.5 var(--oj-font-arial-legacy); letter-spacing: .14em; text-transform: uppercase;
+    font: 800 12px/24px var(--oj-font-sans); letter-spacing: .1em; text-transform: uppercase;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
   }
   footer.signals-collection-footer a:hover { color: var(--footer-link); text-decoration-color: var(--oj-accent); }
   footer.signals-collection-footer a:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
 
   .nw-footer-index {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 16px 28px;
-    width: auto; max-width: none; margin: 0; padding: 30px var(--oj-gutter);
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 34px;
+    width: auto; max-width: none; margin: 0; padding: 32px var(--oj-gutter);
     background: var(--oj-ink-800); color: var(--oj-text-light);
     border: 0; border-radius: 0;
     font: 400 16px/1.5 var(--oj-font-sans); letter-spacing: normal; text-transform: none; text-align: start;
   }
   .nw-footer-index a {
-    display: inline; margin: 0; padding: 0; background: none; border: 0;
-    color: inherit; font: 400 12px/1.5 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
+    display: inline-flex; align-items: center; min-height: 32px; margin: 0; padding: 0; background: none; border: 0;
+    color: inherit; font: 500 14px/1.4 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
     text-decoration: none;
   }
   .nw-footer-index a:hover { color: var(--oj-accent); }
   .nw-footer-index a:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
 
   @media (max-width: 860px) {
-    .nw-footer-index { padding: 30px 20px; }
+    .nw-footer-index { padding: 28px 20px; }
     footer.signals-collection-footer { padding: 0 20px; }
+  }
+  /* Phones: two even columns on the gutter, each link a 36 px row (D8: standalone links ≥ 24 px). */
+  @media (max-width: 600px) {
+    .nw-footer-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; justify-items: stretch; padding: 20px 20px 24px; }
+    .nw-footer-index a { min-height: 36px; }
   }
 
   /* A footer placed inside a content column (FAQ) takes the column's edges, not the page gutter. */

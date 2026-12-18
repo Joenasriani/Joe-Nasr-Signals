@@ -27,6 +27,8 @@ design-system/components/site-header.js    compact menu and scroll progress
 design-system/components/site-footer.css   collection footer and website index
 design-system/components/icon.css          directional icons shipped in the markup
 design-system/components/page-hero.css     dark title band of the collection pages (class oj-page-hero)
+design-system/components/section-index.css section navigation under a collection hero
+design-system/components/collection-notes.css  “Background, credits & sources” disclosure
 design-system/modules/home.css             homepage module surfaces and transitions
 design-system/modules/animation.css        Animation & CGI page rules
 ```
@@ -58,7 +60,7 @@ placed after `</main>`. Arrows are static `<svg class="nw-icon">` icons, not tex
 | Colour (system) | `--oj-accent`, `--oj-accent-hover`, `--oj-accent-deep`, `--oj-ink-800`, `--oj-ink-900`, `--oj-slate`, `--oj-paper`, `--oj-paper-warm`, `--oj-text-light`, `--oj-muted-light`, `--oj-muted-dark`, `--oj-line-dark`, `--oj-line-dark-strong`, `--oj-line-light` |
 | Surfaces | Light: paper (default), paper-warm (reading). Dark: ink-800 (dark modules, header, hero bands), slate (Animation and Clients feature field), ink-900 (popups, homepage footer). Slate never meets ink-800 |
 | Colour (transitional) | `--oj-legacy-<hex>` — values still rendered today; approved decisions remap or retire them (D4, D5, D15). Never use in new code. |
-| Type | `--oj-font-sans`, `--oj-font-display` (Anton, hero signature), `--oj-font-mono`, `--oj-font-serif-legacy`, `--oj-font-arial-legacy` |
+| Type | `--oj-font-sans` (Inter, everything), `--oj-font-display` (Anton, hero signature), `--oj-font-mono` (JetBrains Mono, self-hosted: metadata, indexes, counts, credits); floors `--oj-text-meta` 11 px (uppercase or numeric) and `--oj-text-small` 12 px (mixed case) |
 | Layout | `--oj-gutter`, `--oj-section-y`, `--oj-max` |
 | Motion | `--oj-ease-out` |
 
@@ -95,6 +97,7 @@ Three.js scenes, homepage module strips, popup pages and their media, the booksh
 3. Before and after any change, capture and compare against the baseline on the `design-baseline` branch (add `--hide-shell` to both captures to compare page content alone):
    `python scripts/capture_design_baseline.py /tmp/candidate --widths 1440,768,390,360,600,680,1024,1280,1920`
    `python scripts/compare_design_baseline.py PATH/TO/design-baseline/2026-12-17-v2 /tmp/candidate`
-4. A difference is investigated, not masked: find the rule that changed the result and correct it at its source. `scripts/design_system/who_sets.py URL SELECTOR props` lists the competing rules; `scripts/design_system/remove_decls.py` deletes the legacy declarations a component takes over.
-5. Run the functional tests: `python scripts/design_system/test_shell_browser.py`, `python scripts/test_navigation_browser.py` and `python scripts/design_system/test_experiences.py OUT --base URL` (before and after).
-6. Visual changes ship only as approved decisions (see the decision register in `docs/design-system/`).
+4. Text sizes: nothing visible below the floors; `python scripts/design_system/text_floors.py --base URL` audits every page (and `--apply` raises a size inside its owning rule).
+5. A difference is investigated, not masked: find the rule that changed the result and correct it at its source. `scripts/design_system/who_sets.py URL SELECTOR props` lists the competing rules; `scripts/design_system/remove_decls.py` deletes the legacy declarations a component takes over.
+6. Run the functional tests: `python scripts/design_system/test_shell_browser.py`, `python scripts/test_navigation_browser.py` and `python scripts/design_system/test_experiences.py OUT --base URL` (before and after).
+7. Visual changes ship only as approved decisions (see the decision register in `docs/design-system/`).

@@ -5,7 +5,7 @@
 .nw-music-featured:before{content:'';pointer-events:none;position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(to bottom,transparent 0 39px,#53616d 40px 41px);mask-image:linear-gradient(to bottom,transparent 2%,black 24%,black 76%,transparent)}
 .nw-music-featured-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 0 clamp(30px,4vw,64px)}
 .nw-music-featured-head h2{font:750 clamp(52px,7.3vw,112px)/.97 var(--oj-font-sans);letter-spacing:-.077em;margin:15px 0 0;max-width:10ch}
-.nw-music-featured-head .nw-kicker{display:inline-block;padding:6px 10px;background:var(--oj-accent);color:var(--oj-ink-800);font:700 10px/1.4 var(--oj-font-sans);letter-spacing:.12em;text-transform:uppercase}
+.nw-music-featured-head .nw-kicker{display:inline-block;padding:6px 10px;background:var(--oj-accent);color:var(--oj-ink-800);font:700 var(--oj-text-meta)/1.4 var(--oj-font-sans);letter-spacing:.12em;text-transform:uppercase}
 .nw-music-featured-head>p{max-width:34ch;color:#aebbc5;font:400 14px/1.7 var(--oj-font-sans);margin:0 0 7px}
 .nw-music-spectrum{height:50px;display:flex;align-items:center;justify-content:space-between;gap:3px;max-width:700px;overflow:hidden;opacity:.7;margin-bottom:24px;pointer-events:none}
 .nw-music-spectrum span{width:2px;min-width:2px;height:var(--h,30%);background:var(--oj-accent);opacity:.55;transform-origin:center}
@@ -23,15 +23,15 @@
 .nw-music-image>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--oj-ease-out),filter .4s ease;filter:saturate(.84)}
 .nw-music-card:hover .nw-music-image img,.nw-music-card:focus-visible .nw-music-image img{transform:scale(1.035);filter:saturate(1.08)}
 .nw-music-image:after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#05090d99);pointer-events:none}
-.nw-music-id{position:absolute;z-index:2;left:12px;top:12px;background:#151e25e8;color:var(--oj-accent);padding:7px 9px;font:700 10px/1 var(--oj-font-sans);letter-spacing:.1em}
+.nw-music-id{position:absolute;z-index:2;left:12px;top:12px;background:#151e25e8;color:var(--oj-accent);padding:7px 9px;font:700 var(--oj-text-meta)/1 var(--oj-font-sans);letter-spacing:.1em}
 .nw-music-needle{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:38px;height:38px;border:1px solid #e4eaf099;border-radius:50%;background:#151e25dd;color:var(--oj-accent);font:700 18px var(--oj-font-sans);transition:transform .5s}
 .nw-music-card:hover .nw-music-needle{transform:rotate(90deg)}
 .nw-music-caption{padding:15px 0 0;display:block}
-.nw-music-caption small{display:block;color:var(--oj-accent);font:700 10px/1.4 var(--oj-font-sans);letter-spacing:.1em;text-transform:uppercase}
+.nw-music-caption small{display:block;color:var(--oj-accent);font:700 var(--oj-text-meta)/1.4 var(--oj-font-sans);letter-spacing:.1em;text-transform:uppercase}
 .nw-music-caption strong{display:block;margin:8px 0 0;font:750 clamp(19px,2vw,31px)/1.15 var(--oj-font-sans);letter-spacing:-.045em}
 .nw-music-caption em{display:block;margin-top:6px;font:400 12px/1.5 var(--oj-font-sans);color:#adbac4}
 .nw-music-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:clamp(38px,5vw,70px);padding-top:23px;border-top:1px solid #55626c}
-.nw-music-footer span{font:600 10px var(--oj-font-sans);letter-spacing:.1em;color:#9fadb7;text-transform:uppercase}
+.nw-music-footer span{font:600 var(--oj-text-meta) var(--oj-font-sans);letter-spacing:.1em;color:#9fadb7;text-transform:uppercase}
 .nw-music-footer a{color:var(--oj-accent);text-decoration:none;font:700 13px var(--oj-font-sans);border-bottom:1px solid #ffd21fa8;padding:8px 0}
 .nw-music-footer a:hover{border-color:var(--oj-accent)}
 .nw-music-card:focus-visible{outline:2px solid var(--oj-accent);outline-offset:5px}
@@ -64,10 +64,10 @@
  .nw-music-image{aspect-ratio:1.7}
  .nw-music-pieces{gap:24px 12px}
  .nw-music-caption{padding-top:10px}
- .nw-music-caption small{font-size:9px}
+ .nw-music-caption small{font-size:var(--oj-text-meta)}
  .nw-music-caption strong{font-size:15px}
- .nw-music-caption em{font-size:10px}
- .nw-music-id{top:6px;left:6px;font-size:8px;padding:5px}
+ .nw-music-caption em{font-size:var(--oj-text-small)}
+ .nw-music-id{top:6px;left:6px;font-size:var(--oj-text-meta);padding:5px}
  .nw-music-needle{bottom:7px;right:7px;width:28px;height:28px;font-size:15px}
  .nw-music-dialog-bar{padding-inline:18px}
  .nw-music-dialog-bar>span{font-size:9px}

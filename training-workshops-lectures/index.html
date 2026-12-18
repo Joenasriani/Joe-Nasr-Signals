@@ -50,7 +50,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/components/site-header.css"><link rel="stylesheet" href="/design-system/components/site-footer.css"><link rel="stylesheet" href="/design-system/components/icon.css"><link rel="stylesheet" href="/design-system/components/page-hero.css"><script src="/design-system/components/site-header.js" defer></script><style>@layer legacy{
+  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="preload" href="/assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design-system/components/site-header.css"><link rel="stylesheet" href="/design-system/components/site-footer.css"><link rel="stylesheet" href="/design-system/components/icon.css"><link rel="stylesheet" href="/design-system/components/collection-notes.css"><link rel="stylesheet" href="/design-system/components/section-index.css"><link rel="stylesheet" href="/design-system/components/page-hero.css"><script src="/design-system/components/site-header.js" defer></script><style>@layer legacy{
     :root {
       --ink: var(--oj-legacy-101317);
       --paper: var(--oj-paper);
@@ -71,7 +71,7 @@
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font-family: var(--oj-font-arial-legacy);
+      font-family: var(--oj-font-sans);
       font-size: 16px;
       line-height: 1.5;
       overflow-x: hidden;
@@ -157,7 +157,7 @@
     .section-label,
     .entry-type,
     .meta-label {
-      font: 700 10px/1.2 var(--oj-font-mono);
+      font: 700 var(--oj-text-meta)/1.2 var(--oj-font-mono);
       letter-spacing: .15em;
       text-transform: uppercase;
     }
@@ -181,7 +181,7 @@
     .hero-intro {
       max-width: 870px;
       margin: clamp(34px, 5vw, 62px) 0 0 clamp(0px, 7vw, 110px);
-      font-family: var(--oj-font-serif-legacy);
+      font-family: var(--oj-font-sans);
       font-size: clamp(19px, 2vw, 29px);
       line-height: 1.35;
     }
@@ -222,7 +222,7 @@
     }
     .section-head p {
       margin: 0;
-      font-family: var(--oj-font-serif-legacy);
+      font-family: var(--oj-font-sans);
       font-size: clamp(17px, 1.55vw, 23px);
       line-height: 1.4;
     }
@@ -264,13 +264,13 @@
       display: block;
       margin-top: 6px;
       color: var(--muted);
-      font: 400 12px/1.4 var(--oj-font-arial-legacy);
+      font: 400 12px/1.4 var(--oj-font-sans);
       letter-spacing: normal;
       text-transform: none;
     }
 
     .company-context { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px; }
-    .company-context h3 { margin: 0 0 14px; font: 700 12px/1.4 var(--oj-font-arial-legacy); }
+    .company-context h3 { margin: 0 0 14px; font: 700 12px/1.4 var(--oj-font-sans); }
     .company-context .company-list { grid-template-columns: minmax(0, 1fr); }
 
     .year-block {
@@ -880,7 +880,7 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
       </div>
     </section>
 
-  <details class="collection-notes" id="practice-and-sources"><summary>Background, credits &amp; sources <span aria-hidden="true">↗</span></summary><div class="source-notes-grid"><article class="source-note">
+  <details class="collection-notes" id="practice-and-sources"><summary>Background, credits &amp; sources <span aria-hidden="true"><svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></summary><div class="source-notes-grid"><article class="source-note">
 <h3>Corporate Training &amp; Guest Lecturing</h3>
 <p>Professional training and guest lecturing across design, multimedia and creative technology, including corporate, academic and government engagements.</p>
 <p class="practice-evidence-line">Selected engagements: Government of Dubai Media Office (GDMO), The Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi (HHEO), Ministry of Culture and Knowledge Development, Cartier Middle East and ITP Media Group.</p>
