@@ -1,4 +1,4 @@
-
+@layer legacy{
 /* ONEJOE / Animation & CGI editorial showcase. Preview-only visual layer. */
 :root{--ink:var(--oj-ink-800);--paper:var(--oj-paper);--yellow:var(--oj-accent);--mist:#b8c3cb;--line:var(--oj-line-dark);--gutter:clamp(20px,4vw,72px)}
 *{box-sizing:border-box}
@@ -126,3 +126,4 @@ button:disabled{cursor:default}
 
 .anim-play[hidden]{display:none!important}
 .anim-stage-actions>a.anim-play{color:var(--ink);border-color:var(--yellow)}
+}/* end legacy layer */

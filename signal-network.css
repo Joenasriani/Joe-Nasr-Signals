@@ -1,3 +1,4 @@
+@layer legacy{
 /* Six original destinations, connected through a readable, keyboard-accessible map. */
 .nw-map{position:relative;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:6vw}
 .nw-map>.nw-legacy-anchor{position:absolute;top:0;left:0}
@@ -17,3 +18,4 @@
 @media(max-width:1050px){.nw-map{grid-template-columns:minmax(0,1fr);gap:40px}.signal-network{grid-column:1;grid-row:2;width:100%;max-width:760px}.nw-map-heading h2 br{display:none}}
 @media(max-width:600px){.signal-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.signal-wires{display:none}.signal-network{border-top:1px solid #52636e;padding-top:56px}.signal-hub{top:20px}.signal-card{padding:10px 10px 14px}.signal-card>span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.signal-wires path{animation:none}.signal-card{transition:none;transform:none!important}}
+}/* end legacy layer */

@@ -1,3 +1,4 @@
+@layer legacy{
 /* Interactive credential archive. The source documents retain their own colour and proportions. */
 body.nw-certifications {
   --ca-ink: var(--oj-ink-800);
@@ -311,3 +312,4 @@ html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: 24px
 @media (max-width: 760px) {
   .ca-detail-shell[data-collection-shelf] { display: flex; }
 }
+}/* end legacy layer */

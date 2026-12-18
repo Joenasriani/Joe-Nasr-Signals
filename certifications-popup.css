@@ -1,3 +1,4 @@
+@layer legacy{
 /* The homepage learning entry opens the credential archive in place. */
 .nw-learning,
 .nw-learning *,
@@ -98,3 +99,4 @@
 @media (prefers-reduced-motion: reduce) {
   .nw-learning *, .nw-certifications-dialog, .nw-certifications-dialog::backdrop { animation: none !important; transition: none !important; }
 }
+}/* end legacy layer */

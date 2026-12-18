@@ -1,3 +1,4 @@
+@layer legacy{
 :root{--ink:var(--oj-legacy-101317);--paper:var(--oj-legacy-f7f7f5);--acid:var(--oj-accent);--muted:var(--oj-legacy-6c6b66);--line:rgba(16,19,23,.18);--max:1440px;--pad:clamp(20px,4vw,64px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -75,3 +76,4 @@ body::after{z-index:9999;opacity:.079;mix-blend-mode:multiply;background-image:u
 @media(max-width:420px){.guitar-filters{grid-template-columns:1fr}}
 
 .video-card[hidden]{display:none}
+}/* end legacy layer */

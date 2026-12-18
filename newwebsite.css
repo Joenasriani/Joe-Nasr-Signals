@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap');
-
+@layer legacy{
 /* Experimental website. Image proportions and native navigation are the baseline. */
 :root {
   --nw-dark: var(--oj-ink-800);
@@ -329,3 +329,4 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
 .nw-about-source-links a:hover { background:var(--oj-accent); }
 .nw-about-source-links a:focus-visible { outline:2px solid #ac8000; outline-offset:3px; }
 @media(max-width:700px){.nw-about-source-links{gap:9px 20px;font-size:11px}}
+}/* end legacy layer */

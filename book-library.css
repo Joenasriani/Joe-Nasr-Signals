@@ -1,3 +1,4 @@
+@layer legacy{
 /* A stable shelf: movement follows browsing and selection, never an intro. */
 .library-stage{min-height:0!important;padding:64px 0 24px!important;overflow:hidden;--shelf-card:clamp(210px,24vw,300px)}
 .library-shelf{position:relative!important;inset:auto!important;display:flex!important;gap:clamp(30px,5vw,72px)!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc((100% - var(--shelf-card))/2);padding:36px calc((100% - var(--shelf-card))/2) 38px!important;transform:none!important;transition:none!important;perspective:1400px;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#697780 transparent;cursor:grab;isolation:isolate}
@@ -58,3 +59,4 @@
 .library-reader-pick span{font:500 12px/1.4 var(--oj-font-sans)}
 .library-reader-pick[aria-pressed="true"]{border-color:var(--oj-accent);color:var(--oj-accent);background:#ffffff07}
 @media(max-width:700px){.library-reader-browse{margin-top:32px}.library-reader-shelf{gap:16px}.library-reader-pick{flex-basis:110px}.library-reader-pick img{height:148px}}
+}/* end legacy layer */

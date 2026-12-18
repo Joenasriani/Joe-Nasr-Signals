@@ -1,3 +1,4 @@
+@layer legacy{
 /* Visual browsing for the existing 67-project archive. */
 .onejoe-library .hero .onejoe-intro{font-family:var(--oj-font-sans);font-size:16px;line-height:1.65;max-width:48ch}
 .onejoe-library .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;border:0;margin-top:24px;align-items:stretch}
@@ -27,3 +28,4 @@
 
 
 .project-grid .project-art{padding:18px;box-sizing:border-box}
+}/* end legacy layer */

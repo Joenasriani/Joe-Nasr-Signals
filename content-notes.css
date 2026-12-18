@@ -1,3 +1,4 @@
+@layer legacy{
 /* Compact context, keeping the curated modules as the homepage hierarchy. */
 .nw-home .nw-about { background:var(--oj-paper); color:var(--oj-ink-800); padding:clamp(56px,8vw,120px) var(--nw-gutter); }
 .nw-home .nw-about h2 { margin:0 0 28px; font:700 clamp(52px,8vw,120px)/1 var(--oj-font-sans); letter-spacing:-.065em; }
@@ -27,3 +28,4 @@
 @media(max-width:650px) { .nw-detail-body,.source-notes-grid { grid-template-columns:1fr; gap:24px; } .nw-client-groups ul { columns:1; } .collection-notes { padding:0 16px; } }
 
 .nw-home #selected-work { padding-bottom:clamp(40px,5vw,72px); }
+}/* end legacy layer */

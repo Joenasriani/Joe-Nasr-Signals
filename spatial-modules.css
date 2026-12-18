@@ -1,3 +1,4 @@
+@layer legacy{
 /* Isolated spatial-modules preview. Content and native links remain the foundation. */
 .spatial-open{appearance:none;display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;text-align:inherit;cursor:pointer;font:inherit}
 .spatial-open:focus-visible,.spatial-controls button:focus-visible{outline:2px solid #d1a800;outline-offset:5px}
@@ -75,3 +76,4 @@
 @media(max-width:700px){.spatial-dialog{width:100%;max-height:none}.spatial-dialog header{gap:16px;font-size:10px}.spatial-detail{padding:28px 20px}.spatial-dialog .spatial-art img{max-height:55dvh}}
 .spatial-close{flex:none;white-space:nowrap;text-transform:none;letter-spacing:0}
 .spatial-actions a svg{color:inherit;stroke:currentColor}
+}/* end legacy layer */

@@ -1,4 +1,4 @@
-
+@layer legacy{
 /* Separate cinematic second act INSIDE existing Media, without a duplicate category. */
 .nw-animation-act,.nw-animation-act *{box-sizing:border-box}
 .nw-animation-act{position:relative;padding:clamp(75px,9vw,140px) var(--nw-gutter,20px) clamp(72px,7vw,125px);margin-top:clamp(60px,6vw,110px);border-top:1px solid #a7a8a2;color:var(--oj-ink-800)}
@@ -50,3 +50,4 @@
  .nw-animation-bottom{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.nw-animation-work *{transition:none!important}}
+}/* end legacy layer */

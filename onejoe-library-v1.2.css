@@ -1,3 +1,4 @@
+@layer legacy{
 /* ONEJOE External Library UI v1.2.0 – 2026-10-17.
    One source copied byte-for-byte to each independent archive. Signals read-only.
    Source reference: current Interactive Projects headline/geometry.
@@ -85,3 +86,4 @@
 .onejoe-library .onejoe-back-row .onejoe-back:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .onejoe-library .category-index{display:none!important}
 @media(max-width:800px){.onejoe-library .onejoe-filters{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 10px}.onejoe-library .onejoe-filters .onejoe-reset{width:100%}.onejoe-library .onejoe-results{margin:14px 0 24px}}
+}/* end legacy layer */

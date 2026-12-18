@@ -1,3 +1,4 @@
+@layer legacy{
 /* ONEJOE / publications feature. Bespoke spatial reading room based on user-supplied motion references. */
 .nw-publications,.nw-publications *, .nw-publication-dialog,.nw-publication-dialog *{box-sizing:border-box}
 .nw-publications {
@@ -220,3 +221,4 @@
  .nw-pub-item-quest-xsa{left:79%;width:16%}
  .nw-pub-card-meta{margin-top:30px;padding-inline:5px}
 }
+}/* end legacy layer */

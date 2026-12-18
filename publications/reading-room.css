@@ -1,3 +1,4 @@
+@layer legacy{
 /* Original covers introduce the books; research remains clearly identified as research. */
 .hero .intro{font-family:var(--oj-font-sans);line-height:1.6}
 #publications{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px;margin:32px 0 64px}
@@ -38,3 +39,4 @@
 @media(max-width:1000px){#publications .pub:has(.reading-cover),#publications .pub:last-child{grid-column:span 1}}
 @media(max-width:600px){#publications .reading-cover{min-height:330px;max-height:none;padding:24px 0 20px}#publications .reading-cover .library-archive-pick{height:280px}}
 @media(prefers-reduced-motion:reduce){#publications .reading-cover .library-archive-pick{transition:none;transform:none}}
+}/* end legacy layer */

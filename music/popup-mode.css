@@ -1,4 +1,4 @@
-
+@layer legacy{
 /* Query-scoped presentation of the existing /music/ source archive inside homepage modal. */
 html.music-popup,html.music-popup body{background:var(--oj-legacy-111820)!important;color:var(--oj-text-light)}
 html.music-popup .site-header,html.music-popup .hero,html.music-popup .nw-featured,html.music-popup .catalog[aria-labelledby="streaming-heading"],html.music-popup .catalog[aria-labelledby="related-profiles-heading"],html.music-popup .signals-collection-footer,html.music-popup .nw-footer-index {display:none!important}
@@ -136,3 +136,4 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
 .music-wall-focus-actions{flex-shrink:0}
 @media(max-width:760px){.music-wall-focus-top{align-items:flex-start;gap:9px}.music-wall-focus-top>span{max-width:46%;font-size:10px;white-space:normal;max-height:43px;overflow:hidden}.music-wall-focus-actions{margin-left:auto;gap:6px}.music-wall-focus-actions a{font-size:9px}.music-wall-focus-actions button{padding:6px 9px;font-size:10px}.music-wall-player-fallback{font-size:10px}}
 @media(max-width:440px){.music-wall-focus-top{flex-direction:column;align-items:stretch}.music-wall-focus-top>span{max-width:100%;font-size:10px;max-height:28px}.music-wall-focus-actions{margin-left:0;display:flex;justify-content:space-between;width:100%}.music-wall-focus-actions a{font-size:10px}.music-wall-focus-actions button{min-width:70px}}
+}/* end legacy layer */

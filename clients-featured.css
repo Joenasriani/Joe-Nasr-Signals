@@ -1,3 +1,4 @@
+@layer legacy{
 /* Existing client relationships, promoted without introducing logo artwork. */
 .nw-home .nw-clients-featured {
   padding:clamp(52px,6vw,90px) var(--nw-gutter) clamp(60px,7vw,104px);
@@ -93,3 +94,4 @@
   .nw-home #selected-work .nw-work-label h3,
   .nw-home #selected-work .nw-work-label small { overflow-wrap:anywhere; }
 }
+}/* end legacy layer */

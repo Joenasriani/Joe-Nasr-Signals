@@ -1,3 +1,4 @@
+@layer legacy{
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:24px;padding-inline:var(--nw-gutter,32px);overflow:hidden}
 .hero>.wrap{padding:0;max-width:none;width:100%}
 body.onejoe-library .hero .onejoe-intro{font:400 15px/1.7 var(--oj-font-sans);max-width:64ch}
@@ -34,3 +35,4 @@ body.onejoe-library .tool-section h2{font:700 clamp(23px,2.4vw,34px)/1.1 var(--o
 @media(max-width:900px){.tool-disciplines{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);padding-inline:var(--nw-gutter,20px)}.tool-orbit{max-width:300px;margin-top:16px}body.onejoe-library .hero .onejoe-intro{max-width:none}}
 @media(max-width:600px){main.wrap{grid-template-columns:minmax(0,1fr)}.tool-section{padding:22px}.tool-disciplines{gap:8px}.tool-disciplines a{padding:12px;font-size:11px}.tool-search button{padding:12px}.tool-orbit{max-width:250px}body.onejoe-library .hero .onejoe-intro{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.tool-orbit-type{animation:none}}
+}/* end legacy layer */

@@ -1,3 +1,4 @@
+@layer legacy{
 /* Shared homepage rhythm. The approved Music section and banner assets are untouched. */
 .nw-home{--strip-title:clamp(40px,5.6vw,82px);--strip-space:clamp(64px,6vw,96px)}
 .nw-home :is(#nw-selected-title,#nw-animation-act-title,#nw-clients-title,#nw-training-shortlist-title,#nw-learning-title,#nw-ventures-title,#nw-experiences-title,#nw-pub-section-title,#heroTitle){font:750 var(--strip-title)/1.04 var(--oj-font-sans);letter-spacing:-.055em;max-width:none;margin:20px 0 0}
@@ -94,3 +95,4 @@
 .nw-home .footer-name{font-size:20vw;line-height:.8}
 .nw-home .footer-name>span{display:block}
 @media(min-width:781px){.nw-home .footer-name{-webkit-text-stroke-width:.2564vw}}
+}/* end legacy layer */

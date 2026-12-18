@@ -1,4 +1,4 @@
-
+@layer legacy{
 /* Music is a separate dark, sound-oriented stage after the light Publications module. */
 .nw-music-featured,.nw-music-featured *,.nw-music-dialog,.nw-music-dialog *{box-sizing:border-box}
 .nw-music-featured{position:relative;isolation:isolate;overflow:hidden;background:var(--oj-ink-800);color:var(--oj-text-light);padding:clamp(65px,7vw,112px) var(--nw-gutter,32px) clamp(60px,6vw,95px);scroll-margin-top:76px}
@@ -73,3 +73,4 @@
  .nw-music-dialog-bar>span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.nw-music-featured *, .nw-music-dialog{animation:none!important;transition:none!important}}
+}/* end legacy layer */

@@ -1,3 +1,4 @@
+@layer legacy{
 /* Scoped corrections; the Music gallery retains its approved styling. */
 .nw-animation-bottom>a,.nw-pub-strip-footer a,.nw-experience-footer>a{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--oj-accent);font:600 14px/1.5 var(--oj-font-sans)}
 .nw-experience-image-wrap:has(img[src$="robowebsim.jpg"]){overflow:hidden}
@@ -19,3 +20,4 @@
 .nw-home .nw-pub-stage-index,.nw-home .nw-pub-stage-floor,.nw-home .nw-pub-card-number{color:#b5c1c9}
 .nw-home .nw-pub-strip-footer a{color:var(--oj-accent)}
 .nw-home .nw-pub-strip-footer a:hover{color:var(--oj-ink-800)}
+}/* end legacy layer */

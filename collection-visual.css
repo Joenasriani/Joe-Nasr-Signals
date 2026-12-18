@@ -1,3 +1,4 @@
+@layer legacy{
 /* Collection visual standards. Homepage and collection controls are unaffected. */
 :root { --collection-max: 1520px; --collection-pad: clamp(18px, 3.4vw, 58px); }
 body .wrap, body.onejoe-library .wrap { max-width: var(--collection-max); padding-inline: var(--collection-pad); }
@@ -21,3 +22,4 @@ body footer.signals-collection-footer .footer-rule { margin-top: 12px; padding-t
   body .site-header .brand-mark, body.onejoe-library .site-header .brand-mark { width: 36px; height: 36px; }
 }
 @media print { body .hero h1, body.onejoe-library .hero h1 { font-size: 64px; } }
+}/* end legacy layer */

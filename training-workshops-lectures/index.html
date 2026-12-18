@@ -50,7 +50,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/design-system/tokens.css"><style>
+  <link rel="stylesheet" href="/design-system/tokens.css"><style>@layer legacy{
     :root {
       --ink: var(--oj-legacy-101317);
       --paper: var(--oj-legacy-f7f7f5);
@@ -454,14 +454,19 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
-  </style>
+  
+}/* end legacy layer */
+</style>
 <link rel="stylesheet" href="/collection-visual.css">
-<style id="training-visual-alignment">main#top,.page-footer{max-width:var(--collection-max);padding-inline:var(--collection-pad)} @media(max-width:680px){.site-header .header-nav{gap:10px}}</style>
+<style id="training-visual-alignment">@layer legacy{
+main#top,.page-footer{max-width:var(--collection-max);padding-inline:var(--collection-pad)} @media(max-width:680px){.site-header .header-nav{gap:10px}}
+}/* end legacy layer */
+</style>
 
 <meta name="twitter:image:alt" content="Joe Nasr" />
 <script src="/signals-analytics.js" defer></script>
 
-<style id="training-hierarchy">
+<style id="training-hierarchy">@layer legacy{
   .timeline[hidden] { display: none !important; }
   .hero:has(+ .companies) { padding-bottom: clamp(24px, 3vw, 44px); }
   .companies { padding-top: clamp(28px, 4vw, 56px); }
@@ -482,6 +487,7 @@
   .timeline .entry-main p:last-child { margin-top: 8px; }
   @media (max-width: 900px) { .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .companies .company-group .company-list { grid-template-columns: minmax(0, 1fr); } }
+}/* end legacy layer */
 </style>
 <link rel="stylesheet" href="/newwebsite.css"><link rel="stylesheet" href="/content-notes.css">
 </head>

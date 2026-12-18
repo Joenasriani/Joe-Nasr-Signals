@@ -1,3 +1,4 @@
+@layer legacy{
 /* Full-width creative-practice artwork and the text-only About section. */
 .nw-portrait-interlude *, .nw-about-portrait * { box-sizing:border-box; }
 .nw-portrait-interlude { position:relative; isolation:isolate; background:var(--oj-ink-800); color:var(--oj-text-light); }
@@ -40,3 +41,4 @@
 @media(prefers-reduced-motion:reduce) {
  .nw-portrait-window img { transform:none !important; }
 }
+}/* end legacy layer */

@@ -1,3 +1,4 @@
+@layer legacy{
 /* Training history and the approved photographic collection. */
 .nw-training-shortlist,
 .nw-training-shortlist * { box-sizing: border-box; }
@@ -291,3 +292,4 @@
 .nw-training-collection { margin: 22px var(--nw-gutter, 32px) 34px; min-width: 0; }
 .nw-training-collection .oj-collection { margin-block: 0; }
 .nw-training-stage { scroll-margin-top: 72px; }
+}/* end legacy layer */

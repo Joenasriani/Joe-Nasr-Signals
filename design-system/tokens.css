@@ -1,14 +1,16 @@
 /* ONEJOE design tokens — the only place raw design values are defined.
    Phase 2 maps every token to a value the site already renders: nothing here changes appearance.
-   Layer order is declared once, here, for every page. Legacy stylesheets stay unlayered until
-   their module migrates (Phase 3), so they keep today's precedence over anything layered. */
+   Layer order is declared once, here, for every page. `legacy` holds every pre-system stylesheet,
+   unchanged and in its original order, at the lowest precedence; components, modules and pages
+   take over as they migrate and their legacy rules are deleted. */
 
-@layer tokens, base, layout, components, modules, pages, artwork;
+@layer legacy, tokens, base, layout, components, modules, pages, artwork;
 
 @layer tokens {
   :root {
     /* Colour — system values */
     --oj-accent: #ffd21f;          /* signature yellow */
+    --oj-accent-hover: #ffe678;    /* hover on accent fills */
     --oj-accent-deep: #806000;     /* accent-coloured text on paper (5.09:1 on --oj-paper) */
     --oj-ink-800: #151e25;         /* dark modules, header, text on paper */
     --oj-ink-900: #10171d;         /* popups, overlays */
@@ -19,6 +21,7 @@
     --oj-muted-light: #56636c;     /* secondary text on paper (5.38:1) */
     --oj-muted-dark: #a9b6c0;      /* secondary text on dark (8.15:1) */
     --oj-line-dark: #3c4853;       /* rules on dark */
+    --oj-line-light: rgba(16, 19, 23, .18);  /* rules on paper */
 
     /* Colour — transitional values still rendered today.
        Approved decisions remap these in Phase 3 (D4 papers, D5 darks, D15 itch.io);
