@@ -7,7 +7,7 @@ const categorySelect=document.querySelector('#category');
 const categoryIndex=document.querySelector('#category-index');
 const summary=document.querySelector('#inventory-summary');
 const empty=document.querySelector('#empty');
-let catalog;
+let catalog,sharedTags=new Set();
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sortedVideos=()=>catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).sort((a,b)=>(a.editorialOrder??a._sourceOrder)-(b.editorialOrder??b._sourceOrder));
 function filteredVideos(){
@@ -20,7 +20,7 @@ function draw(){
  list.innerHTML=items.map((v,i)=>`<article class="video-card">
    <div class="number">${String(i+1).padStart(3,'0')}<button type="button" class="cinema-thumb" data-cinema-id="${esc(v.videoId)}" aria-label="Preview ${esc(v.displayTitle||v.title)}">${cinemaImage(v.videoId)}</button></div>
    <div><h3 class="video-title">${esc(v.displayTitle||v.title)}</h3>
-     <div class="tags">${v.categories.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
+     ${(t=>t.length?`<div class="tags">${t.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>`:'')(v.categories.filter(c=>!sharedTags.has(c)))}
      ${(v.publicDescription??'')?`<p class="video-description">${esc(v.publicDescription??'')}</p>`:''}
      <div class="video-meta video-id"><span>YouTube ID: ${esc(v.videoId)}</span></div>
      
@@ -40,6 +40,8 @@ async function init(){
   if(!response.ok)throw new Error('Inventory could not be loaded.');
   catalog=await response.json();
   catalog.videos.forEach((v,i)=>v._sourceOrder=i);
+  // Tags carried by every campaign video say nothing on a campaign-only page, so cards show only the tags that differ (Joe, 18 Dec).
+  {const vs=sortedVideos();sharedTags=new Set(catalog.categories.filter(c=>vs.length&&vs.every(v=>v.categories.includes(c))));}
   for(const c of catalog.categories.filter(c=>sortedVideos().some(v=>v.categories.includes(c)))){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${sortedVideos().filter(v=>v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
   draw();
  }catch(e){summary.textContent='Search is temporarily unavailable. Browse the complete list below.';}
