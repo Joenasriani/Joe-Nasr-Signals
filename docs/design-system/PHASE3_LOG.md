@@ -230,3 +230,13 @@ Joe asked to restore the original creative layout and rhythm of every module, ke
 | Module action links | One rule in `modules/home.css` for the six homepage links (“View all …”, “Open training gallery”, “Open music collection”): Inter 600 14 px, 12 px gap to the arrow, 44 px target, 1 px rule, right-aligned at the module foot; each keeps its module colours. Gallery, Animation and Music arrows now use the same `aria-hidden` span as the others |
 
 Verified: desktop module heights match the original baseline (±3 px; Music +11 px from its 44 px link target). Phones +164 px in total, mostly the 8 px Interactive labels now readable. Thumbnails and titles align within every row as in the baseline. All six links navigate or open and close their popups at 1440 and 390 px with no script errors. Experiences 24/24, identical to the group 5 state. Validators and unit tests pass.
+
+## Interactive Projects thumbnails, 18 Dec (Joe)
+
+| Item | Detail |
+| --- | --- |
+| Square thumbnails | 28 dedicated 1:1 WebP thumbnails in `assets/interactive-thumbs/` (512 px, plus 1024 px where the source allows; 2.1 MB in all), composed per project from the original artwork: square sources resized; centred subjects cropped (RoboWebSim, Visual Framework on its headline, Diorama, Pathway, Hand Drone); artwork with full-width titles fitted to the width with its own background extended (no matte, no distortion); Zip It cropped to its card interior on its white ground. Ascension and Quantum Entanglement have small sources, so only 512 px. Generator: `scripts/design_system/make_interactive_thumbs.py` |
+| Grid | Thumbnails edge to edge in the square on desktop and phones (`srcset` 512/1024). The 39 typographic plates are removed: records without artwork are compact text-only cards with the original yellow top rule; in mixed rows their box starts level with the foot of the neighbouring thumbnails, so numbers and titles align (measured spread 0 px at 1440/1024/768/390) |
+| Popup | The project popup shows the original artwork (`data-full`, one line in `spatial-modules.js`); originals unchanged |
+
+Page height at 1440: 20,250 → 16,311 px. Scrolling on an emulated Pixel 7 (throttled): 0 blank thumbnails in either direction.

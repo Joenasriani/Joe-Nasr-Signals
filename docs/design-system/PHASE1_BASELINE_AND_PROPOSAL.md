@@ -430,7 +430,7 @@ Updated after the second review on 17 December 2026.
 | D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
 | D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
 | D15 | Approved, done (Phase 3 group 1) | Design change | itch.io: shared shell only, content frozen; its catalogue and profile links moved into the shared footer |
-| D16 | Approved: option B, square matte (18 Dec), done (group 5) | Design change | Artwork whole inside a square matte (10–14 px); records without artwork: typographic plate (Joe, 18 Dec), hidden on phones where there is no row to align; homepage squares untouched |
+| D16 | Superseded (Joe, 18 Dec) | Design change | Dedicated square 1:1 WebP thumbnails composed per project, edge to edge; originals in the popup; records without artwork are compact text-only cards |
 | D17 | Approved (split) | Refactor now, design later | Current heading sizes recorded as module values; normalisation only by later decision |
 | D18 | Approved, done (group 5) | Content | Hidden on both Video and Music records; IDs kept in data, search and links |
 

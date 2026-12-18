@@ -23,7 +23,7 @@
   function open(record,button){
    const switching=dialog.open;if(!switching){selection=records.filter(item=>!item.hidden);if(!selection.includes(record))selection=[record];origin=button;y=scrollY;oldOverflow=document.body.style.overflow;}dialog.dataset.panelItem=record.id;sourceImage=record.querySelector('img');closing=false;serial++;
    art.replaceChildren();copy.replaceChildren();
-   if(sourceImage){const img=sourceImage.cloneNode();img.removeAttribute('loading');art.append(img);}else art.append(node('span','',record.querySelector('h2,h3').textContent));
+   if(sourceImage){const img=sourceImage.cloneNode();img.removeAttribute('loading');if(img.dataset.full){img.removeAttribute('srcset');img.removeAttribute('sizes');img.removeAttribute('width');img.removeAttribute('height');img.src=img.dataset.full;}art.append(img);}else art.append(node('span','',record.querySelector('h2,h3').textContent));
    const title=node('h2','',record.querySelector('h2,h3').textContent);title.id='spatial-detail-title';copy.append(title);
    for(const e of record.querySelectorAll('.meta,.source-scope,.doi'))copy.append(e.cloneNode(true));
    const description=record.querySelector(':scope>p,.intro');if(description)copy.append(description.cloneNode(true));
