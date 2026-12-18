@@ -42,7 +42,7 @@
   .nw-header .nw-nav a::after {
     content: ''; position: absolute; inset: auto 0 1px; height: 2px;
     background: var(--oj-accent); transform: scaleX(0); transform-origin: left;
-    transition: transform .25s ease;
+    transition: transform var(--oj-dur-base) var(--oj-ease-out);
   }
   .nw-header .nw-nav a:hover::after,
   .nw-header .nw-nav a:focus-visible::after { transform: scaleX(1); }
@@ -54,7 +54,7 @@
     background: var(--oj-accent); color: var(--oj-ink-800);
     border: 0; border-radius: 0;
     font: 800 14px/1.5 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
-    text-decoration: none; white-space: nowrap; transition: background .2s ease;
+    text-decoration: none; white-space: nowrap; transition: background-color var(--oj-dur-fast);
   }
   .nw-header .nw-contact:hover { background: var(--oj-accent-hover); }
 
@@ -76,7 +76,7 @@
   }
 
   @media (max-width: 860px) {
-    .nw-header.site-header { flex-wrap: wrap; min-height: 68px; padding: 14px 20px; }
+    .nw-header.site-header { flex-wrap: wrap; min-height: 68px; padding: 14px var(--oj-gutter); }
     .nw-header .nw-nav {
       width: 100%; order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       text-align: center;

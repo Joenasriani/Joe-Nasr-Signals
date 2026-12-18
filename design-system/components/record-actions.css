@@ -10,6 +10,7 @@
     color: var(--oj-ink-800); font: 700 var(--oj-text-meta)/1.2 var(--oj-font-sans);
     letter-spacing: .09em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
   }
+  :is(:is(.record-links, .video-links) > a, a.source-link) { transition: border-bottom-color var(--oj-dur-fast); }
   :is(:is(.record-links, .video-links) > a, a.source-link):hover { border-bottom-color: var(--oj-ink-800); }
   :is(:is(.record-links, .video-links) > a, a.source-link):focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 3px; }
   :is(:is(.record-links, .video-links) > a, a.source-link) :is(.link-arrow, svg) { flex: none; width: 14px; height: 14px; }

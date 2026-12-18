@@ -66,8 +66,8 @@ placed after `</main>`. Arrows are static `<svg class="nw-icon">` icons, not tex
 | Surfaces | Light: paper (default), paper-warm (reading). Dark: ink-800 (dark modules, header, hero bands), slate (Animation and Clients feature field), ink-900 (popups, homepage footer). Slate never meets ink-800 |
 | Colour (transitional) | `--oj-legacy-<hex>` — values still rendered today; approved decisions remap or retire them (D4, D5, D15). Never use in new code. |
 | Type | `--oj-font-sans` (Inter, everything), `--oj-font-display` (Anton, hero signature), `--oj-font-mono` (JetBrains Mono, self-hosted: metadata, indexes, counts, credits); floors `--oj-text-meta` 11 px (uppercase or numeric) and `--oj-text-small` 12 px (mixed case) |
-| Layout | `--oj-gutter`, `--oj-section-y`, `--oj-max`, `--oj-popup-gap` (popup bar to first content: 24–40 px) |
-| Motion | `--oj-ease-out` |
+| Layout | `--oj-gutter` (the one page edge: header, columns, footer), `--oj-section-y`, `--oj-max`, `--oj-popup-gap` (popup bar to first content: 24–40 px) |
+| Motion | `--oj-ease-out`, `--oj-dur-fast` (160 ms), `--oj-dur-base` (260 ms); both 0 ms under reduced motion. Interface only: creative experiences keep their own timings |
 
 Legacy custom properties (`--nw-yellow`, `--acid`, `--signal`, `--ink`, `--paper`, `--ca-*`, `--oj-yellow` …) now point at these tokens; they are removed as their modules migrate.
 

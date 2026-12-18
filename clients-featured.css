@@ -81,7 +81,7 @@
   .nw-home .nw-clients-featured h2 { font-size:clamp(48px,12.7vw,72px); }
   .nw-clients-featured h2 > span { margin-top:13px; font-size:24px; }
   .nw-clients-featured .nw-client-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; }
-  .nw-clients-featured .nw-client-grid > li { min-height:72px; padding:17px 0; font-size:17px; }
+  .nw-clients-featured .nw-client-grid > li { min-height:56px; padding:12px 0; font-size:17px; }
   .nw-clients-featured .nw-client-group-heading { align-items:start; gap:12px; }
   .nw-clients-featured .nw-client-group-heading h3 { max-width:25ch; font-size:var(--oj-text-meta); }
   .nw-clients-featured .nw-client-group-heading > span { padding-top:1px; font-size:var(--oj-text-small); }

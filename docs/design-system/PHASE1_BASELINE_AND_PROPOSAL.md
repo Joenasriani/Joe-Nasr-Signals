@@ -458,8 +458,8 @@ Phase 3 progress (updated after each verified component group; details in `PHASE
 | 3. Typography and hierarchy | Done 18 Dec | D2, D3, D7, D17 (recorded); notes component; footer readability |
 | 4. Buttons, controls, carousels, popups | Done 18 Dec | D8, D10, D11, D12; D6 deferred |
 | 5. Collection grids and artwork | Done 18 Dec | D16 (square matte, typographic plate), D18 |
-| 6. Optical alignment, spacing, responsive, motion | Next | D9 |
-| 7. Superseded CSS removal and final validation | Pending | — |
+| 6. Optical alignment, spacing, responsive, motion | Done 18 Dec | D9 (gutter unified; breakpoints stay report-only) |
+| 7. Superseded CSS removal and final validation | Next | — |
 
 Rules carried into Phase 2:
 

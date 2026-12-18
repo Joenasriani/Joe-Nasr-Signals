@@ -29,6 +29,7 @@
     font: 600 12px/1 var(--oj-font-sans); letter-spacing: normal; text-transform: none; text-decoration: none;
     cursor: pointer;
   }
+  :is(.oj-popup-bar, .faq-modal-bar, .library-reader-bar) > :is(button, a) { transition: border-color var(--oj-dur-fast); }
   :is(.oj-popup-bar, .faq-modal-bar, .library-reader-bar) > :is(button, a):hover { border-color: var(--oj-accent); }
   :is(.oj-popup-bar, .faq-modal-bar, .library-reader-bar) > :is(button, a):focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 2px; }
 

@@ -39,7 +39,7 @@ body.nw-certifications.onejoe-library .hero .wrap .onejoe-intro {
   color: var(--ca-muted) !important; font: 400 13px/1.6 var(--oj-font-sans);
 }
 body.nw-certifications .nw-section-index {
-  padding: 0 var(--nw-gutter) 16px; gap: 12px 26px; border: 0;
+  padding: 0 0 16px; gap: 12px 26px; border: 0;
 }
 body.nw-certifications .nw-section-index a { text-underline-offset: 4px; }
 body.nw-certifications .library {

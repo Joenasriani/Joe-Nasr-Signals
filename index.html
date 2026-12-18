@@ -50,7 +50,7 @@
   --line: rgba(16, 19, 23, 0.18);
   --line-strong: rgba(16, 19, 23, 0.42);
   --max: 1520px;
-  --pad: clamp(18px, 3.4vw, 58px);
+  --pad: var(--oj-gutter);
   --radius: 0px;
 }
 
@@ -809,7 +809,6 @@ body.compact .record-url-wrap { margin-top: 8px; }
   .client-bank-groups { grid-template-columns: 1fr; row-gap: 34px; }
   .client-bank-group-training { grid-column: auto; }
   .client-bank-group-training ul { columns: 1; }
-  :root { --pad: 18px; }
   .brand-copy { display: none; }
   .brand-copy small { display: none; }
   .brand-mark { width: 36px; height: 36px; }

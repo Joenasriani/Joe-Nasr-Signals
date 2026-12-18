@@ -62,7 +62,7 @@
       --line: rgba(16, 19, 23, 0.18);
       --line-strong: rgba(16, 19, 23, 0.42);
       --max: 1520px;
-      --pad: clamp(18px, 3.4vw, 58px);
+      --pad: var(--oj-gutter);
     }
 
     * { box-sizing: border-box; }
@@ -259,6 +259,7 @@
       font-weight: 850;
       line-height: 1.15;
     }
+    .company-context .company-list li:last-child { border-bottom: 0; } /* the collection notes rule closes the page */
 
     .company-list .company-audience {
       display: block;
@@ -399,7 +400,7 @@
 </style>
 <link rel="stylesheet" href="/collection-visual.css">
 <style id="training-visual-alignment">@layer legacy{
-main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
+main#top {max-width:var(--collection-max);--collection-notes-inset:var(--oj-gutter)}
 }/* end legacy layer */
 </style>
 

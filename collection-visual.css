@@ -1,7 +1,7 @@
 @layer legacy{
 /* Collection visual standards. Homepage and collection controls are unaffected. */
-:root { --collection-max: 1520px; --collection-pad: clamp(18px, 3.4vw, 58px); }
-body .wrap, body.onejoe-library .wrap { max-width: var(--collection-max); padding-inline: var(--collection-pad); }
+:root { --collection-max: 1520px; --collection-pad: var(--oj-gutter); }
+body .wrap, body.onejoe-library .wrap { max-width: var(--collection-max); padding-inline: var(--collection-pad); --page-hero-inset: 0px; }
 body .hero > .wrap { box-sizing: border-box; }
 body.onejoe-library .hero, body:not(.onejoe-library) .hero { padding-top: clamp(44px, 7vw, 82px); padding-bottom: 42px; }
 body .hero h1, body.onejoe-library .hero h1 { margin: 20px 0 30px; max-width: 1200px; font: 950 clamp(48px, 9vw, 142px)/.82 var(--oj-font-sans); letter-spacing: -.065em; overflow-wrap: anywhere; }

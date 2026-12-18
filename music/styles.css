@@ -31,6 +31,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 .category-chip[aria-pressed="true"],.category-chip:hover{background:var(--acid);color:var(--ink)}
 .video-list{border-top:1px solid var(--line)}
 .video-card{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(160px,220px);gap:20px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:start}
+.video-card:last-child{border-bottom:0} /* the collection notes rule closes the list */
 .number{font:700 11px/1.5 var(--oj-font-mono);color:var(--muted);padding-top:4px}
 .video-title{font-size:clamp(19px,2vw,27px);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;overflow-wrap:anywhere}
 .video-description{font-size:14px;line-height:1.55;max-width:850px;margin:0 0 14px;color:#343633;white-space:pre-line}

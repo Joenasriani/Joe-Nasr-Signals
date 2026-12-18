@@ -194,3 +194,26 @@ Decisions: D16 option B (square matte), D18. Joe, 18 Dec: records without artwor
 | Video and Music | −1,457 to −1,674 px (one line less per record) |
 | Spatial dialog, video cinema, music popup | Experience test passes; open-state screenshots identical |
 | Validators, unit tests, video archive and collection UX tests | Pass. The music-wall test compares article markup with the last commit, so it is run again after this commit |
+
+## Group 6 — optical alignment, spacing, responsive behaviour, motion
+
+### What changed
+
+| Item | Detail |
+| --- | --- |
+| One page edge | Collection pages used `clamp(18px, 3.4vw, 58px)` (49 px at 1440, 18 px on phones) while the header used the gutter (50 / 27 / 20 px). All collection columns, the homepage and inline page variables now use `--oj-gutter`; the header and footer use it at tablet width too (they had a fixed 20 px at 768, 7 px off the content) |
+| Double insets removed | Training (whole page at 100 px), Certifications (section index at 100 px), and the Video and Music hero text (38 px on phones) each added a second gutter inside an already padded column. Each now starts on the header logo's edge. The page hero takes `--page-hero-inset: 0px` when it sits inside a padded column |
+| Collection notes spacing | The notes' own rule closes a collection: the last divider of the list above it is removed on Video, Music, Training and Publications (it used to draw two rules 40 px apart; Publications also had 104 px of space). Notes always sit 40 px below the last item |
+| Phone spacing | Homepage client list rows 72 → 56 px on phones (−226 px of scrolling). Collection cards checked at 390 px: no other padding was excessive; the module strips' compositions are untouched |
+| Interface motion | `--oj-dur-fast` (160 ms: colour, border) and `--oj-dur-base` (260 ms with `--oj-ease-out`: underline sweeps, disclosure icon) on buttons, record actions, popup bar controls, header and the notes icon. Both drop to 0 ms for people who ask for reduced motion, on every page. Strips, stages, 3D and galleries keep their own timings |
+
+Not changed, reported: the Animation page uses its own gutter (`clamp(20px, 4vw, 72px)`, 58 px at 1440) for its title, archive and the stage frame. Aligning it would widen the stage by 14 px, so it is left as is until Joe decides. itch.io keeps its frozen reading column (D15).
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Before/after, 12 pages × 1440 / 768 / 390 | Changes are the edge alignment, the removed duplicate rules, the client rows and the motion. Page heights: Home −226 px on phones; Publications −65 px; Video +300 px and Music +48 px on phones (the column is 4 px narrower so some titles wrap); others within ±40 px |
+| Experiences, 24 scenarios | 24/24 pass. 20 open states identical. Music wall and video cinema differ only by the page column (2 px each side); their composition and behaviour are unchanged |
+| Reduced motion | Interface transitions are 0 s with `prefers-reduced-motion: reduce` |
+| Music wall, video archive layout, collection UX tests; validators; unit tests | Pass |
