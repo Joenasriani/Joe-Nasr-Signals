@@ -1,0 +1,13 @@
+/* Animation & CGI module — page-specific rules that belong to the design system.
+   The archive link moved here from the page's former header; it takes the serial's type. */
+@layer modules {
+  .anim-lead .anim-archive-link {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    color: var(--oj-text-light);
+    font: 700 12px/1.3 var(--oj-font-sans); letter-spacing: .11em; text-transform: uppercase;
+    text-decoration: underline; text-decoration-color: var(--oj-accent);
+    text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap;
+  }
+  .anim-lead .anim-archive-link:hover { color: var(--oj-accent); }
+  .anim-lead .anim-archive-link:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
+}

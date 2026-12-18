@@ -426,13 +426,26 @@ Updated after the second review on 17 December 2026.
 | D9 | Approved as a target | Refactor with responsive risk | 600 / 980 / 1280 is a target, not a rigid constraint; the breakpoint rule reports only |
 | D10 | Approved | Design change | One primary, one secondary, one text-arrow action |
 | D11 | Approved | Design and function | One sticky 44 px Close |
-| D12 | Visual review required | Design change | Show the Project and Training popups with the bar before approval |
+| D12 | Visual review presented 18 Dec, awaiting decision | Design change | Project and Training popups shown with the bar (labels “Brand films / Selected work”, “Training / Selected photographs”) |
 | D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
 | D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
-| D15 | Approved | Design change | itch.io: shared shell only, content frozen |
-| D16 | Proposal required before implementation | Design change | Must keep original artwork proportions and the approved square homepage thumbnails; present the collection grid first |
+| D15 | Approved, done (Phase 3 group 1) | Design change | itch.io: shared shell only, content frozen; its catalogue and profile links moved into the shared footer |
+| D16 | Grid proposal presented 18 Dec, awaiting decision | Design change | Must keep original artwork proportions and the approved square homepage thumbnails. Options: A natural proportions on a shared row baseline, B square matte; records without artwork: typographic plate or blank |
 | D17 | Approved (split) | Refactor now, design later | Current heading sizes recorded as module values; normalisation only by later decision |
 | D18 | Approved | Content | Hide on both Video and Music records; keep IDs in data and links |
+
+Phase 3 progress (updated after each verified component group; details in `PHASE3_LOG.md`):
+
+| Group | State | Decisions applied |
+| --- | --- | --- |
+| Step 0, legacy cascade layer | Done 18 Dec, 0 changed captures | — |
+| 1. Shared header and footer | Done 18 Dec | D15; D5 colours inside the new components; D1 untouched |
+| 2. Surfaces and section transitions | Next | D4, D5, D5a |
+| 3. Typography and hierarchy | Pending | D2, D3, D7, D17 |
+| 4. Buttons, controls, carousels, popups | Pending | D8, D10, D11, D12 once approved; D6 stays deferred |
+| 5. Collection grids and artwork | Pending | D16 once approved, D18 |
+| 6. Optical alignment, spacing, responsive, motion | Pending | D9 |
+| 7. Superseded CSS removal and final validation | Pending | — |
 
 Rules carried into Phase 2:
 

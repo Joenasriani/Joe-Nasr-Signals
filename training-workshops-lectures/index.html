@@ -50,7 +50,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/design-system/tokens.css"><style>@layer legacy{
+  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/components/site-header.css"><link rel="stylesheet" href="/design-system/components/site-footer.css"><link rel="stylesheet" href="/design-system/components/icon.css"><script src="/design-system/components/site-header.js" defer></script><style>@layer legacy{
     :root {
       --ink: var(--oj-legacy-101317);
       --paper: var(--oj-legacy-f7f7f5);
@@ -123,21 +123,6 @@
       font-weight: 800;
     }
     .skip-link:focus { top: 12px; }
-
-    .site-header {
-      width: 100%;
-      height: 78px;
-      padding: 0 var(--pad);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      border-bottom: 1px solid var(--line-strong);
-      background: rgba(247,247,245,.94);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -158,33 +143,8 @@
     .brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
     .brand-copy strong { font-size: 13px; letter-spacing: .16em; }
     .brand-copy small { margin-top: 5px; font-size: 9px; letter-spacing: .14em; color: var(--muted); }
-    .header-nav { display: flex; gap: 24px; align-items: center; }
-    .header-nav a {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      position: relative;
-    }
-    .header-nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 100%;
-      bottom: -7px;
-      height: 2px;
-      background: var(--signal);
-      transition: right .2s ease;
-    }
-    .header-nav a:hover::after,
-    .header-nav a:focus-visible::after { right: 0; }
 
-    .hero,
-    .companies,
-    .timeline,
-    .confirmed,
-    .page-footer {
+    .hero, .companies, .timeline, .confirmed {
       max-width: var(--max);
       margin: 0 auto;
       padding-inline: var(--pad);
@@ -389,11 +349,6 @@
       max-width: 980px;
     }
     .note strong { display: block; margin-bottom: 6px; }
-
-    .page-footer {
-      padding-top: clamp(80px, 10vw, 140px);
-      padding-bottom: 50px;
-    }
     .back-link {
       display: inline-block;
       border-bottom: 2px solid var(--ink);
@@ -403,22 +358,8 @@
     }
     .back-link:hover,
     .back-link:focus-visible { border-color: var(--signal); }
-    .footer-rule {
-      margin-top: 54px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-strong);
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font: 700 10px/1.5 var(--oj-font-mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
 
     @media (max-width: 900px) {
-      .site-header { grid-template-columns: 1fr auto; }
-      .header-nav a:not(:first-child) { display: none; }
       .hero-meta { grid-template-columns: 1fr; }
       .hero-meta div,
       .hero-meta div + div {
@@ -448,7 +389,6 @@
       .confirmed-item,
       .confirmed-item:nth-child(even) { padding: 26px 0; }
       .confirmed-item:nth-child(odd) { border-right: 0; }
-      .footer-rule { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -459,7 +399,7 @@
 </style>
 <link rel="stylesheet" href="/collection-visual.css">
 <style id="training-visual-alignment">@layer legacy{
-main#top,.page-footer{max-width:var(--collection-max);padding-inline:var(--collection-pad)} @media(max-width:680px){.site-header .header-nav{gap:10px}}
+main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
 }/* end legacy layer */
 </style>
 
@@ -495,7 +435,7 @@ main#top,.page-footer{max-width:var(--collection-max);padding-inline:var(--colle
   <a class="skip-link" href="#companies">Skip to training organizations</a>
   
 
-  <header class="site-header nw-header"><a class="nw-brand" href="/" aria-label="Home">JOE NASR <b>SIGNALS</b></a><nav id="nw-navigation" class="header-nav nw-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Credentials</a><a class="nw-menu-contact" href="/#contact">Contact ↗</a></nav><button class="nw-menu-toggle" type="button" data-menu-toggle aria-controls="nw-navigation" aria-expanded="false">Menu</button><a class="nw-contact" href="/#contact">Get in Touch ↗</a><span class="nw-scroll-progress" data-scroll-progress aria-hidden="true"></span></header>
+  <header class="site-header nw-header"><a class="nw-brand" href="/" aria-label="Home">JOE NASR <b>SIGNALS</b></a><nav id="nw-navigation" class="header-nav nw-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Credentials</a><a class="nw-menu-contact" href="/#contact">Contact <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><button class="nw-menu-toggle" type="button" data-menu-toggle aria-controls="nw-navigation" aria-expanded="false">Menu</button><a class="nw-contact" href="/#contact">Get in Touch <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><span class="nw-scroll-progress" data-scroll-progress aria-hidden="true"></span></header>
 
   <main id="top">
     <section class="hero" aria-labelledby="pageTitle">
@@ -945,14 +885,8 @@ main#top,.page-footer{max-width:var(--collection-max);padding-inline:var(--colle
 <p>Professional training and guest lecturing across design, multimedia and creative technology, including corporate, academic and government engagements.</p>
 <p class="practice-evidence-line">Selected engagements: Government of Dubai Media Office (GDMO), The Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi (HHEO), Ministry of Culture and Knowledge Development, Cartier Middle East and ITP Media Group.</p>
 </article><article class="source-note" id="signal-010"><h3>Professional Experience &amp; Teaching</h3><p>Professional experience, corporate training delivered and guest lecturing engagements.</p><a href="https://www.linkedin.com/in/joenasrprofile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></article><article class="source-note" id="training-background"><h3>Training background</h3><p>Guest lecturing and corporate training have been part of the professional record since May 2016. The documented institutional record establishes a recurring relationship with SAE Institute Dubai / SAE University College as lecturer, instructor, corporate trainer and course designer, with corporate and institutional programs extending through 2026. Documented delivered workshop and training relationships include Emaar Hospitality Group and Rove Hotels (2016), ITP Media Group, Department of Tourism and Commerce Marketing, and GEMS Education (2017), Vision Valley (2019), Cartier Middle East and Sharjah Department of Housing (2020), Reyada Learning &amp; Development / Reyada Center (2024–2026), Ministry of Interior, Abu Dhabi Police, Abu Dhabi City Municipality, Holy Quran Academy in Sharjah, and Supreme Council for Family Affairs, Sharjah. Delivered professional training for Abu Dhabi Police through SAE. Delivered eight DaVinci Resolve Mastery training sessions for the Holy Quran Academy in Sharjah in 2026. </p></article></div></details>
-</main>
+</main><footer class="signals-collection-footer"><div class="signals-footer-inner"><p class="signals-footer-credit">JOE RIBAL NASR&nbsp;· TRAINING / WORKSHOPS / LECTURES&nbsp;· JOE NASR SIGNALS</p><div class="signals-footer-links"><a class="signals-bottom-return" href="/#training"><svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back to Signals</a></div></div></footer><nav class="nw-footer-index" aria-label="Website index"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Certifications</a><a href="/#training">Training &amp; lectures</a><a href="/tools-technologies/">Tools &amp; technologies</a></nav>
 
-  <footer class="page-footer signals-collection-footer">
-    <a class="signals-bottom-return" href="/#training">← Back to Signals</a>
-    <div class="footer-rule">
-      <span>JOE RIBAL NASR · TRAINING / WORKSHOPS / LECTURES</span>
-      <span>JOE NASR SIGNALS</span>
-    </div>
-  </footer><nav class="nw-footer-index" aria-label="Website index"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Certifications</a><a href="/#training">Training &amp; lectures</a><a href="/tools-technologies/">Tools &amp; technologies</a></nav>
+  
 <script src="/newwebsite-motion.js" defer></script><script src="/collection-notes.js" defer></script></body>
 </html>

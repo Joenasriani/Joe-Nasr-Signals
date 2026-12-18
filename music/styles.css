@@ -5,7 +5,6 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--oj-font-arial-legacy);line-height:1.45}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
-.site-header{border-bottom:1px solid var(--line);background:var(--paper)}
 .header-inner{min-height:72px;display:flex;align-items:center;justify-content:flex-start}
 .brand{font-size:22px;font-weight:900;letter-spacing:.08em;text-decoration:none}
 .hero{padding:clamp(72px,10vw,150px) 0 64px;border-bottom:1px solid var(--line)}

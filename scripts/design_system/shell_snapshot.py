@@ -52,7 +52,7 @@ with sync_playwright() as pw:
             for name, path in EMBED.items():
                 # Same-origin parent, as on the homepage (embedded modes check the parent's origin).
                 pg.goto(BASE + '/terms/', wait_until='load')
-                pg.evaluate(f"document.body.innerHTML = '<iframe src=\\"{path}\\" style=\\"width:{w}px;height:900px;border:0\\"></iframe>'")
+                pg.evaluate("p => { document.body.innerHTML = ''; const f = document.createElement('iframe'); f.src = p; f.style.cssText = 'width:100%;height:900px;border:0'; document.body.append(f); }", path)
                 pg.wait_for_timeout(1500)
                 fr = pg.frames[1]
                 res[f'{name}@{w}'] = {p: fr.evaluate("([sel]) => { const e = document.querySelector(sel); return e ? [getComputedStyle(e).display, getComputedStyle(e).visibility, e.getBoundingClientRect().height] : null }", [sel]) for p, sel in PARTS.items()}

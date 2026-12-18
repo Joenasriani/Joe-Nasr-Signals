@@ -1,7 +1,7 @@
 @layer legacy{
 /* Query-scoped presentation of the existing /music/ source archive inside homepage modal. */
 html.music-popup,html.music-popup body{background:var(--oj-legacy-111820)!important;color:var(--oj-text-light)}
-html.music-popup .site-header,html.music-popup .hero,html.music-popup .nw-featured,html.music-popup .catalog[aria-labelledby="streaming-heading"],html.music-popup .catalog[aria-labelledby="related-profiles-heading"],html.music-popup .signals-collection-footer,html.music-popup .nw-footer-index {display:none!important}
+html.music-popup .hero, html.music-popup .nw-featured, html.music-popup .catalog[aria-labelledby="streaming-heading"], html.music-popup .catalog[aria-labelledby="related-profiles-heading"] {display:none!important}
 html.music-popup .wrap{max-width:none;padding:0 clamp(18px,4vw,68px) 80px}
 html.music-popup #music-popup-intro{display:grid}
 #music-popup-intro{display:none}

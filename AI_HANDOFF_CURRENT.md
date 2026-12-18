@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -110,3 +110,15 @@ Search Console live homepage test succeeded and read https://joenasr.me/ as the 
 ## Release preparation – 17 December 2026
 
 Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 45 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+
+## Design system migration – 18 December 2026 (in progress, newwebsite only)
+
+The site is being consolidated into the ONEJOE design system without changing its approved look. Read `docs/design-system/README.md` before editing any style; the decision register is in `docs/design-system/PHASE1_BASELINE_AND_PROPOSAL.md` §10 and progress in `docs/design-system/PHASE3_LOG.md`.
+
+- Tokens and layer order: `design-system/tokens.css`, loaded first on every page. Shared components: `design-system/components/`; module rules: `design-system/modules/`.
+- All earlier CSS sits in the lowest layer, `@layer legacy`. Never add a new override or “fix” stylesheet: change the component or module that owns the element and delete the legacy rules it replaces.
+- The header is identical on all 12 pages and the collection footer has one structure; see the README for the markup.
+- Visual baseline: branch `design-baseline`, set `2026-12-17-v2` (254 captures, 9 widths). Capture and compare with `scripts/capture_design_baseline.py` and `scripts/compare_design_baseline.py`.
+- Checks: `python scripts/validate_design_system.py` (ratchet: counts may only fall; CI workflow “Design system”), `python scripts/design_system/test_shell_browser.py`, plus the existing validators and tests above.
+- Progress: step 0 (legacy layer) and group 1 (shared header and footer) verified on 18 December. Footer surface variant: add `data-surface="dark"` on pages that end on a dark field. D12 and D16 await Joe's decision; D6 deferred; D1 unchanged.
+- PR #105 (newwebsite → main) stays a draft with auto-merge disabled until Joe signs off the whole system.

@@ -95,8 +95,21 @@ SETTLE_JS = '''() => {
 
 
 def stabilise(page):
+    # Wait for pending requests and image decoding (lazy galleries and WebGL textures), with a cap.
+    try:
+        page.wait_for_load_state('networkidle', timeout=8000)
+    except Exception:
+        pass
+    page.evaluate('''() => Promise.race([
+      Promise.all([...document.images].filter(i => i.getClientRects().length && (i.loading !== 'lazy' || !i.complete))
+        .map(i => i.decode ? i.decode().catch(() => {}) : null)),
+      new Promise(r => setTimeout(r, 4000))])''')
     page.evaluate(SETTLE_JS.replace('FREEZE', json.dumps(FREEZE_CSS)))
     page.wait_for_timeout(150)
+
+
+SHELL_HIDE = ('header.site-header, body > header, .anim-head, .faq-top, footer.signals-collection-footer, '
+              '.nw-footer-index, .anim-end, .faq-end, body > footer, main > footer:last-child { display: none !important; }')
 
 
 def settle(page, height):
@@ -125,7 +138,10 @@ def main():
     ap.add_argument('output')
     ap.add_argument('--widths', default=','.join(DEFAULT_WIDTHS))
     ap.add_argument('--states-only', action='store_true', help='capture only interaction states (open mobile menu)')
+    ap.add_argument('--hide-shell', action='store_true', help='hide site header, footers and website index, to compare page content alone')
+    ap.add_argument('--pages', help='comma-separated page names to capture (default: all); popups are skipped when set')
     ns = ap.parse_args()
+    pages = PAGES if not ns.pages else {k: PAGES[k] for k in ns.pages.split(',')}
     widths = ns.widths.split(',')
     if any(w not in ALL_VIEWPORTS for w in widths):
         sys.exit(__doc__)
@@ -150,8 +166,10 @@ def main():
                 ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1)
                 ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) or r.request.url.startswith('data:') else r.abort())
                 page = ctx.new_page()
-                for name, path in PAGES.items():
+                for name, path in pages.items():
                     page.goto(base + path, wait_until='load')
+                    if ns.hide_shell:
+                        page.add_style_tag(content=SHELL_HIDE)
                     settle(page, h)
                     if not fonts:
                         fonts = page.evaluate('names => Object.fromEntries(names.map(n => [n, document.fonts.check(`16px "${n}"`)]))', FONT_PROBES)
@@ -171,7 +189,7 @@ def main():
                         records.append({'kind': 'state', 'name': name, 'state': 'menu-open', 'width': w, 'file': file.name, 'sha256': sha(file)})
                         toggle.first.click()
                         page.wait_for_timeout(300)
-                for name, selector in ({} if ns.states_only else POPUPS).items():
+                for name, selector in ({} if ns.states_only or ns.pages else POPUPS).items():
                     page.goto(base + '/', wait_until='load')
                     page.wait_for_timeout(400)
                     opener = page.locator(selector).first

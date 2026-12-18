@@ -82,7 +82,7 @@ def process(css, rx, log, where):
             if prelude.strip().startswith('@'):
                 buf.append(prelude + body); kept = True; i = k; continue
             sels = split_selectors(prelude)
-            keep = [s for s in sels if not rx.search(re.sub(r'/\*.*?\*/', '', s, flags=re.S))]
+            keep = [s for s in sels if not rx.search(re.sub(r'/\*.*?\*/', '', s, flags=re.S).strip())]
             dropped = [s.strip() for s in sels if s not in keep]
             for s in dropped:
                 log.append(f'{where}: {s[:110]}')
@@ -102,7 +102,7 @@ def process(css, rx, log, where):
 def main():
     args = [a for a in sys.argv[1:] if a != '--dry-run']
     dry = '--dry-run' in sys.argv
-    rx = re.compile(args[0])
+    rx = re.compile(args[0], re.S)
     total = 0
     for f in args[1:]:
         p = Path(f); src = p.read_text(); log = []

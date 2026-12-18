@@ -5,7 +5,7 @@
    Shared Arial introductions follow Joe's latest font consistency correction. */
 .onejoe-library{--ink:var(--oj-legacy-101317);--paper:var(--oj-legacy-f7f7f5);--muted:var(--oj-legacy-6c6b66);--line:rgba(16,19,23,.18);--max:1440px;--pad:clamp(20px,4vw,64px);margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--oj-font-arial-legacy)}
 .onejoe-library .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
-.onejoe-library header,.onejoe-library .site-header{padding:0;border-bottom:1px solid var(--line);background:var(--paper)}
+.onejoe-library header {padding:0;border-bottom:1px solid var(--line);background:var(--paper)}
 .onejoe-library header .wrap{min-height:72px;display:flex;align-items:center;justify-content:flex-start}
 .onejoe-library .onejoe-brand{font:900 22px/1.45 var(--oj-font-arial-legacy);letter-spacing:.08em;color:var(--ink);text-decoration:none}
 .onejoe-library .hero{padding:clamp(44px,7vw,82px) 0 42px;min-height:0;background:none;border-bottom:1px solid var(--line);overflow:visible}

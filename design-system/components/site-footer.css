@@ -2,7 +2,9 @@
    The homepage keeps its own footer composition (outlined name, D1) and shares the index.
    Reference for the index: the homepage. The collection footer had four arrangements
    (inline, stacked, centred, inset); it now has one: credit on the left, links and the
-   return link at the end, on the page gutter. */
+   return link at the end, on the page gutter.
+   Surface: light by default; data-surface="dark" for pages that end on a dark field
+   (Animation), where the links take the accent as they did before. */
 
 @layer components {
   footer.signals-collection-footer,
@@ -12,26 +14,30 @@
 
   footer.signals-collection-footer {
     display: block; width: auto; max-width: none; margin: 0; padding: 0 var(--oj-gutter);
-    background: transparent; color: var(--oj-muted-light);
+    --footer-text: var(--oj-muted-light); --footer-link: var(--oj-ink-800); --footer-line: var(--oj-line-light);
+    background: transparent; color: var(--footer-text);
     border: 0; border-radius: 0; box-shadow: none;
     font: 400 11px/1.5 var(--oj-font-mono); letter-spacing: .05em; text-transform: none; text-align: start;
   }
   .signals-footer-inner {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px;
     margin: 0; padding: 24px 0 28px;
-    border-top: 1px solid var(--oj-line-light);
+    border-top: 1px solid var(--footer-line);
+  }
+  footer.signals-collection-footer[data-surface="dark"] {
+    --footer-text: var(--oj-muted-dark); --footer-link: var(--oj-accent); --footer-line: var(--oj-line-dark);
   }
   .signals-footer-credit { margin: 0; color: inherit; font: inherit; letter-spacing: inherit; }
   .signals-footer-links {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin: 0 0 0 auto;
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 12px 24px; margin: 0 0 0 auto;
   }
   footer.signals-collection-footer a {
     display: inline-block; margin: 0; padding: 0; background: none; border: 0;
-    color: var(--oj-ink-800);
+    color: var(--footer-link);
     font: 800 11px/1.5 var(--oj-font-arial-legacy); letter-spacing: .14em; text-transform: uppercase;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
   }
-  footer.signals-collection-footer a:hover { color: var(--oj-ink-800); text-decoration-color: var(--oj-accent); }
+  footer.signals-collection-footer a:hover { color: var(--footer-link); text-decoration-color: var(--oj-accent); }
   footer.signals-collection-footer a:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
 
   .nw-footer-index {
@@ -54,8 +60,13 @@
     footer.signals-collection-footer { padding: 0 20px; }
   }
 
+  /* A footer placed inside a content column (FAQ) takes the column's edges, not the page gutter. */
+  main > footer.signals-collection-footer { padding-left: 0; padding-right: 0; }
+
   /* Pages shown inside a homepage popup carry no site chrome of their own. */
   html.music-popup :is(.nw-footer-index, footer.signals-collection-footer),
   html.ca-embedded :is(.nw-footer-index, footer.signals-collection-footer),
   .faq-embedded .nw-footer-index { display: none; }
+  /* Inside the popup, Close is the return; the page's own return link would reload the homepage. */
+  .faq-embedded footer.signals-collection-footer .signals-bottom-return { display: none; }
 }
