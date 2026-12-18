@@ -1,0 +1,49 @@
+/* Interactive Projects collection grid (D16 option B, approved 18 Dec).
+   Every record opens with a square: artwork shown whole inside a dark matte (original
+   proportions kept, object-fit: contain), or, for the 39 records without artwork, a
+   typographic plate with the project's category and name (chosen 18 Dec). Each grid row
+   shares one set of subgrid rows, so numbers, titles, metadata, descriptions and actions
+   line up across a row whatever the title length. The spatial opener (spatial-modules.js)
+   and its flight animation are untouched. */
+@layer modules {
+  .onejoe-library #projects.project-grid { row-gap: 0; grid-auto-rows: auto; }
+  .onejoe-library #projects.project-grid > .record {
+    display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr);
+    row-gap: 0; align-content: start; margin-bottom: 32px;
+    border: 1px solid var(--oj-line-light);
+  }
+  .onejoe-library #projects.project-grid > .record[hidden] { display: none; }
+  .onejoe-library #projects.project-grid > .record > * { grid-column: 1; min-width: 0; }
+  .onejoe-library #projects.project-grid > .record > :is(.project-art, .project-plate) { grid-row: 1; }
+  .onejoe-library #projects.project-grid > .record > .num { grid-row: 2; }
+  .onejoe-library #projects.project-grid > .record > div:not(.num):not(.record-links) { grid-row: 3; }
+  .onejoe-library #projects.project-grid > .record > p { grid-row: 4; }
+  .onejoe-library #projects.project-grid > .record > .record-links { grid-row: 5; align-self: end; margin-top: 0; }
+  .onejoe-library #projects.project-grid > .record > .spatial-text-open { grid-row: 6; align-self: start; }
+
+  /* Square matte: artwork whole, a little less matte than the 18 px proposal. */
+  .onejoe-library #projects.project-grid .project-art {
+    box-sizing: border-box; aspect-ratio: 1; width: 100%; margin: 0 0 22px;
+    padding: clamp(10px, 1vw, 14px); background: var(--oj-ink-800);
+  }
+  .onejoe-library #projects.project-grid .project-art .spatial-open { height: 100%; }
+  .onejoe-library #projects.project-grid .project-art img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Typographic plate for records without artwork (decorative; the text stays in the record). */
+  .project-plate {
+    box-sizing: border-box; aspect-ratio: 1; width: 100%; margin: 0 0 22px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+    padding: clamp(16px, 2vw, 28px); background: var(--oj-ink-800); color: var(--oj-text-light);
+    border-top: 3px solid var(--oj-accent);
+  }
+  .project-plate span { color: var(--oj-muted-dark); font: 700 var(--oj-text-meta)/1.4 var(--oj-font-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .project-plate strong { color: var(--oj-text-light); font: 750 clamp(24px, 2.4vw, 38px)/1.04 var(--oj-font-sans); letter-spacing: -.04em; overflow-wrap: anywhere; }
+
+  /* One column on phones: there is no row to align, and the plate would repeat the title
+     just above it, so it steps aside and the card keeps the yellow top rule that marks a
+     record without artwork. Artwork keeps its square matte. */
+  @media (max-width: 600px) {
+    .project-plate { display: none; }
+    .onejoe-library #projects.project-grid > .record:has(> .project-plate) { border-top: 3px solid var(--oj-accent); padding-top: 4px; }
+  }
+}

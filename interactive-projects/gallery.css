@@ -2,7 +2,7 @@
 /* Visual browsing for the existing 67-project archive. */
 .onejoe-library .hero .onejoe-intro{font-family:var(--oj-font-sans);font-size:16px;line-height:1.65;max-width:48ch}
 .onejoe-library .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;border:0;margin-top:24px;align-items:stretch}
-.onejoe-library .project-grid .record{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;padding:0 0 20px;border:1px solid var(--oj-legacy-c8cbc7);background:var(--oj-paper);scroll-margin-top:100px}
+.onejoe-library .project-grid .record{position:relative;gap:0;min-width:0;padding:0 0 20px;background:var(--oj-paper);scroll-margin-top:100px}
 .onejoe-library .project-grid .record[hidden]{display:none}
 .project-grid .project-art{margin:0 0 22px;aspect-ratio:1;background:var(--oj-ink-800);overflow:hidden;border-bottom:1px solid var(--oj-legacy-c8cbc7)}
 .project-grid .project-art img{display:block;width:100%;height:100%;object-fit:contain}
@@ -16,8 +16,8 @@
 .onejoe-library .project-grid .record-links a{align-items:center;gap:8px;max-width:none;text-align:left;white-space:normal}
 .project-grid .link-arrow{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
 .project-grid .record:target{outline:2px solid #b18b00;outline-offset:5px}
-.onejoe-library .project-grid .record:has(.project-art){border-top:1px solid var(--oj-legacy-c8cbc7)}
-.onejoe-library .project-grid .record:not(:has(.project-art)){border-top:2px solid var(--oj-accent)}
+
+
 
 @media(max-width:1000px){.onejoe-library .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}}
 @media(max-width:600px){.onejoe-library .project-grid{grid-template-columns:minmax(0,1fr);gap:24px}.onejoe-library .project-grid h2{font-size:26px}.onejoe-library .project-grid .record>p{font-size:15px}.onejoe-library .project-grid .record-links a{font-size:12px}}

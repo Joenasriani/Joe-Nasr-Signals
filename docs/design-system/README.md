@@ -34,6 +34,7 @@ design-system/components/button.css        primary and secondary buttons (oj-btn
 design-system/components/record-actions.css  text-arrow record actions
 design-system/components/filter-bar.css    collection filter fields and labels
 design-system/modules/home.css             homepage module surfaces and transitions
+design-system/modules/interactive.css      Interactive Projects grid: square matte, typographic plate, row alignment
 design-system/modules/animation.css        Animation & CGI page rules
 ```
 

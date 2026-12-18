@@ -172,3 +172,25 @@ Primary actions inside popup content (project “Play video”, interactive “L
 | Page captures, group 3 commit vs group 4, 1440 / 768 / 390 | Changes where controls changed. Page heights: Interactive −312 to −736 px and Video and Music −1,067 to −1,266 px on phones (record actions on a 32 px line instead of loose padding); Publications +16 to +19 px (buttons at 44 px); Certifications +11 to +22 px (48 px filter fields); others within ±9 px |
 | Controls audit (`ctl.py` logic in the log scripts) | 0 standalone links under 24 px and 0 controls under 44 px at 1440 and 390, protected experiences excluded |
 | Shell test, navigation test, validators, 33 unit tests, book library, shelf layout, collection UX, music wall, video archive tests | Pass. The publication catalogue validator reads the action links by attribute order; the new classes are written after `href` so it keeps passing |
+
+## Group 5 — collection grids and artwork
+
+Decisions: D16 option B (square matte), D18. Joe, 18 Dec: records without artwork get a typographic plate. Correction requested 18 Dec: slightly less matte padding on Interactive Projects; numbers, titles, metadata, descriptions and action rows aligned.
+
+### What changed
+
+| Item | Detail |
+| --- | --- |
+| Square matte (D16) | `design-system/modules/interactive.css`. The 28 artworks sit whole (object-fit: contain, original proportions) in a dark square; matte padding 10–14 px (the approved proposal used 18 px). The competing natural-proportion override in `spatial-modules.css` and the card border rules in `gallery.css` are deleted. Homepage square thumbnails untouched |
+| Typographic plate | The 39 records without artwork open with a dark square carrying the category (mono, muted) and the project name (Inter 750), with the yellow top rule. Decorative (`aria-hidden`); the record text and the “Explore project” opener are unchanged. On phones (one column, nothing to align) the plate steps aside and the card keeps the yellow top rule, so the plate does not repeat the title or add 14,000 px of scrolling |
+| Row alignment | Each record spans six subgrid rows (art/plate, number, title and metadata, description, actions, Explore), so every row of the grid shares the same lines whatever the title length |
+| YouTube IDs (D18) | Hidden on the Video and Music records (`video-id`); the ID stays in the data, the search index and the links. The music popup reads the category line, which is unchanged |
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Interactive grid at 1440 / 768 / 390 | Records in a row have equal heights and shared lines (measured: row heights 883/735/807… at 1440; pairs at 768). Page height +5,843 px at 1440 (rows that had no artwork now have the square), +2,427 px at 390 |
+| Video and Music | −1,457 to −1,674 px (one line less per record) |
+| Spatial dialog, video cinema, music popup | Experience test passes; open-state screenshots identical |
+| Validators, unit tests, video archive and collection UX tests | Pass. The music-wall test compares article markup with the last commit, so it is run again after this commit |

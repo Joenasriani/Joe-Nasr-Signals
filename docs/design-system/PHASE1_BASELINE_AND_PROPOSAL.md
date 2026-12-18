@@ -430,9 +430,9 @@ Updated after the second review on 17 December 2026.
 | D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
 | D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
 | D15 | Approved, done (Phase 3 group 1) | Design change | itch.io: shared shell only, content frozen; its catalogue and profile links moved into the shared footer |
-| D16 | Approved: option B, square matte (18 Dec) | Design change | Artwork shown whole at its original proportions inside a square matte; homepage square thumbnails untouched. Interactive Projects matte padding slightly reduced. Treatment of records without artwork still open |
+| D16 | Approved: option B, square matte (18 Dec), done (group 5) | Design change | Artwork whole inside a square matte (10–14 px); records without artwork: typographic plate (Joe, 18 Dec), hidden on phones where there is no row to align; homepage squares untouched |
 | D17 | Approved (split) | Refactor now, design later | Current heading sizes recorded as module values; normalisation only by later decision |
-| D18 | Approved | Content | Hide on both Video and Music records; keep IDs in data and links |
+| D18 | Approved, done (group 5) | Content | Hidden on both Video and Music records; IDs kept in data, search and links |
 
 Creative experiences are protected (Joe, 18 Dec). Never redesign, simplify, replace or remove: Three.js scenes (camera, lighting, materials, animation, interaction); homepage module strips (composition, sequencing, behaviour); popup pages with their content, media, galleries and functions; the bookshelf and book-opening animations; the music wall and playback; the training photography; the ventures presentations; games, simulations, AR/VR and gesture controls; hero artwork, signature animations and footer typography. Approved changes to bars, controls, spacing and typography apply to the interface around these experiences only. Experience CSS and JavaScript stay isolated from the shared system. Every experience touched by a shared change gets a functional and a visual regression test. Any architectural change that risks altering an approved experience is reported before implementation.
 
@@ -457,8 +457,8 @@ Phase 3 progress (updated after each verified component group; details in `PHASE
 | 2. Surfaces and section transitions | Done 18 Dec | D4, D5, D5a; Training and Music hero corners |
 | 3. Typography and hierarchy | Done 18 Dec | D2, D3, D7, D17 (recorded); notes component; footer readability |
 | 4. Buttons, controls, carousels, popups | Done 18 Dec | D8, D10, D11, D12; D6 deferred |
-| 5. Collection grids and artwork | Next | D16 once approved, D18 |
-| 6. Optical alignment, spacing, responsive, motion | Pending | D9 |
+| 5. Collection grids and artwork | Done 18 Dec | D16 (square matte, typographic plate), D18 |
+| 6. Optical alignment, spacing, responsive, motion | Next | D9 |
 | 7. Superseded CSS removal and final validation | Pending | — |
 
 Rules carried into Phase 2:

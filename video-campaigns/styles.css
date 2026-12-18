@@ -112,4 +112,7 @@ body.onejoe-library .cinema-strip > button > img {
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
+
+/* D18: the YouTube ID stays in the data, the search index and the links, not on the record. */
+.video-meta.video-id{display:none}
 }/* end legacy layer */

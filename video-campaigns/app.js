@@ -22,7 +22,7 @@ function draw(){
    <div><h3 class="video-title">${esc(v.displayTitle||v.title)}</h3>
      <div class="tags">${v.categories.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
      ${(v.publicDescription??'')?`<p class="video-description">${esc(v.publicDescription??'')}</p>`:''}
-     <div class="video-meta"><span>YouTube ID: ${esc(v.videoId)}</span></div>
+     <div class="video-meta video-id"><span>YouTube ID: ${esc(v.videoId)}</span></div>
      
      ${v.additionalSources.map(s=>`<div class="project-reference"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></div>`).join('')}
    </div>
