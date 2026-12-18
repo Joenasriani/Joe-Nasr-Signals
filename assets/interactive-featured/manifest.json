@@ -860,18 +860,121 @@
       "alt": "RoboWebSim landing page with simulator and lesson links",
       "caption": "RoboWebSim landing page",
       "sha256": "ace65a4cb28ef9a67e2e88a369b35a2f613fac7a24d70cfd593f307b1b1bf1ee"
+    },
+    {
+      "id": "4d-tesseract-simulator",
+      "title": "4D Tesseract Simulator",
+      "path": "assets/interactive-thumbs/4d-tesseract-simulator-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.402706+00:00",
+      "sha256": "e9530dea30b105cc50cb8848ea82536be454c6ec127e025d43e075297850cf63",
+      "bytes": 59290,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "4D Tesseract Simulator project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "facial-gesture-interpretation-engine-aeon",
+      "title": "Facial Gesture Interpretation Engine / AEON",
+      "path": "assets/interactive-thumbs/facial-gesture-interpretation-engine-aeon-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.409786+00:00",
+      "sha256": "40b71e84626e56798c851736965455b4ff04ec732eb8a9aa443303856033aecc",
+      "bytes": 66548,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "Facial Gesture Interpretation Engine / AEON project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "one-hub-media",
+      "title": "One Hub Media",
+      "path": "assets/interactive-thumbs/one-hub-media-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.410096+00:00",
+      "sha256": "bc63594ad057818cc75ccffe6f5f7f2424aba6ddb5841ff70549d88e0f8ac695",
+      "bytes": 66534,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "One Hub Media project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "neo-link",
+      "title": "Neo-Link",
+      "path": "assets/interactive-thumbs/neo-link-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.410241+00:00",
+      "sha256": "9c95aaa31929bddfa2c55a029c88919556e919118ef00cc3ac5f5fb8483ba167",
+      "bytes": 43540,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "Neo-Link project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "eureka",
+      "title": "Eureka",
+      "path": "assets/interactive-thumbs/eureka-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.410370+00:00",
+      "sha256": "2537c836f8d9acfaadb3c8131ea9f706939d23e3e374c815bff923679eeebc3c",
+      "bytes": 51188,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "Eureka project cover",
+      "caption": "Published project cover."
+    },
+    {
+      "id": "training-days",
+      "title": "Training Days",
+      "path": "assets/interactive-thumbs/training-days-1024.webp",
+      "source": null,
+      "type": "code-drawn title card made for this site (Joe approved, 18 Dec 2026)",
+      "recorded_at": "2026-12-18T16:17:49.410482+00:00",
+      "sha256": "4b8f42d1d4200dd2b953851c9291ad58fdbd482f841786bd2b23103e0e20b458",
+      "bytes": 42768,
+      "size": [
+        1024,
+        1024
+      ],
+      "conversion": "Rendered at 1024x1024 from a canvas template with the site's own fonts",
+      "alt": "Training Days project cover",
+      "caption": "Published project cover."
     }
   ],
-  "collectionArtworkPolicy": "The continuation shelf and its detail views use existing featured media first, then the per-project assets recorded here. Original published covers are converted for delivery without cropping or enlargement. No cover is invented for a record without suitable source imagery. Project facts and ordering remain solely in interactive-projects/projects.json.",
+  "collectionArtworkPolicy": "The continuation shelf and its detail views use existing featured media first, then the per-project assets recorded here. Original published covers are converted for delivery without cropping or enlargement. No cover is invented for a record without suitable source imagery. Project facts and ordering remain solely in interactive-projects/projects.json. Exception approved by Joe on 18 Dec 2026: six records with no source imagery use code-drawn title cards, marked by their type in this list.",
   "collectionArtworkCoverage": {
     "visible_records": 67,
-    "illustrated": 28,
+    "illustrated": 34,
     "existing_featured": 4,
     "creator_published_covers_added": 22,
     "existing_venture_screenshot_reused": 1,
-    "text_only": 39,
+    "text_only": 33,
     "source_review": "docs/INTERACTIVE_COLLECTION_SOURCE_REVIEW.json",
-    "existing_diorama_cover_reused": 1
+    "existing_diorama_cover_reused": 1,
+    "code_drawn_title_cards": 6
   },
   "linkAvailability": [
     {

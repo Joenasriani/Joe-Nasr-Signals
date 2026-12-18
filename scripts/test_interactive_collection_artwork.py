@@ -16,7 +16,7 @@ manifest = json.loads((ROOT/'assets/interactive-featured/manifest.json').read_te
 records = json.loads((ROOT/'interactive-projects/projects.json').read_text())['projects']
 visible = {r['id']: r for r in records if r.get('visible_in_collection') is not False}
 artwork = manifest['collectionArtwork']
-assert len(artwork) == len({item['id'] for item in artwork}) == 25
+assert len(artwork) == len({item['id'] for item in artwork}) == 31
 all_ids = {r['id'] for r in records}
 for item in artwork:
     assert item['id'] in all_ids  # artwork may belong to a record hidden from the collection
@@ -41,7 +41,7 @@ try:
         page.locator('[data-experience-open="diorama"]').click()
         shelf=page.locator('#experience-continuation')
         expect(shelf.locator('[data-collection-item]')).to_have_count(29)
-        expect(shelf.locator('img')).to_have_count(23)
+        expect(shelf.locator('img')).to_have_count(29)
         for image in shelf.locator('img').all():
             image.evaluate('(e)=>{e.loading="eager";return e.decode()}')
         assert shelf.locator('img').evaluate_all('(images)=>images.every(i=>i.naturalWidth>0 && getComputedStyle(i).objectFit==="contain")')
@@ -72,7 +72,7 @@ try:
             expect(detail.locator('.nw-experience-availability')).to_contain_text('15 December 2026')
             assert detail.locator('.nw-experience-site').get_attribute('href').startswith('https://github.com/Joenasriani/')
             assert detail.get_by_text('Recorded demo URL ↗',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
-        print('PASS 25 catalogue artwork details, 23 shelf images decoded, 29 unique projects and three dated 404 fallbacks',flush=True)
+        print('PASS 31 catalogue artwork details, 29 shelf images decoded, 29 unique projects and three dated 404 fallbacks',flush=True)
         page.keyboard.press('Escape')
         expect(page.locator('[data-experience-open="diorama"]')).to_be_focused()
         page.goto(f'http://127.0.0.1:{server.server_port}/interactive-projects/',wait_until='domcontentloaded')
