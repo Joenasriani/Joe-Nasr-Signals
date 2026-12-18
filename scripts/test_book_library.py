@@ -25,9 +25,10 @@ with sync_playwright() as p:
   assert page.locator('.library-reading-page').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
   page.screenshot(path=str(OUT/f'open-{width}.png'))
   # Browse and switch without dismissing the reader; the selected cover is explicit.
-  picks=page.locator('.library-reader-pick');expect(picks).to_have_count(6)
-  picks.last.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)
-  expect(picks.last).to_have_attribute('aria-pressed','true');assert 'ICF-AI' in page.locator('#library-title').inner_text()
+  picks=page.locator('.library-reader-pick');expect(picks).to_have_count(7)
+  picks.nth(5).click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)
+  expect(picks.nth(5)).to_have_attribute('aria-pressed','true');assert 'ICF-AI' in page.locator('#library-title').inner_text()
+  picks.last.click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000);assert 'Quest-XSA' in page.locator('#library-title').inner_text()
   assert page.locator('.library-reader-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
   page.locator('.library-reader-browse').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'reader-shelf-{width}.png'))
   picks.nth(1).click();expect(page.locator('.library-reader')).to_have_attribute('data-phase','open',timeout=5000)

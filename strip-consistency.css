@@ -88,7 +88,10 @@
 }
 
 /* Preserve the mobile name composition at every size, including its leading. */
-.nw-home .footer-name{font-size:20vw;line-height:.8}
+/* Footer name: Archivo at its heaviest weight and a narrower cut (wdth 82), as a static file with
+   merged outlines so the outline stroke shows no crossing lines (Joe, 18 Dec). Sized so its capitals,
+   line pitch and spacing match the earlier Inter 950 footer: x1.0605 size, .8 and -.075em divided by it. */
+.nw-home .footer-name{font-family:var(--oj-font-footer-name);font-weight:900;font-size:21.21vw;line-height:.7544;letter-spacing:-.0707em}
 .nw-home .footer-name>span{display:block}
 @media(min-width:781px){.nw-home .footer-name{-webkit-text-stroke-width:.2564vw}}
 }/* end legacy layer */

@@ -415,6 +415,7 @@ Updated after the second review on 17 December 2026.
 | # | Status | Kind | Note |
 | --- | --- | --- | --- |
 | D1 | **Decided: keep the current footer** | — | Footer stays the outlined Inter 950 (option A) with its current composition. Anton remains the hero signature typeface only |
+| D1 (update) | **Decided 18 Dec: footer name moves to Archivo** | Design change | Joe chose Archivo at its heaviest weight in a narrower cut (static file, merged outlines) because the variable Inter showed crossing lines under the outline stroke. Same composition: cap height, line pitch and spacing match the Inter 950 version. Anton remains the hero signature typeface only |
 | D2 | Approved, done (group 3) | Design change | JetBrains Mono replaces Courier New, self-hosted; itch.io snapshot frozen |
 | D3 | Approved, done (group 3) | Design change | Georgia intros (and Arial body text, CD-12) retired to Inter |
 | D4 | Approved, done (group 2) | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired |
