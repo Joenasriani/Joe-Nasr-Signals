@@ -31,7 +31,7 @@ with sync_playwright() as p:
    page.go_forward();page.wait_for_function('(s)=>document.querySelector(s)?.open',arg=selector)
    page.go_back();page.wait_for_function('(s)=>!document.querySelector(s)?.open',arg=selector)
   page.locator('[data-publication-open="composers"]').click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'")
-  page.locator('.library-reader-pick').last.click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'&&location.hash.includes('icf-ai')")
+  page.locator('.library-reader-pick').nth(5).click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'&&location.hash.includes('icf-ai')")
   page.reload();page.wait_for_function("document.querySelector('.library-reader')?.dataset.phase==='open'");assert 'ICF-AI' in page.locator('#library-title').inner_text()
   page.go_back();page.wait_for_function("!document.querySelector('.library-reader').open")
   page.locator('[data-training-open]').click();page.wait_for_function("document.querySelector('[data-training-stage]').getAttribute('aria-busy')==='false'");page.screenshot(path=str(out/f'training-{width}.png'))
