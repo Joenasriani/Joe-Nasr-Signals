@@ -66,7 +66,8 @@
       return element;
     }
 
-    // The photograph stays still. Only the decorative sketch inherits these offsets.
+    // On pointer move the photograph stays still; only the decorative sketch inherits these offsets.
+    // (Scroll parallax moves the photograph and sketch together, in newwebsite.css.)
     const heroMedia = document.querySelector('.nw-hero-media');
     if (heroMedia) {
       let heroVisible = !('IntersectionObserver' in window);

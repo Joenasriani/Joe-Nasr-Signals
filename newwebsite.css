@@ -272,6 +272,17 @@ body:has(.nw-header):not(.nw-home) .hero :is(.kicker,.eyebrow) { color: var(--nw
   .nw-sketch,.nw-work-arrow,.nw-editorial-row h2,.nw-node image { transform: none !important; }
 }
 .nw-reduced-motion .nw-sketch { transform: none !important; }
+/* Hero scroll parallax (Joe, 18 Dec): the artwork and its sketch lines move together at 30% of the
+   scroll speed while the headline scrolls normally. The hero is 75vw tall, so the art travels 22.5vw
+   across the first 75vw of scroll. Above the phone layout only, where the headline overlays the art;
+   browsers without scroll-driven animations and reduced-motion users keep the still image. */
+@keyframes nw-hero-parallax { from { transform: translateY(0); } to { transform: translateY(22.5vw); } }
+@supports (animation-timeline: scroll()) {
+  @media (min-width:601px) and (prefers-reduced-motion:no-preference) {
+    .nw-hero-media { animation: nw-hero-parallax linear both; animation-timeline: scroll(root block); animation-range: 0 75vw; }
+    .nw-reduced-motion .nw-hero-media { animation: none; }
+  }
+}
 .nw-dialog-detail { margin-top: 24px; }
 /* Break out featured media while keeping catalogue text comfortably bounded. */
 body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--pad,0px)); box-sizing: border-box; width: 100%; max-width: none; padding-inline: var(--nw-featured-inset); }
