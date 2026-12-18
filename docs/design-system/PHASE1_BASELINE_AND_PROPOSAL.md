@@ -417,31 +417,45 @@ Updated after the second review on 17 December 2026.
 | D1 | **Decided: keep the current footer** | — | Footer stays the outlined Inter 950 (option A) with its current composition. Anton remains the hero signature typeface only |
 | D2 | Approved | Design change | JetBrains Mono replaces Courier New (Phase 3; `--oj-font-mono` token) |
 | D3 | Approved | Design change | Georgia intros retired to Inter (Phase 3) |
-| D4 | Approved | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired (Phase 3; `--oj-legacy-f7f7f5` remap) |
-| D5 | Approved | Design change | Three darks; slate never directly next to ink-800 |
-| D5a | Approved: option (i) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
+| D4 | Approved, done (group 2) | Design change | `#f1efea` default and `#e8e3d8` reading surface; `#f7f7f5` retired |
+| D5 | Approved, done (group 2) | Design change | Three darks; slate never directly next to ink-800. Darks inside protected experiences keep their exact values |
+| D5a | Approved: option (i), done (group 2) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
 | D6 | Deferred | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
 | D7 | Approved | Design change | 11 px uppercase meta/labels, 12 px mixed case |
 | D8 | Approved | Design change | 44 px controls, 24 px standalone links, inline links exempt |
 | D9 | Approved as a target | Refactor with responsive risk | 600 / 980 / 1280 is a target, not a rigid constraint; the breakpoint rule reports only |
 | D10 | Approved | Design change | One primary, one secondary, one text-arrow action |
 | D11 | Approved | Design and function | One sticky 44 px Close |
-| D12 | Visual review presented 18 Dec, awaiting decision | Design change | Project and Training popups shown with the bar (labels “Brand films / Selected work”, “Training / Selected photographs”) |
+| D12 | Approved with refinements (18 Dec) | Design change | Bar on the Project and Training popups only, around the experiences, not inside them. Labels “Brand films / Selected work” and “Training / Selected photographs”. Reduce the gap between the bar and the start of the content, especially on phones |
 | D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
 | D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
 | D15 | Approved, done (Phase 3 group 1) | Design change | itch.io: shared shell only, content frozen; its catalogue and profile links moved into the shared footer |
-| D16 | Grid proposal presented 18 Dec, awaiting decision | Design change | Must keep original artwork proportions and the approved square homepage thumbnails. Options: A natural proportions on a shared row baseline, B square matte; records without artwork: typographic plate or blank |
+| D16 | Approved: option B, square matte (18 Dec) | Design change | Artwork shown whole at its original proportions inside a square matte; homepage square thumbnails untouched. Interactive Projects matte padding slightly reduced. Treatment of records without artwork still open |
 | D17 | Approved (split) | Refactor now, design later | Current heading sizes recorded as module values; normalisation only by later decision |
 | D18 | Approved | Content | Hide on both Video and Music records; keep IDs in data and links |
+
+Creative experiences are protected (Joe, 18 Dec). Never redesign, simplify, replace or remove: Three.js scenes (camera, lighting, materials, animation, interaction); homepage module strips (composition, sequencing, behaviour); popup pages with their content, media, galleries and functions; the bookshelf and book-opening animations; the music wall and playback; the training photography; the ventures presentations; games, simulations, AR/VR and gesture controls; hero artwork, signature animations and footer typography. Approved changes to bars, controls, spacing and typography apply to the interface around these experiences only. Experience CSS and JavaScript stay isolated from the shared system. Every experience touched by a shared change gets a functional and a visual regression test. Any architectural change that risks altering an approved experience is reported before implementation.
+
+Corrections requested after group 1 (18 Dec), and the group that carries each:
+
+| Correction | Group |
+| --- | --- |
+| White corners below the full-width header on Training and Music | 2 |
+| One “Background, credits & sources” component: capitalisation, type, margins, control position | 3 |
+| Footer readability and index spacing | 3 |
+| Persistent popup bar: smaller gap before the content, especially on phones; Training label “Training / Selected photographs” | 4 |
+| Interactive Projects matte padding slightly reduced, proportions preserved | 5 |
+| Number, title, metadata, description and action rows aligned across records | 5 |
+| Mobile card spacing without needless scrolling | 6 |
 
 Phase 3 progress (updated after each verified component group; details in `PHASE3_LOG.md`):
 
 | Group | State | Decisions applied |
 | --- | --- | --- |
 | Step 0, legacy cascade layer | Done 18 Dec, 0 changed captures | — |
-| 1. Shared header and footer | Done 18 Dec | D15; D5 colours inside the new components; D1 untouched |
-| 2. Surfaces and section transitions | Next | D4, D5, D5a |
-| 3. Typography and hierarchy | Pending | D2, D3, D7, D17 |
+| 1. Shared header and footer | Done and approved 18 Dec | D15; D5 colours inside the new components; D1 untouched |
+| 2. Surfaces and section transitions | Done 18 Dec | D4, D5, D5a; Training and Music hero corners |
+| 3. Typography and hierarchy | Next | D2, D3, D7, D17 |
 | 4. Buttons, controls, carousels, popups | Pending | D8, D10, D11, D12 once approved; D6 stays deferred |
 | 5. Collection grids and artwork | Pending | D16 once approved, D18 |
 | 6. Optical alignment, spacing, responsive, motion | Pending | D9 |

@@ -10,7 +10,7 @@
 @keyframes signal-flow{to{stroke-dashoffset:-150}}
 .signal-cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
 .signal-card{display:grid;grid-template-columns:1fr 20px;gap:12px;align-items:center;min-width:0;padding:12px 12px 16px;background:#19252d;border:1px solid #52636e;color:var(--oj-text-light);text-decoration:none;transition:border-color .25s,transform .25s}
-.signal-card img{grid-column:1/-1;display:block;width:100%;aspect-ratio:1.45;object-fit:contain;background:var(--oj-legacy-10191f)}
+.signal-card img{grid-column:1/-1;display:block;width:100%;aspect-ratio:1.45;object-fit:contain;background:#10191f}
 .signal-card>span{font:600 12px/1.4 var(--oj-font-sans);overflow-wrap:anywhere}
 .signal-card>svg{width:18px;height:18px;fill:none;stroke:var(--oj-accent);stroke-width:1.5}
 .signal-card:hover,.signal-card:focus-visible{border-color:var(--oj-accent);transform:translateY(-4px)}

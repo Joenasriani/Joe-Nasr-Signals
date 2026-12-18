@@ -3,7 +3,7 @@
 :root{--ink:var(--oj-ink-800);--paper:var(--oj-paper);--yellow:var(--oj-accent);--mist:#b8c3cb;--line:var(--oj-line-dark);--gutter:clamp(20px,4vw,72px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--oj-legacy-111820);color:var(--paper);font:400 15px/1.55 var(--oj-font-sans);overflow-x:hidden}
+body{margin:0;background:var(--oj-ink-900);color:var(--paper);font:400 15px/1.55 var(--oj-font-sans);overflow-x:hidden}
 button,input,a{font:inherit}
 a{color:inherit}
 button{cursor:pointer}

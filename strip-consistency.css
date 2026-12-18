@@ -9,7 +9,7 @@
 .nw-home :is(.nw-section-heading,.nw-animation-head,.nw-ventures-heading,.nw-experiences-heading,.nw-publications-heading)>p{max-width:36ch;justify-self:end;margin:0;font:400 15px/1.65 var(--oj-font-sans)}
 /* Animation has a level screening grid, distinct from Campaigns' editorial arrangement. */
 .nw-home #selected-work{padding-bottom:0}
-.nw-home #animation-cgi-featured{background:var(--oj-slate);color:var(--oj-text-light);border-top:0;margin-top:var(--strip-space);padding-block:var(--strip-space)}
+.nw-home #animation-cgi-featured{border-top:0;margin-top:var(--strip-space);padding-block:var(--strip-space)}
 #animation-cgi-featured .nw-animation-head>p,#animation-cgi-featured .nw-animation-bottom>span{color:#c3cdd3}
 #animation-cgi-featured .nw-animation-bottom>a,#animation-cgi-featured .nw-animation-label small{color:var(--oj-accent)}
 #animation-cgi-featured .nw-animation-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
@@ -22,8 +22,7 @@
 .nw-home .nw-work-open{display:none}
 .nw-home .nw-work-label h3{font-size:clamp(20px,2vw,29px);letter-spacing:-.04em}
 .nw-home .nw-gallery-footer>a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid #a98a00;font:600 14px/1.5 var(--oj-font-sans);text-decoration:none}
-/* A warm reading surface separates Interactive from the approved Music gallery. */
-.nw-home #featured-publications{background:var(--oj-paper);color:var(--oj-ink-800)}
+
 .nw-home #featured-publications .nw-publications-heading h2{color:var(--oj-ink-800)}
 .nw-home #featured-publications :is(.nw-publications-heading p,.nw-pub-strip-footer>span){color:#52616b}
 .nw-home #featured-publications .nw-pub-strip-footer a{color:var(--oj-ink-800)}
@@ -36,8 +35,7 @@
 #featured-publications .library-controls button{color:var(--oj-ink-800);border-color:#68747b}
 #featured-publications .library-research{border-color:#b6b6ad}
 #featured-publications .library-research>span{color:#645100}
-/* One continuous About panel, aligned with the other section gutters. */
-.nw-home #about,.nw-home #about .nw-about-banner{background:var(--oj-paper);color:var(--oj-ink-800)}
+
 .nw-home #about .nw-about-banner-title{padding-top:var(--strip-space);padding-bottom:0}
 .nw-home #about #heroTitle{color:var(--oj-ink-800);text-shadow:none}
 .nw-home #about :is(.nw-about-copy,.nw-about-background){max-width:none;margin-inline:0}

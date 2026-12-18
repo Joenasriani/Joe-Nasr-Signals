@@ -26,7 +26,9 @@ design-system/components/site-header.css   shared header (all 12 pages)
 design-system/components/site-header.js    compact menu and scroll progress
 design-system/components/site-footer.css   collection footer and website index
 design-system/components/icon.css          directional icons shipped in the markup
-design-system/modules/animation.css        Animation & CGI module rules
+design-system/components/page-hero.css     dark title band of the collection pages (class oj-page-hero)
+design-system/modules/home.css             homepage module surfaces and transitions
+design-system/modules/animation.css        Animation & CGI page rules
 ```
 
 Planned as groups migrate: `base.css`, `layout.css`, more `components/`, `modules/`, `pages/`, `artwork/`, each wrapped in its layer.
@@ -53,7 +55,8 @@ placed after `</main>`. Arrows are static `<svg class="nw-icon">` icons, not tex
 
 | Group | Tokens |
 | --- | --- |
-| Colour (system) | `--oj-accent`, `--oj-accent-hover`, `--oj-accent-deep`, `--oj-ink-800`, `--oj-ink-900`, `--oj-slate`, `--oj-paper`, `--oj-paper-warm`, `--oj-text-light`, `--oj-muted-light`, `--oj-muted-dark`, `--oj-line-dark`, `--oj-line-light` |
+| Colour (system) | `--oj-accent`, `--oj-accent-hover`, `--oj-accent-deep`, `--oj-ink-800`, `--oj-ink-900`, `--oj-slate`, `--oj-paper`, `--oj-paper-warm`, `--oj-text-light`, `--oj-muted-light`, `--oj-muted-dark`, `--oj-line-dark`, `--oj-line-dark-strong`, `--oj-line-light` |
+| Surfaces | Light: paper (default), paper-warm (reading). Dark: ink-800 (dark modules, header, hero bands), slate (Animation and Clients feature field), ink-900 (popups, homepage footer). Slate never meets ink-800 |
 | Colour (transitional) | `--oj-legacy-<hex>` — values still rendered today; approved decisions remap or retire them (D4, D5, D15). Never use in new code. |
 | Type | `--oj-font-sans`, `--oj-font-display` (Anton, hero signature), `--oj-font-mono`, `--oj-font-serif-legacy`, `--oj-font-arial-legacy` |
 | Layout | `--oj-gutter`, `--oj-section-y`, `--oj-max` |
@@ -81,6 +84,10 @@ Ratchet means CI fails when any count rises for any file. After a migration step
 
 Each exception in `docs/design-system/exceptions.json` covers one rule, one file (or `*` for technical rules) and a selector or at-rule pattern, with a reason, a category (`artwork`, `interactive-experience`, `third-party`, `technical`) and a review date. Exceptions are for values that are legitimately permanent (illustration colours, spatial experiences, reduced-motion overrides). Temporary debt belongs in the ratchet baseline, never in an exception.
 
+## Creative experiences
+
+Three.js scenes, homepage module strips, popup pages and their media, the bookshelf and book opening, the music wall, the training photography, ventures presentations, games, simulations, AR/VR, gesture controls, the hero artwork, signature animations and footer typography are protected. Design-system work changes the interface around them, never the experiences. Values inside an experience stay in the experience's own file (with an `interactive-experience` or `artwork` exception), not in shared tokens, so a system change cannot reach them. Every change to shared code is followed by `scripts/design_system/test_experiences.py` on the trees before and after; the open-state screenshots must match unless the change was approved for that experience's surrounding interface.
+
 ## Working on the site
 
 1. Use tokens and existing components; add a token before adding a value.
@@ -88,6 +95,6 @@ Each exception in `docs/design-system/exceptions.json` covers one rule, one file
 3. Before and after any change, capture and compare against the baseline on the `design-baseline` branch (add `--hide-shell` to both captures to compare page content alone):
    `python scripts/capture_design_baseline.py /tmp/candidate --widths 1440,768,390,360,600,680,1024,1280,1920`
    `python scripts/compare_design_baseline.py PATH/TO/design-baseline/2026-12-17-v2 /tmp/candidate`
-4. A difference is investigated, not masked: find the rule that changed the result and correct it at its source.
-5. Run the functional tests: `python scripts/design_system/test_shell_browser.py` and `python scripts/test_navigation_browser.py`.
+4. A difference is investigated, not masked: find the rule that changed the result and correct it at its source. `scripts/design_system/who_sets.py URL SELECTOR props` lists the competing rules; `scripts/design_system/remove_decls.py` deletes the legacy declarations a component takes over.
+5. Run the functional tests: `python scripts/design_system/test_shell_browser.py`, `python scripts/test_navigation_browser.py` and `python scripts/design_system/test_experiences.py OUT --base URL` (before and after).
 6. Visual changes ship only as approved decisions (see the decision register in `docs/design-system/`).

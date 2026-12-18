@@ -6,7 +6,6 @@
 .nw-venture-dialog * { box-sizing: border-box; }
 .nw-ventures {
   margin: 0; padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
-  background: var(--nw-paper, var(--oj-paper)); color: var(--nw-dark, var(--oj-ink-800));
   scroll-margin-top: 78px;
 }
 .nw-ventures-heading {
@@ -80,7 +79,7 @@
 .nw-venture-bar {
   position: relative; z-index: 2; display: flex; align-items: center;
   justify-content: space-between; gap: 20px; padding: 8px var(--nw-gutter, 32px);
-  border-bottom: 1px solid var(--oj-legacy-46545e); background: var(--oj-ink-900);
+  border-bottom: 1px solid var(--oj-line-dark-strong); background: var(--oj-ink-900);
 }
 .nw-venture-bar > span { font: 600 10px/1.4 var(--oj-font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .nw-venture-bar button {
@@ -108,7 +107,7 @@
   letter-spacing: -.06em; overflow-wrap: anywhere;
 }
 .nw-venture-copy > p { max-width: 44ch; margin: 0 0 20px; color: var(--oj-legacy-bac5ce); font: 400 16px/1.65 var(--oj-font-sans); }
-.nw-venture-copy .nw-venture-role { padding-top: 20px; margin-top: 26px; border-top: 1px solid var(--oj-legacy-46545e); font-size: 12px; }
+.nw-venture-copy .nw-venture-role { padding-top: 20px; margin-top: 26px; border-top: 1px solid var(--oj-line-dark-strong); font-size: 12px; }
 .nw-venture-site {
   display: inline-flex; align-items: center; gap: 20px; min-height: 44px;
   margin-top: 8px; padding-block: 8px; border-bottom: 1px solid #ffd21f80;
@@ -117,12 +116,12 @@
 .nw-venture-site:hover { border-bottom-color: var(--nw-yellow, var(--oj-accent)); }
 .nw-venture-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
 .nw-venture-screenshot { min-width: 0; margin: 0; }
-.nw-venture-screenshot img { display: block; width: 100%; height: auto; object-fit: contain; border: 1px solid var(--oj-legacy-46545e); background: #fff; }
+.nw-venture-screenshot img { display: block; width: 100%; height: auto; object-fit: contain; border: 1px solid var(--oj-line-dark-strong); background: #fff; }
 .nw-venture-screenshot figcaption { margin-top: 12px; color: var(--oj-muted-dark); font: 400 11px/1.5 var(--oj-font-sans); }
 .nw-venture-sections {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px);
-  padding-top: 30px; border-top: 1px solid var(--oj-legacy-46545e);
+  padding-top: 30px; border-top: 1px solid var(--oj-line-dark-strong);
 }
 .nw-venture-sections h3 { margin: 0 0 14px; color: var(--nw-light, var(--oj-text-light)); font: 600 18px/1.3 var(--oj-font-sans); letter-spacing: -.02em; }
 .nw-venture-sections p { margin: 0; color: var(--oj-legacy-bac5ce); font: 400 14px/1.7 var(--oj-font-sans); }

@@ -1,8 +1,7 @@
 @layer legacy{
 /* ONEJOE / publications feature. Bespoke spatial reading room based on user-supplied motion references. */
 .nw-publications,.nw-publications *, .nw-publication-dialog,.nw-publication-dialog *{box-sizing:border-box}
-.nw-publications {
-  background:var(--oj-paper);color:var(--oj-ink-800);position:relative;
+.nw-publications {position:relative;
   padding:clamp(62px,7vw,112px) var(--nw-gutter,32px) clamp(58px,6vw,90px);
   scroll-margin-top:78px;isolation:isolate;
 }

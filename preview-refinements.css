@@ -6,13 +6,12 @@
 .nw-experience-screenshot:has(img[src$="robowebsim.jpg"]){overflow:hidden}
 .nw-experience-screenshot img[src$="robowebsim.jpg"]{clip-path:inset(0 2% 0 0)}
 
-/* Break up the long pale sections without changing the approved Music gallery. */
-.nw-home .nw-clients-featured{background:var(--oj-ink-800);color:var(--oj-text-light)}
+
 .nw-home .nw-clients-featured h2,.nw-clients-featured .nw-client-group-heading h3,.nw-clients-featured .nw-client-grid>.nw-client-name-featured{color:var(--oj-text-light)}
 .nw-clients-featured .nw-client-group-heading{border-bottom:1px solid #697780}
 .nw-clients-featured .nw-client-group-heading>span{color:#b5c1c9}
 .nw-clients-featured .nw-client-grid>li{color:#c3cdd3;border-bottom-color:#43515b}
-.nw-home .nw-publications{background:var(--oj-ink-800);color:var(--oj-text-light)}
+
 .nw-home .nw-publications-heading h2{color:var(--oj-text-light)}
 .nw-home .nw-publications-heading p,.nw-home .nw-pub-strip-footer>span{color:#b5c1c9}
 .nw-home .nw-publications-stage{background:radial-gradient(ellipse at center,#26353f,var(--oj-legacy-10191f));border-color:#465761}

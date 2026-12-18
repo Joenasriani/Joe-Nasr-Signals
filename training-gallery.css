@@ -4,7 +4,6 @@
 .nw-training-shortlist * { box-sizing: border-box; }
 .nw-training-shortlist {
   margin: 0; padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
-  background: var(--nw-paper, var(--oj-paper)); color: var(--nw-dark, var(--oj-ink-800));
   border-top: 1px solid var(--nw-line, #bfc0bb); scroll-margin-top: 78px;
 }
 .nw-training-shortlist-heading {

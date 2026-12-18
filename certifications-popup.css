@@ -5,7 +5,7 @@
 .nw-certifications-dialog,
 .nw-certifications-dialog * { box-sizing: border-box; }
 .nw-learning {
-  margin: 0; background: var(--nw-dark, var(--oj-ink-800)); color: var(--nw-light, var(--oj-text-light));
+  margin: 0;
   scroll-margin-top: 78px;
 }
 .nw-learning-open {

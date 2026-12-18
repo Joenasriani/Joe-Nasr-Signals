@@ -38,10 +38,10 @@
   <meta name="twitter:image:alt" content="Joe Nasr" />
   <title>Joe Nasr | Creative Director | Digital Experiences</title>
   
-  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/components/site-header.css"><link rel="stylesheet" href="/design-system/components/site-footer.css"><link rel="stylesheet" href="/design-system/components/icon.css"><script src="/design-system/components/site-header.js" defer></script><style>@layer legacy{
+  <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/components/site-header.css"><link rel="stylesheet" href="/design-system/components/site-footer.css"><link rel="stylesheet" href="/design-system/components/icon.css"><link rel="stylesheet" href="/design-system/modules/home.css"><script src="/design-system/components/site-header.js" defer></script><style>@layer legacy{
 :root {
   --ink: var(--oj-legacy-101317);
-  --paper: var(--oj-legacy-f7f7f5);
+  --paper: var(--oj-paper);
   --paper-2: var(--oj-paper-warm);
   --signal: var(--oj-accent);
   --acid: var(--oj-accent);
@@ -692,10 +692,10 @@ body.compact .record-url-wrap { margin-top: 8px; }
   align-content: center;
   gap: 14px 40px;
   padding: 60px var(--pad);
-  background: var(--ink);
-  color: var(--paper);
+  --footer-ink: #f7f7f5; /* signature footer (D1): exact values kept */
+  color: var(--footer-ink);
 }
-.footer-name { grid-column: 1 / -1; font-size: clamp(50px, 10vw, 170px); line-height: .8; letter-spacing: -.075em; font-weight: 950; color: transparent; -webkit-text-stroke: 1px var(--paper); }
+.footer-name { grid-column: 1 / -1; font-size: clamp(50px, 10vw, 170px); line-height: .8; letter-spacing: -.075em; font-weight: 950; color: transparent; -webkit-text-stroke: 1px var(--footer-ink); }
 .site-footer p { margin: 25px 0 0; color: #bdbab1; }
 .site-footer a { align-self: end; color: var(--acid); text-decoration: none; font-weight: 800; }
 

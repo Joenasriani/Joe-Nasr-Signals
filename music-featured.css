@@ -1,7 +1,7 @@
 @layer legacy{
 /* Music is a separate dark, sound-oriented stage after the light Publications module. */
 .nw-music-featured,.nw-music-featured *,.nw-music-dialog,.nw-music-dialog *{box-sizing:border-box}
-.nw-music-featured{position:relative;isolation:isolate;overflow:hidden;background:var(--oj-ink-800);color:var(--oj-text-light);padding:clamp(65px,7vw,112px) var(--nw-gutter,32px) clamp(60px,6vw,95px);scroll-margin-top:76px}
+.nw-music-featured{position:relative;isolation:isolate;overflow:hidden;padding:clamp(65px,7vw,112px) var(--nw-gutter,32px) clamp(60px,6vw,95px);scroll-margin-top:76px}
 .nw-music-featured:before{content:'';pointer-events:none;position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(to bottom,transparent 0 39px,#53616d 40px 41px);mask-image:linear-gradient(to bottom,transparent 2%,black 24%,black 76%,transparent)}
 .nw-music-featured-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 0 clamp(30px,4vw,64px)}
 .nw-music-featured-head h2{font:750 clamp(52px,7.3vw,112px)/.97 var(--oj-font-sans);letter-spacing:-.077em;margin:15px 0 0;max-width:10ch}

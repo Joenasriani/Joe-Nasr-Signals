@@ -261,7 +261,8 @@ def homepage_checks(page, base):
         expect(room.locator(f'[data-music-wall-video="{video_id}"]')).to_have_attribute("aria-current", "true")
         page.locator("[data-music-close]").click()
         expect(page.locator("#music-gallery")).to_be_hidden()
-        assert outer_frame.get_attribute("src") is None
+        # the frame is emptied by the dialog's close event, which runs after the dialog is hidden
+        page.wait_for_function("() => !document.querySelector('#music-gallery [data-music-frame]').hasAttribute('src')", timeout=3000)
         expect(opener).to_be_focused()
         assert page.locator("body").evaluate("el=>getComputedStyle(el).overflow") != "hidden"
     print("PASS all four homepage openers share the source-backed popup and restore focus/scroll access", flush=True)

@@ -3,7 +3,7 @@
 Branch: `newwebsite` only. PR #105 stays a draft with auto-merge disabled; no merge to `main`, no production deployment.
 Each component group is verified against `design-baseline/2026-12-17-v2` before the next starts. Intentional visual changes are listed separately from regressions.
 
-Decision status: see the register in `PHASE1_BASELINE_AND_PROPOSAL.md` §10. Awaiting Joe's decision: D12 (popup bar, visual review sent 18 Dec), D16 (collection grid, options A/B sent 18 Dec). Deferred: D6. Unchanged: D1.
+Decision status: see the register in `PHASE1_BASELINE_AND_PROPOSAL.md` §10. Group 1 approved 18 Dec. D12 approved with refinements, D16 option B (square matte) confirmed, 18 Dec. Deferred: D6. Unchanged: D1.
 
 ## Step 0 — legacy cascade layer (architecture, no visual change)
 
@@ -71,3 +71,39 @@ Sub-pixel difference investigated: the “Get in Touch” button is 160.45 px wi
 - Terms keeps its in-page “← Back to Signals” above the title as well as the footer return.
 - The “Background, credits & sources” disclosure is uppercase on Video and Music, sentence case elsewhere (group 3).
 - Generic `footer {}` element rules remain in legacy sources (group 7).
+
+## Group 2 — surfaces and section transitions
+
+Decisions: D4, D5, D5a. Correction requested 18 Dec: white corners below the header on Training and Music.
+
+Creative experiences are protected: every value inside an experience stays exact (see the rule in the register).
+
+### What changed
+
+| Item | Detail |
+| --- | --- |
+| Homepage module surfaces | `design-system/modules/home.css` owns every homepage module's surface and text colour, in reading order. 22 competing legacy declarations deleted from 14 sources (including the grandfathered `preview-refinements.css` and `strip-consistency.css`) |
+| Clients (D5a) | Moves to the slate feature field with Animation. A gutter-width rule in `--oj-line-dark-strong` marks the start of the module; the yellow label and the existing spacing do the rest. Slate no longer meets ink-800 anywhere (D5) |
+| Page hero | `design-system/components/page-hero.css`; class `oj-page-hero` on the six dark collection heroes. The band now reaches both window edges on every page (Training, Video and Music were inset by the gutter, leaving paper corners under the header). The extension is painted with a border-image outset: no layout change, no horizontal scroll, the text keeps its column. Three `!important` legacy hero rules deleted |
+| Light surfaces (D4) | `#f7f7f5` retired: Interactive, Video, Music, Tools, Terms and itch.io now sit on `--oj-paper` `#f1efea` like the other pages. Interactive's browser theme colour follows the header (`#151e25`), as on Animation |
+| Dark surfaces (D5) | Three darks. Homepage footer `#101317` → ink-900 `#10171d`; Animation page `#111820` → ink-900 (both below visible difference) |
+| Experience darks kept exact | Music popup and wall, Animation strip film frames, project film strip, cinema thumbnails and spatial dialog, signal network cards: each now declares its own exact value inside its own file, with a documented exception, instead of a shared legacy token |
+| Signature footer | Text and outline keep `#f7f7f5` through a footer-scoped value (D1, protected) |
+| Tokens | Added `--oj-line-dark-strong` (`#46545e`, the existing rule colour in dark popups); removed legacy tokens for `#f7f7f5`, `#111820`, `#10181f`, `#46545e` |
+| Validation | Legacy-token uses 122 → 80, colour literals 391 → 381, `!important` 109 → 107. The validator now ignores comments in selectors |
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Captures, group 1 commit vs group 2, 12 pages, 7 popups, menu states, 1440 / 768 / 390 (95 captures) | Changed only where intended: homepage Clients band; Training and Music hero corners (pages and open phone menu). `#f7f7f5` → `#f1efea` is below the pixel threshold and was checked by computed style on all 12 pages. Tools shows 127 antialiasing pixels on the spinning orbit text (pause timing), no change |
+| Creative experiences, new `scripts/design_system/test_experiences.py`, 12 scenarios × 1440 and 390 | 24/24 pass before and after; open-state screenshots identical. Covers project popup and film strip, training Three.js scene (canvas drawn), certifications, ventures, interactive, book reader, publication, music popup and wall, FAQ, spatial dialog, bookshelf reader, video cinema |
+| Shell test, navigation test, repository validators, 33 unit tests | Pass |
+| Experience browser tests (book library, shelf layout, collection UX, music wall, video archive) | Pass. The music-wall test had a timing race (checked the emptied frame before the dialog's close event ran) that failed 2 of 3 runs on the previous commit too; it now waits for the event |
+| `test_interactive_thumbnails`, `test_site_journeys` | Fail identically before and after (stale ratio expectation; missing environment variable). Group 7 |
+
+### Tools added
+
+- `scripts/design_system/who_sets.py URL SELECTOR props` lists every rule that competes for a property on an element, with its layer and media query.
+- `scripts/design_system/remove_decls.py FILE SELECTOR props` deletes those declarations from a source and prints each removal.
+- `scripts/design_system/test_experiences.py OUT --base URL` is the functional and visual regression for the protected experiences.

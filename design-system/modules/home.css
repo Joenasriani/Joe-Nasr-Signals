@@ -1,0 +1,26 @@
+/* Homepage modules: surfaces and transitions.
+   Each module owns its surface here, in reading order. Light modules sit on paper, dark modules
+   on ink-800; Animation and Clients share the slate feature field (D5a), separated by a gutter
+   rule, so slate never meets ink-800 (D5). The homepage footer sits on ink-900; its signature
+   typography and colours stay in index.html (D1). Composition and motion stay with each module. */
+@layer modules {
+  .nw-home .nw-hero { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-gallery { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-animation-act { background: var(--oj-slate); color: var(--oj-text-light); }
+  .nw-home .nw-clients.nw-clients-featured {
+    color: var(--oj-text-light);
+    background:
+      linear-gradient(var(--oj-line-dark-strong), var(--oj-line-dark-strong)) var(--oj-gutter) 0 / calc(100% - 2 * var(--oj-gutter)) 1px no-repeat,
+      var(--oj-slate);
+  }
+  .nw-home .nw-training-shortlist { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-learning { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-ventures { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-experiences { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-publications { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-music-featured { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-about,
+  .nw-home .nw-about-banner { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home #contact { background: var(--oj-accent); color: var(--oj-ink-800); }
+  .nw-home .site-footer { background: var(--oj-ink-900); }
+}

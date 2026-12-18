@@ -64,7 +64,7 @@ def blocks(css):
                 j += 2 if css[j] == '\\' else 1
             i = j + 1; continue
         if c == '{':
-            prelude = css[pre:i].strip()
+            prelude = re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', css[pre:i], flags=re.S)).strip()
             stack.append((prelude, i + 1))
             i += 1; pre = i; continue
         if c == '}':

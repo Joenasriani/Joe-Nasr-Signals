@@ -2,8 +2,6 @@
 /* Existing client relationships, promoted without introducing logo artwork. */
 .nw-home .nw-clients-featured {
   padding:clamp(52px,6vw,90px) var(--nw-gutter) clamp(60px,7vw,104px);
-  background:var(--oj-paper);
-  color:var(--oj-ink-800);
 }
 .nw-clients-featured .nw-clients-heading { margin-bottom:clamp(36px,4.5vw,64px); }
 .nw-clients-featured .nw-clients-heading .nw-kicker {

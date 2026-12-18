@@ -11,8 +11,8 @@
 .nw-practice-caption p span, .nw-practice-caption p em { display:block; white-space:nowrap; }
 .nw-practice-caption p em { margin-top:.08em; color:var(--nw-yellow); font-size:.84em; font-style:normal; }
 .nw-portrait-rule { display:block; width:64px; height:3px; background:var(--oj-accent); }
-.nw-home .nw-about.nw-about-portrait { padding:0 0 48px; background:var(--oj-paper); color:var(--oj-ink-800); }
-.nw-about-banner { position:relative; color:var(--oj-text-light); background:var(--oj-ink-800); }
+.nw-home .nw-about.nw-about-portrait { padding:0 0 48px; }
+.nw-about-banner { position:relative; }
 .nw-about-banner-title { position:relative; padding:clamp(32px,4vw,64px) var(--nw-gutter); }
 .nw-home .nw-about-portrait h2 { font:400 clamp(64px,8vw,132px)/1 var(--oj-font-display); letter-spacing:-.02em; margin:0; text-shadow:0 2px 22px #151e2570; }
 .nw-about-copy { padding:clamp(36px,4vw,64px) var(--nw-gutter) 0; max-width:1280px; margin:0 auto; }

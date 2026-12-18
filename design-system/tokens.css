@@ -13,7 +13,7 @@
     --oj-accent-hover: #ffe678;    /* hover on accent fills */
     --oj-accent-deep: #806000;     /* accent-coloured text on paper (5.09:1 on --oj-paper) */
     --oj-ink-800: #151e25;         /* dark modules, header, text on paper */
-    --oj-ink-900: #10171d;         /* popups, overlays */
+    --oj-ink-900: #10171d;         /* popups, overlays, homepage footer */
     --oj-slate: #263740;           /* feature surface (Animation) */
     --oj-paper: #f1efea;           /* default light surface */
     --oj-paper-warm: #e8e3d8;      /* reading surface */
@@ -21,18 +21,15 @@
     --oj-muted-light: #56636c;     /* secondary text on paper (5.38:1) */
     --oj-muted-dark: #a9b6c0;      /* secondary text on dark (8.15:1) */
     --oj-line-dark: #3c4853;       /* rules on dark */
+    --oj-line-dark-strong: #46545e; /* rules on slate and inside dark popups */
     --oj-line-light: rgba(16, 19, 23, .18);  /* rules on paper */
 
     /* Colour — transitional values still rendered today.
        Approved decisions remap these in Phase 3 (D4 papers, D5 darks, D15 itch.io);
        new code must not use them (enforced by validate_design_system.py). */
     --oj-legacy-101317: #101317;
-    --oj-legacy-111820: #111820;
-    --oj-legacy-10181f: #10181f;
     --oj-legacy-10191f: #10191f;
-    --oj-legacy-f7f7f5: #f7f7f5;
     --oj-legacy-6c6b66: #6c6b66;
-    --oj-legacy-46545e: #46545e;
     --oj-legacy-71808b: #71808b;
     --oj-legacy-bac5ce: #bac5ce;
     --oj-legacy-c8cbc7: #c8cbc7;
