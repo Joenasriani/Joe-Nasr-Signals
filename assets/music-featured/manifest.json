@@ -34,36 +34,40 @@
       "title": "The Madman and the King",
       "type": "Original composition",
       "frame": "assets/music-featured/madman.jpg",
-      "frameSHA": "94421241b66fc19688facca72f1916117c58883a",
+      "frameSHA": "faf9640bf0aef8d71480cede75d42c5f595ab10f",
       "timestampApproxSeconds": 8,
-      "youtube": "https://www.youtube.com/watch?v=PQgbUvz5Q0M"
+      "youtube": "https://www.youtube.com/watch?v=PQgbUvz5Q0M",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); leftover player search bar and menu dots also removed"
     },
     {
       "videoId": "1h2or1EDB7Q",
       "title": "Adjust",
       "type": "Original composition",
       "frame": "assets/music-featured/adjust.jpg",
-      "frameSHA": "d6651c51a70bd46ca53f2eca7208cf90e2d840d1",
+      "frameSHA": "a0a562bbc62d6e6b615096a611257b9b89183245",
       "timestampApproxSeconds": 9,
-      "youtube": "https://www.youtube.com/watch?v=1h2or1EDB7Q"
+      "youtube": "https://www.youtube.com/watch?v=1h2or1EDB7Q",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
     },
     {
       "videoId": "xmd8KSJTr0o",
       "title": "Victory",
       "type": "Guitar cover / interpretation of Two Steps from Hell",
       "frame": "assets/music-featured/victory.jpg",
-      "frameSHA": "909f14aa26f46c04f9985bb7077299628d7a0b2f",
+      "frameSHA": "2c6d7c420096a78fb764a42bb5884003fe308410",
       "timestampApproxSeconds": 8,
-      "youtube": "https://www.youtube.com/watch?v=xmd8KSJTr0o"
+      "youtube": "https://www.youtube.com/watch?v=xmd8KSJTr0o",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
     },
     {
       "videoId": "HxQyLwk3R-w",
       "title": "Painted on My Heart",
       "type": "Guitar cover of The Cult",
       "frame": "assets/music-featured/painted.jpg",
-      "frameSHA": "41b66c03ae9f71d47544c65f96dbdd99216cfda9",
+      "frameSHA": "d9a1f9d99af798f19fae05e84684a82c9f91253b",
       "timestampApproxSeconds": 8,
-      "youtube": "https://www.youtube.com/watch?v=HxQyLwk3R-w"
+      "youtube": "https://www.youtube.com/watch?v=HxQyLwk3R-w",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
     }
   ],
   "creativeDirection": "Dark performance stage with angled visual arrangement; abstract CSS sound-spectrum graphic does not simulate or reproduce musical notes. Four authentic source frames. Native full-screen popup displays the original same-origin music collection, a selected piece and all 82 archived videos. Playback is by explicit interaction only. No duplicate music archive data, no automatic audio.",
