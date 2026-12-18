@@ -70,7 +70,7 @@
   cancel();const mine=token;setPhase('lifting');if(!switching){scrollYBefore=window.scrollY;oldOverflow=document.body.style.overflow;oldPadding=document.body.style.paddingRight;}
   const start=imageBounds(pick?.querySelector('img')||source);left.replaceChildren();right.replaceChildren();front.replaceChildren();back.replaceChildren();
   const title=record.querySelector('h2,h3').textContent;
-  left.append(cloneCover(),el('span','library-plate-label','Published cover'));
+  // The inside of the front cover is plain paper: the cover is not shown twice (Joe, 18 Dec).
   right.append(el('span','library-page-label','About this publication'));const heading=el('h2','',title);heading.id='library-title';right.append(heading);
   const selectors=home?'.nw-pub-overline,.nw-pub-deck,.nw-pub-description,.nw-pub-reference':'.meta,.intro,.doi';
   record.querySelectorAll(selectors).forEach(n=>right.append(n.cloneNode(true)));
