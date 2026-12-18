@@ -10,8 +10,6 @@
  let selectShelf=()=>{};
  if(shelf){
   const stage=shelf.closest('.nw-publications-stage');stage.classList.add('library-stage');
-  const reports=[...shelf.querySelectorAll('.nw-pub-item-quest-xsa,[data-library-research]')];
-  if(reports.length){const research=el('div','library-research');research.append(el('span','','Research'));const list=el('ul');reports.forEach(report=>list.append(report));research.append(list);stage.after(research);}
   shelf.classList.add('library-shelf');shelf.setAttribute('aria-label','Book shelf. Swipe or use the arrow buttons to browse.');
   const items=[...shelf.children];let active=0,frame=0;
   const controls=el('div','library-controls'),status=el('span','library-status');status.setAttribute('aria-live','polite');

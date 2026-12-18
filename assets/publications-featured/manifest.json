@@ -80,9 +80,13 @@
       "category": "Technical report",
       "id": "10.5281/zenodo.23538919",
       "primaryUrl": "https://doi.org/10.5281/zenodo.23538919",
-      "image": null,
-      "imageType": "clearly constructed on-site typographic abstract, not the original report cover",
-      "note": "Report is proposed research, not a shipped consumer device"
+      "image": "assets/publications-featured/quest-xsa.webp",
+      "imageType": "the site's own constructed typographic cover (same design as the former on-page HTML/CSS sheet), rendered to an image on 2026-12-18 so the report sits on the book shelf; not the original report cover",
+      "note": "Report is proposed research, not a shipped consumer device",
+      "imageDimensions": [
+        960,
+        1380
+      ]
     }
   ],
   "preservation": [

@@ -9,7 +9,6 @@
   ['experience','.nw-experience-dialog','[data-experience-open]',d=>d.querySelector('[data-experience-detail]:not([hidden])')?.dataset.experienceDetail||'','data-experience-open'],
   ['film','.nw-project-dialog','[data-project]',d=>d.dataset.panelItem||'','data-project'],
   ['music','#music-gallery','[data-music-open]',d=>d.dataset.panelItem||'','data-music-open'],
-  ['research','.nw-publication-dialog','[data-publication-open="quest-xsa"]',()=> 'quest-xsa'],
   ['book','.library-reader','[data-publication-open],.library-archive-pick',d=>d.dataset.panelItem||''],
   ['project','.spatial-dialog','.spatial-open',d=>d.dataset.panelItem||'']
  ];

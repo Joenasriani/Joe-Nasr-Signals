@@ -17,7 +17,7 @@ with sync_playwright() as p:
    elif u in fonts['fonts']:r.fulfill(path=fonts['fonts'][u]['path'],content_type='font/woff2')
    else:r.abort()
   page.route('https://**/*',route);page.goto(base,wait_until='networkidle');page.evaluate('document.fonts.ready')
-  shelf=page.locator('.library-shelf');expect(shelf.locator('li')).to_have_count(6);expect(page.locator('.library-research li')).to_have_count(1)
+  shelf=page.locator('.library-shelf');expect(shelf.locator('li')).to_have_count(7);expect(page.locator('.library-research')).to_have_count(0)
   shelf.scroll_into_view_if_needed();page.get_by_role('button',name='Next book',exact=True).click();page.wait_for_function("document.querySelectorAll('.library-shelf .is-current')[0]?.querySelector('a').dataset.publicationOpen==='manipulation'")
   origin=shelf.locator('[data-publication-open="manipulation"]');origin.scroll_into_view_if_needed();page.wait_for_function("[...document.querySelectorAll('.library-shelf img')].filter(i=>i.getBoundingClientRect().left<innerWidth&&i.getBoundingClientRect().right>0).every(i=>i.complete&&i.naturalWidth>0)")
   page.screenshot(path=str(OUT/f'shelf-{width}.png'));position=shelf.evaluate('e=>e.scrollLeft');y=page.evaluate('scrollY')

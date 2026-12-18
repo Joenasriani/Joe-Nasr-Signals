@@ -33,8 +33,6 @@
 #featured-publications .library-shelf{padding-left:28px!important;padding-right:calc(100% - var(--shelf-card) - 28px)!important;scroll-padding-inline:28px}
 #featured-publications .library-shelf .nw-pub-item{scroll-snap-align:start}
 #featured-publications .library-controls button{color:var(--oj-ink-800);border-color:#68747b}
-#featured-publications .library-research{border-color:#b6b6ad}
-#featured-publications .library-research>span{color:#645100}
 
 .nw-home #about .nw-about-banner-title{padding-top:var(--strip-space);padding-bottom:0}
 .nw-home #about #heroTitle{color:var(--oj-ink-800);text-shadow:none}
