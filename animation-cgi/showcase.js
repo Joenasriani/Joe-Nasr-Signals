@@ -50,6 +50,7 @@
         'mhVmc-3_lEc':'earn-games',
         'FEZA6HcCqPM':'daoversal',
         'I4TlqhBYJiU':'astronaut',
+        '1YsqT05TZsM':'earn-games-guild',
         'srPc8aLN3zE':'oco'
       };
       image.src = authenticFrames[key]
