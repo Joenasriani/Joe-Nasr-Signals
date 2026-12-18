@@ -39,4 +39,24 @@
     content: ""; grid-row: 2 / 7; grid-column: 1; margin: -22px 0 -20px; pointer-events: none;
     border: 1px solid var(--oj-line-light); border-top: 2px solid var(--oj-accent);
   }
+
+  /* Phones: one column, so no row to align. A small square beside the number and title keeps
+     each card compact; description and actions run full width below. */
+  @media (max-width: 600px) {
+    .onejoe-library #projects.project-grid > .record {
+      grid-row: auto; grid-template-rows: none; grid-template-columns: 122px minmax(0, 1fr);
+      align-content: start; margin-bottom: 20px;
+    }
+    .onejoe-library #projects.project-grid > .record > * { grid-column: 1 / -1; grid-row: auto; }
+    .onejoe-library #projects.project-grid > .record > .project-art {
+      grid-column: 1; grid-row: 1 / span 2; width: 104px; margin: 18px 0 0 18px; border-bottom: 0;
+    }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > .num { grid-column: 2; grid-row: 1; padding: 18px 0 0; margin-left: 16px; }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > div:not(.num):not(.record-links) { grid-column: 2; grid-row: 2; margin-left: 16px; margin-right: 18px; }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > p { margin-top: 18px; }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art)) { border: 1px solid var(--oj-line-light); border-top: 2px solid var(--oj-accent); }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art)) > .num { padding-top: 18px; }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::before,
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::after { content: none; }
+  }
 }
