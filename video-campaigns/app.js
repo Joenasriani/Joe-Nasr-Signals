@@ -8,6 +8,10 @@ const categoryIndex=document.querySelector('#category-index');
 const summary=document.querySelector('#inventory-summary');
 const empty=document.querySelector('#empty');
 let catalog,sharedTags=new Set();
+// Show 12 at a time; search and filters still cover every video (Joe, 18 Dec).
+const PAGE=12;let shown=PAGE;
+const more=document.createElement('div');more.className='list-more';more.innerHTML='<button type="button" class="oj-btn oj-btn--secondary"></button>';list.after(more);
+more.querySelector('button').addEventListener('click',()=>{shown+=PAGE;draw();list.children[shown-PAGE]?.querySelector('button,a')?.focus({preventScroll:true});});
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sortedVideos=()=>catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).sort((a,b)=>(a.editorialOrder??a._sourceOrder)-(b.editorialOrder??b._sourceOrder));
 function filteredVideos(){
@@ -17,7 +21,7 @@ function filteredVideos(){
 }
 function draw(){
  const items=filteredVideos();
- list.innerHTML=items.map((v,i)=>`<article class="video-card">
+ list.innerHTML=items.slice(0,shown).map((v,i)=>`<article class="video-card">
    <div class="number">${String(i+1).padStart(3,'0')}<button type="button" class="cinema-thumb" data-cinema-id="${esc(v.videoId)}" aria-label="Preview ${esc(v.displayTitle||v.title)}">${cinemaImage(v.videoId)}</button></div>
    <div><h3 class="video-title">${esc(v.displayTitle||v.title)}</h3>
      ${(t=>t.length?`<div class="tags">${t.map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>`:'')(v.categories.filter(c=>!sharedTags.has(c)))}
@@ -30,6 +34,7 @@ function draw(){
  </article>`).join('');
  summary.textContent=`${items.length} of ${catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).length} videos`;
  empty.hidden=items.length!==0;
+ more.hidden=items.length<=shown;more.querySelector('button').textContent=`Show more (${items.length-shown} left)`;
  list.querySelectorAll('[data-cinema-id]').forEach(b=>b.addEventListener('click',()=>screenFilm(b.dataset.cinemaId,b)));
  if(!cinemaReady)setupCinema();
  else if(cinemaCurrent&&!items.some(v=>v.videoId===cinemaCurrent.videoId)){stopCinema();cinemaStage.hidden=true;cinemaOrigin=null;}
@@ -42,14 +47,14 @@ async function init(){
   catalog.videos.forEach((v,i)=>v._sourceOrder=i);
   // Tags carried by every campaign video say nothing on a campaign-only page, so cards show only the tags that differ (Joe, 18 Dec).
   {const vs=sortedVideos();sharedTags=new Set(catalog.categories.filter(c=>vs.length&&vs.every(v=>v.categories.includes(c))));}
-  for(const c of catalog.categories.filter(c=>sortedVideos().some(v=>v.categories.includes(c)))){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${sortedVideos().filter(v=>v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
+  for(const c of catalog.categories.filter(c=>sortedVideos().some(v=>v.categories.includes(c)))){const option=document.createElement('option');option.value=c;option.textContent=c;categorySelect.append(option);const button=document.createElement('button');button.type='button';button.className='category-chip';button.textContent=`${c} · ${sortedVideos().filter(v=>v.categories.includes(c)).length}`;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{shown=PAGE;categorySelect.value=categorySelect.value===c?'':c;syncChips();draw()});categoryIndex.append(button)}
   draw();
  }catch(e){summary.textContent='Search is temporarily unavailable. Browse the complete list below.';}
 }
 function syncChips(){for(const b of categoryIndex.children)b.setAttribute('aria-pressed',String(categorySelect.value&&b.textContent.startsWith(categorySelect.value+' ·')))}
-searchInput.addEventListener('input',draw);
-categorySelect.addEventListener('change',()=>{syncChips();draw()});
-document.querySelector('#clear').addEventListener('click',()=>{searchInput.value='';categorySelect.value='';syncChips();draw();searchInput.focus()});
+searchInput.addEventListener('input',()=>{shown=PAGE;draw()});
+categorySelect.addEventListener('change',()=>{shown=PAGE;syncChips();draw()});
+document.querySelector('#clear').addEventListener('click',()=>{shown=PAGE;searchInput.value='';categorySelect.value='';syncChips();draw();searchInput.focus()});
 
 
 let cinemaReady=false,cinemaStage,cinemaScreen,cinemaTitle,cinemaDescription,cinemaStrip,cinemaPlay,cinemaOrigin=null,cinemaY=0,cinemaCurrent;

@@ -134,3 +134,7 @@ body.onejoe-library .cinema-strip > button > img {
  .nw-client-strip-set{flex-wrap:wrap;justify-content:center;row-gap:20px;padding:0}
  .nw-client-strip-set[aria-hidden="true"]{display:none}
 }
+
+/* Show more under the list: 12 videos at a time (Joe, 18 Dec). */
+.list-more{display:flex;justify-content:center;margin:32px 0}
+.list-more[hidden]{display:none}

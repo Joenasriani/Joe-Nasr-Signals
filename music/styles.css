@@ -82,3 +82,7 @@ body::after{z-index:9999;opacity:.079;mix-blend-mode:multiply;background-image:u
 }/* end legacy layer */
 /* List cards: the title already says song, artist and format, so lines that only repeat it are not shown (Joe, 18 Dec). The 3D wall still reads them. */
 #video-list .video-description.is-title-echo,#video-list .video-meta{display:none}
+
+/* Show more under the list: 12 videos at a time (Joe, 18 Dec). */
+.list-more{display:flex;justify-content:center;margin:32px 0}
+.list-more[hidden]{display:none}
