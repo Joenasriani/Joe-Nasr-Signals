@@ -18,7 +18,7 @@ body.onejoe-library .hero .onejoe-intro{font:400 15px/1.7 var(--oj-font-sans);ma
 .tool-search{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:0 0 30px}
 .tool-search label{grid-column:1/-1;font:600 11px var(--oj-font-sans);text-transform:uppercase;letter-spacing:.08em}
 .tool-search input{min-width:0;width:100%;min-height:48px;padding:12px;border:1px solid #9ca7a0;background:transparent;font:400 16px var(--oj-font-sans);border-radius:0}
-.tool-search button{min-height:48px;padding:12px 20px;background:var(--oj-ink-800);color:var(--oj-accent);border:1px solid var(--oj-ink-800);font:600 12px var(--oj-font-sans);cursor:pointer}
+.tool-search button{cursor:pointer}
 .tool-search p{grid-column:1/-1;margin:0;color:#64716b;font:400 12px var(--oj-font-sans)}
 main.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 main.wrap>:not(.tool-section){grid-column:1/-1}
@@ -33,6 +33,6 @@ body.onejoe-library .tool-section h2{font:700 clamp(23px,2.4vw,34px)/1.1 var(--o
 .tool-index{flex:none;font:500 var(--oj-text-meta) var(--oj-font-sans);color:#78827d}
 .tool-search :is(input,button):focus-visible{outline:2px solid #8d7100;outline-offset:4px}
 @media(max-width:900px){.tool-disciplines{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);padding-inline:var(--nw-gutter,20px)}.tool-orbit{max-width:300px;margin-top:16px}body.onejoe-library .hero .onejoe-intro{max-width:none}}
-@media(max-width:600px){main.wrap{grid-template-columns:minmax(0,1fr)}.tool-section{padding:22px}.tool-disciplines{gap:8px}.tool-disciplines a{padding:12px;font-size:var(--oj-text-small)}.tool-search button{padding:12px}.tool-orbit{max-width:250px}body.onejoe-library .hero .onejoe-intro{font-size:14px}}
+@media(max-width:600px){main.wrap{grid-template-columns:minmax(0,1fr)}.tool-section{padding:22px}.tool-disciplines{gap:8px}.tool-disciplines a{padding:12px;font-size:var(--oj-text-small)}.tool-orbit{max-width:250px}body.onejoe-library .hero .onejoe-intro{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.tool-orbit-type{animation:none}}
 }/* end legacy layer */

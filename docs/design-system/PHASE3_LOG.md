@@ -139,3 +139,36 @@ Decisions: D2, D3, D7, D17. Corrections requested 18 Dec: one “Background, cre
 - Homepage interactive cards on phones: discipline labels at the 11 px floor now wrap to two lines; titles still align in each row. Card spacing and alignment are reviewed in groups 5 and 6.
 - Video and Music: the last record's rule and the notes rule sit 25 px apart (also before this change). Group 6.
 - Page columns: content on Training, Interactive, Video and Music starts 1.4 px left of the header gutter (48.96 vs 50.4 px); on phones 18 vs 20 px. Group 6.
+
+## Group 4 — buttons, controls, carousels and popups
+
+Decisions: D8, D10, D11, D12 (approved 18 Dec with refinements). D6 stays deferred. Corrections requested 18 Dec: smaller gap under the popup bar, especially on phones; Training label “Training / Selected photographs”.
+
+### What changed
+
+| Item | Detail |
+| --- | --- |
+| Popup bar (D11, D12) | `design-system/components/popup-bar.css` on all nine homepage popups (Project, Training, Credentials, Ventures, Interactive, Book reader, Publication, Music, FAQ) and the publications book reader. One 56 px sticky bar: label Inter 600 11 px capitals on the left, actions on the right ending with one 44 px “Close ×”. Before: bars of 56, 60, 64 and 68 px, labels 9–12 px at four weights and trackings, five Close styles, two yellow 2 px rules among grey ones; Project and Training had a floating Close and no bar |
+| New bars | Project: “Brand films / Selected work”. Training: “Training / Selected photographs”. Each popup keeps its own bar surface (ink-900, ink-800, or paper for Credentials), set in `modules/home.css` |
+| Gap under the bar | One distance, `--oj-popup-gap`: 24 px on phones, 40 px on wide screens, inside the popups and inside the embedded pages (Credentials, Music, FAQ). Before: 26–92 px |
+| Buttons (D10) | `design-system/components/button.css`: `oj-btn--primary` (ink with accent text on light; accent with ink text on dark pages, `oj-on-dark`) and `oj-btn--secondary` (outline). 44 px, Inter 700 11 px capitals. Applied to Clear Filters (four pages), Clear search, Expand all, the Terms analytics choices, the Animation stage actions and the publication record actions (first action primary) |
+| Text-arrow action (D10) | `design-system/components/record-actions.css` for “Open on YouTube”, “Public Demo”, “View on GitHub” and the streaming links: Inter 700 11 px capitals, accent rule, 32 px target. Before: 44 px on Interactive, 15 px on Video and Music, two fonts |
+| Filter bars | `design-system/components/filter-bar.css`: one 48 px height for search boxes, selects and reset on Certifications, Interactive, Video, Music and Tools (was 44 or 52, with the reset button shorter than the fields on Tools); field labels in the metadata voice everywhere; Music's single-field bar no longer stretches the reset to half the width |
+| Standalone links (D8) | Every standalone link now has a 24 px target: section index, notes links, publication profile links, Vimeo references, Music “Full collection”, the About links on the homepage, Terms “Back to Signals”. Links inside running text stay inline (exempt) |
+| Carousels | All carousel arrows (book strip, project and venture strips, training photographs) already meet 44 px; they belong to protected experiences and are unchanged |
+| Legacy removed | 41 bar, Close, button and action rules removed or reduced across 15 sources; five popup grids now size the bar row automatically instead of fixing it at 60/64 px |
+
+### Not changed (protected)
+
+Primary actions inside popup content (project “Play video”, interactive “Launch game”, publication and book “Read” actions) keep their current treatments: they are part of the popup presentations. Homepage strip links (“View all … ↗”) keep the strip composition.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Popup bars, 9 popups × 1440 / 390 (measured) | Every bar 56 px; Close 44 px at the right edge; first content 40 px below the bar on wide screens and 24 px on phones (embedded Credentials, Music and FAQ pages included) |
+| Bar stays in view and focus | Scrolling each popup keeps the bar at the top; focus starts on Close; Escape and Close still close every popup |
+| Creative experiences, 12 scenarios × 2 widths | 24/24 pass before and after. Open-state screenshots change only in the bar and by the content shift beneath it; the spatial dialog and the video cinema are identical |
+| Page captures, group 3 commit vs group 4, 1440 / 768 / 390 | Changes where controls changed. Page heights: Interactive −312 to −736 px and Video and Music −1,067 to −1,266 px on phones (record actions on a 32 px line instead of loose padding); Publications +16 to +19 px (buttons at 44 px); Certifications +11 to +22 px (48 px filter fields); others within ±9 px |
+| Controls audit (`ctl.py` logic in the log scripts) | 0 standalone links under 24 px and 0 controls under 44 px at 1440 and 390, protected experiences excluded |
+| Shell test, navigation test, validators, 33 unit tests, book library, shelf layout, collection UX, music wall, video archive tests | Pass. The publication catalogue validator reads the action links by attribute order; the new classes are written after `href` so it keeps passing |

@@ -68,25 +68,13 @@
   background: var(--oj-ink-900); color: var(--nw-light, var(--oj-text-light));
   font-family: var(--oj-font-sans); overscroll-behavior: contain;
 }
-.nw-experience-dialog[open] { display: grid; grid-template-rows: 64px minmax(0, 1fr); }
+.nw-experience-dialog[open] { display: grid; grid-template-rows:auto minmax(0,1fr); }
 .nw-experience-dialog [hidden] { display: none !important; }
 .nw-experience-dialog::backdrop { background: #080d13ed; }
 .nw-experience-dialog[data-transition="opening"]::backdrop { animation: nw-experience-backdrop-in 440ms ease both; }
 .nw-experience-dialog[data-transition="closing"]::backdrop { animation: nw-experience-backdrop-out 340ms ease both; }
 .nw-experience-dialog[data-transition="closing"] > * { pointer-events: none; }
-.nw-experience-bar {
-  position: relative; z-index: 2; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px; padding: 8px var(--nw-gutter, 32px);
-  border-bottom: 1px solid var(--oj-line-dark-strong); background: var(--oj-ink-900);
-}
-.nw-experience-bar > span { font: 600 10px/1.4 var(--oj-font-sans); letter-spacing: .1em; text-transform: uppercase; }
-.nw-experience-bar button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
-  min-height: 44px; padding: 9px 16px; border: 1px solid #5e6a73;
-  background: var(--oj-ink-900); color: var(--nw-light, var(--oj-text-light));
-  font: 600 12px/1.2 var(--oj-font-sans); cursor: pointer;
-}
-.nw-experience-bar button:hover { color: var(--nw-yellow, var(--oj-accent)); border-color: var(--nw-yellow, var(--oj-accent)); }
+
 .nw-experience-dialog :is(a, button):focus-visible { outline: 2px solid var(--nw-yellow, var(--oj-accent)); outline-offset: 4px; }
 .nw-experience-content {
   min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
@@ -139,8 +127,8 @@
   .nw-experience-card h3 { font-size: clamp(26px, 6vw, 34px); }
   .nw-experience-card-label { margin-top: 16px; }
   .nw-experience-card::after { margin-top: 16px; }
-  .nw-experience-dialog[open] { grid-template-rows: 60px minmax(0, 1fr); }
-  .nw-experience-bar { padding-inline: 20px; }
+  .nw-experience-dialog[open] { grid-template-rows:auto minmax(0,1fr); }
+  
   .nw-experience-content { padding: 30px 20px 44px; }
   .nw-experience-copy h2 { font-size: clamp(40px, 9vw, 64px); }
   .nw-experience-copy > p { font-size: 15px; }

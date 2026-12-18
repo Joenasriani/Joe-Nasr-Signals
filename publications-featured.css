@@ -52,7 +52,7 @@
 @keyframes nw-pub-enter{from{opacity:0;transform:translateY(44px) rotateX(16deg) scale(.96)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 /* Native publication dialog, deliberately light rather than the other categories' dark gallery. */
 .nw-publication-dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--oj-paper);color:var(--oj-ink-800);overflow:hidden;font-family:var(--oj-font-sans);overscroll-behavior:contain}
-.nw-publication-dialog[open]{display:grid;grid-template-rows:64px minmax(0,1fr)}
+.nw-publication-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .nw-publication-dialog[hidden],.nw-publication-dialog [hidden]{display:none!important}
 .nw-publication-dialog::backdrop{background:#10171de8}
 .nw-publication-dialog[data-transition="opening"]::backdrop{animation:nw-pub-backdrop-in 440ms ease both}
@@ -60,11 +60,7 @@
 .nw-publication-dialog[data-transition="closing"]>*{pointer-events:none}
 @keyframes nw-pub-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes nw-pub-backdrop-out{from{opacity:var(--publication-backdrop-opacity,1)}to{opacity:0}}
-.nw-publication-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--oj-ink-800);color:var(--oj-paper);padding:8px var(--nw-gutter,32px);border-bottom:2px solid var(--oj-accent)}
-.nw-publication-dialog-header>span{font:700 12px/1.4 var(--oj-font-sans);letter-spacing:.105em}
-.nw-publication-dialog-header small{font-size:10px;color:#9faeb7}
-.nw-publication-dialog-header button{min-height:44px;min-width:95px;display:flex;align-items:center;justify-content:center;gap:15px;border:1px solid #72808b;background:transparent;color:var(--oj-paper);font:600 12px var(--oj-font-sans);cursor:pointer}
-.nw-publication-dialog-header button:hover{border-color:var(--oj-accent);color:var(--oj-accent)}
+
 .nw-publication-dialog :is(a,button):focus-visible{outline:3px solid #ac8000;outline-offset:4px}
 .nw-publication-dialog-content{overflow:auto;min-height:0;padding:clamp(26px,3.8vw,58px) var(--nw-gutter,32px) 74px;scrollbar-gutter:stable}
 .nw-pub-dialog-grid{display:grid;grid-template-columns:minmax(150px,205px) minmax(0,1fr);gap:clamp(26px,4.6vw,72px);max-width:1600px;margin:0 auto}
@@ -117,9 +113,8 @@
  .nw-pub-stage-index{top:15px;left:15px}
  .nw-pub-stage-floor{bottom:16px;right:15px}
  .nw-pub-strip-footer{flex-direction:column;align-items:flex-start}
- .nw-publication-dialog[open]{grid-template-rows:60px minmax(0,1fr)}
- .nw-publication-dialog-header{padding-inline:20px}
- .nw-publication-dialog-header small{display:none}
+ .nw-publication-dialog[open]{grid-template-rows:auto minmax(0,1fr)}
+
  .nw-publication-dialog-content{padding:26px 20px 60px}
  .nw-pub-dialog-grid{grid-template-columns:minmax(0,1fr);gap:28px}
  .nw-pub-dialog-index{position:relative;top:0;display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;border-top:0}
@@ -150,7 +145,7 @@
    brief dark macro/paper movement into the existing light reading room.
    Does not play the reference itself or invent book text. */
 .nw-publication-dialog { position:fixed; inset:0; }
-.nw-publication-dialog-header { position:relative; z-index:5; }
+
 .nw-pub-opening[hidden] {display:none!important}
 .nw-pub-opening {
   position:absolute;inset:64px 0 0;z-index:4;pointer-events:none;overflow:hidden;

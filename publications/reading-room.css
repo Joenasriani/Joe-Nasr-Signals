@@ -15,8 +15,8 @@
 #publications .intro{font:400 14px/1.65 var(--oj-font-sans);margin:0 0 20px;color:var(--oj-muted-light)}
 #publications .doi{font:500 var(--oj-text-small)/1.6 var(--oj-font-sans);overflow-wrap:anywhere;margin:0 0 20px}
 #publications .actions{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:auto;padding-top:12px;align-items:stretch}
-#publications .actions a,#publications .actions button{font:600 var(--oj-text-meta)/1.4 var(--oj-font-sans);min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;white-space:normal;border:1px solid #aeb5af;background:transparent;color:var(--oj-ink-800)}
-#publications .actions a:first-child{background:var(--oj-ink-800);color:var(--oj-accent);border-color:var(--oj-ink-800)}
+#publications .actions a,#publications .actions button{white-space:normal}
+
 #publications .actions :is(a,button):hover{border-color:#8d7100}
 #publications .actions :is(a,button):focus-visible{outline:2px solid #8d7100;outline-offset:3px}
 #publications .verification{font:400 9px/1.6 var(--oj-font-sans);letter-spacing:.02em;color:#68736e;margin-top:20px}

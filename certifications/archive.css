@@ -59,10 +59,7 @@ body.nw-certifications.onejoe-library .filters select {
   height: 44px; min-height: 44px; padding: 0 12px; background: #ffffff3b;
   border-color: var(--ca-line); font: 400 13px/1.4 var(--oj-font-sans);
 }
-body.nw-certifications.onejoe-library .filters #clear {
-  min-height: 44px; padding: 0 12px; color: var(--ca-ink);
-  background: transparent; border: 1px solid var(--ca-line);
-  font: 500 11px/1.4 var(--oj-font-sans); cursor: pointer;
+body.nw-certifications.onejoe-library .filters #clear { cursor: pointer;
 }
 body.nw-certifications.onejoe-library #count {
   margin: 12px 0 0; text-align: left; color: var(--ca-muted);
@@ -291,7 +288,7 @@ body.nw-certifications #records { padding-top: 24px; }
 html.ca-embedded { scroll-padding-top: 0; }
 html.ca-embedded body.nw-certifications { min-height: 100svh; }
 html.ca-embedded .nw-section-index, html.ca-embedded body::before, html.ca-embedded body::after { display: none !important; }
-html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: 24px !important; }
+html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: var(--oj-popup-gap) !important; }
 
 /* The complete collection follows the open document without repeating a text index. */
 .ca-detail-shell[data-collection-shelf] {

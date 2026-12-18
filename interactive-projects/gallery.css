@@ -13,7 +13,7 @@
 .onejoe-library .project-grid .meta{font-size:var(--oj-text-meta);line-height:1.5;letter-spacing:.035em}
 .onejoe-library .project-grid .record>p{font:400 14px/1.65 var(--oj-font-sans);margin-top:18px;margin-bottom:24px;color:var(--oj-muted-light);max-width:none}
 .onejoe-library .project-grid .record-links{margin-top:auto;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid var(--oj-legacy-c8cbc7)}
-.onejoe-library .project-grid .record-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:none;text-align:left;white-space:normal;font:700 11px/1.4 var(--oj-font-sans);letter-spacing:.02em;border-bottom:1px solid #b18b00;padding:6px 0}
+.onejoe-library .project-grid .record-links a{align-items:center;gap:8px;max-width:none;text-align:left;white-space:normal}
 .project-grid .link-arrow{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
 .project-grid .record:target{outline:2px solid #b18b00;outline-offset:5px}
 .onejoe-library .project-grid .record:has(.project-art){border-top:1px solid var(--oj-legacy-c8cbc7)}

@@ -422,11 +422,11 @@ Updated after the second review on 17 December 2026.
 | D5a | Approved: option (i), done (group 2) | Design change | Clients moves to slate with Animation, keeping sufficient visual separation between the two modules |
 | D6 | Deferred | Content and function | Popups keep the project film strip, the music popup mode and the certifications popup. Architectural work must not reduce existing creative experiences or functionality |
 | D7 | Approved, done (group 3) | Design change | 11 px uppercase meta/labels, 12 px mixed case; protected experiences excluded |
-| D8 | Approved | Design change | 44 px controls, 24 px standalone links, inline links exempt |
+| D8 | Approved, done (group 4) | Design change | 44 px controls, 24 px standalone links, inline links exempt; 48 px filter fields |
 | D9 | Approved as a target | Refactor with responsive risk | 600 / 980 / 1280 is a target, not a rigid constraint; the breakpoint rule reports only |
-| D10 | Approved | Design change | One primary, one secondary, one text-arrow action |
-| D11 | Approved | Design and function | One sticky 44 px Close |
-| D12 | Approved with refinements (18 Dec) | Design change | Bar on the Project and Training popups only, around the experiences, not inside them. Labels “Brand films / Selected work” and “Training / Selected photographs”. Reduce the gap between the bar and the start of the content, especially on phones |
+| D10 | Approved, done (group 4) | Design change | `oj-btn--primary`, `oj-btn--secondary`, record text-arrow action; popup-content actions kept (protected) |
+| D11 | Approved, done (group 4) | Design and function | One 56 px sticky popup bar ending with a 44 px Close |
+| D12 | Approved with refinements (18 Dec), done (group 4) | Design change | Bar on the Project and Training popups only, around the experiences, not inside them. Labels “Brand films / Selected work” and “Training / Selected photographs”. Reduce the gap between the bar and the start of the content, especially on phones |
 | D13 | Approved, done | Process | `design-baseline` branch; authoritative set `2026-12-17-v2/` (254 captures, 9 widths, menu states, timing-independent method) at commit `1805c61` |
 | D14 | Approved | Process | Repository docs authoritative (`docs/design-system/README.md`) |
 | D15 | Approved, done (Phase 3 group 1) | Design change | itch.io: shared shell only, content frozen; its catalogue and profile links moved into the shared footer |
@@ -456,8 +456,8 @@ Phase 3 progress (updated after each verified component group; details in `PHASE
 | 1. Shared header and footer | Done and approved 18 Dec | D15; D5 colours inside the new components; D1 untouched |
 | 2. Surfaces and section transitions | Done 18 Dec | D4, D5, D5a; Training and Music hero corners |
 | 3. Typography and hierarchy | Done 18 Dec | D2, D3, D7, D17 (recorded); notes component; footer readability |
-| 4. Buttons, controls, carousels, popups | Next | D8, D10, D11, D12 once approved; D6 stays deferred |
-| 5. Collection grids and artwork | Pending | D16 once approved, D18 |
+| 4. Buttons, controls, carousels, popups | Done 18 Dec | D8, D10, D11, D12; D6 deferred |
+| 5. Collection grids and artwork | Next | D16 once approved, D18 |
 | 6. Optical alignment, spacing, responsive, motion | Pending | D9 |
 | 7. Superseded CSS removal and final validation | Pending | — |
 

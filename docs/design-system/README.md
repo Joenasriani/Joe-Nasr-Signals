@@ -29,6 +29,10 @@ design-system/components/icon.css          directional icons shipped in the mark
 design-system/components/page-hero.css     dark title band of the collection pages (class oj-page-hero)
 design-system/components/section-index.css section navigation under a collection hero
 design-system/components/collection-notes.css  “Background, credits & sources” disclosure
+design-system/components/popup-bar.css     popup bar and Close (class oj-popup-bar)
+design-system/components/button.css        primary and secondary buttons (oj-btn--primary / --secondary; oj-on-dark)
+design-system/components/record-actions.css  text-arrow record actions
+design-system/components/filter-bar.css    collection filter fields and labels
 design-system/modules/home.css             homepage module surfaces and transitions
 design-system/modules/animation.css        Animation & CGI page rules
 ```
@@ -61,7 +65,7 @@ placed after `</main>`. Arrows are static `<svg class="nw-icon">` icons, not tex
 | Surfaces | Light: paper (default), paper-warm (reading). Dark: ink-800 (dark modules, header, hero bands), slate (Animation and Clients feature field), ink-900 (popups, homepage footer). Slate never meets ink-800 |
 | Colour (transitional) | `--oj-legacy-<hex>` — values still rendered today; approved decisions remap or retire them (D4, D5, D15). Never use in new code. |
 | Type | `--oj-font-sans` (Inter, everything), `--oj-font-display` (Anton, hero signature), `--oj-font-mono` (JetBrains Mono, self-hosted: metadata, indexes, counts, credits); floors `--oj-text-meta` 11 px (uppercase or numeric) and `--oj-text-small` 12 px (mixed case) |
-| Layout | `--oj-gutter`, `--oj-section-y`, `--oj-max` |
+| Layout | `--oj-gutter`, `--oj-section-y`, `--oj-max`, `--oj-popup-gap` (popup bar to first content: 24–40 px) |
 | Motion | `--oj-ease-out` |
 
 Legacy custom properties (`--nw-yellow`, `--acid`, `--signal`, `--ink`, `--paper`, `--ca-*`, `--oj-yellow` …) now point at these tokens; they are removed as their modules migrate.

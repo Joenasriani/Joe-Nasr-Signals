@@ -79,7 +79,7 @@
 .onejoe-library .onejoe-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) auto;align-items:end;gap:16px;padding:22px 0 12px;margin:0;border:0}
 .onejoe-library .onejoe-filters > label,.onejoe-library .onejoe-filters > .filter-field{min-width:0;display:flex;flex-direction:column;gap:8px}
 .onejoe-library .onejoe-filters input,.onejoe-library .onejoe-filters select{box-sizing:border-box;width:100%;height:52px;min-height:52px}
-.onejoe-library .onejoe-filters .onejoe-reset{display:inline-flex;align-items:center;justify-content:center;min-height:52px;height:52px;padding:0 20px;margin:0;white-space:nowrap}
+.onejoe-library .onejoe-filters .onejoe-reset{height:52px;margin:0;white-space:nowrap}
 .onejoe-library .onejoe-results{display:block;margin:12px 0 22px}
 .onejoe-library .onejoe-back-row{max-width:none!important;box-sizing:border-box;width:100%;margin-top:26px!important;padding:14px 0!important}
 .onejoe-library .onejoe-back-row .onejoe-back{font:400 14px/1.45 var(--oj-font-sans)!important;text-transform:none!important;letter-spacing:normal!important;text-decoration:underline!important;text-underline-offset:3px!important;color:var(--ink)!important}

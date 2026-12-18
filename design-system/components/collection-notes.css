@@ -44,6 +44,7 @@
     color: inherit; overflow-wrap: anywhere; font: 500 15px/1.7 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
   }
+  details.collection-notes .source-note > a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; }
   details.collection-notes .source-note a:hover { text-decoration-color: var(--oj-accent); }
 
   @media (max-width: 760px) {

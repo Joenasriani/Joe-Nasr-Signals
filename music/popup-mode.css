@@ -48,7 +48,7 @@ html.music-popup .catalog .video-card .music-popup-select:focus-visible{outline:
    Wall cards are generated from the same source video archive DOM, not a new dataset. */
 #music-wall{display:none}
 html.music-popup #music-wall{display:block}
-html.music-popup .music-wall{padding:clamp(36px,5vw,70px) 0 40px;color:var(--oj-text-light);background:var(--music-popup-ink)}
+html.music-popup .music-wall{padding:var(--oj-popup-gap) 0 40px;color:var(--oj-text-light);background:var(--music-popup-ink)}
 .music-wall-header{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:25px}
 .music-wall-kicker{display:inline-block;padding:7px 10px;background:var(--oj-accent);color:var(--oj-ink-800);font:700 10px/1.4 var(--oj-font-sans);letter-spacing:.13em;text-transform:uppercase}
 html.music-popup .music-wall h2{font:750 clamp(39px,5.8vw,82px)/1.01 var(--oj-font-sans);letter-spacing:-.067em;margin:15px 0 0;color:var(--oj-text-light)}

@@ -62,20 +62,7 @@
 .nw-certifications-dialog[data-transition="opening"]::backdrop { animation: nw-certifications-backdrop-in 440ms ease both; }
 .nw-certifications-dialog[data-transition="closing"]::backdrop { animation: nw-certifications-backdrop-out 340ms ease both; }
 .nw-certifications-dialog[data-transition="closing"] > * { pointer-events: none; }
-.nw-certifications-bar {
-  position: relative; z-index: 2; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px; padding: 6px var(--nw-gutter, 32px);
-  border-bottom: 1px solid #c9cbc5; background: var(--oj-paper);
-}
-.nw-certifications-bar > span {
-  font: 600 10px/1.4 var(--oj-font-sans); letter-spacing: .1em; text-transform: uppercase;
-}
-.nw-certifications-bar button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
-  min-height: 44px; padding: 9px 16px; border: 1px solid #c9cbc5; background: var(--oj-paper);
-  color: var(--oj-ink-800); cursor: pointer; font: 600 12px/1.2 var(--oj-font-sans);
-}
-.nw-certifications-bar button:hover { background: var(--oj-accent); border-color: var(--oj-accent); }
+
 .nw-certifications-dialog :is(button, a, iframe):focus-visible { outline: 2px solid var(--oj-accent-deep); outline-offset: 3px; }
 .nw-certifications-frame { display: block; grid-row: 2; grid-column: 1; width: 100%; height: 100%; min-height: 0; border: 0; background: var(--oj-paper); }
 .nw-certifications-loading {
@@ -92,9 +79,7 @@
   .nw-learning h2 { max-width: 13ch; }
   .nw-learning-copy > p { margin-bottom: 20px; }
   .nw-learning-preview { width: min(100%, 510px); justify-self: center; }
-  .nw-certifications-bar { padding-inline: 20px; gap: 12px; }
-  .nw-certifications-bar > span { max-width: 24ch; font-size: 9px; }
-  .nw-certifications-bar button { padding-inline: 12px; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .nw-learning *, .nw-certifications-dialog, .nw-certifications-dialog::backdrop { animation: none !important; transition: none !important; }

@@ -23,4 +23,8 @@
   .nw-home .nw-about-banner { background: var(--oj-paper); color: var(--oj-ink-800); }
   .nw-home #contact { background: var(--oj-accent); color: var(--oj-ink-800); }
   .nw-home .site-footer { background: var(--oj-ink-900); }
+  /* Popup bars carry the surface of their popup. */
+  .nw-home :is(.nw-project-bar, .nw-venture-bar, .nw-experience-bar) { background: var(--oj-ink-900); }
+  .nw-home :is(.nw-training-bar, .nw-music-dialog-bar, .nw-publication-dialog-header, .faq-modal-bar) { background: var(--oj-ink-800); }
+  .nw-home .nw-certifications-bar { background: var(--oj-paper); }
 }
