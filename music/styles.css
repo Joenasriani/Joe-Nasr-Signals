@@ -80,3 +80,5 @@ body::after{z-index:9999;opacity:.079;mix-blend-mode:multiply;background-image:u
 /* D18: the YouTube ID stays in the data, the search index and the links, not on the record. */
 .video-meta.video-id{display:none}
 }/* end legacy layer */
+/* List cards: the title already says song, artist and format, so lines that only repeat it are not shown (Joe, 18 Dec). The 3D wall still reads them. */
+#video-list .video-description.is-title-echo,#video-list .video-meta{display:none}
