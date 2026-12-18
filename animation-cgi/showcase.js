@@ -43,7 +43,8 @@
       stopVideo();
       currentId = key;
       title.textContent = tile.dataset.animTitle || 'Selected film';
-      description.textContent = tile.dataset.animDescription || 'View this project and its original video.';
+      description.textContent = tile.dataset.animDescription || '';
+      description.hidden = !tile.dataset.animDescription; // no filler line when a film has no description (Joe, 18 Dec)
       category.textContent = tile.dataset.animCategories || 'Video';
       position.textContent = String([...byId.keys()].indexOf(key) + 1).padStart(2,'0') + ' / ' + byId.size;
       const authenticFrames = {
