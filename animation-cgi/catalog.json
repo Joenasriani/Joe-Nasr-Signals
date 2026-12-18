@@ -3,12 +3,12 @@
   "generatedOn": "2026-12-17",
   "sourcePath": "video-campaigns/videos.json",
   "sourceScope": "Curated animation, CGI and motion selection from source records tagged 3D, Animation or Motion Graphics. Excludes music-composition contributions and owner-selected omissions; original video source records are retained.",
-  "count": 45,
+  "count": 44,
   "featuredIds": [
     "mhVmc-3_lEc",
     "FEZA6HcCqPM",
     "NEK6PraNqpg",
-    "srPc8aLN3zE"
+    "I4TlqhBYJiU"
   ],
   "items": [
     {
@@ -478,19 +478,6 @@
     },
     {
       "position": 39,
-      "id": "srPc8aLN3zE",
-      "title": "Oco Typo Animation",
-      "description": "Watch the mesmerizing Oco typo animation, a stunning visual representation of typography in motion. This captivating animation showcases the beauty of kinetic typography, with each letter and symbol coming to life in a symphony of color and movement. Get…",
-      "categories": [
-        "Animation",
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=srPc8aLN3zE",
-      "featured": true,
-      "recordedRole": null
-    },
-    {
-      "position": 40,
       "id": "KyhTnXoIf6o",
       "title": "Smart Dubai | Infographic Animation",
       "description": "Smart Dubai Infographics video.",
@@ -503,7 +490,7 @@
       "recordedRole": null
     },
     {
-      "position": 41,
+      "position": 40,
       "id": "NQ7WfiRgq_g",
       "title": "Leejam | Animated Infograph",
       "description": "LeeJam Stat Infographics",
@@ -516,7 +503,7 @@
       "recordedRole": null
     },
     {
-      "position": 42,
+      "position": 41,
       "id": "RF3SS4k_1vg",
       "title": "Conscious Network | 3D Logo & Hand Gesture Animation",
       "description": "Project: Conscious Network Organization / Ecosystem: Conscious Network / ConsciousDAO Joe Nasr Contribution: 3D Animation / Motion Design Deliverable: Logo and hand-gesture animation Project Context: Blockchain, Web3 and AI Period: 2023",
@@ -528,7 +515,7 @@
       "recordedRole": null
     },
     {
-      "position": 43,
+      "position": 42,
       "id": "W20MffUAlTE",
       "title": "Conscious Network | Blockchain & AI Animation Concept",
       "description": "Project: Conscious Network Project Context: Blockchain, Web3, and artificial intelligence Organization / Investment Ecosystem: Daoverse Capital Joe Nasr Contribution: Animation / Creative Production Historical Project Period: 2023",
@@ -540,7 +527,7 @@
       "recordedRole": null
     },
     {
-      "position": 44,
+      "position": 43,
       "id": "9iKmIDVAaq4",
       "title": "Saudi Arabia | Red Friday | Campaign Edit",
       "description": "#SaudiArabia Red Friday video.",
@@ -553,7 +540,7 @@
       "recordedRole": null
     },
     {
-      "position": 45,
+      "position": 44,
       "id": "Wm_q07dzAJE",
       "title": "#SaudiArabia #NoMoreSouQ Campaign",
       "description": "#SaudiArabia #NoMoreSouQ Campaign video.",

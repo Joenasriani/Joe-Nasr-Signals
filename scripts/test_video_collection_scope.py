@@ -10,10 +10,10 @@ class Collections(unittest.TestCase):
   animation=json.loads((ROOT/'animation-cgi/catalog.json').read_text())
   animated={x['id'] for x in animation['items']}
   self.assertEqual(len(source['videos']),201)
-  self.assertEqual(len(campaigns),91);self.assertEqual(len(animated),71)
+  self.assertEqual(len(campaigns),92);self.assertEqual(len(animated),44)
   self.assertFalse(campaigns&animated)
-  self.assertTrue({'ve9qRnIJEM4','9MpVWuh_A4c'}<=campaigns)
-  self.assertTrue({'mhVmc-3_lEc','FEZA6HcCqPM','I4TlqhBYJiU','srPc8aLN3zE'}<=animated)
+  self.assertTrue({'ve9qRnIJEM4','9MpVWuh_A4c','srPc8aLN3zE'}<=campaigns)
+  self.assertTrue({'mhVmc-3_lEc','FEZA6HcCqPM','I4TlqhBYJiU','NEK6PraNqpg'}<=animated)
   self.assertFalse({'U0YPG5fVHSs','_FD4iFGqSHY'}&animated)
   c=BeautifulSoup((ROOT/'video-campaigns/index.html').read_text(),'html.parser')
   self.assertEqual({a['href'].split('v=')[-1] for a in c.select('.video-card .video-links a')},campaigns)
