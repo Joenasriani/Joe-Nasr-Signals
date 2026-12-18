@@ -27,12 +27,12 @@ with sync_playwright() as p:
      assert page.locator(selector).evaluate("e=>getComputedStyle(e).backgroundColor")==('rgb(241, 239, 234)' if selector=='#featured-publications' else 'rgb(21, 30, 37)')
      page.locator(selector).scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'{selector[1:]}-{width}.png'))
    elif slug=='interactive-projects/':
-    assert page.locator('#projects>.record').count()==67
+    assert page.locator('#projects>.record').count()==29
     page.locator('#project-search').fill('Ascension');assert page.locator('#projects>.record:visible').count()==1
     art=page.locator('#ascension .project-art');r=art.bounding_box();assert art.locator('img').evaluate('e=>Math.abs(e.clientWidth/e.clientHeight-e.naturalWidth/e.naturalHeight)<.02'),(width,r)
     origin=page.locator('#ascension .spatial-open');origin.scroll_into_view_if_needed();y=page.evaluate('scrollY');origin.click();expect(page.locator('.spatial-dialog')).to_be_visible();assert page.locator('.spatial-dialog iframe').count()==0
     page.screenshot(path=str(OUT/f'project-open-{width}.png'));page.locator('.spatial-close').click();assert abs(page.evaluate('scrollY')-y)<3;assert page.locator('#ascension .spatial-open').evaluate('e=>e===document.activeElement')
-    page.locator('#clear').click();assert page.locator('#projects>.record:visible').count()==67
+    page.locator('#clear').click();assert page.locator('#projects>.record:visible').count()==29
     page.locator('#projects').scroll_into_view_if_needed();page.screenshot(path=str(OUT/f'projects-{width}.png'))
    elif slug=='publications/':
     page.locator('.library-archive-pick').first.click();assert page.locator('.library-reader a').count()>=1;page.screenshot(path=str(OUT/f'books-{width}.png'));page.keyboard.press('Escape');expect(page.locator('.library-reader')).not_to_be_visible()

@@ -59,4 +59,28 @@
     .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::before,
     .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::after { content: none; }
   }
+
+  /* Development archive: earlier experiments listed compactly below the grid, closed by default. */
+  .onejoe-library .project-archive { margin: 8px 0 0; border-top: 1px solid currentColor; color: var(--oj-ink-800); }
+  .onejoe-library .project-archive > summary {
+    display: flex; align-items: center; gap: 0; min-height: 44px; padding: 14px 0;
+    cursor: pointer; list-style: none; font: 600 15px/1.5 var(--oj-font-sans);
+  }
+  .onejoe-library .project-archive > summary::-webkit-details-marker { display: none; }
+  .onejoe-library .project-archive > summary::after { content: "+"; margin-left: auto; font: 400 22px/1 var(--oj-font-sans); }
+  .onejoe-library .project-archive[open] > summary::after { content: "−"; }
+  .onejoe-library .project-archive .archive-count { margin-left: 10px; color: var(--oj-muted-light); font: 700 var(--oj-text-meta)/1 var(--oj-font-mono); letter-spacing: .1em; }
+  .onejoe-library .project-archive > p { margin: 0 0 12px; color: var(--oj-muted-light); font: 400 15px/1.6 var(--oj-font-sans); }
+  .onejoe-library .project-archive ul { margin: 0 0 24px; padding: 0; list-style: none; columns: 2 360px; column-gap: 40px; }
+  .onejoe-library .project-archive li {
+    break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--oj-line-light);
+  }
+  .onejoe-library .project-archive .archive-title { font: 600 15px/1.4 var(--oj-font-sans); }
+  .onejoe-library .project-archive .archive-meta { color: var(--oj-muted-light); font: 400 var(--oj-text-meta)/1.4 var(--oj-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .onejoe-library .project-archive li a {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 24px;
+    color: inherit; font: 700 var(--oj-text-meta)/1 var(--oj-font-sans); letter-spacing: .09em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--oj-accent) 70%, var(--oj-ink-800));
+  }
 }

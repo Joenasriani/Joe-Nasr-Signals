@@ -311,7 +311,8 @@
       "disciplines": [
         "XR & Immersive",
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "4d-tesseract-simulator",
@@ -490,7 +491,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "quantum-entanglement",
@@ -555,7 +557,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "quantum-game-engine",
@@ -574,7 +577,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "sorting-balls-3d",
@@ -593,7 +597,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "klotski",
@@ -752,7 +757,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "in-a-stickman-s-world",
@@ -794,7 +800,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "vibedeal",
@@ -813,7 +820,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "mario-merge",
@@ -836,7 +844,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "shoptopost",
@@ -859,7 +868,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "jit-erp-generator",
@@ -878,7 +888,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "old-bounce",
@@ -924,7 +935,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "sector-glow-cyber-extract",
@@ -962,7 +974,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "zip-it",
@@ -1009,7 +1022,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "cybertruck-madness-98",
@@ -1032,7 +1046,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "tic-tac-toe-reimagined",
@@ -1055,7 +1070,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "training-days",
@@ -1120,7 +1136,8 @@
       "notes": "",
       "disciplines": [
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "robo-rag-apps",
@@ -1139,7 +1156,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "threadbound",
@@ -1158,7 +1176,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "signal-cities",
@@ -1178,7 +1197,8 @@
       "disciplines": [
         "Games & Play",
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "flyby",
@@ -1198,7 +1218,8 @@
       "disciplines": [
         "Games & Play",
         "XR & Immersive"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ai-garden-vr",
@@ -1218,7 +1239,8 @@
       "disciplines": [
         "Games & Play",
         "XR & Immersive"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "stress-buster-3000",
@@ -1242,7 +1264,8 @@
       "disciplines": [
         "Games & Play",
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "life-and-origins",
@@ -1261,7 +1284,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "word-finder",
@@ -1280,7 +1304,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "kids-memory-match",
@@ -1307,7 +1332,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "the-memory-game-tap-n-in-order",
@@ -1326,7 +1352,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hero-mission-the-healthy-choice",
@@ -1349,7 +1376,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "find-your-destiny",
@@ -1368,7 +1396,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "safety-champion-adventure",
@@ -1387,7 +1416,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hero-academy-healthy-plate",
@@ -1406,7 +1436,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "kindness-drive",
@@ -1425,7 +1456,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "a-smarter-me",
@@ -1444,7 +1476,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "bmx-xtreme-3d",
@@ -1463,7 +1496,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ergo-matic",
@@ -1482,7 +1516,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hangman",
@@ -1501,7 +1536,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ai-millionaire-studio",
@@ -1520,7 +1556,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "stickman-s-homework",
@@ -1539,7 +1576,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     }
   ],
   "discipline_options": [
@@ -1548,6 +1586,6 @@
     "Simulations",
     "Interactive Tools"
   ],
-  "visible_count": 67,
-  "display_policy": "67 visible project entries; RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "visible_count": 29,
+  "display_policy": "29 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
 }

@@ -17,14 +17,15 @@ records = json.loads((ROOT/'interactive-projects/projects.json').read_text())['p
 visible = {r['id']: r for r in records if r.get('visible_in_collection') is not False}
 artwork = manifest['collectionArtwork']
 assert len(artwork) == len({item['id'] for item in artwork}) == 25
+all_ids = {r['id'] for r in records}
 for item in artwork:
-    assert item['id'] in visible
+    assert item['id'] in all_ids  # artwork may belong to a record hidden from the collection
     path = ROOT/item['path']
     assert sha256(path.read_bytes()).hexdigest() == item['sha256'], item['id']
     with Image.open(path) as image:
         assert list(image.size) == item['size']
         image.verify()
-assert len(visible) == 67
+assert len(visible) == 29
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -39,8 +40,8 @@ try:
         page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='domcontentloaded')
         page.locator('[data-experience-open="diorama"]').click()
         shelf=page.locator('#experience-continuation')
-        expect(shelf.locator('[data-collection-item]')).to_have_count(67)
-        expect(shelf.locator('img')).to_have_count(28)
+        expect(shelf.locator('[data-collection-item]')).to_have_count(29)
+        expect(shelf.locator('img')).to_have_count(23)
         for image in shelf.locator('img').all():
             image.evaluate('(e)=>{e.loading="eager";return e.decode()}')
         assert shelf.locator('img').evaluate_all('(images)=>images.every(i=>i.naturalWidth>0 && getComputedStyle(i).objectFit==="contain")')
@@ -62,14 +63,16 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
             print('PASS actual Diorama/Pathway covers, in-place detail, focus, contain and overflow:',width,flush=True)
         for item in artwork:
+            if item['id'] not in visible: continue
             detail=page.locator(f'[data-experience-detail="{item["id"]}"]')
             expect(detail.locator('img')).to_have_attribute('src','/'+item['path'])
         for status in manifest['linkAvailability']:
+            if status['id'] not in visible: continue
             detail=page.locator(f'[data-experience-detail="{status["id"]}"]')
             expect(detail.locator('.nw-experience-availability')).to_contain_text('15 December 2026')
             assert detail.locator('.nw-experience-site').get_attribute('href').startswith('https://github.com/Joenasriani/')
             assert detail.get_by_text('Recorded demo URL ↗',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
-        print('PASS 25 catalogue artwork details, 28 shelf images decoded, 67 unique projects and three dated 404 fallbacks',flush=True)
+        print('PASS 25 catalogue artwork details, 23 shelf images decoded, 29 unique projects and three dated 404 fallbacks',flush=True)
         page.keyboard.press('Escape')
         expect(page.locator('[data-experience-open="diorama"]')).to_be_focused()
         page.goto(f'http://127.0.0.1:{server.server_port}/interactive-projects/',wait_until='domcontentloaded')

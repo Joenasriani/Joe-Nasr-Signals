@@ -240,3 +240,8 @@ Verified: desktop module heights match the original baseline (±3 px; Music +11 
 | Popup | The project popup shows the original artwork (`data-full`, one line in `spatial-modules.js`); originals unchanged |
 
 Page height at 1440: 20,250 → 16,311 px. Scrolling on an emulated Pixel 7 (throttled): 0 blank thumbnails in either direction.
+
+## Interactive Projects curation and RoboWebSim identity, 18 Dec (Joe)
+
+- 29 projects shown (renumbered 01–29). 38 records hidden from the grid and from the homepage popup collection (`visible_in_collection: false` in `projects.json`): five weak or risky public entries (Mario Merge, Sorting Balls 3D duplicate, Cybertruck Madness '98, Tic Tac Toe Reimagined, Coloring Book for Kids) and 33 code-only prototypes without artwork or demo. 37 of them are listed in a collapsed “Development archive” below the grid (name, category, link); Mario Merge is left out (fan work on third-party IP). The page's JSON-LD is unchanged.
+- RoboWebSim: original logo (`assets/brand/robowebsim/`: mark, logo on light and dark, SVG + PNG) and a new square thumbnail built from it (source `scripts/design_system/robowebsim-thumbnail.html`); the popup keeps the original screenshot.

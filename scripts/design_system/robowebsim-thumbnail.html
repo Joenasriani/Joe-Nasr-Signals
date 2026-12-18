@@ -1,0 +1,30 @@
+<!doctype html><html><head><style>
+@font-face{font-family:Inter;src:url(/assets/fonts/inter/inter-latin-wght.woff2) format("woff2");font-weight:100 900}
+html,body{margin:0;width:1024px;height:1024px;overflow:hidden}
+.t{position:relative;width:1024px;height:1024px;background:radial-gradient(120% 90% at 50% 28%,#16264a 0%,#0b1222 58%,#070c17 100%);font-family:Inter,sans-serif;overflow:hidden}
+svg.floor{position:absolute;left:0;top:0}
+.mark{position:absolute;left:50%;top:180px;width:300px;height:300px;transform:translateX(-50%);filter:drop-shadow(0 30px 50px rgba(37,99,235,.45))}
+.word{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:118px;letter-spacing:-5px;color:#fff;line-height:1}
+.word b{font-weight:800}.word span{font-weight:500;color:#7dd3fc}
+.tag{position:absolute;left:0;right:0;top:668px;text-align:center;font-size:30px;font-weight:500;letter-spacing:7px;text-transform:uppercase;color:#9fb3d1}
+</style></head><body><div class="t">
+<svg class="floor" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="740" x2="0" y2="1024"><stop offset="0" stop-color="#3b82f6" stop-opacity="0"/><stop offset=".35" stop-color="#3b82f6" stop-opacity=".55"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".9"/></linearGradient>
+ <clipPath id="c"><rect x="0" y="740" width="1024" height="284"/></clipPath></defs>
+ <g clip-path="url(#c)" stroke="url(#f)" stroke-width="2" fill="none">
+  <!-- perspective floor grid -->
+  <g id="rays"></g>
+ </g>
+</svg>
+<img class="mark" src="/assets/brand/robowebsim/robowebsim-mark.svg" alt="">
+<div class="word"><b>Robo</b><span>WebSim</span></div>
+<div class="tag">3D robotics simulator</div>
+</div>
+<script>
+const g=document.getElementById('rays'),ns='http://www.w3.org/2000/svg',vx=512,vy=600;
+for(let i=-14;i<=14;i++){const l=document.createElementNS(ns,'line');l.setAttribute('x1',vx);l.setAttribute('y1',vy);l.setAttribute('x2',vx+i*150);l.setAttribute('y2',1024);g.append(l);}
+for(let k=0;k<9;k++){const t=Math.pow(k/8,1.9);const y=740+t*284;const l=document.createElementNS(ns,'line');l.setAttribute('x1',0);l.setAttribute('x2',1024);l.setAttribute('y1',y);l.setAttribute('y2',y);g.append(l);}
+// a robot path on the arena
+const p=document.createElementNS(ns,'path');p.setAttribute('d','M300 1000 L420 880 L600 880 L700 790');p.setAttribute('stroke','#7dd3fc');p.setAttribute('stroke-width','6');p.setAttribute('stroke-dasharray','2 16');p.setAttribute('stroke-linecap','round');p.setAttribute('fill','none');document.querySelector('svg.floor').append(p);
+for(const [x,y] of [[300,1000],[700,790]]){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',11);c.setAttribute('fill','#7dd3fc');document.querySelector('svg.floor').append(c);}
+</script></body></html>
