@@ -38,6 +38,29 @@ class RetrievalSyncTests(unittest.TestCase):
             self.assertEqual(item.get('url', item.get('google_play_books')), non_doi[item['title']]['url'])
         self.assertEqual(ref['publication_page_display_order'], [item['name'] for item in items])
 
+    def test_generative_music_systems_preview(self):
+        preview = 'https://books.google.com/books/about?id=sAZCEgAAQBAJ'
+        edition = 'https://generative-music-systems.vercel.app/'
+        archive = (ROOT / 'publications/index.html').read_text()
+        card = re.search(r'<article class="pub"[^>]*id="publication-generative-music-systems"[^>]*>.*?</article>', archive, re.S).group()
+        actions = re.search(r'<div class="actions">(.*?)</div>', card, re.S).group(1)
+        self.assertEqual(re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener noreferrer" class="oj-btn (oj-btn--[^"]+)">', actions),
+                         [(preview, 'oj-btn--primary'), (edition, 'oj-btn--secondary')])
+        self.assertEqual(actions.count('GOOGLE BOOKS ↗'), 1)
+        self.assertEqual(actions.count('VIEW EDITION ↗'), 1)
+        items = read_schema('publications/index.html')['mainEntity']['itemListElement']
+        item = next(entry['item'] for entry in items if entry['item']['name'] == 'Generative Music Systems')
+        self.assertEqual(item['@type'], 'Report')
+        self.assertEqual(item['url'], edition)
+        self.assertEqual(item['subjectOf']['url'], preview)
+        self.assertNotIn('identifier', item)
+        fields = next(entry for entry in read_data('identity.json')['research_publication_references']['non_doi_research_publications'] if entry['title'] == 'Generative Music Systems')
+        self.assertEqual(fields['google_books'], preview)
+        self.assertEqual(fields['google_books_volume_id'], 'sAZCEgAAQBAJ')
+        self.assertEqual(fields['pages_as_displayed'], 41)
+        self.assertIsNone(fields['doi'])
+        self.assertIn(preview, (ROOT / 'llms.txt').read_text())
+
     def test_homepage_publication_shelf(self):
         homepage = (ROOT / 'index.html').read_text()
         archive = (ROOT / 'publications/index.html').read_text()
