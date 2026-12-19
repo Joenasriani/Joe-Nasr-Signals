@@ -12,7 +12,7 @@ ROUTES = ['video-campaigns','animation-cgi','interactive-projects','music','publ
 def parse(text): return BeautifulSoup(text, 'html.parser')
 def normalized(text): return re.sub(r'\s+', ' ', text).strip().lower().replace('&','and')
 # Brand names Joe corrected on 18 Dec 2026: B.Game and Earn.Games, the same everywhere.
-def renamed(text): return text.replace('b.games','b.game')
+def renamed(text): return text.replace('b.games','b.game').replace('daoversal multiverse','daoversal metaverse')  # one Daoversal name (Joe, 19 Dec 2026)
 class Consolidation(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -31,7 +31,9 @@ class Consolidation(unittest.TestCase):
  def test_source_links_preserved(self):
   old={a['href'] for a in self.old.select('main a[href]') if not a['href'].startswith('#')}
   new={a['href'] for d in self.docs for a in d.select('a[href]')}
-  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new})
+  # The Composer's Prompt shows only Google Play Books, like Manipulation (Joe, 18-19 Dec 2026); its DOI stays in the page data.
+  retired={'https://doi.org/10.5281/zenodo.23689714'}
+  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new}-retired)
  def test_no_duplicate_ids(self):
   for doc in self.docs:
    ids=Counter(el['id'] for el in doc.select('[id]'))
