@@ -63,7 +63,7 @@ with sync_playwright() as p:
   page.locator('.library-archive-pick').first.click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'")
   assert page.locator('.library-reader-pick').count()==6
   page.locator('.library-reader-pick').last.click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'")
-  assert page.locator('#library-title').inner_text()=='ICF-AI'
+  assert 'Mamdani' in page.locator('#library-title').inner_text()  # Mamdani moved to the end of the books (Joe, 19 Dec 2026)
   page.get_by_role('button',name='Close book and return to shelf').click();page.wait_for_function("!document.querySelector('.library-reader').open")
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   print('PASS collection UX',width,flush=True);page.close()
