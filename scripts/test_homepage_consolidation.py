@@ -47,10 +47,11 @@ class Consolidation(unittest.TestCase):
   before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
   self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
   # Video titles follow one Brand | Project | Work structure since 18 Dec 2026 (Joe); every other field must stay the same.
-  untitled=lambda text:[{k:v for k,v in item.items() if k!='title'} for item in json.loads(text)]
+  # Title Case text fixes (Joe, 19 Dec 2026) touch title, description and alt only.
+  untitled=lambda text:[{k:v for k,v in item.items() if k not in ('title','description','alt')} for item in json.loads(text)]
   for x in self.old.select('script[type="application/json"]'):
    now=self.home.find('script',id=x.get('id')).text
-   if x.get('id') in ('nw-brand-playlist-data','nw-brand-archive-data'):self.assertEqual(untitled(x.text),untitled(now))
+   if x.get('id') in ('nw-brand-playlist-data','nw-brand-archive-data','nw-project-data'):self.assertEqual(untitled(x.text),untitled(now))
    else:self.assertEqual(x.text,now)
   source=json.loads((ROOT/'video-campaigns/videos.json').read_text())
   shelf=json.loads(self.home.select_one('#nw-brand-archive-data').text)
