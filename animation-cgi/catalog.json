@@ -3,7 +3,7 @@
   "generatedOn": "2026-12-17",
   "sourcePath": "video-campaigns/videos.json",
   "sourceScope": "Curated animation, CGI and motion selection from source records tagged 3D, Animation or Motion Graphics. Excludes music-composition contributions and owner-selected omissions; original video source records are retained.",
-  "count": 44,
+  "count": 40,
   "featuredIds": [
     "mhVmc-3_lEc",
     "FEZA6HcCqPM",
@@ -121,19 +121,6 @@
     },
     {
       "position": 10,
-      "id": "zNnk-JdwpiY",
-      "title": "Nadex | Animated Video | Motion Graphics",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=zNnk-JdwpiY",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 11,
       "id": "bYuCVg7GHSg",
       "title": "Meraas | Interior Design Pitch | Effects & Visualization",
       "description": "Video Design and Visual Effects 2D and 3D rendering Pitch Visualisation Meraas.ae",
@@ -145,7 +132,7 @@
       "recordedRole": null
     },
     {
-      "position": 12,
+      "position": 11,
       "id": "4zOfvYwckEw",
       "title": "Earn.Games Academy | The Owl Teaser | 3D Animation",
       "description": "Project: Earn.Games Academy Joe Nasr Contribution: 3D Animation / Creative Production Deliverable: Animated Promotional Teaser Project Context: Web3 Education / GameFi Period: 2022",
@@ -157,7 +144,7 @@
       "recordedRole": null
     },
     {
-      "position": 13,
+      "position": 12,
       "id": "nuW5I6G2XTY",
       "title": "Earn.Games Academy | Pinnie Gets Ready for Registration | 3D Animation",
       "description": "Pinnie getting ready for Earn.Games Academy registration.",
@@ -169,20 +156,7 @@
       "recordedRole": null
     },
     {
-      "position": 14,
-      "id": "YFKLmkTwvWA",
-      "title": "All Will P | Unveiled June 3 | Teaser Animation",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=YFKLmkTwvWA",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 15,
+      "position": 13,
       "id": "NjZgBjeUVKw",
       "title": "MetaRace | Game Snippets | 3D Characters, Animation & Gameplay",
       "description": "Welcome to MetaRace, the ultimate car racing game that combines the excitement of high-speed competition with the unique world of NFTs. In MetaRace, you'll be racing against other players from around the world, but you won't just be competing for bragging…",
@@ -194,7 +168,7 @@
       "recordedRole": null
     },
     {
-      "position": 16,
+      "position": 14,
       "id": "1YsqT05TZsM",
       "title": "Earn.Games Academy | Coming Soon Teaser | 3D Animation & Motion Design",
       "description": "Project: Earn.Games Academy Joe Nasr Contribution: 3D Animation / Motion Design / Creative Production Deliverable: Coming Soon Teaser / Brand Ident Project Context: Web3 Education / GameFi Period: 2022",
@@ -206,7 +180,7 @@
       "recordedRole": null
     },
     {
-      "position": 17,
+      "position": 15,
       "id": "BDotbRsjLpE",
       "title": "Earn.Games | The Owl Who Wanted to Discover His Talent | Animated Ad",
       "description": "",
@@ -218,7 +192,7 @@
       "recordedRole": null
     },
     {
-      "position": 18,
+      "position": 16,
       "id": "PhLp-GlmGdM",
       "title": "Meta Ape | NFT Collection on OpenSea | NFT Design",
       "description": "",
@@ -230,31 +204,7 @@
       "recordedRole": null
     },
     {
-      "position": 19,
-      "id": "OmCLp9PBBd0",
-      "title": "Personal Project | NFT Collection Visual Design | NFT Design",
-      "description": "",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=OmCLp9PBBd0",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 20,
-      "id": "Jrclu08YnjU",
-      "title": "Personal Project | First NFT Collection | NFT Design",
-      "description": "",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Jrclu08YnjU",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 21,
+      "position": 17,
       "id": "nQHh-t47IFU",
       "title": "B.Game | Film Noir Intro Parody | 3D Animation",
       "description": "Genre: film noir parody",
@@ -266,31 +216,7 @@
       "recordedRole": null
     },
     {
-      "position": 22,
-      "id": "nqdAL6admR0",
-      "title": "Meta Ape | Ape Escapes NFT Parody | 3D Animation",
-      "description": "That's Meta Ape nft promo parody. Remember Donkey Kong the arcade game? #nft #blender",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=nqdAL6admR0",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 23,
-      "id": "fwQiQ8eFt9o",
-      "title": "Personal Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
-      "description": "Inspiration sparks one thought.",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=fwQiQ8eFt9o",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 24,
+      "position": 18,
       "id": "ntt9pp4EvN4",
       "title": "B.Game | Dystopian Street Ad | 3D Animation",
       "description": "",
@@ -302,19 +228,7 @@
       "recordedRole": null
     },
     {
-      "position": 25,
-      "id": "_oF6aTfQDR0",
-      "title": "Personal Project | 170910 Documentary Vertical Cut | Editing & Animation",
-      "description": "",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=_oF6aTfQDR0",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 26,
+      "position": 19,
       "id": "r6-W8989RRk",
       "title": "Personal Project | Metaverse Environment Prototype | 3D Design & Spatial Concept",
       "description": "3D metaverse environment prototype exploring spatial design, futuristic architecture, virtual-world composition and cinematic lighting.",
@@ -326,7 +240,7 @@
       "recordedRole": null
     },
     {
-      "position": 27,
+      "position": 20,
       "id": "EcGfd2IhQS0",
       "title": "Earn.Games | Owl Game Early Cinematic Prototype | 3D Environment & World Building",
       "description": "Project: Earn.Games Owl Game Joe Nasr Contribution: Cinematic Development / 3D Environment & World Building Project Stage: Early Cinematic Prototype / Rough Cut Project Context: Web3 Educational Gaming Period: 2022",
@@ -338,7 +252,7 @@
       "recordedRole": null
     },
     {
-      "position": 28,
+      "position": 21,
       "id": "KC2WoTr82Ho",
       "title": "Earn.Games | Wise the Owl Game Prototype | Unreal Engine",
       "description": "Project: Wise the Owl Project Context: Earn.Games / Web3 Educational Gaming Joe Nasr Contribution: Unreal Engine Prototyping / 3D Environment & Level Design / Animation Project Stage: Early Game Prototype / Vertical Slice",
@@ -350,43 +264,7 @@
       "recordedRole": null
     },
     {
-      "position": 29,
-      "id": "3Hivw9_JQ6o",
-      "title": "Personal Project | AI Awareness, First Edit | Animation",
-      "description": "I'm more for the design aspect and the creative process of the video but if you wanna talk about the implications of #AI, I'm more than happy to.",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=3Hivw9_JQ6o",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 30,
-      "id": "7N-86oG0xsE",
-      "title": "Personal Project | Web3 NFT Promo Concept | 3D Animation & Creative Concept",
-      "description": "First concept milestone for a Web3 / NFT promotional idea.",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=7N-86oG0xsE",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 31,
-      "id": "fGRcQUpDM-4",
-      "title": "Meta Ape | NFT Collection Ad in Progress | 3D Animation",
-      "description": "",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=fGRcQUpDM-4",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 32,
+      "position": 22,
       "id": "mWOU4SId39A",
       "title": "Personal Project | The Simulation Within | 3D Design",
       "description": "",
@@ -398,7 +276,7 @@
       "recordedRole": null
     },
     {
-      "position": 33,
+      "position": 23,
       "id": "xkHQup-vzzA",
       "title": "Bluebeams | Glass Facade Projection, Now in Dubai | Motion Graphics",
       "description": "Now in Dubai BLUEBEAMS TURN ANY GLASS FACADE INTO HIGH DEFINITION PROJECTOR SCREEN 971 58 56 36 277 info@mediavalley.ae Dubai, United Arab Emirates MediaValleyFzLLC",
@@ -411,7 +289,45 @@
       "recordedRole": null
     },
     {
-      "position": 34,
+      "position": 24,
+      "id": "RF3SS4k_1vg",
+      "title": "Conscious Network | 3D Logo & Hand Gesture | 3D Animation",
+      "description": "Project: Conscious Network Organization / Ecosystem: Conscious Network / ConsciousDAO Joe Nasr Contribution: 3D Animation / Motion Design Deliverable: Logo and hand-gesture animation Project Context: Blockchain, Web3 and AI Period: 2023",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=RF3SS4k_1vg",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 25,
+      "id": "W20MffUAlTE",
+      "title": "Conscious Network | Blockchain & AI Concept | Animation",
+      "description": "Project: Conscious Network Project Context: Blockchain, Web3, and artificial intelligence Organization / Investment Ecosystem: Daoverse Capital Joe Nasr Contribution: Animation / Creative Production Historical Project Period: 2023",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=W20MffUAlTE",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 26,
+      "id": "Wm_q07dzAJE",
+      "title": "#NoMoreSouq | Saudi Arabia Campaign | Campaign Edit",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics",
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Wm_q07dzAJE",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 27,
       "id": "HVhPOXfT2ZU",
       "title": "Bluebeams | Social Media Promo | Motion Graphics",
       "description": "Motion Graphics by Media Valley www.mediavalley.ae Bluebeams service now in Dubai Transform GLASS FACADES into HIGH DEFINITION Projector Screens For more information, email info@mediavalley.ae Dubai, United Arab…",
@@ -424,7 +340,7 @@
       "recordedRole": null
     },
     {
-      "position": 35,
+      "position": 28,
       "id": "iTx-FjPgvV8",
       "title": "Bluebeams | Louis V Hotel Beirut | LED Simulation",
       "description": "",
@@ -437,7 +353,7 @@
       "recordedRole": null
     },
     {
-      "position": 36,
+      "position": 29,
       "id": "GWdWHs0Kfr4",
       "title": "Bluebeams | Maserati Lebanon | Projection Simulation",
       "description": "",
@@ -450,7 +366,7 @@
       "recordedRole": null
     },
     {
-      "position": 37,
+      "position": 30,
       "id": "DuDUKOUJANo",
       "title": "Bluebeams | Ferrari Beirut | Projection Simulation",
       "description": "",
@@ -463,7 +379,107 @@
       "recordedRole": null
     },
     {
+      "position": 31,
+      "id": "KyhTnXoIf6o",
+      "title": "Smart Dubai | Infographics | Infographic Animation",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=KyhTnXoIf6o",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 32,
+      "id": "NQ7WfiRgq_g",
+      "title": "Leejam | Stats Infographics | Infographic Animation",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=NQ7WfiRgq_g",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 33,
+      "id": "9iKmIDVAaq4",
+      "title": "Red Friday | Saudi Arabia Campaign | Campaign Edit",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=9iKmIDVAaq4",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 34,
+      "id": "YFKLmkTwvWA",
+      "title": "All Will P | Unveiled June 3 | Teaser Animation",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=YFKLmkTwvWA",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 35,
+      "id": "OmCLp9PBBd0",
+      "title": "Personal Project | NFT Collection Visual Design | NFT Design",
+      "description": "",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=OmCLp9PBBd0",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 36,
+      "id": "Jrclu08YnjU",
+      "title": "Personal Project | First NFT Collection | NFT Design",
+      "description": "",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Jrclu08YnjU",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 37,
+      "id": "_oF6aTfQDR0",
+      "title": "Personal Project | 170910 Documentary Vertical Cut | Editing & Animation",
+      "description": "",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=_oF6aTfQDR0",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
       "position": 38,
+      "id": "fwQiQ8eFt9o",
+      "title": "Personal Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
+      "description": "Inspiration sparks one thought.",
+      "categories": [
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=fwQiQ8eFt9o",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 39,
       "id": "I4TlqhBYJiU",
       "title": "Personal Project | Astronaut Loop | Character Animation & VFX",
       "description": "3D astronaut animation loop exploring character motion, cinematic lighting, reflective materials and space-based visual effects.",
@@ -477,81 +493,39 @@
       "playbackEvidence": "YouTube embed displayed: Playback on other websites has been disabled by the video owner. Observed 2026-12-16."
     },
     {
-      "position": 39,
-      "id": "KyhTnXoIf6o",
-      "title": "Smart Dubai | Infographics | Infographic Animation",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=KyhTnXoIf6o",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
       "position": 40,
-      "id": "NQ7WfiRgq_g",
-      "title": "Leejam | Stats Infographics | Infographic Animation",
+      "id": "zNnk-JdwpiY",
+      "title": "Nadex | Animated Video | Motion Graphics",
       "description": "",
       "categories": [
         "Animation",
         "Motion Graphics"
       ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=NQ7WfiRgq_g",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zNnk-JdwpiY",
       "featured": false,
       "recordedRole": null
+    }
+  ],
+  "retiredItems": [
+    {
+      "id": "nqdAL6admR0",
+      "title": "Meta Ape | Ape Escapes NFT Parody | 3D Animation",
+      "note": "Hidden from the collection 19 Dec 2026 (Joe): unfinished or parody. Source record kept in video-campaigns/videos.json."
     },
     {
-      "position": 41,
-      "id": "RF3SS4k_1vg",
-      "title": "Conscious Network | 3D Logo & Hand Gesture | 3D Animation",
-      "description": "Project: Conscious Network Organization / Ecosystem: Conscious Network / ConsciousDAO Joe Nasr Contribution: 3D Animation / Motion Design Deliverable: Logo and hand-gesture animation Project Context: Blockchain, Web3 and AI Period: 2023",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=RF3SS4k_1vg",
-      "featured": false,
-      "recordedRole": null
+      "id": "3Hivw9_JQ6o",
+      "title": "Personal Project | AI Awareness, First Edit | Animation",
+      "note": "Hidden from the collection 19 Dec 2026 (Joe): unfinished or parody. Source record kept in video-campaigns/videos.json."
     },
     {
-      "position": 42,
-      "id": "W20MffUAlTE",
-      "title": "Conscious Network | Blockchain & AI Concept | Animation",
-      "description": "Project: Conscious Network Project Context: Blockchain, Web3, and artificial intelligence Organization / Investment Ecosystem: Daoverse Capital Joe Nasr Contribution: Animation / Creative Production Historical Project Period: 2023",
-      "categories": [
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=W20MffUAlTE",
-      "featured": false,
-      "recordedRole": null
+      "id": "7N-86oG0xsE",
+      "title": "Personal Project | Web3 NFT Promo Concept | 3D Animation & Creative Concept",
+      "note": "Hidden from the collection 19 Dec 2026 (Joe): unfinished or parody. Source record kept in video-campaigns/videos.json."
     },
     {
-      "position": 43,
-      "id": "9iKmIDVAaq4",
-      "title": "Red Friday | Saudi Arabia Campaign | Campaign Edit",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=9iKmIDVAaq4",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 44,
-      "id": "Wm_q07dzAJE",
-      "title": "#NoMoreSouq | Saudi Arabia Campaign | Campaign Edit",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Wm_q07dzAJE",
-      "featured": false,
-      "recordedRole": null
+      "id": "fGRcQUpDM-4",
+      "title": "Meta Ape | NFT Collection Ad in Progress | 3D Animation",
+      "note": "Hidden from the collection 19 Dec 2026 (Joe): unfinished or parody. Source record kept in video-campaigns/videos.json."
     }
   ]
 }

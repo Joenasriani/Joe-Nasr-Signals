@@ -74,7 +74,7 @@ class NavigationTests(unittest.TestCase):
         page.locator('#search').fill('Adidas')
         self.assertGreater(page.locator('.cinema-thumb').count(),0)
         page.goto(BASE+'/animation-cgi/')
-        self.assertEqual(page.locator('[data-anim-tile]').count(),44)
+        self.assertEqual(page.locator('[data-anim-tile]').count(),40)
         page.locator('[data-anim-search]').fill('Astronaut')
         self.assertEqual(page.locator('[data-anim-tile]:visible').count(),1)
         page.locator('[data-anim-tile]:visible').first.click()
