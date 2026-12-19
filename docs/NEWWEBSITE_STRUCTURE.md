@@ -16,7 +16,7 @@
 
 ## Homepage and detail-view flow
 
-The homepage is a curated introduction. Keep its approved four selections for campaigns, Animation / CGI, interactive projects, publications and music. Selecting one opens its detail or dedicated showcase. Immediately after the selected content, visitors can browse the rest of that same collection and select another item in the same viewer. A link to the complete archive remains a secondary route.
+The homepage is a curated introduction. Keep its approved four selections for campaigns, Animation / CGI, interactive projects, publications and music. Selecting one opens its detail or dedicated showcase. Immediately after selected content, visitors can browse the rest of that same collection and select another item in the same viewer, except Music, whose complete interactive gallery is the primary viewer. A link to the complete archive remains a secondary route.
 
 | Collection | Source | Continuation inventory |
 | --- | --- | --- |
@@ -35,6 +35,7 @@ These numbers describe the source at this revision; the runtime shelves derive t
 
 - `/collection-strip.js` and `/collection-strip.css` provide a shared continuation shelf, placed below the selected content. It includes original images or explicit typographic title tiles, titles, metadata, active-item marking, arrow and keyboard navigation, native touch scrolling, and search for long collections.
 - Selecting a shelf item replaces the main detail. Videos stop before switching and require an explicit Play action; shelf tiles never become competing embedded players.
+- Music popup: the interactive gallery and its integrated player, the six artist-profile streaming cards, and the searchable Music Video Index only. The index Preview action opens the same gallery player; no separate selected-performance stage or continuation shelf. The standalone archive retains its own source and profile sections.
 - Retain each module's established presentation: the Music cylinder and image flight, publication book covers and opening motion, approved game art, training's spatial gallery, and credential documents/zoom.
 - Preserve source artwork proportions using contain, including portrait books and documents. Missing imagery is not a reason to invent a cover, logo, screenshot or credential.
 - Preserve source roles, attribution, status, limitations, editions and links. Additional records may use simpler source-derived details while the existing four featured narratives remain intact.
