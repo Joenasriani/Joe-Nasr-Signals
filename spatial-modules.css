@@ -92,3 +92,8 @@
 .oj-game-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px}
 .oj-game-controls a,.oj-game-controls button{background:none;color:white;border:0;font:600 13px var(--oj-font-sans,sans-serif);cursor:pointer;padding:12px 4px}
 .oj-game-controls button{color:var(--oj-accent,#ffda00)}
+
+.oj-game-player:is(.is-expanded,:fullscreen){position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;width:100%;height:100dvh;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}
+.oj-game-player:is(.is-expanded,:fullscreen) iframe{flex:1;min-height:0}
+.oj-game-player:is(.is-expanded,:fullscreen) .oj-game-controls{padding-inline:16px}
+dialog:has(.oj-game-player.is-expanded),#experience-gallery .nw-experience-content:has(.is-expanded){overflow:hidden}
