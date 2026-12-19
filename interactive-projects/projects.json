@@ -740,7 +740,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "dealfindr-compass",
@@ -1589,6 +1590,6 @@
     "Simulations",
     "Interactive Tools"
   ],
-  "visible_count": 26,
-  "display_policy": "26 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Jumpy Jumperson and 4D Tesseract Simulator the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "visible_count": 25,
+  "display_policy": "25 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Jumpy Jumperson, 4D Tesseract Simulator and Eureka the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
 }
