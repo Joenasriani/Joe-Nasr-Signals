@@ -64,6 +64,8 @@ class ReleaseAcceptance(unittest.TestCase):
         self.assertEqual(len(visible), catalogue["count"])
         self.assertIn(f"{len(visible)} / FILMS", archive.select_one(".anim-serial").get_text())
         self.assertEqual(actual_featured, catalogue["featuredIds"])
+        self.assertEqual(homepage.select_one(".nw-animation-bottom span").get_text(strip=True),
+                         f"{len(actual_featured):02d} selected / {len(visible)} videos")
         self.assertEqual(set(actual_featured),
                          {item["id"] for item in catalogue["items"] if item["featured"]})
         self.assertEqual(visible[-1], "Wm_q07dzAJE")
