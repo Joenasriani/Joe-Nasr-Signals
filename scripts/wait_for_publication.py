@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin
+from urllib.parse import quote, unquote, urljoin, urlsplit
+import xml.etree.ElementTree as ET
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,8 @@ PUBLIC_FILES = [
     "music/app.js", "music/styles.css", "music/videos.json", "video-campaigns/app.js",
     "video-campaigns/styles.css", "video-campaigns/videos.json", "interactive-projects/projects.json",
     "certifications/credentials.json", "certifications/collection-schema.json",
+    "animation-cgi/catalog.json", "animation-cgi/showcase.js", "animation-cgi/showcase.css",
+    "faq.js", "faq.css",
     "4f2a8c9d71b64e35a0f3c8d92e7b1a56.txt", "7e0c1c9084844901915ac22afb0a5469.txt",
     "BingSiteAuth.xml", "google619265f6b5bb74b5.html"
 ]
@@ -31,16 +34,40 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def sitemap_targets(root=ROOT, origin=ORIGIN):
+    """Resolve every published canonical page to its expected local bytes."""
+    entries = ET.parse(root / "sitemap.xml").findall("{*}url/{*}loc")
+    targets = {}
+    for entry in entries:
+        url = urlsplit(entry.text or "")
+        expected_origin = urlsplit(origin)
+        path = unquote(url.path)
+        if (url.scheme, url.netloc) != (expected_origin.scheme, expected_origin.netloc) or url.query or url.fragment:
+            raise ValueError(f"Noncanonical sitemap URL: {entry.text}")
+        if not path.startswith("/") or not path.endswith("/") or any(part in (".", "..") for part in path.split("/")):
+            raise ValueError(f"Unsupported canonical page path: {path}")
+        filename = path.lstrip("/") + "index.html"
+        if not (root / filename).is_file():
+            raise ValueError(f"Missing sitemap page: {filename}")
+        targets[filename] = path
+    if not targets:
+        raise ValueError("Sitemap has no canonical pages")
+    return targets
+
+
 def check_once(root=ROOT, origin=ORIGIN, opener=None):
     opener = opener or build_opener(NoRedirect())
     failures = []
-    files = PUBLIC_FILES + [str(path.relative_to(root)) for path in sorted((root / "data").glob("projects-*.json"))]
+    try:
+        canonical_paths = sitemap_targets(root, origin)
+    except (ET.ParseError, OSError, ValueError) as error:
+        return ["sitemap.xml: " + str(error)]
+    files = PUBLIC_FILES + list(canonical_paths) + [str(path.relative_to(root)) for path in sorted((root / "data").glob("projects-*.json"))]
     files += [str(path.relative_to(root)) for path in sorted((root / "certifications/evidence").glob("*.pdf"))]
     def check_file(name):
         expected = (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
-        public_path = "/" if name == "index.html" else "/" + name
-        from urllib.parse import quote
+        public_path = canonical_paths.get(name, "/" if name == "index.html" else "/" + name)
         url = origin + quote(public_path) + "?publication_check=" + digest
         try:
             with opener.open(Request(url, headers={"Accept-Encoding": "identity"}), timeout=15) as response:
@@ -50,7 +77,7 @@ def check_once(root=ROOT, origin=ORIGIN, opener=None):
             return name + ": " + str(error)
         return None
     with ThreadPoolExecutor(max_workers=12) as pool:
-        failures.extend(failure for failure in pool.map(check_file, files) if failure)
+        failures.extend(failure for failure in pool.map(check_file, dict.fromkeys(files)) if failure)
     for rule in json.loads((root / "vercel.json").read_text())["redirects"]:
         query = "?publication_check=1&value=a%2Bb"
         hosts = [condition["value"] for condition in rule.get("has", [])

@@ -188,9 +188,10 @@
       "period": "Historical",
       "joe_role": "Music composition; sound recording & design",
       "deliverable": "TVC music/sound work",
-      "evidence_summary": "Known Joe Ribal Nasr Stage32 reel page states: Music Composition Sound Recording & Design - Milco TVC.",
+      "evidence_summary": "Known Joe Ribal Nasr Stage32 reel page states: Music Composition Sound Recording & Design - Milco TVC. The previously recorded Stage32 artifact returned HTTP 404; the corresponding YouTube source records remain linked.",
       "public_urls": [
-        "https://www.stage32.com/media/1064925419263762486"
+        "https://www.youtube.com/watch?v=vcD7KReYYdE",
+        "https://www.youtube.com/watch?v=tQ6Ah68jS3w"
       ],
       "boundaries": [
         "Historical production portfolio record."
@@ -206,7 +207,15 @@
       "update_note": "Added 2026-09-29 from the known Joe Ribal Nasr Stage32 reel.",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
-      "public_source_available": true
+      "public_source_available": true,
+      "historical_unavailable_sources": [
+        {
+          "url": "https://www.stage32.com/media/1064925419263762486",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Previously recorded public artifact; current URL returned HTTP 404."
+        }
+      ]
     },
     {
       "id": "NS-NEW-20260929-002",
@@ -221,10 +230,8 @@
       "period": "Historical",
       "joe_role": "Music Producer / Sound Mixer",
       "deliverable": "Pitch-music artifact",
-      "evidence_summary": "Known Joe Ribal Nasr Stage32 reel page explicitly credits Joe Nasr - Music Producer/Sound Mixer; Eddy Khabbouth - Music Producer; Chris Malari - SFX Designer.",
-      "public_urls": [
-        "https://www.stage32.com/media/1064925116376293426"
-      ],
+      "evidence_summary": "Recorded historical Stage32 source credited Joe Nasr - Music Producer/Sound Mixer; Eddy Khabbouth - Music Producer; Chris Malari - SFX Designer.",
+      "public_urls": [],
       "boundaries": [
         "Project classification: pitch-stage creative work."
       ],
@@ -236,15 +243,23 @@
         "Stage32"
       ],
       "update_note": "Added 2026-09-29 from the known Joe Ribal Nasr Stage32 reel.",
-      "public_retrieval_status": "PUBLICLY_SUPPORTED",
-      "evidence_class": "PUBLIC",
-      "public_source_available": true,
+      "public_retrieval_status": "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE",
+      "evidence_class": "ESTABLISHED_RECORD",
+      "public_source_available": false,
       "source_observation": {
         "date": "2026-10-12",
         "method": "SEARCH_INDEX",
         "url": "https://www.stage32.com/media/1064925116376293426",
         "supported_credit": "Joe Nasr: Music Producer / Sound Mixer"
-      }
+      },
+      "historical_unavailable_sources": [
+        {
+          "url": "https://www.stage32.com/media/1064925116376293426",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Previously recorded public artifact; current URL returned HTTP 404."
+        }
+      ]
     },
     {
       "id": "SYN-0332",

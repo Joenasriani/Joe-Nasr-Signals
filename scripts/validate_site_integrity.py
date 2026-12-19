@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://joenasr.me'
 ALIASES = {'joenasr.me', 'www.joenasr.me', 'joe-nasr-signals.vercel.app'}
 INDEXABLE = {'/', '/training-workshops-lectures/', '/publications/', '/certifications/',
-             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/'}
+             '/interactive-projects/', '/video-campaigns/', '/music/', '/tools-technologies/', '/faq/', '/animation-cgi/'}
+PREVIEW_ONLY = set()  # Preview indexing protection belongs to the deployment host.
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -55,7 +56,12 @@ def validate(root=ROOT):
     for path, page in pages.items():
         text = path.read_text()
         route = '/' + str(path.relative_to(root)).removesuffix('index.html')
-        assert page.canonicals == [ORIGIN + route], 'Canonical mismatch: ' + route
+        if route in PREVIEW_ONLY:
+            robots_directives = {part.strip().lower() for part in page.meta.get('robots', '').split(',')}
+            assert {'noindex', 'nofollow'} <= robots_directives, 'Preview route requires noindex,nofollow: ' + route
+            assert not page.canonicals, 'Preview route must not claim a public canonical: ' + route
+        else:
+            assert page.canonicals == [ORIGIN + route], 'Canonical mismatch: ' + route
         assert re.search(r'<title>[^<]+</title>', text), 'Missing title: ' + route
         assert page.meta.get('description'), 'Missing description: ' + route
         assert 'vercel.live/_next-live/feedback' not in text, 'Copied preview tooling: ' + route
@@ -73,6 +79,15 @@ def validate(root=ROOT):
             for node in nodes:
                 if node.get('@type') == 'ProfilePage' and 'dateModified' in node:
                     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})', node['dateModified']), 'ProfilePage dateModified requires a recorded datetime'
+    animation = (root / 'animation-cgi/index.html').read_text()
+    animation_schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', animation, re.S).group(1))
+    from bs4 import BeautifulSoup
+    tiles = BeautifulSoup(animation, 'html.parser').select('[data-anim-tile]')
+    listing = animation_schema['mainEntity']
+    assert listing['numberOfItems'] == len(tiles) == len(listing['itemListElement']), 'Animation schema count mismatch'
+    for position, (tile, entry) in enumerate(zip(tiles, listing['itemListElement']), 1):
+        assert (entry['position'], entry['name'], entry['url']) == (position, tile['data-anim-title'], tile['href']), 'Animation schema record mismatch'
+    assert animation_schema['about']['@id'] == ORIGIN + '/#joe-nasr'
     def values(value):
         if isinstance(value, dict):
             for v in value.values(): yield from values(v)

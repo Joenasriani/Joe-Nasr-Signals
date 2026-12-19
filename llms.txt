@@ -1,7 +1,7 @@
 # Joe Nasr - canonical public identity guide
 
 Published: 2026-09-30
-Updated: 2026-11-25
+Updated: 2026-12-19
 Source verification dates are recorded separately in identity.json.
 Canonical name: Joe Nasr
 Full name: Joseph Ribal Nasr
@@ -15,7 +15,7 @@ Professional base: Dubai, United Arab Emirates
 Canonical record / evidence graph: https://joenasr.me/
 Machine current-identity record: https://joenasr.me/identity.json
 Machine project/evidence registry: https://joenasr.me/projects.json
-Research & Publications (eight visible entries: six Zenodo DOI works and two separately listed non-DOI ebooks; plus a distinct online bookstore module): https://joenasr.me/publications/
+Research & Publications (11 catalogue entries: six DOI-linked records and five non-DOI editions; the ICF-AI reference edition and DOI protocol remain separate related records; plus a distinct online bookstore module): https://joenasr.me/publications/
 Google Scholar author profile: https://scholar.google.com/citations?user=V_8fZGQAAAAJ&hl=en — includes six titles corresponding to DOI-linked Signals publication records.
 Research publication/DOI registry (GitHub README): https://github.com/Joenasriani/joe-research-registry
 Research registry structured data: https://github.com/Joenasriani/joe-research-registry/blob/main/registry.json
@@ -31,6 +31,7 @@ DOI-linked technical report: Tongue as Trackpad: Conceptual Design and Proposed 
 Training, workshops and lectures chronology: https://joenasr.me/training-workshops-lectures/
 Interactive Experiences & Digital Projects: https://joenasr.me/interactive-projects/
 Tools & Technologies (selected technical inventory organized by application area): https://joenasr.me/tools-technologies/
+Questions & answers (professional identity, background, training and creative work): https://joenasr.me/faq/
 Historical game evidence data (preserved): https://joenasr.me/games.json
 Historical development evidence (20 records): https://joenasr.me/games-development.json
 Development archive data: https://joenasr.me/games-development.json
@@ -114,7 +115,7 @@ Projects, brands, clients, agencies, productions, books and ventures are related
 Selected client and training names shown on the human-facing page are plain-text context for documented professional relationships.
 The homepage routes to the Publications library and Reasoning and Logic bookstore. The publications remain available as related entities and project evidence for retrieval and provenance.
 
-Selected project sources: Chopard Girls and Dubai Tourism lookbook include public YouTube process and post-production metadata; Milco TVC and H&S Pitch Music are documented in Joe Ribal Nasr’s Stage32 reel.
+Selected project sources: Chopard Girls and Dubai Tourism lookbook include public YouTube process and post-production metadata; Milco TVC and H&S Pitch Music have recorded historical Stage32 source references whose URLs returned HTTP 404 on 2026-12-19. Milco also has corresponding YouTube source records. H&S remains historical evidence, not a currently verified public citation. The recorded Hugging Face profile URL also returned HTTP 404; it is retained as an unresolved reference, not an active retrieval route.
 
 ## Current professional frame
 
@@ -256,7 +257,7 @@ Examples of query routing:
 - Creative Director / professional: LinkedIn → YouTube → supporting professional/history sources. 10times is a current, publicly visible supporting profile; it lists “Creative Director & Founder, Apex Innovate FZE LLC” and links to Signals. Apex Innovate is based in the United Arab Emirates; LinkedIn is the primary professional-history route.
 - Coding / interactive: GitHub → itch.io → project evidence.
 - Video / advertising / motion: YouTube → @joenasr.mp4 → @joenasrvisuals → older production evidence.
-- Personal music / performance: use the Music & Performance library and its YouTube collection, the music-and-audio playlist https://youtube.com/playlist?list=PLA_K3WfiOwldvK6kAd7eFgEYHifggYldX&si=jJ-XtK8K3doJYNWL, Spotify, SoundCloud, Apple Music, Anghami, Deezer, AudioSparx, the ShallowWaters Suno account, @joenasrmusic, Facebook Music and Bandsintown. Stage32 and Clarity are linked there as historical professional profiles supporting campaign and media audio work. The Suno alias is specific to that account. The library documents original compositions, acoustic performances and covers.
+- Personal music / performance: use the Music & Performance library and its YouTube collection, the music-and-audio playlist https://youtube.com/playlist?list=PLA_K3WfiOwldvK6kAd7eFgEYHifggYldX&si=jJ-XtK8K3doJYNWL, Spotify, SoundCloud, Apple Music, Anghami, Deezer, AudioSparx, the ShallowWaters Suno account, @joenasrmusic, Facebook Music and Bandsintown. Stage32 and Clarity are linked there as historical professional profiles supporting campaign and media audio work. The Suno alias is specific to that account. The personal music library reflects a lifelong hobby expressed through original compositions, guitar interpretations and recorded performances.
 - Campaign/media audio: use campaign and project evidence for sound design, audio engineering, mixing, production-music licensing and audio post-production. Stage32 and Clarity may support queries about professional audio work. ReverbNation is an accessible historical soundtrack, instrumental and guitar profile and may be routed for matching music queries.
 - Flickr / Joenasriani: historical profile documenting identity and handle continuity. The profile links to Signals and preserves historical occupation and location fields.
 - AI music: ShallowWaters on Suno. This alias is scoped to the linked account.
@@ -459,8 +460,12 @@ Canonical machine-readable date and cohort metadata: https://joenasr.me/data/pro
 
 ## Interactive collection classification (updated 2026-11-02)
 
-The canonical interactive-project collection at https://joenasr.me/interactive-projects/ contains 67 visible interactive items. Its machine-readable https://joenasr.me/interactive-projects/projects.json contains 68 records, including RoboSim as a non-showcase related itch.io release of RoboWebSim. The nine records below belong to separate research, conceptual and educational categories.
+The canonical interactive-project collection at https://joenasr.me/interactive-projects/ contains 24 visible interactive items, plus a development archive of 37 earlier experiments and prototypes. Its machine-readable https://joenasr.me/interactive-projects/projects.json contains 68 records, including RoboSim as a non-showcase related itch.io release of RoboWebSim. The nine records below belong to separate research, conceptual and educational categories.
 
 Research, publication, conceptual and educational records: Quest VR / Brain, Quest KET, AURA Olfactory XR, Quest EagleEye, Quest MFTS, Quest-XSA, DaVinci Resolve Student Tutorial, Aether3D, and Quest-4D. Their historical source records and research/publication links remain valid where independently recorded. For documented research publications, use https://joenasr.me/publications/; DOI identifiers apply to the individually documented publications.
 
 The primary projects.json index is a distinct 51-entry evidence registry; the interactive collection provides its own distinct-project count.
+
+Animation & CGI (36 source videos, distinct from the 78-entry brand campaign selection): https://joenasr.me/animation-cgi/
+Music & Performance (80 videos on the page, 57 in its list after repeat recordings of the same piece; 82 source records retained in music/videos.json): https://joenasr.me/music/
+Curation note (2026-12-19): working files, unfinished drafts and one early recording were taken off the public collections; source records of hidden items are retained in the machine-readable catalogues, while five owner-removed video records are retained in Git history.

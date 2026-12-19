@@ -28,30 +28,36 @@ def read_json_array(name):
     return value
 
 
-records = read_json_array("records")
-categories = read_json_array("categories")
-assert records, "Archive records must not be empty"
-urls = []
-linkedin_memberships = None
-for record in records:
-    assert isinstance(record, dict), "Archive records must be JSON objects"
-    url = record["url"]
-    urls.append(url)
-    primary = record["category"]
-    memberships = record.get("categories", [primary])
-    assert primary in memberships, "Primary category must be included"
-    assert len(memberships) == len(set(memberships)), "Duplicate category membership"
-    assert all(category in categories and category != "All" for category in memberships)
-    if url == "https://www.linkedin.com/in/joenasrprofile":
-        linkedin_memberships = memberships
-assert len(urls) == len(set(urls)), "Duplicate archive URL"
-prerendered = re.findall(r'<article class="archive-record" id="signal-\d{3}">', html)
-assert len(prerendered) == len(records), "Pre-rendered archive count must match JavaScript record count"
-hero_static = re.search(r'<strong id="heroCount">(\d+) records</strong>', html)
-result_static = re.search(r'<span id="resultCount">(\d+) references</span>', html)
-assert hero_static and int(hero_static.group(1)) == len(records), "Hero archive count is stale"
-assert result_static and int(result_static.group(1)) == len(records), "Result archive count is stale"
-assert linkedin_memberships, "LinkedIn archive route must remain present"
+if '<body class="nw-home">' in html:
+    # The consolidated homepage routes source records to their actual collections.
+    from validate_public_graph import validate
+    validate(ROOT)
+    records = json.loads((ROOT / 'projects.json').read_text())['projects']
+else:
+    records = read_json_array("records")
+    categories = read_json_array("categories")
+    assert records, "Archive records must not be empty"
+    urls = []
+    linkedin_memberships = None
+    for record in records:
+        assert isinstance(record, dict), "Archive records must be JSON objects"
+        url = record["url"]
+        urls.append(url)
+        primary = record["category"]
+        memberships = record.get("categories", [primary])
+        assert primary in memberships, "Primary category must be included"
+        assert len(memberships) == len(set(memberships)), "Duplicate category membership"
+        assert all(category in categories and category != "All" for category in memberships)
+        if url == "https://www.linkedin.com/in/joenasrprofile":
+            linkedin_memberships = memberships
+    assert len(urls) == len(set(urls)), "Duplicate archive URL"
+    prerendered = re.findall(r'<article class="archive-record" id="signal-\d{3}">', html)
+    assert len(prerendered) == len(records), "Pre-rendered archive count must match JavaScript record count"
+    hero_static = re.search(r'<strong id="heroCount">(\d+) records</strong>', html)
+    result_static = re.search(r'<span id="resultCount">(\d+) references</span>', html)
+    assert hero_static and int(hero_static.group(1)) == len(records), "Hero archive count is stale"
+    assert result_static and int(result_static.group(1)) == len(records), "Result archive count is stale"
+    assert linkedin_memberships, "LinkedIn archive route must remain present"
 # Professional tags and visitor-facing archive categories are separate taxonomies.
 # Archive memberships are validated against the site's categories above.
 profile_categories = identity["linkedin_aligned_work_experience"]["profile_categories"]
@@ -126,6 +132,7 @@ assert publication_list["numberOfItems"] == len(items), "Publication JSON-LD cou
 publication_cards = re.findall(r'<article class="pub"(?:\s[^>]*)?>(.*?)</article>', publication_html, re.S)
 assert len(publication_cards) == len(items), "Visible and JSON-LD publication counts differ"
 doi_seen = set()
+GOOGLE_PLAY_PRIMARY = {'10.5281/zenodo.23689714'}
 non_doi_titles = []
 for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     item = entry["item"]
@@ -133,23 +140,39 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     title = re.search(r'<h3>(.*?)</h3>', card, re.S)
     assert number and title, f"Incomplete publication card {index}"
     assert int(number.group(1)) == index and entry["position"] == index, "Publication order mismatch"
-    assert unescape(title.group(1)).strip() == item["name"], f"Publication {index} title mismatch"
+    display_title = unescape(title.group(1)).strip()
+    if item["name"] == "Manipulation: The Fool & The Wise: A study of influence, deception, power and AI":
+        assert display_title == "Manipulation: The Fool & The Wise", "Manipulation display title mismatch"
+        assert "A study of influence, deception, power and AI" in unescape(card), "Missing publication subtitle"
+    else:
+        assert display_title == item["name"], f"Publication {index} title mismatch"
     assert item["@type"] in {"ScholarlyArticle", "Book", "Report", "CreativeWork"}, "Unsupported publication type"
     assert item["author"]["@id"] == "https://joenasr.me/#joe-nasr"
 
     if item.get("identifier"):
-        doi = re.search(r'<div class="doi">DOI:\s*([^<]+)</div>', card)
-        link = re.search(r'<a href="([^"]+)"[^>]*>VIEW PUBLICATION', card)
-        button = re.search(r'<button data-doi="([^"]+)"', card)
-        assert all((doi, link, button)), f"Incomplete DOI publication card {index}"
+        doi = re.search(r'<div class="doi">DOI:\s*(?:<a [^>]+>)?([^<]+)', card)
+        assert doi, f"Incomplete DOI publication card {index}"
         doi_value = doi.group(1).strip()
-        assert doi_value == item["identifier"] == button.group(1), f"Publication {index} DOI mismatch"
+        assert doi_value == item["identifier"], f"Publication {index} DOI mismatch"
         assert doi_value not in doi_seen, f"Duplicate publication DOI: {doi_value}"
         doi_seen.add(doi_value)
+        if doi_value in GOOGLE_PLAY_PRIMARY:
+            # Keep the book's retail CTA primary; verified research destinations are
+            # accessible as inline citation links, not additional primary buttons.
+            actions = re.search(r'<div class="actions">(.*?)</div>', card, re.S)
+            links = re.findall(r'href="([^"]+)"', actions.group(1))
+            assert len(links) == 1 and links[0].startswith('https://play.google.com/store/books/'), f"Publication {index} must retain its sole Google Play Books CTA"
+            assert f'href="{item["url"]}"' in card, f"Publication {index} DOI link missing"
+            assert 'href="https://www.researchgate.net/publication/417607181_The_Composer%27s_Prompt_Music_Theory_and_Harmony_for_Computational_Music_Prompting"' in card, f"Publication {index} ResearchGate citation missing"
+            continue
+        link = re.search(r'<a href="([^"]+)"[^>]*>VIEW PUBLICATION', card)
+        button = re.search(r'<button data-doi="([^"]+)"', card)
+        assert all((link, button)), f"Incomplete DOI publication card {index}"
+        assert doi_value == button.group(1), f"Publication {index} DOI mismatch"
         assert urlparse(unquote(link.group(1))).geturl() == item["url"], f"Publication {index} DOI link mismatch"
     else:
         # Dorking is a separate book with no established DOI, not a seventh Zenodo record.
-        assert item["@type"] == "Book", "Non-DOI publication must be explicitly typed as Book"
+        assert item["@type"] in {"Book", "Report"}, "Non-DOI publication must retain its verified type"
         assert "data-doi=" not in card and "VIEW PUBLICATION" not in card, "Non-DOI book misrepresented as DOI work"
         assert item["url"] in card, "Non-DOI book distribution URL mismatch"
         reading_page = item.get("subjectOf", {}).get("url")
@@ -160,10 +183,10 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
         non_doi_titles.append(item["name"])
 
 assert len(doi_seen) == 6, "Expected six unique Zenodo DOI works"
-assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence"], "Non-DOI book inventory mismatch"
-assert len(items) == 8, "Expected eight visible publications (six DOI works + two non-DOI books)"
+assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence", "Generative Music Systems", "ICF-AI", "Mamdani: From Zero to Hero"], "Non-DOI publication inventory mismatch"
+assert len(items) == 11, "Expected eleven visible publications (six DOI works + five non-DOI publications)"
 assert [entry["item"]["name"] for entry in items][1].startswith("Manipulation: The Fool & The Wise"), "Manipulation must be second"
 assert [entry["item"]["name"] for entry in items][-1].startswith("Tongue as Trackpad"), "Tongue as Trackpad must be last"
 assert "https://joenasr.me/publications/" in (ROOT / "llms.txt").read_text()
 assert "https://joenasr.me/publications/" in (ROOT / "sitemap.xml").read_text()
-print(f"Publication catalogue validated: {len(items)} visible records; {len(doi_seen)} DOI works; {len(non_doi_titles)} non-DOI book.")
+print(f"Publication catalogue validated: {len(items)} visible records; {len(doi_seen)} DOI works; {len(non_doi_titles)} non-DOI publications.")

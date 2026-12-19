@@ -1,0 +1,47 @@
+{
+  "observed_date": "2026-12-16",
+  "scope": "design/spatial-modules preview only",
+  "records": [
+    {
+      "title": "Mamdani: From Zero to Hero",
+      "subtitle": "Through the Eyes of a Doomscroller",
+      "description": "Trace the sequence. Check the evidence. Keep the explanation open where the record is incomplete.",
+      "kind": "Digital book",
+      "details": "118 pages \u00b7 20 chapters \u00b7 workbook \u00b7 research companion \u00b7 reasoning framework",
+      "id": "mamdani-from-zero-to-hero",
+      "url": "https://mamdani-from-zero-to-hero.vercel.app/",
+      "source": "https://reasoning-and-logic.vercel.app/",
+      "image": "/assets/publications-featured/mamdani-from-zero-to-hero.webp",
+      "source_image": "https://mamdani-from-zero-to-hero.vercel.app/assets/cover-420.webp?v=8",
+      "source_sha256": "5d81e667596ec449c5d7d76da2ff3a96490ddd8df545a2c5a1d207eafbfdeba4",
+      "web_sha256": "a554b145ca2d858ebc180e5c07e3988b06072bec76dd55bedc0a715b3f50d37a"
+    },
+    {
+      "title": "Generative Music Systems",
+      "subtitle": "Model Architectures, Audio Engineering, and Creative Control",
+      "description": "How generative music systems represent audio, learn musical patterns, and respond to creative instructions.",
+      "kind": "Research study",
+      "details": "41 pages \u00b7 20 chapters \u00b7 PDF + EPUB \u00b7 37 references",
+      "id": "generative-music-systems",
+      "url": "https://generative-music-systems.vercel.app/",
+      "source": "https://reasoning-and-logic.vercel.app/",
+      "image": "/assets/publications-featured/generative-music-systems.webp",
+      "source_image": "https://reasoning-and-logic.vercel.app/assets/Generative_Music_Systems_Cover.png?v=1.0.0",
+      "source_sha256": "67b61edb0ccd5aa89b885e7d256d0e3a8cdbc2f9a09c89fe30ac72d446dd0337",
+      "web_sha256": "cb57c6a79148eabc5869bbd7a4262dc5b56e8585e49e75dbdc231b9bbdcb4c60"
+    },
+    {
+      "title": "ICF-AI",
+      "subtitle": "Integrative Causal Framework for Research on AI Systems",
+      "description": "Trace an AI phenomenon across system conditions, model formation, deployment, interaction, outcomes and feedback.",
+      "kind": "Research framework",
+      "details": "Research Reference Edition v1.0.1 \u00b7 PDF + EPUB \u00b7 fillable workbook \u00b7 AI-ready project-source pack",
+      "id": "icf-ai",
+      "url": "https://icf-ai.vercel.app/icf-ai",
+      "source": "https://reasoning-and-logic.vercel.app/",
+      "image": "/assets/publications-featured/icf-ai.png",
+      "source_cover": "Original .icf-cover HTML and styles.css?v=26 from Reasoning & Logic, rendered unchanged at 3x pixel density",
+      "web_sha256": "cb39f2ce277cba7e26e97ba8cae82d701a1e442f600fc6ea7655d58ef31f84c2"
+    }
+  ]
+}

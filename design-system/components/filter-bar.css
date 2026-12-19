@@ -1,0 +1,21 @@
+/* Collection filter bar (Certifications, Interactive, Video, Music; Tools search):
+   one field height for search boxes, selects and the reset button, so a row always
+   shares top and bottom edges. 48 px (above the 44 px control minimum, D8). Field labels
+   use the metadata voice on every page. */
+@layer components {
+  :is(.onejoe-filters, .tool-search) :is(input:not([type=checkbox]):not([type=radio]), select, button) {
+    box-sizing: border-box; height: 48px; min-height: 48px;
+  }
+  :is(.onejoe-filters, .tool-search) :is(input:not([type=checkbox]):not([type=radio]), select) {
+    padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 0;
+    background: transparent; color: var(--oj-ink-800); font: 400 16px/1.3 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
+  }
+  /* Field labels in the metadata voice. */
+  :is(.onejoe-filters, .tool-search) :is(label, .label, .filter-label) {
+    color: var(--oj-muted-light); font: 700 var(--oj-text-meta)/1.4 var(--oj-font-mono); letter-spacing: .12em; text-transform: uppercase;
+  }
+  /* Single-field bars (Music): the field takes the room, the reset keeps its own width. */
+  .onejoe-filters.guitar-filters { grid-template-columns: minmax(0, 1fr) auto; }
+  @media (max-width: 600px) { .onejoe-filters.guitar-filters { grid-template-columns: minmax(0, 1fr); } }
+  :is(.onejoe-filters, .tool-search) :is(input, select):focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 0; border-color: currentColor; }
+}

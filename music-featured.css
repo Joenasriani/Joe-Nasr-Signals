@@ -1,0 +1,74 @@
+@layer legacy{
+/* Music is a separate dark, sound-oriented stage after the light Publications module. */
+.nw-music-featured,.nw-music-featured *,.nw-music-dialog,.nw-music-dialog *{box-sizing:border-box}
+.nw-music-featured{position:relative;isolation:isolate;overflow:hidden;padding:clamp(65px,7vw,112px) var(--nw-gutter,32px) clamp(60px,6vw,95px);scroll-margin-top:76px}
+.nw-music-featured:before{content:'';pointer-events:none;position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(to bottom,transparent 0 39px,#53616d 40px 41px);mask-image:linear-gradient(to bottom,transparent 2%,black 24%,black 76%,transparent)}
+.nw-music-featured-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 0 clamp(30px,4vw,64px)}
+.nw-music-featured-head h2{font:750 clamp(52px,7.3vw,112px)/.97 var(--oj-font-sans);letter-spacing:-.077em;margin:15px 0 0;max-width:10ch}
+.nw-music-featured-head .nw-kicker{display:inline-block;padding:6px 10px;background:var(--oj-accent);color:var(--oj-ink-800);font:700 10px/1.4 var(--oj-font-sans);letter-spacing:.12em;text-transform:uppercase}
+.nw-music-featured-head>p{max-width:34ch;color:#aebbc5;font:400 14px/1.7 var(--oj-font-sans);margin:0 0 7px}
+.nw-music-spectrum{height:50px;display:flex;align-items:center;justify-content:space-between;gap:3px;max-width:700px;overflow:hidden;opacity:.7;margin-bottom:24px;pointer-events:none}
+.nw-music-spectrum span{width:2px;min-width:2px;height:var(--h,30%);background:var(--oj-accent);opacity:.55;transform-origin:center}
+.nw-music-featured:has(.nw-music-card:hover) .nw-music-spectrum span{animation:nw-music-tremble .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes nw-music-tremble{to{transform:scaleY(.5)}}
+.nw-music-pieces{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2.5vw,40px);row-gap:clamp(24px,3vw,45px);list-style:none;margin:0;padding:0;align-items:start}
+.nw-music-pieces li{min-width:0}
+.nw-music-pieces li:nth-child(1){grid-column:1/7}
+.nw-music-pieces li:nth-child(2){grid-column:8/13;margin-top:5vw}
+.nw-music-pieces li:nth-child(3){grid-column:1/6;margin-top:-2vw}
+.nw-music-pieces li:nth-child(4){grid-column:7/13;margin-top:4vw}
+.nw-music-card{display:block;color:inherit;text-decoration:none;position:relative;min-width:0}
+.nw-music-card figure{margin:0;width:100%;min-width:0}
+.nw-music-image{display:block;aspect-ratio:16/9;position:relative;overflow:hidden;background:#0b1016}
+.nw-music-image>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--oj-ease-out),filter .4s ease;filter:saturate(.84)}
+.nw-music-card:focus-visible .nw-music-image img{transform:scale(1.035);filter:saturate(1.08)}
+@media(hover:hover) and (pointer:fine){.nw-music-card:hover .nw-music-image img{transform:scale(1.035);filter:saturate(1.08)}}
+.nw-music-image:after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#05090d99);pointer-events:none}
+.nw-music-id{position:absolute;z-index:2;left:12px;top:12px;background:#151e25e8;color:var(--oj-accent);padding:7px 9px;font:700 10px/1 var(--oj-font-sans);letter-spacing:.1em}
+.nw-music-needle{position:absolute;z-index:2;right:12px;bottom:12px;display:grid;place-items:center;width:38px;height:38px;border:1px solid #e4eaf099;border-radius:50%;background:#151e25dd;color:var(--oj-accent);font:700 18px var(--oj-font-sans);transition:transform .5s}
+.nw-music-card:hover .nw-music-needle{transform:rotate(90deg)}
+.nw-music-caption{padding:15px 0 0;display:block}
+.nw-music-caption small{display:block;color:var(--oj-accent);font:700 10px/1.4 var(--oj-font-sans);letter-spacing:.1em;text-transform:uppercase}
+.nw-music-caption strong{display:block;margin:8px 0 0;font:750 clamp(19px,2vw,31px)/1.15 var(--oj-font-sans);letter-spacing:-.045em}
+.nw-music-caption em{display:block;margin-top:6px;font:400 12px/1.5 var(--oj-font-sans);color:#adbac4}
+.nw-music-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:clamp(38px,5vw,70px);padding-top:23px;border-top:1px solid #55626c}
+.nw-music-footer span{font:600 10px var(--oj-font-sans);letter-spacing:.1em;color:#9fadb7;text-transform:uppercase}
+.nw-music-footer a{color:var(--oj-accent);text-decoration:none;font:700 13px var(--oj-font-sans);border-bottom:1px solid #ffd21fa8;padding:8px 0}
+.nw-music-footer a:hover{border-color:var(--oj-accent)}
+.nw-music-card:focus-visible{outline:2px solid var(--oj-accent);outline-offset:5px}
+.nw-music-dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--oj-ink-800);color:var(--oj-text-light);overflow:hidden;overscroll-behavior:contain;font-family:var(--oj-font-sans)}
+.nw-music-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.nw-music-dialog [hidden]{display:none!important}
+.nw-music-dialog::backdrop{background:#05080ce9}
+.nw-music-dialog[data-transition="opening"]::backdrop{animation:nw-music-back-in .42s ease both}
+.nw-music-dialog[data-transition="closing"]::backdrop{animation:nw-music-back-out .34s ease both}
+@keyframes nw-music-back-in{from{opacity:0}to{opacity:1}}
+@keyframes nw-music-back-out{from{opacity:1}to{opacity:0}}
+.nw-music-dialog-bar{grid-row:1}
+
+.nw-music-dialog iframe{grid-row:2;display:block;width:100%;height:100%;min-height:0;border:0;background:var(--oj-ink-800)}
+.nw-music-dialog-loading{grid-row:2;grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:28px;background:var(--oj-ink-800);text-align:center;font:500 14px var(--oj-font-sans)}
+.nw-music-dialog-loading a{color:var(--oj-accent);font-weight:700}
+.nw-music-dialog iframe,.nw-music-dialog-loading{grid-column:1}
+@media(max-width:760px){
+ .nw-music-featured-head{display:block}
+ .nw-music-featured-head>p{margin-top:21px}
+ .nw-music-pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 14px}
+ .nw-music-pieces li:nth-child(n){grid-column:auto;margin-top:0}
+ .nw-music-caption strong{font-size:clamp(16px,3vw,22px)}
+ .nw-music-footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:440px){
+ .nw-music-featured-head h2{font-size:clamp(48px,13vw,65px)}
+ .nw-music-image{aspect-ratio:1.7}
+ .nw-music-pieces{gap:24px 12px}
+ .nw-music-caption{padding-top:10px}
+ .nw-music-caption small{font-size:var(--oj-text-meta)}
+ .nw-music-caption strong{font-size:15px}
+ .nw-music-caption em{font-size:10px}
+ .nw-music-id{top:6px;left:6px;font-size:var(--oj-text-meta);padding:5px}
+ .nw-music-needle{bottom:7px;right:7px;width:28px;height:28px;font-size:15px}
+
+}
+@media(prefers-reduced-motion:reduce){.nw-music-featured *, .nw-music-dialog{animation:none!important;transition:none!important}}
+}/* end legacy layer */

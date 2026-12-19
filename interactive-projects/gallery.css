@@ -1,0 +1,34 @@
+@layer legacy{
+/* Visual browsing for the existing 67-project archive. */
+.onejoe-library .hero .onejoe-intro{font-family:var(--oj-font-sans);font-size:16px;line-height:1.65;max-width:48ch}
+.onejoe-library .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;border:0;margin-top:24px;align-items:stretch}
+.onejoe-library .project-grid .record{position:relative;gap:0;min-width:0;padding:0 0 20px;background:var(--oj-paper);scroll-margin-top:100px}
+.onejoe-library .project-grid .record[hidden]{display:none}
+.project-grid .project-art{margin:0 0 22px;aspect-ratio:1;background:var(--oj-ink-800);overflow:hidden;border-bottom:1px solid var(--oj-legacy-c8cbc7)}
+.project-grid .project-art img{display:block;width:100%;height:100%;object-fit:contain}
+.onejoe-library .project-grid .num{padding:22px 22px 10px;color:#69736f}
+.onejoe-library .project-grid .project-art+.num{padding-top:0}
+.onejoe-library .project-grid .record>div:not(.num),.onejoe-library .project-grid .record>p{margin-inline:22px}
+.onejoe-library .project-grid h2{font:700 clamp(21px,2vw,29px)/1.12 var(--oj-font-sans);letter-spacing:-.035em;margin:0 0 12px;overflow-wrap:anywhere}
+.onejoe-library .project-grid .meta{font-size:var(--oj-text-meta);line-height:1.5;letter-spacing:.035em}
+.onejoe-library .project-grid .record>p{font:400 14px/1.65 var(--oj-font-sans);margin-top:18px;margin-bottom:24px;color:var(--oj-muted-light);max-width:none}
+.onejoe-library .project-grid .record-links{margin-top:auto;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid var(--oj-legacy-c8cbc7)}
+.onejoe-library .project-grid .record-links a{align-items:center;gap:8px;max-width:none;text-align:left;white-space:normal}
+.project-grid .link-arrow{fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+.project-grid .record:target{outline:2px solid #b18b00;outline-offset:5px}
+
+
+
+@media(max-width:1000px){.onejoe-library .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}}
+@media(max-width:600px){.onejoe-library .project-grid{grid-template-columns:minmax(0,1fr);gap:24px}.onejoe-library .project-grid h2{font-size:26px}.onejoe-library .project-grid .record>p{font-size:15px}.onejoe-library .project-grid .record-links a{font-size:12px}}
+/* Override the legacy archive's ID-specific row spacing. */
+.onejoe-library #projects.project-grid>.record{gap:0;padding:0 0 20px;align-items:stretch}
+.onejoe-library #projects.project-grid>.record>.record-links{align-items:center;align-self:stretch}
+.onejoe-library #projects.project-grid>.record>.project-art{width:100%;flex:none}
+
+
+.project-grid .project-art{padding:18px;box-sizing:border-box}
+}/* end legacy layer */
+
+/* Phone: every link here gets a 44px tall tap area. An invisible layer adds the height, so the links look the same (Joe, 18 Dec). */
+@media(max-width:600px){.onejoe-library .project-grid .record-links{row-gap:12px}.onejoe-library .project-grid .record-links a,.onejoe-library .project-archive li a,.onejoe-library .source-note>a,.onejoe-library #games-xr-hub a{position:relative}.onejoe-library .project-grid .record-links a::before,.onejoe-library .project-archive li a::before,.onejoe-library .source-note>a::before,.onejoe-library #games-xr-hub a::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}}

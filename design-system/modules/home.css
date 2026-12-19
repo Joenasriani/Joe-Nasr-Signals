@@ -1,0 +1,37 @@
+/* Homepage modules: surfaces and transitions.
+   Each module owns its surface here, in reading order. Light modules sit on paper, dark modules
+   on ink-800. Animation keeps its slate feature field and Clients its original ink-800, so the two
+   modules stay distinct (Joe, 18 Dec; supersedes D5a). The homepage footer sits on ink-900; its signature
+   typography and colours stay in index.html (D1). Composition and motion stay with each module. */
+@layer modules {
+  .nw-home .nw-hero { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-gallery { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-animation-act { background: var(--oj-slate); color: var(--oj-text-light); }
+  .nw-home .nw-clients.nw-clients-featured { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-training-shortlist { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-learning { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-ventures { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-experiences { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-publications { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home .nw-music-featured { background: var(--oj-ink-800); color: var(--oj-text-light); }
+  .nw-home .nw-about,
+  .nw-home .nw-about-banner { background: var(--oj-paper); color: var(--oj-ink-800); }
+  .nw-home #contact { background: var(--oj-accent); color: var(--oj-ink-800); }
+  .nw-home .site-footer { background: var(--oj-ink-900); }
+  /* Popup bars carry the surface of their popup. */
+  .nw-home :is(.nw-project-bar, .nw-venture-bar, .nw-experience-bar) { background: var(--oj-ink-900); }
+  .nw-home :is(.nw-training-bar, .nw-music-dialog-bar, .nw-publication-dialog-header, .faq-modal-bar) { background: var(--oj-ink-800); }
+  .nw-home .nw-certifications-bar { background: var(--oj-paper); }
+
+  /* Module action links (“View all …”, “Open … gallery/collection”): one placement, size and arrow
+     on every module; each module keeps its own colours. */
+  .nw-home :is(.nw-gallery-footer, .nw-animation-bottom, .nw-training-shortlist-footer, .nw-experience-footer, .nw-pub-strip-footer, .nw-music-footer) > a {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0;
+    font: 600 14px/1.4 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
+    text-decoration: none; border-bottom-width: 1px; border-bottom-style: solid;
+  }
+  .nw-home :is(.nw-gallery-footer, .nw-animation-bottom, .nw-training-shortlist-footer, .nw-experience-footer, .nw-pub-strip-footer, .nw-music-footer) > a > [aria-hidden="true"] {
+    font-size: 14px; line-height: 1;
+  }
+  .nw-home .nw-training-shortlist-footer > a { border-bottom-color: currentColor; }
+}

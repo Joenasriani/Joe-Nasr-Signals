@@ -28,10 +28,25 @@ class SiteIntegrityTests(unittest.TestCase):
         p=self.root/'.vercelignore';p.write_text(p.read_text().replace('docs\n',''))
         self.check_failure('Maintenance files deployed')
     def test_broken_navigation_fragment(self):
-        p=self.root/'index.html';p.write_text(p.read_text().replace('href="#practiceTitle"','href="#missing-practice"',1))
+        p=self.root/'index.html';p.write_text(p.read_text().replace('href="#selected-work"','href="#missing-work"',1))
         self.check_failure('Missing fragment')
 
     def test_profile_date_requires_recorded_time(self):
         p=self.root/'index.html'
         p.write_text(p.read_text().replace('"@type": "ProfilePage",', '"@type": "ProfilePage", "dateModified": "2026-11-30",', 1))
         self.check_failure('ProfilePage dateModified requires a recorded datetime')
+
+    def test_animation_must_be_indexable(self):
+        p = self.root/'animation-cgi/index.html'
+        p.write_text(p.read_text().replace('content="index,follow"', 'content="noindex,nofollow"', 1))
+        self.check_failure('Canonical route noindex')
+
+    def test_animation_requires_canonical(self):
+        p = self.root/'animation-cgi/index.html'
+        p.write_text(p.read_text().replace('<link rel="canonical" href="https://joenasr.me/animation-cgi/">', '', 1))
+        self.check_failure('Canonical mismatch')
+
+    def test_existing_indexable_page_still_requires_canonical(self):
+        p = self.root/'music/index.html'
+        p.write_text(p.read_text().replace('<link rel="canonical" href="https://joenasr.me/music/">', '', 1))
+        self.check_failure('Canonical mismatch')

@@ -1,0 +1,109 @@
+/* Site header — one component for every page.
+   Reference: the homepage header (Phase 2 baseline). Every property that page-level legacy rules
+   used to change (font, line height, tracking, case, button styling, gutters) is declared here,
+   so the header renders the same on all pages. */
+
+@layer components {
+  .nw-header.site-header,
+  .nw-header.site-header * { box-sizing: border-box; }
+
+  .nw-header.site-header {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    width: 100%; max-width: none; height: auto; min-height: 76px; margin: 0;
+    padding: 16px var(--oj-gutter);
+    background: var(--oj-ink-800); color: var(--oj-text-light);
+    border: 0; border-radius: 0; box-shadow: none;
+    font: 400 16px/1.5 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
+  }
+
+  .nw-header .nw-brand {
+    display: block; margin: 0; padding: 0;
+    font-size: clamp(16px, 1.65vw, 24px); font-weight: 900; font-style: normal; line-height: 1.5;
+    letter-spacing: -.06em; text-transform: none;
+    color: inherit; text-decoration: none; white-space: nowrap;
+  }
+  .nw-header .nw-brand b {
+    display: inline-block; margin: 0 0 0 5px; padding: 4px 8px;
+    font: inherit; font-style: italic; letter-spacing: inherit;
+    color: var(--oj-ink-800); background: var(--oj-accent); transform: skew(-8deg);
+  }
+
+  .nw-header .nw-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: clamp(12px, 1.6vw, 28px); margin: 0; padding: 0;
+    font: inherit; letter-spacing: normal; text-transform: none;
+  }
+  .nw-header .nw-nav a {
+    position: relative; display: block; margin: 0; padding: 8px 0;
+    font: 600 13px/1.4 var(--oj-font-sans); letter-spacing: 0; text-transform: none;
+    color: inherit; text-decoration: none; white-space: nowrap; background: none; border: 0;
+  }
+  .nw-header .nw-nav a::after {
+    content: ''; position: absolute; inset: auto 0 1px; height: 2px;
+    background: var(--oj-accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .nw-header .nw-nav a:hover::after,
+  .nw-header .nw-nav a:focus-visible::after { transform: scaleX(1); }
+  .nw-header .nw-nav .nw-menu-contact { display: none; }
+
+  .nw-header .nw-contact {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
+    min-height: 48px; margin: 0; padding: 12px 18px;
+    background: var(--oj-accent); color: var(--oj-ink-800);
+    border: 0; border-radius: 0;
+    font: 800 14px/1.5 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
+    text-decoration: none; white-space: nowrap; transition: background .2s ease;
+  }
+  .nw-header .nw-contact:hover { background: var(--oj-accent-hover); }
+
+  .nw-header .nw-menu-toggle { display: none; }
+
+  .nw-header .nw-scroll-progress {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+    background: var(--oj-accent); transform: scaleX(0); transform-origin: left; pointer-events: none;
+  }
+
+  .nw-header a:focus-visible,
+  .nw-header button:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 5px; }
+
+  @media (max-width: 1100px) {
+    .nw-header.site-header { gap: 14px; }
+    .nw-header .nw-nav { gap: 14px; }
+    .nw-header .nw-nav a { font-size: 12px; }
+    .nw-header .nw-contact { font-size: 12px; padding: 12px; }
+  }
+
+  @media (max-width: 860px) {
+    .nw-header.site-header { flex-wrap: wrap; min-height: 68px; padding: 14px 20px; }
+    .nw-header .nw-nav {
+      width: 100%; order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      text-align: center;
+    }
+    .nw-header .nw-nav a { padding: 12px 0; font-size: 13px; }
+    .nw-header.nw-menu-ready .nw-nav { display: none; }
+    .nw-header.nw-menu-ready.nw-menu-open .nw-nav { display: grid; }
+    .nw-header.nw-menu-ready .nw-menu-toggle {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 44px; margin: 0 0 0 auto; padding: 10px 0 10px 15px;
+      background: transparent; color: var(--oj-text-light); border: 0; border-radius: 0;
+      font: 600 13px var(--oj-font-sans); letter-spacing: normal; text-transform: none; cursor: pointer;
+    }
+    .nw-header .nw-menu-toggle::after { content: '+'; font-size: 22px; font-weight: 400; }
+    .nw-header .nw-menu-toggle[aria-expanded="true"]::after { content: '−'; }
+    .nw-header.nw-menu-ready .nw-contact { display: none; }
+    .nw-header .nw-nav .nw-menu-contact {
+      display: block; grid-column: 1 / -1; color: var(--oj-accent); border-top: 1px solid var(--oj-line-dark);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .nw-header .nw-brand { font-size: 18px; }
+  }
+
+  /* Pages shown inside a homepage popup carry no site chrome of their own. */
+  html.music-popup .nw-header,
+  html.ca-embedded .nw-header,
+  .faq-embedded .nw-header { display: none; }
+}

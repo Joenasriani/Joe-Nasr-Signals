@@ -95,9 +95,9 @@
       "name": "The Battlefield",
       "aliases": [],
       "detail_file": "https://joenasr.me/data/projects-01.json",
-      "public_retrieval_status": "PUBLICLY_SUPPORTED",
-      "evidence_class": "PUBLIC",
-      "public_source_available": true
+      "public_retrieval_status": "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE",
+      "evidence_class": "ESTABLISHED_RECORD",
+      "public_source_available": false
     },
     {
       "id": "SYN-0257",
@@ -510,9 +510,9 @@
         "H&S TVC pitch music"
       ],
       "detail_file": "https://joenasr.me/data/projects-05.json",
-      "public_retrieval_status": "PUBLICLY_SUPPORTED",
-      "evidence_class": "PUBLIC",
-      "public_source_available": true
+      "public_retrieval_status": "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE",
+      "evidence_class": "ESTABLISHED_RECORD",
+      "public_source_available": false
     },
     {
       "id": "SYN-0332",
@@ -598,7 +598,8 @@
     "PUBLICLY_SUPPORTED": "Project or role linked to a listed public source.",
     "USER_CONFIRMED_PROFESSIONAL_CREDIT": "Professional project credit recorded by Joe Nasr.",
     "USER_CONFIRMED_PROFESSIONAL_ROLE": "Professional role recorded by Joe Nasr.",
-    "USER_CONFIRMED_EXISTING_PUBLICATION_RECORD": "Authorship and publication record recorded by Joe Nasr."
+    "USER_CONFIRMED_EXISTING_PUBLICATION_RECORD": "Authorship and publication record recorded by Joe Nasr.",
+    "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE": "Prior public source documented in the historical record; no currently accessible public source established. Historical evidence does not establish a current live citation."
   },
   "evidence_class_semantics": {
     "PUBLIC": "Project or role linked to a listed public source.",

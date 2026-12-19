@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "screenshots": [
+    {
+      "venture": "robomarket",
+      "url": "https://www.robomarket.ae/",
+      "observed_date": "2026-12-11",
+      "timezone": "Asia/Beirut",
+      "exact_capture_time": "TIME_NOT_RECORDED",
+      "method": "Public homepage viewport captured in the browser, signed out; complete screenshot preserved in each WebP without content changes or cropping.",
+      "source_dimensions": [
+        1348,
+        926
+      ],
+      "source_jpeg_sha256": "c3d13ff1e973663ec10c650e0378bbafd353730084e83a773401c778201e6749",
+      "variants": [
+        {
+          "path": "/assets/ventures/robomarket-small.webp",
+          "dimensions": [
+            720,
+            495
+          ],
+          "bytes": 45634,
+          "sha256": "0dffe03da820f60ab1bfbd4a0fbb2ef85df3d53ad8db92929b53259d22f084d2"
+        },
+        {
+          "path": "/assets/ventures/robomarket.webp",
+          "dimensions": [
+            1348,
+            926
+          ],
+          "bytes": 112086,
+          "sha256": "5a89fed7bba2fc1fd7e6eb3560b4f57368ae4de497082829a379ea59996524f0"
+        }
+      ]
+    },
+    {
+      "venture": "ideavent",
+      "url": "https://ideavent.ai/",
+      "observed_date": "2026-12-11",
+      "timezone": "Asia/Beirut",
+      "exact_capture_time": "TIME_NOT_RECORDED",
+      "method": "Public homepage viewport captured in the browser, signed out; complete screenshot preserved in each WebP without content changes or cropping.",
+      "source_dimensions": [
+        1348,
+        926
+      ],
+      "source_jpeg_sha256": "69ce65abdf0ff634ff60c7997abda6f64c1f02e85bc6956017901c08e735bd5f",
+      "variants": [
+        {
+          "path": "/assets/ventures/ideavent-small.webp",
+          "dimensions": [
+            720,
+            495
+          ],
+          "bytes": 44548,
+          "sha256": "3b6584eebc967d6c53898728db1aa3f95a068831f5949671e8b684bb455a7e92"
+        },
+        {
+          "path": "/assets/ventures/ideavent.webp",
+          "dimensions": [
+            1348,
+            926
+          ],
+          "bytes": 122370,
+          "sha256": "e8e9ed6e4bb3cb01be2c2c68f3e99928eb48931ba0a94e5219d868202003dc95"
+        }
+      ]
+    },
+    {
+      "venture": "visual-framework",
+      "url": "https://visual-framework-system.vercel.app/",
+      "observed_date": "2026-12-11",
+      "timezone": "Asia/Beirut",
+      "exact_capture_time": "TIME_NOT_RECORDED",
+      "method": "Public homepage viewport captured in the browser, signed out; complete screenshot preserved in each WebP without content changes or cropping.",
+      "source_dimensions": [
+        1348,
+        926
+      ],
+      "source_jpeg_sha256": "c095b671d1ef98774b70bb5d5dc6796523c3f779a024fc665d0a8a1d24bb39a9",
+      "variants": [
+        {
+          "path": "/assets/ventures/visual-framework-small.webp",
+          "dimensions": [
+            720,
+            495
+          ],
+          "bytes": 22392,
+          "sha256": "a236b5609d8f37c8f74dcfeb8f08401d297f40d6785b1a23610ec271b16a8538"
+        },
+        {
+          "path": "/assets/ventures/visual-framework.webp",
+          "dimensions": [
+            1348,
+            926
+          ],
+          "bytes": 65328,
+          "sha256": "9ebe14b4795dfc82f477ab799405cd7c7dce9fe8fe6ad08a70dedbacd2630f46"
+        }
+      ]
+    }
+  ]
+}

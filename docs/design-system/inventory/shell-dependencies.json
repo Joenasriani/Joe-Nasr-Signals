@@ -1,0 +1,1093 @@
+{
+ "home@1440": {
+  "header": {
+   "/ inline@40": [
+    "*",
+    ".header-nav",
+    ".header-nav a",
+    ".site-header",
+    "a",
+    "button, a, input, select",
+    "button, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ]
+  },
+  "footer": {
+   "/ inline@40": [
+    "*",
+    ".footer-name",
+    ".site-footer",
+    ".site-footer a",
+    ".site-footer p",
+    "a",
+    "button, a, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-home .site-footer"
+   ],
+   "/strip-consistency.css": [
+    ".nw-home .footer-name",
+    ".nw-home .footer-name > span"
+   ]
+  },
+  "footer-index": {
+   "/ inline@40": [
+    "*",
+    "a",
+    "button, a, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "training@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    ".header-nav",
+    ".header-nav a",
+    ".site-header",
+    "a"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer .footer-rule",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/training-workshops-lectures/ inline@458": [
+    "main#top, .page-footer"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    ".footer-rule",
+    ".hero, .companies, .timeline, .confirmed, .page-footer",
+    ".page-footer",
+    "a"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    "a"
+   ]
+  }
+ },
+ "publications@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/publications/ inline@2": [
+    "*",
+    ".site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/publications/ inline@2": [
+    "*",
+    ".wrap",
+    "footer",
+    "footer a"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/publications/ inline@2": [
+    "*"
+   ]
+  }
+ },
+ "certifications@1440": {
+  "header": {
+   "/certifications/ inline@2": [
+    "*",
+    ".site-header",
+    "a"
+   ],
+   "/certifications/ inline@87": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/certifications/ inline@146": [
+    "body.onejoe-library footer.signals-collection-footer"
+   ],
+   "/certifications/ inline@2": [
+    "*",
+    ".wrap",
+    "a",
+    "footer"
+   ],
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library .wrap",
+    ".onejoe-library > footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/certifications/ inline@2": [
+    "*",
+    "a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "interactive@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/interactive-projects/ inline@11": [
+    "*",
+    "a",
+    "header",
+    "nav",
+    "nav a"
+   ],
+   "/interactive-projects/ inline@89": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/interactive-projects/ inline@11": [
+    "*",
+    ".wrap",
+    "a",
+    "footer"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library .wrap",
+    ".onejoe-library > footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/interactive-projects/ inline@11": [
+    "*",
+    "a",
+    "nav",
+    "nav a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "video@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ],
+   "/video-campaigns/ inline@14": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    ".site-header",
+    "a",
+    "button",
+    "input, select, button"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/newwebsite.css": [
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    "a",
+    "footer"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a",
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    "a"
+   ]
+  }
+ },
+ "music@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/music/ inline@3": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/music/styles.css": [
+    "*",
+    ".site-header",
+    "a",
+    "button",
+    "input, select, button"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/music/styles.css": [
+    "*",
+    "a",
+    "footer"
+   ],
+   "/newwebsite.css": [
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/music/styles.css": [
+    "*",
+    "a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a",
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ]
+  }
+ },
+ "tools@1440": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.site-header",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *",
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header",
+    ".site-header",
+    "a",
+    "header",
+    "nav",
+    "nav a"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer",
+    "a",
+    "footer"
+   ],
+   "/tools-technologies/toolkit.css": [
+    "main.wrap > :not(.tool-section)"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    "a",
+    "nav",
+    "nav a"
+   ],
+   "/tools-technologies/toolkit.css": [
+    "main.wrap > :not(.tool-section)"
+   ]
+  }
+ },
+ "animation@1440": {
+  "header": {
+   "/animation-cgi/showcase.css": [
+    "*",
+    ".anim-brand",
+    ".anim-brand span",
+    ".anim-head",
+    ".anim-head nav",
+    ".anim-head nav a",
+    "a",
+    "button, input, a"
+   ]
+  },
+  "footer": {
+   "/animation-cgi/showcase.css": [
+    "*",
+    ".anim-end",
+    ".anim-end a",
+    "a",
+    "button, input, a"
+   ]
+  }
+ },
+ "faq@1440": {
+  "header": {
+   "/faq.css": [
+    ".faq-page *",
+    ".faq-page a",
+    ".faq-top",
+    ".faq-top a",
+    ".faq-top strong, .faq-label"
+   ]
+  },
+  "footer": {
+   "/faq.css": [
+    ".faq-end",
+    ".faq-page *",
+    ".faq-page a"
+   ]
+  }
+ },
+ "itchio@1440": {
+  "header": {
+   "/games/itchio/ inline@8": [
+    "*",
+    ".brand",
+    ".crumbs",
+    ".wrap",
+    "a",
+    "header",
+    "header .wrap"
+   ]
+  }
+ },
+ "home@390": {
+  "header": {
+   "/ inline@40": [
+    "*",
+    ".header-nav",
+    ".header-nav a",
+    ".site-header",
+    "a",
+    "button, a, input, select",
+    "button, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ]
+  },
+  "footer": {
+   "/ inline@40": [
+    "*",
+    ".footer-name",
+    ".site-footer",
+    ".site-footer a",
+    ".site-footer p",
+    "a",
+    "button, a, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-home .site-footer"
+   ],
+   "/strip-consistency.css": [
+    ".nw-home .footer-name",
+    ".nw-home .footer-name > span"
+   ]
+  },
+  "footer-index": {
+   "/ inline@40": [
+    "*",
+    "a",
+    "button, a, input, select"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "training@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/training-workshops-lectures/ inline@458": [
+    ".site-header .header-nav"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    ".header-nav",
+    ".header-nav a",
+    ".header-nav a:not(:first-child)",
+    ".site-header",
+    "a"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer .footer-rule",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/training-workshops-lectures/ inline@458": [
+    "main#top, .page-footer"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    ".footer-rule",
+    ".hero, .companies, .timeline, .confirmed, .page-footer",
+    ".page-footer",
+    "a"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/training-workshops-lectures/ inline@52": [
+    "*",
+    "a"
+   ]
+  }
+ },
+ "publications@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/publications/ inline@2": [
+    "*",
+    ".site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/publications/ inline@2": [
+    "*",
+    ".wrap",
+    "footer",
+    "footer a"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/publications/ inline@2": [
+    "*"
+   ]
+  }
+ },
+ "certifications@390": {
+  "header": {
+   "/certifications/ inline@2": [
+    "*",
+    ".site-header",
+    "a"
+   ],
+   "/certifications/ inline@87": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/certifications/ inline@146": [
+    "body.onejoe-library footer.signals-collection-footer"
+   ],
+   "/certifications/ inline@2": [
+    "*",
+    ".wrap",
+    "a",
+    "footer"
+   ],
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library .wrap",
+    ".onejoe-library > footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/certifications/ inline@2": [
+    "*",
+    "a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "interactive@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/interactive-projects/ inline@11": [
+    "*",
+    "a",
+    "header",
+    "nav",
+    "nav a"
+   ],
+   "/interactive-projects/ inline@89": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body .wrap, body.onejoe-library .wrap",
+    "body footer.signals-collection-footer > .wrap",
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/interactive-projects/ inline@11": [
+    "*",
+    ".wrap",
+    "a",
+    "footer"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library .wrap",
+    ".onejoe-library > footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/interactive-projects/ inline@11": [
+    "*",
+    "a",
+    "nav",
+    "nav a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ]
+  }
+ },
+ "video@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ],
+   "/video-campaigns/ inline@14": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    ".site-header",
+    "a",
+    "button",
+    "input, select, button"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/newwebsite.css": [
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    "a",
+    "footer",
+    "footer span"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a",
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/video-campaigns/styles.css": [
+    "*",
+    "a"
+   ]
+  }
+ },
+ "music@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/music/ inline@3": [
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *"
+   ],
+   "/music/styles.css": [
+    "*",
+    ".site-header",
+    "a",
+    "button",
+    "input, select, button"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/music/styles.css": [
+    "*",
+    "a",
+    "footer",
+    "footer span"
+   ],
+   "/newwebsite.css": [
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ],
+   "/onejoe-library-v1.2.css": [
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer"
+   ]
+  },
+  "footer-index": {
+   "/music/styles.css": [
+    "*",
+    "a"
+   ],
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a",
+    ".wrap:has(> .nw-featured) > :not(.nw-featured):not(.hero)"
+   ]
+  }
+ },
+ "tools@390": {
+  "header": {
+   "/collection-visual.css": [
+    "body .site-header, body.onejoe-library .site-header"
+   ],
+   "/newwebsite.css": [
+    ".nw-brand",
+    ".nw-brand b",
+    ".nw-contact",
+    ".nw-contact, .nw-cta",
+    ".nw-header *, .nw-hero *, .nw-map *, .nw-gallery *, .nw-editorial *, .nw-project-dialog *",
+    ".nw-header .nw-nav",
+    ".nw-header .nw-nav .nw-menu-contact",
+    ".nw-header .nw-nav a",
+    ".nw-header.nw-menu-ready .nw-contact",
+    ".nw-header.nw-menu-ready .nw-nav",
+    ".nw-header.site-header",
+    ".nw-menu-ready .nw-menu-toggle",
+    ".nw-menu-toggle",
+    ".nw-scroll-progress"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    ".onejoe-library .site-header",
+    ".onejoe-library .site-header, .onejoe-library .site-header *",
+    ".onejoe-library button, .onejoe-library .category-chip",
+    ".onejoe-library header, .onejoe-library .site-header",
+    ".site-header",
+    "a",
+    "header",
+    "nav",
+    "nav a"
+   ]
+  },
+  "footer": {
+   "/collection-visual.css": [
+    "body footer.signals-collection-footer a.signals-bottom-return",
+    "body footer.signals-collection-footer, body.onejoe-library footer.signals-collection-foote"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    ".onejoe-library .hero, .onejoe-library footer",
+    ".onejoe-library footer",
+    "a",
+    "footer"
+   ],
+   "/tools-technologies/toolkit.css": [
+    "main.wrap > :not(.tool-section)"
+   ]
+  },
+  "footer-index": {
+   "/newwebsite.css": [
+    ".nw-footer-index",
+    ".nw-footer-index a"
+   ],
+   "/tools-technologies/ inline@8": [
+    "*",
+    "a",
+    "nav",
+    "nav a"
+   ],
+   "/tools-technologies/toolkit.css": [
+    "main.wrap > :not(.tool-section)"
+   ]
+  }
+ },
+ "animation@390": {
+  "header": {
+   "/animation-cgi/showcase.css": [
+    "*",
+    ".anim-brand",
+    ".anim-brand span",
+    ".anim-head",
+    ".anim-head nav",
+    ".anim-head nav a",
+    ".anim-head nav a:nth-child(2)",
+    "a",
+    "button, input, a"
+   ]
+  },
+  "footer": {
+   "/animation-cgi/showcase.css": [
+    "*",
+    ".anim-end",
+    ".anim-end a",
+    "a",
+    "button, input, a"
+   ]
+  }
+ },
+ "faq@390": {
+  "header": {
+   "/faq.css": [
+    ".faq-page *",
+    ".faq-page a",
+    ".faq-top",
+    ".faq-top a",
+    ".faq-top strong, .faq-label"
+   ]
+  },
+  "footer": {
+   "/faq.css": [
+    ".faq-end",
+    ".faq-page *",
+    ".faq-page a"
+   ]
+  }
+ },
+ "itchio@390": {
+  "header": {
+   "/games/itchio/ inline@8": [
+    "*",
+    ".brand",
+    ".crumbs",
+    ".wrap",
+    "a",
+    "header",
+    "header .wrap"
+   ]
+  }
+ }
+}

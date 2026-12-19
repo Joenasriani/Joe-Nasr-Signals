@@ -55,6 +55,10 @@
       "type": "Game",
       "links": [
         {
+          "label": "Launch experience",
+          "url": "https://legocraftvr.vercel.app/"
+        },
+        {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/brickxr"
         },
@@ -90,6 +94,10 @@
       "type": "Game",
       "links": [
         {
+          "label": "Launch game",
+          "url": "https://diorama-game.vercel.app/"
+        },
+        {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/diorama"
         },
@@ -112,6 +120,10 @@
       "status": "Published / source listing",
       "type": "Game",
       "links": [
+        {
+          "label": "Launch experience",
+          "url": "https://joenasriani.github.io/ascension-opt/"
+        },
         {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/ascension"
@@ -162,6 +174,10 @@
       "status": "In development / public itch.io listing",
       "type": "Game",
       "links": [
+        {
+          "label": "Launch experience",
+          "url": "https://artetris.vercel.app/"
+        },
         {
           "label": "Demo on itch.io",
           "url": "https://joenasr.itch.io/artetris"
@@ -295,7 +311,8 @@
       "disciplines": [
         "XR & Immersive",
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "4d-tesseract-simulator",
@@ -319,7 +336,8 @@
       "disciplines": [
         "XR & Immersive",
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "cosmic-velocity-gyro-control",
@@ -386,7 +404,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "facial-gesture-interpretation-engine-aeon",
@@ -462,10 +481,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://deep-course-creator.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/deep-course-creator"
         }
@@ -474,52 +489,16 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
-    },
-    {
-      "id": "quantum-entanglement",
-      "title": "Quantum Entanglement",
-      "category": "Spatial & Puzzle",
-      "description": "Dual-control browser puzzle inspired by particle routing.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/quantum-entanglement"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/quantum-entanglement-game"
-        }
       ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
-    },
-    {
-      "id": "ball-sort-3d",
-      "title": "Ball Sort 3D",
-      "category": "Spatial & Puzzle",
-      "description": "3D ball sorting game using constrained tube moves.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
         {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/ball-sort-3d"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/ball-sorting-puzzle"
+          "label": "Public project / demo",
+          "url": "https://deep-course-creator.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
         }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
       ]
     },
     {
@@ -539,7 +518,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "quantum-game-engine",
@@ -558,7 +538,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "sorting-balls-3d",
@@ -577,30 +558,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
-    },
-    {
-      "id": "klotski",
-      "title": "Klotski",
-      "category": "Spatial & Puzzle",
-      "description": "Three-dimensional presentation of the classic sliding-block puzzle.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/klotski"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/klotski-game"
-        }
       ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
+      "visible_in_collection": false
     },
     {
       "id": "one-hub-media",
@@ -649,54 +608,6 @@
       ]
     },
     {
-      "id": "neo-link",
-      "title": "Neo-Link",
-      "category": "Creative Digital Tools",
-      "description": "Direct browser-to-browser file transfer application using WebRTC",
-      "status": "Prototype / source documented",
-      "type": "Web application",
-      "links": [
-        {
-          "label": "Public project / demo",
-          "url": "https://joenasriani.github.io/neo-link/"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/neo-link"
-        }
-      ],
-      "source_scope": "GitHub additional discovery",
-      "notes": "",
-      "disciplines": [
-        "Interactive Tools"
-      ]
-    },
-    {
-      "id": "cheese-heist-mouse",
-      "title": "Cheese Heist Mouse",
-      "category": "Games & Play",
-      "description": "Kitchen arcade challenge to collect cheese while avoiding a cat.",
-      "status": "In development / public itch.io listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/cheese-heist"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ],
-      "historical_itch_title_2026_09_22": "CheeSe HeiSt MouSe",
-      "alternate_titles": [
-        "CheeSe HeiSt MouSe"
-      ],
-      "itch_status_observed": "In development",
-      "itch_status_observed_on": "2026-10-14"
-    },
-    {
       "id": "eureka",
       "title": "Eureka",
       "category": "Creative Digital Tools",
@@ -717,7 +628,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "dealfindr-compass",
@@ -736,26 +648,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
-    },
-    {
-      "id": "in-a-stickman-s-world",
-      "title": "In a Stickman’s World",
-      "category": "Games & Play",
-      "description": "Browser platform action game featuring movement, combat, hazards and collection.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/in-a-stickmans-world"
-        }
       ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
+      "visible_in_collection": false
     },
     {
       "id": "coloring-book-for-kids",
@@ -778,7 +672,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "vibedeal",
@@ -797,7 +692,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "mario-merge",
@@ -820,7 +716,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "shoptopost",
@@ -831,10 +728,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://shoptopost.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/shoptopost"
         }
@@ -843,6 +736,16 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
+      ],
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
+        {
+          "label": "Public project / demo",
+          "url": "https://shoptopost.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
+        }
       ]
     },
     {
@@ -862,30 +765,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
-    },
-    {
-      "id": "old-bounce",
-      "title": "Old Bounce",
-      "category": "Games & Play",
-      "description": "Compact platform game with touch-friendly movement.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/bounce"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/bounce-game"
-        }
       ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
+      "visible_in_collection": false
     },
     {
       "id": "personafolio",
@@ -896,10 +777,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://personafolio-one.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/personafolio"
         }
@@ -908,25 +785,16 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
-    },
-    {
-      "id": "sector-glow-cyber-extract",
-      "title": "Sector Glow: Cyber-Extract",
-      "category": "Spatial & Puzzle",
-      "description": "Glowing-grid extraction and routing puzzle.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/sector-glow"
-        }
       ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
+        {
+          "label": "Public project / demo",
+          "url": "https://personafolio-one.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
+        }
       ]
     },
     {
@@ -946,7 +814,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "zip-it",
@@ -974,7 +843,8 @@
       "alternate_titles": [
         "ZIP IT! LinkedIn."
       ],
-      "name_clarification": "Independent puzzle project with a historical itch.io title referencing LinkedIn; attribution scope is independent creation."
+      "name_clarification": "Independent puzzle project with a historical itch.io title referencing LinkedIn; attribution scope is independent creation.",
+      "visible_in_collection": false
     },
     {
       "id": "ai-courses",
@@ -993,7 +863,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "cybertruck-madness-98",
@@ -1016,7 +887,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "tic-tac-toe-reimagined",
@@ -1039,7 +911,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "training-days",
@@ -1085,7 +958,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "robo-hpa-lab",
@@ -1104,7 +978,8 @@
       "notes": "",
       "disciplines": [
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "robo-rag-apps",
@@ -1123,7 +998,8 @@
       "notes": "",
       "disciplines": [
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "threadbound",
@@ -1142,7 +1018,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "signal-cities",
@@ -1162,7 +1039,8 @@
       "disciplines": [
         "Games & Play",
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "flyby",
@@ -1182,7 +1060,8 @@
       "disciplines": [
         "Games & Play",
         "XR & Immersive"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ai-garden-vr",
@@ -1202,7 +1081,8 @@
       "disciplines": [
         "Games & Play",
         "XR & Immersive"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "stress-buster-3000",
@@ -1226,7 +1106,8 @@
       "disciplines": [
         "Games & Play",
         "Interactive Tools"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "life-and-origins",
@@ -1245,7 +1126,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "word-finder",
@@ -1264,7 +1146,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "kids-memory-match",
@@ -1291,7 +1174,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "the-memory-game-tap-n-in-order",
@@ -1310,7 +1194,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hero-mission-the-healthy-choice",
@@ -1333,7 +1218,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "find-your-destiny",
@@ -1352,7 +1238,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "safety-champion-adventure",
@@ -1371,7 +1258,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hero-academy-healthy-plate",
@@ -1390,7 +1278,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "kindness-drive",
@@ -1409,7 +1298,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "a-smarter-me",
@@ -1428,7 +1318,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "bmx-xtreme-3d",
@@ -1447,7 +1338,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ergo-matic",
@@ -1466,7 +1358,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "hangman",
@@ -1485,7 +1378,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "ai-millionaire-studio",
@@ -1504,7 +1398,8 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "stickman-s-homework",
@@ -1523,6 +1418,185 @@
       "notes": "",
       "disciplines": [
         "Games & Play"
+      ],
+      "visible_in_collection": false
+    },
+    {
+      "id": "ball-sort-3d",
+      "title": "Ball Sort 3D",
+      "category": "Spatial & Puzzle",
+      "description": "3D ball sorting game using constrained tube moves.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/ball-sort-3d"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/ball-sorting-puzzle"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "klotski",
+      "title": "Klotski",
+      "category": "Spatial & Puzzle",
+      "description": "Three-dimensional presentation of the classic sliding-block puzzle.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/klotski"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/klotski-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "cheese-heist-mouse",
+      "title": "Cheese Heist Mouse",
+      "category": "Games & Play",
+      "description": "Kitchen arcade challenge to collect cheese while avoiding a cat.",
+      "status": "In development / public itch.io listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/cheese-heist"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ],
+      "historical_itch_title_2026_09_22": "CheeSe HeiSt MouSe",
+      "alternate_titles": [
+        "CheeSe HeiSt MouSe"
+      ],
+      "itch_status_observed": "In development",
+      "itch_status_observed_on": "2026-10-14"
+    },
+    {
+      "id": "old-bounce",
+      "title": "Old Bounce",
+      "category": "Games & Play",
+      "description": "Compact platform game with touch-friendly movement.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/bounce"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/bounce-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "in-a-stickman-s-world",
+      "title": "In a Stickman’s World",
+      "category": "Games & Play",
+      "description": "Browser platform action game featuring movement, combat, hazards and collection.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/in-a-stickmans-world"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "quantum-entanglement",
+      "title": "Quantum Entanglement",
+      "category": "Spatial & Puzzle",
+      "description": "Dual-control browser puzzle inspired by particle routing.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/quantum-entanglement"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/quantum-entanglement-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "sector-glow-cyber-extract",
+      "title": "Sector Glow: Cyber-Extract",
+      "category": "Spatial & Puzzle",
+      "description": "Glowing-grid extraction and routing puzzle.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/sector-glow"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "neo-link",
+      "title": "Neo-Link",
+      "category": "Creative Digital Tools",
+      "description": "Direct browser-to-browser file transfer application using WebRTC",
+      "status": "Prototype / source documented",
+      "type": "Web application",
+      "links": [
+        {
+          "label": "Public project / demo",
+          "url": "https://joenasriani.github.io/neo-link/"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/neo-link"
+        }
+      ],
+      "source_scope": "GitHub additional discovery",
+      "notes": "",
+      "disciplines": [
+        "Interactive Tools"
       ]
     }
   ],
@@ -1532,6 +1606,6 @@
     "Simulations",
     "Interactive Tools"
   ],
-  "visible_count": 67,
-  "display_policy": "67 visible project entries; RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "visible_count": 24,
+  "display_policy": "24 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Zip It! (cover reads LinkedIn Game Practice) removed from the page. Jumpy Jumperson, 4D Tesseract Simulator and Eureka the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
 }

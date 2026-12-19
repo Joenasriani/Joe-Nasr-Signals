@@ -1,0 +1,1617 @@
+{
+  "schema": "onejoe.media-thumbnails.v1",
+  "scope": "design/spatial-modules preview only",
+  "method": "Original YouTube hqdefault thumbnails decoded and converted to WebP without cropping. Availability does not verify playback. Revised 18 Dec 2026 (Joe): bars trimmed and the image fills a 480x270 16:9 frame (see framing).",
+  "records": [
+    {
+      "id": "wTMNBmSIVIY",
+      "title": "The All-New Traverse | Technology That Helps Make a #BetterDriver",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/wTMNBmSIVIY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "efe4ce649dfac641b063fa42a340388d6e419fef46da9505504d33411d17b3cd",
+      "source_bytes": 20262,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/wTMNBmSIVIY.webp",
+      "web_bytes": 11696,
+      "web_sha256": "da48cb89293ecd7f2ffec60c61264790a7d18cc5fabda05c3898c69bcec33aff",
+      "observed_at": "2026-12-16T18:25:35.164797+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "i6ScASwPlvU",
+      "title": "Pepsi Arabia with Qusai Kheder | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/i6ScASwPlvU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "9626bcdb7bb72a4d6968cf0eed4add08b41c6395d99ca9b592e5581bc94a817c",
+      "source_bytes": 15545,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/i6ScASwPlvU.webp",
+      "web_bytes": 13666,
+      "web_sha256": "48560790ddda407ffd630d1a06eda3a432f53f127d0595454cb4c84238ee7bdb",
+      "observed_at": "2026-12-16T18:25:35.156213+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "U1FPZZCcaFo",
+      "title": "Michael Kors Dubai Event | New York to Dubai Skyline Intro | Animation",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/U1FPZZCcaFo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "981b40f93dfc246178c0eefb170359da1fcb162943fa6e2bd112d5409cce9533",
+      "source_bytes": 7642,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/U1FPZZCcaFo.webp",
+      "web_bytes": 7270,
+      "web_sha256": "8d2062c48c57298626b61511ddc56852b191b88ab9793a8337aea056d02cb221",
+      "observed_at": "2026-12-16T18:25:35.202790+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "amYp2v1jL6Q",
+      "title": "Gamers Hub Middle East | 2020 Game Trailer | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/amYp2v1jL6Q/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8a8dbcc55e1fc58f927c87560fa6c3af552fdbda9536140594c76bc0294dfaa1",
+      "source_bytes": 11169,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/amYp2v1jL6Q.webp",
+      "web_bytes": 13460,
+      "web_sha256": "4e4309ed440f282eda1150e859ea728dba39c434fbe7c44999baf9136f772696",
+      "observed_at": "2026-12-16T18:25:35.283079+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "J564S-VSWVg",
+      "title": "Maybelline Fit Me | Rotoscope",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/J564S-VSWVg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5b56b04b2eaad4e8c02a802ca1f90965a96874ab4072dfae2b7f401f8d9b5f48",
+      "source_bytes": 10879,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/J564S-VSWVg.webp",
+      "web_bytes": 9064,
+      "web_sha256": "f2b1448f9032a7c5f4f7efed2bc801074ae9f82c4d6bd083f03eca222c2362ce",
+      "observed_at": "2026-12-16T18:25:35.149491+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "R_OgfQqBIEY",
+      "title": "Sephora Intro with Glamglow | Intro Animation | Motion Graphics",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/R_OgfQqBIEY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "60ac4c79ebfba7d94341077b712b115ac0568ea65ef695a55663fac43df501d4",
+      "source_bytes": 4805,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/R_OgfQqBIEY.webp",
+      "web_bytes": 2728,
+      "web_sha256": "8cf74ec35699cad4f9cc6c16b0e1e87c4ab484d497daf3b127a62c755429b130",
+      "observed_at": "2026-12-16T18:25:35.231639+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "1LbMbABrca4",
+      "title": "Galeries Lafayette | Beauty Week Campaign | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/1LbMbABrca4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "fafc17c64e2b540a0da3d49b19f8fe194a724699dc9ffd9c5a2414348edff84f",
+      "source_bytes": 7809,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/1LbMbABrca4.webp",
+      "web_bytes": 6716,
+      "web_sha256": "fde90dbc9751b83474ac316bb04769cdb6e93194e714f1b7ba1b146552586fd4",
+      "observed_at": "2026-12-16T18:25:35.214703+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "XogWU5swj70",
+      "title": "NYX Arabia Face Awards 2017 | Editing/VFX",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/XogWU5swj70/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6ebbaf01339a58d973df1993956308d827054105e0ce1392bb024d7fe0ef06f2",
+      "source_bytes": 7396,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/XogWU5swj70.webp",
+      "web_bytes": 4972,
+      "web_sha256": "640e14e3c20bba44819d10c274c4eacbf5bb005d76d11b8283c4da25a43e5e2b",
+      "observed_at": "2026-12-16T18:25:35.196720+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "QA_my5J7p6g",
+      "title": "Jewelry Cinemagraph Color Retouching",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/QA_my5J7p6g/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "132fdd2bea1c8a1af492416f6670c1b1a86a88488ccb82890fdd6d4c8a63b503",
+      "source_bytes": 12235,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/QA_my5J7p6g.webp",
+      "web_bytes": 13490,
+      "web_sha256": "39ee019da418c736d58f5058d2f5929d3e286c6f2e2b8c31fffa2563e0a21253",
+      "observed_at": "2026-12-16T18:25:38.886419+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "vfzIZSfu3fI",
+      "title": "Jewelry Cinemagraph #048 | Loop Animation",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/vfzIZSfu3fI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "136774c2c1c06749ee8025d2af1682b9a0ab6f540ed13d5c7ca3ee6f2f90f329",
+      "source_bytes": 14856,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/vfzIZSfu3fI.webp",
+      "web_bytes": 18620,
+      "web_sha256": "a5a5774634b82b0e26034ba644f5fc1df991d4a3bf8b1fd1b7352250277d4c07",
+      "observed_at": "2026-12-16T18:25:38.982033+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "gShfAUitOMU",
+      "title": "Galeries Lafayette Dubai | Instagram Stories & Mall Displays | Post-Production | 2018",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/gShfAUitOMU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "57da06b051fdc95fa48483eee1ed64ca42b21795df210ca03ae6bf49b4a44657",
+      "source_bytes": 10095,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/gShfAUitOMU.webp",
+      "web_bytes": 8384,
+      "web_sha256": "5dcacdb040975a8437659659a15aaaad184173495edcf2a419e18d63ac2e8fd9",
+      "observed_at": "2026-12-16T18:25:38.917854+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "vp8ytlNEVQo",
+      "title": "Galeries Lafayette Dubai | Post Editing Process",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/vp8ytlNEVQo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a6f973f45112bf4b4700590bd7f116407042b1ab06fabd26de09e828073cfa20",
+      "source_bytes": 14452,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/vp8ytlNEVQo.webp",
+      "web_bytes": 13566,
+      "web_sha256": "fad334aac7a1b874f7a4ee74dc476d42b09f36c2f3438bf1dcf95dcddc7a43bb",
+      "observed_at": "2026-12-16T18:25:38.995167+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "-OCfCMZNzJg",
+      "title": "Post-Production | Banners and Slides at Dubai Mall | La Fayette",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-OCfCMZNzJg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "455cbd67cc89887e77988a5ef8e48f5b628ec81464e1a0d41147d66afe3650b9",
+      "source_bytes": 13117,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-OCfCMZNzJg.webp",
+      "web_bytes": 14408,
+      "web_sha256": "a07ee38efc02f2bec731cc3708940765e5a47ceb9005f23f2416ef247e1cae90",
+      "observed_at": "2026-12-16T18:25:38.964044+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "W9AixRBXjVs",
+      "title": "Jotun Arabia | Stop-Motion | Post-Production Breakdown",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/W9AixRBXjVs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "223a3c86d4d9a529c30f1dd3232543344d0a12a14e8eb9c5833d196c17ad8443",
+      "source_bytes": 7946,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/W9AixRBXjVs.webp",
+      "web_bytes": 6044,
+      "web_sha256": "62fc1ac04222994fd9ee4259615b745ca6929ae53b65c53add78507feb10412e",
+      "observed_at": "2026-12-16T18:25:38.925147+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "xl8RM6Cr5-w",
+      "title": "Jotun Arabia | Kat LeBrasse | Sea Emerald Stop-Motion Campaign",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/xl8RM6Cr5-w/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e6ff8cd30d1789d08e6014b18dd017c1a4b15050a7c7635048ed67de53e1e252",
+      "source_bytes": 5729,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/xl8RM6Cr5-w.webp",
+      "web_bytes": 4096,
+      "web_sha256": "083f78dc90fcaa6a9bc28cc70c6020d7d4a48ec89086969013a689e7c2161cba",
+      "observed_at": "2026-12-16T18:25:38.923720+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "Nk1iRGnGYKA",
+      "title": "Post-Production | Cinemagraph & Coloring Workflow",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Nk1iRGnGYKA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0bc704c04ae75e172fa16f949c52bbfd50a037af3eaaf5948ba0ba55210dbc58",
+      "source_bytes": 10950,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Nk1iRGnGYKA.webp",
+      "web_bytes": 13556,
+      "web_sha256": "40070f9e17291f9fbd3b85d970e46e31b1f06dd8a09a45f9bb756a1fe1da6911",
+      "observed_at": "2026-12-16T18:25:38.967658+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "bzOLNhkFlsA",
+      "title": "Chopard | After Effects Tracking Working Pass",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/bzOLNhkFlsA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d8870ae4218f21051043574b00f340445f209e03735a6dba837ad79acda030b8",
+      "source_bytes": 8548,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/bzOLNhkFlsA.webp",
+      "web_bytes": 7724,
+      "web_sha256": "b0f6bd33ac4d0ce88b65539541704544237fcedd665a2673a870055d545a7999",
+      "observed_at": "2026-12-16T18:25:42.913786+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "-MqtMG3NpyE",
+      "title": "L'Azurde Jewelry | Cleanup and Retouching Working Pass",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-MqtMG3NpyE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "629aacc75e3da828cffe3301e5cddc6481c0f9e81d1d631faa379e41e1490b02",
+      "source_bytes": 21016,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-MqtMG3NpyE.webp",
+      "web_bytes": 23410,
+      "web_sha256": "c57561b0b8666357fa85ac5a9a9e45533b68ec684a88e3bc2783f93af7bdccde",
+      "observed_at": "2026-12-16T18:25:42.893970+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "wWtQ49qdukg",
+      "title": "Clinic Media | After Effects Rotoscoping and VFX Working Pass",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/wWtQ49qdukg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e7fd6e789d440ba7274144893dafcb64f7998a1b3b28d9f742e66f47186b6d50",
+      "source_bytes": 8639,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/wWtQ49qdukg.webp",
+      "web_bytes": 5138,
+      "web_sha256": "77e909a2d2864b53ed1f94120be74b683e2f2d11987c3faad545d0cf05d5ca6f",
+      "observed_at": "2026-12-16T18:25:42.896322+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "4orZO_WDYVQ",
+      "title": "Fendi × Marie Claire Arabia | Nina Abdel Malak | Video Retouching",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4orZO_WDYVQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "dd17421d84f28d7be839cf9e3033b8f1619cb4ee09151bbca2e46cfd10de84c3",
+      "source_bytes": 9118,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4orZO_WDYVQ.webp",
+      "web_bytes": 9536,
+      "web_sha256": "8e5f29cb0430a45fee4fb0176fe1547976592e05110f58c211e346bc5eec9e94",
+      "observed_at": "2026-12-16T18:25:42.859779+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "4D3zsCw5_ts",
+      "title": "Barakat I May 2021 I Cinema Ad I UAE",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4D3zsCw5_ts/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "7104588efe23e0467c90db11cb71094c3c33744e5c907cc33ae9642a0a5f8c07",
+      "source_bytes": 8714,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4D3zsCw5_ts.webp",
+      "web_bytes": 8316,
+      "web_sha256": "83e02064ea7e3cce8a7b0fdbdb5f17cdb104882a09433e907f007fb33a23c6f3",
+      "observed_at": "2026-12-16T18:25:42.848731+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "CI8mbXLaJ30",
+      "title": "Etihad Airways | Choose Well | Burj Khalifa 2019",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/CI8mbXLaJ30/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0b2727b44a22e5af7bafba14d03b16ebf12e620bae89b317066ae324440a6322",
+      "source_bytes": 10696,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/CI8mbXLaJ30.webp",
+      "web_bytes": 13734,
+      "web_sha256": "6a2d05732de3e67618316387e13dfead13f921d7115e2c45051fc6e9a824642f",
+      "observed_at": "2026-12-16T18:25:42.891108+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "VH6i9VkrxCc",
+      "title": "#NoMoreSouq | Motion Graphics Animation",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/VH6i9VkrxCc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e208b8f649beb2e675c63db51d4d87422a660e8f46522002e38375887e6ad376",
+      "source_bytes": 6208,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/VH6i9VkrxCc.webp",
+      "web_bytes": 3522,
+      "web_sha256": "ebb4c33ea0e7847fe68ddc32fbcf2eefe8340aa25b36f520caa01f0cbf367a0a",
+      "observed_at": "2026-12-16T18:25:42.850348+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "R44sjkF2gls",
+      "title": "Etihad Airways | Choose Well | English Instagram Story | 2019",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/R44sjkF2gls/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3e3ab50049708a86f3ef8e15040b48bb28dc753c8f5de0e33faa5db29797c873",
+      "source_bytes": 7086,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/R44sjkF2gls.webp",
+      "web_bytes": 5286,
+      "web_sha256": "30579cd56d64623724f4a5cc1d8863c387b2d047a476c210b1b154b485e0bf66",
+      "observed_at": "2026-12-16T18:25:42.886494+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "4fn1v2KcMkA",
+      "title": "Domestic Streamers Video",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/4fn1v2KcMkA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "cf16fcb6f04d12c5340082809355c39d42df8c9a7b95dba99fd50324eae84c92",
+      "source_bytes": 3588,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/4fn1v2KcMkA.webp",
+      "web_bytes": 2504,
+      "web_sha256": "0115e4caaff1099036fd3489281bee6098034ab29c118bc2be4cec9229e5ab1c",
+      "observed_at": "2026-12-16T18:25:48.483612+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "9EgSarePV5g",
+      "title": "Clinic Media | Dust Removal & Visual Cleanup",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/9EgSarePV5g/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "dde23a819dd6e59c6bf8c3ad31d8ca89c9ad1b990d3431a57ed15e1fd3288296",
+      "source_bytes": 10297,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/9EgSarePV5g.webp",
+      "web_bytes": 7222,
+      "web_sha256": "510e37e8b11e36dba982613def45f0080c427824755f37b50177cc78f101b1a1",
+      "observed_at": "2026-12-16T18:25:48.505561+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "jIDTyVX_Z-8",
+      "title": "Clinic Media | Post-Production Screen Recording 057",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/jIDTyVX_Z-8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e975f8f8ae5d1cc5bda0fbb5d4ef1ac21ab381b7f8a1416ecbb70e7567e3fc76",
+      "source_bytes": 14296,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/jIDTyVX_Z-8.webp",
+      "web_bytes": 13482,
+      "web_sha256": "07b226b97cf264adc3fee34069b6da8c085bd39f314e04254d31e115a290088f",
+      "observed_at": "2026-12-16T18:25:48.537834+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "mBS6PSK6D7Q",
+      "title": "Online Editing | Special FX Fixes, Removals & Skin Cleansing",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/mBS6PSK6D7Q/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2b1f8e5e3118dfa83aaf1af254f85e03378b9679efcfc93e1d717cc68faf8b54",
+      "source_bytes": 7452,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/mBS6PSK6D7Q.webp",
+      "web_bytes": 5588,
+      "web_sha256": "6befca948d17a783661801b5a7c04ecc38b231b4162c10dbb389516ec045daf9",
+      "observed_at": "2026-12-16T18:25:48.398410+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "ZNGpeCZxe-A",
+      "title": "Fit Me Maybelline",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ZNGpeCZxe-A/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c7fe04c96633557394d3e7da552995f6021b708815061724bc9fa4f4f814e427",
+      "source_bytes": 9166,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ZNGpeCZxe-A.webp",
+      "web_bytes": 9814,
+      "web_sha256": "f2b7764875c4ac2cdd16a4ccc0335dc7848ad89f7fbda89f622878ede8d687ca",
+      "observed_at": "2026-12-16T18:25:48.540290+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "QSuc_cpGdpc",
+      "title": "Clinic Media | Fashion Retouching | Untitled Version",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/QSuc_cpGdpc/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "0a4bdc779c654279ca04a99dd4a56c8466b9448912ece9617e0b2ba879c15e24",
+      "source_bytes": 5478,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/QSuc_cpGdpc.webp",
+      "web_bytes": 4488,
+      "web_sha256": "edcca0700d1de773d83c4c791fa701cf0dccf6e3b4443bda69f7e9fb9c943a88",
+      "observed_at": "2026-12-16T18:25:48.507464+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "R5YDB9ndqSY",
+      "title": "Adidas | Terrex Jackets Campaign Hero | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/R5YDB9ndqSY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "720f984c43845dcc20298079b49457676e65ecf4beea53b2210a7ae7c1ee63bb",
+      "source_bytes": 8134,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/R5YDB9ndqSY.webp",
+      "web_bytes": 8198,
+      "web_sha256": "c8c9a9493e18ff66e7ffc1c32045f8581761977686358d17e674a6c1ec85fdcf",
+      "observed_at": "2026-12-16T18:25:48.511447+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "A9p3HDKJddo",
+      "title": "Glamglow × Sephora | Instagram Campaign | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/A9p3HDKJddo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f515c6742f8f38b6af10d148a85885f1e57b7b05327e998e9749de9ee27b6ae9",
+      "source_bytes": 21554,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/A9p3HDKJddo.webp",
+      "web_bytes": 32908,
+      "web_sha256": "f4e80d56f62d471b7d14863f1a9801648fa126d9e8c75277e34bf63d580e7d59",
+      "observed_at": "2026-12-16T18:25:48.551775+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "mpc1JXmEe98",
+      "title": "Glamglow × Sephora | Influencer Campaign | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/mpc1JXmEe98/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "3a364c077e39e662005047fa1cf3033c7063c3aa74640e6c3a36a7fad03d5069",
+      "source_bytes": 7911,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/mpc1JXmEe98.webp",
+      "web_bytes": 7554,
+      "web_sha256": "3148ef1a29a02f6385db142ae62122f588071fcf31ec1d14930819b3c61d5ecb",
+      "observed_at": "2026-12-16T18:25:53.427758+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "iLH3FcSK_VI",
+      "title": "She's Mercedes Dubai | Mercedes-Benz | Campaign | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/iLH3FcSK_VI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "2ca5fc59d93935671584b37edfb69eeba5759bdde7c4729cc1dee0e74ef1cd87",
+      "source_bytes": 13711,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/iLH3FcSK_VI.webp",
+      "web_bytes": 16698,
+      "web_sha256": "fe3887652805620c9bac9492b049cd9bbffa8f4a43047369ebbab46a901b071d",
+      "observed_at": "2026-12-16T18:25:53.323283+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "Pa5x-GMpTtA",
+      "title": "IGG | Final 1080p Edit | Motion Graphics, 3D, Color & SFX",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Pa5x-GMpTtA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "677901024974a1d5a681fb7dc418c75ba6299f25da38036f353cac3091ea7dd0",
+      "source_bytes": 15385,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Pa5x-GMpTtA.webp",
+      "web_bytes": 20186,
+      "web_sha256": "a8b314ad6592492c36dd7a71502cd7b7dae3b3b5747b37acc51cdf5889879469",
+      "observed_at": "2026-12-16T18:25:53.388010+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "eBzvsU-jLZw",
+      "title": "DCT | Day 3 | 43-Second HD Edit",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/eBzvsU-jLZw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "66958b316e3c568e7a7efff44149b23c9a7a6099b41038279510bbd67fb8b98f",
+      "source_bytes": 12359,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/eBzvsU-jLZw.webp",
+      "web_bytes": 12392,
+      "web_sha256": "cde2f596bee232c0707bd2359fae4744aca0337b41082829ab5e21689bfb7cf2",
+      "observed_at": "2026-12-16T18:25:53.360116+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "-ydiQViCok0",
+      "title": "DCT Earthern Course Day 1",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/-ydiQViCok0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "8959f43d93c6ff9a35844fbe729cf75f8b4dcd03f3df7d40e3fd823e435a50ce",
+      "source_bytes": 5552,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/-ydiQViCok0.webp",
+      "web_bytes": 4074,
+      "web_sha256": "cde5a7d96fdc3997d39d6e181a1e74b00af9f509346601f620bd19ca15bc49d7",
+      "observed_at": "2026-12-16T18:25:53.390899+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "CIxiM29imKw",
+      "title": "DCT Earthen Day02",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/CIxiM29imKw/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c1888fdbdba8a32ac703c69f049fc40564d47754346f185aed7d8f78722f8638",
+      "source_bytes": 9009,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/CIxiM29imKw.webp",
+      "web_bytes": 9560,
+      "web_sha256": "ee903c11d22ae8991516c2ca8ee800e50391fb59eb43e9f63417be810e9c7be5",
+      "observed_at": "2026-12-16T18:25:53.324604+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "j2XFqckVViU",
+      "title": "DCT | Day 4, 60-Second Export | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/j2XFqckVViU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5c25c5b3968bec6a8c00121082f29a235ba0a81ce45df095e577a31313941aea",
+      "source_bytes": 11155,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/j2XFqckVViU.webp",
+      "web_bytes": 13432,
+      "web_sha256": "278cb6acb910872be664c044ad547d23e981c20349aa7657a7ac2c0387adeb8f",
+      "observed_at": "2026-12-16T18:25:53.396119+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "I7TCv5ekag8",
+      "title": "Built2Spec Semi Documentary",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/I7TCv5ekag8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "669000957a5c6c45b6a8f9a8e704941bb3b1307e52b7310b3e1aa4ddf43cb006",
+      "source_bytes": 11591,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/I7TCv5ekag8.webp",
+      "web_bytes": 14472,
+      "web_sha256": "a314dcbdbca9b9197be6611c5cb511681805e2fd6d92464d07e8374264ba52d5",
+      "observed_at": "2026-12-16T18:25:53.366470+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "F86ESPw35LY",
+      "title": "Tra Event",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/F86ESPw35LY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ae51018254c522bcffa344011bbec3476e58fb01192628ccf426bee4769afe49",
+      "source_bytes": 8346,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/F86ESPw35LY.webp",
+      "web_bytes": 8626,
+      "web_sha256": "248a2adf99e9f40a93a4235e127e68514ba46671587b28c7284f4d728d227adf",
+      "observed_at": "2026-12-16T18:25:58.667657+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "x1PGJYTc4pY",
+      "title": "Etihad Airways | Choose Well | Live Burj Khalifa 2019",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/x1PGJYTc4pY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c58b2c863834c47a9207c68be232186d72c5213e0c113258ee227d7b621cbf85",
+      "source_bytes": 6793,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/x1PGJYTc4pY.webp",
+      "web_bytes": 5350,
+      "web_sha256": "1c1aebe664e4e87965abd4756b130515057008534d2bac33e93b6ccd9f3cf5fd",
+      "observed_at": "2026-12-16T18:25:58.612517+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "kpcrPx1huLo",
+      "title": "Chevrolet Social Media Campaign Video",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/kpcrPx1huLo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "91abc141006a02ff1c9a376d3938da1303d3728792a0ccfef702b588a5c9e7f7",
+      "source_bytes": 12872,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/kpcrPx1huLo.webp",
+      "web_bytes": 11068,
+      "web_sha256": "26df17c8b682c3707eaac28449c7709f73f660c173dca5ee5fe39f9b5cb39584",
+      "observed_at": "2026-12-16T18:25:58.641889+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "Jbmq-5mZHWI",
+      "title": "ET بالعربي | Video Editing | 2015",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Jbmq-5mZHWI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "4b5836f6ad3abdba05e21f743c6433ce30bf46eff0e20403d313320e27189b45",
+      "source_bytes": 14490,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Jbmq-5mZHWI.webp",
+      "web_bytes": 13742,
+      "web_sha256": "7006010d9573e74e55bcdddcbdb463a55e637014a5c53cc02a10b07c8f69998c",
+      "observed_at": "2026-12-16T18:25:58.734610+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "KY_xvsXcNg0",
+      "title": "Music Production | TVC | Efes Beer 0% Alc.",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/KY_xvsXcNg0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "cdaecab96e9b8350f225dd47baa911339b17971464795ebd2c61444aba170458",
+      "source_bytes": 25371,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/KY_xvsXcNg0.webp",
+      "web_bytes": 23406,
+      "web_sha256": "55663a55f86312aebe6eca3ab7e75405ed78a2b4c6b7b80815c25d3e1e3769ad",
+      "observed_at": "2026-12-16T18:25:58.724791+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "o_Mq8YTCsoI",
+      "title": "The Nidaa Show | Oprah Winfrey Promo | 2015",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/o_Mq8YTCsoI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "5ebe8cbc117f4a511ff01d7eff661ece35201f11e37690acab1fd530b61269dd",
+      "source_bytes": 18090,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/o_Mq8YTCsoI.webp",
+      "web_bytes": 14354,
+      "web_sha256": "b2760744352ef3cde28a918171a70c1c94e0a007a74fbb1ce9c3af1f317a66f0",
+      "observed_at": "2026-12-16T18:25:58.720261+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "Xv_8W4yEztI",
+      "title": "Dubai Tourism | Ahmad's Edit",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Xv_8W4yEztI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "540318e1de0df844624ba6c011f69568aa8068e0188dec099983cf7ce64a0e2b",
+      "source_bytes": 13767,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Xv_8W4yEztI.webp",
+      "web_bytes": 18042,
+      "web_sha256": "0f639a8126f8c89015ea57a02b6dfc522ab97cdf11168ac0dd72ee5a1baf75a5",
+      "observed_at": "2026-12-16T18:25:58.725437+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "82Dw6RUuqa4",
+      "title": "DCT Earthern Course Day 2",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/82Dw6RUuqa4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1c5cb4a3e29245b1a115a0f36a5b3b982b80c25c853e3b6a614544c4a662084a",
+      "source_bytes": 10351,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/82Dw6RUuqa4.webp",
+      "web_bytes": 10448,
+      "web_sha256": "d58811ac5f155e61b812134adcd751c0f3a7e18808345f51a29e43356f93562c",
+      "observed_at": "2026-12-16T18:25:58.608216+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "3cdRcxKXtKs",
+      "title": "Dubai Tourism & Culture | Ghassan Kayed | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/3cdRcxKXtKs/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "acc552f852af3d038a0cf7ed431b6abac2108ce3788db5579784f88141e26a74",
+      "source_bytes": 15851,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/3cdRcxKXtKs.webp",
+      "web_bytes": 22030,
+      "web_sha256": "c0c44a15b4ace9f80ddb63908a25fc315e220f7f1320b326f355586ba820d4c8",
+      "observed_at": "2026-12-16T18:26:02.996128+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "_rUlYkWX7M8",
+      "title": "Astudio Motion Logo on Social Media",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/_rUlYkWX7M8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f9c0fef2c1cb56473e77095d9d0249586cde34cdaa0af6be37fff77229d9a40a",
+      "source_bytes": 6394,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/_rUlYkWX7M8.webp",
+      "web_bytes": 3770,
+      "web_sha256": "1f09e1bf8dbeba93939590d47d7a990902603e102209eefe594011427311d62b",
+      "observed_at": "2026-12-16T18:26:02.973303+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "blur-fill"
+    },
+    {
+      "id": "ccHJYsreX70",
+      "title": "#Jewelry #Cinemagraph #Loop #045",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ccHJYsreX70/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "049302207fa0802c594481b077ff4923844e2b382249e3ec606f47335dd2c23d",
+      "source_bytes": 11808,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ccHJYsreX70.webp",
+      "web_bytes": 15174,
+      "web_sha256": "2c7c62bb9bbf24e2786b8424aef9b04d4d6c106a0ad7b030eaf1f0d117d21a97",
+      "observed_at": "2026-12-16T18:26:03.030355+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "rPjcpMJ5TNU",
+      "title": "Discussion with Colin Mochrie and Brad Sherwood at New York Film Academy",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/rPjcpMJ5TNU/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f786e557246d61d8dd2953783c010fb3c7f5cfe63276339e2f58b4d327c6a84b",
+      "source_bytes": 27094,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/rPjcpMJ5TNU.webp",
+      "web_bytes": 15140,
+      "web_sha256": "6f6169dc26a5df03add5cf69aec2cb59ea10d83c4346ae03064fafdc7cfa04d6",
+      "observed_at": "2026-12-16T18:26:02.966090+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "Psq-qWtOzN8",
+      "title": "The Talent Show | Pitch Video | Archived Version",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Psq-qWtOzN8/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "ca7291de17391bf5eb2dd3afe3c63f04ee90ecc0786fdcd2f23cc3700f7b6a5d",
+      "source_bytes": 13999,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Psq-qWtOzN8.webp",
+      "web_bytes": 18090,
+      "web_sha256": "b06d159caa3e72842fc7b6a28a217a51f7fdd6b4519db9d6675ceeb4af320875",
+      "observed_at": "2026-12-16T18:26:03.062237+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "gkIN9DZOgYY",
+      "title": "Etihad Rail | Abu Dhabi Achievements Mashup | Post-Production",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/gkIN9DZOgYY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "1bb4f6034c43b408fda405ae2c2e74bd3b7ee8b5e1bfde01d6d0b58b244c2948",
+      "source_bytes": 10579,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/gkIN9DZOgYY.webp",
+      "web_bytes": 12876,
+      "web_sha256": "8bc94716a0ae542c369017237f53ba1494c02d9e46449b9464fe3513a8733ad3",
+      "observed_at": "2026-12-16T18:26:02.977729+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "3KcFhO_Zb88",
+      "title": "Expo 2020 UAE | Sheikhs Reunion | Post-Production Edit",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/3KcFhO_Zb88/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "112ad0ecc72401a70693cc53b92049f0a950f04bdb7dd504261efa6df8cac381",
+      "source_bytes": 10526,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/3KcFhO_Zb88.webp",
+      "web_bytes": 11710,
+      "web_sha256": "1bb7269cfc93bfc4ea5c1399cd57639ab7c20ece7653b6260aba3fed2e2ada04",
+      "observed_at": "2026-12-16T18:26:03.023037+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "vgf5PYkm9BQ",
+      "title": "Arabic Version | HD | Production Export",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/vgf5PYkm9BQ/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "bff37ed96ba337453cfa9333042725e1788f24c6a5f28320e4f6f46e99b986ef",
+      "source_bytes": 10788,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/vgf5PYkm9BQ.webp",
+      "web_bytes": 13902,
+      "web_sha256": "04459caac933682dffa4e8e1f7406706d763e22d1f13de0727804c3075a8b562",
+      "observed_at": "2026-12-16T18:26:03.033731+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "b_HI2H7dYFY",
+      "title": "Fendi × Marie Claire | Retouching, Subtle VFX & Lens Dust Cleanup",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/b_HI2H7dYFY/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d65fc75c728d6bc204b057f786bc7e38e3556ade605cd64936c67075bf063745",
+      "source_bytes": 9662,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/b_HI2H7dYFY.webp",
+      "web_bytes": 10626,
+      "web_sha256": "da910ef009afc04182086eda228ff1ff318b3dc34bf586e7209c1f533092de36",
+      "observed_at": "2026-12-16T18:26:06.867575+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "gYL5wZtWx3I",
+      "title": "Chopard Ice Cube | Influencer Cinemagraph",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/gYL5wZtWx3I/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6f9ab2a9ca546cc2ee19f9e8c77016caacfacfe16fbecabf24bb2ae92af45afc",
+      "source_bytes": 7989,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/gYL5wZtWx3I.webp",
+      "web_bytes": 7466,
+      "web_sha256": "1921879db1653ccb598999fd6a46fcc4b1cd76908387f51bd22eb591b34a7da2",
+      "observed_at": "2026-12-16T18:26:06.860197+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "ws-mbNRk6j4",
+      "title": "Post-Production | Banners and Slides at Dubai Mall | La Fayette",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/ws-mbNRk6j4/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e5ccf550ecee9c079c5ff0ba4b0e873e2134e6f307ba275f62b4fa70c7568a8b",
+      "source_bytes": 12466,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/ws-mbNRk6j4.webp",
+      "web_bytes": 14126,
+      "web_sha256": "c590a3f511dfd712df8f370fd601c5f3fd368087dc3fbcb280c16c53b52ffa13",
+      "observed_at": "2026-12-16T18:26:06.859123+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "iyErX-NtkKE",
+      "title": "Post-Production | Making of (Online Offline) | La Fayette",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/iyErX-NtkKE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "f78ad395169215575b94e6a666059f2662e0337a21b6c9d9d3dc23272111a5e4",
+      "source_bytes": 9248,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/iyErX-NtkKE.webp",
+      "web_bytes": 8410,
+      "web_sha256": "a6b3384063c9a24b7150df77ffee911ca35821cdf9a0ea2c73bf7d2ab0803d01",
+      "observed_at": "2026-12-16T18:26:06.861148+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "vcD7KReYYdE",
+      "title": "Milco Yogurt | Where Is Milco? TVC | Music & Sound Design",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/vcD7KReYYdE/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "46ef923e84e29f18c2ef91a38244400d0067dddca859a7d3592dc23c8847a32b",
+      "source_bytes": 21050,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/vcD7KReYYdE.webp",
+      "web_bytes": 15422,
+      "web_sha256": "c2c2d26bacaf78505341c073800c2f45ffe908f4d92d63e7cce9a4691616a5cc",
+      "observed_at": "2026-12-16T18:26:06.832736+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "0HWa-PjZwWA",
+      "title": "The Nidaa Show | Promo | 2015",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/0HWa-PjZwWA/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c43062e7a2d4cccb46568683e8a2c83bac086e9b5ee51d8a4f0b474646fcbb22",
+      "source_bytes": 23154,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/0HWa-PjZwWA.webp",
+      "web_bytes": 12130,
+      "web_sha256": "ff4155f613a26837b8761f2f15981f8471a15da3efbb0b7e230af2fc3a7dddb7",
+      "observed_at": "2026-12-16T18:26:06.814347+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "IrIMwqLmOzo",
+      "title": "Panda Stores | TVC Music",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/IrIMwqLmOzo/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a4531ae334c03c43b92d556012ccfe6e43188ac023ac03fd8bbbf3cf1d8fa27a",
+      "source_bytes": 20708,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/IrIMwqLmOzo.webp",
+      "web_bytes": 16946,
+      "web_sha256": "dc6d73d4090948dc8d36c10f66ef141bf2c8e6f2c95cae69cbfecec8cca149e6",
+      "observed_at": "2026-12-16T18:26:06.901495+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "qCsbazuEpmg",
+      "title": "Panda Stores | TVC Music",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/qCsbazuEpmg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "a0450c073be702b2bb3f023a38a0886772dcca483735a00ed8efd2343967f27f",
+      "source_bytes": 14486,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/qCsbazuEpmg.webp",
+      "web_bytes": 9228,
+      "web_sha256": "41e05374d3eb0d288efbf7909825143a0cce7b708b464cdb29db3a6b57d774cf",
+      "observed_at": "2026-12-16T18:26:06.879149+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "Wa_Qd1Daqyg",
+      "title": "Music for Head&Shoulders",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/Wa_Qd1Daqyg/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "70a542cc6fdf6927d2a11f081ce4060dae2bdacd1b2c149c177c259ee2efcd00",
+      "source_bytes": 19443,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/Wa_Qd1Daqyg.webp",
+      "web_bytes": 16512,
+      "web_sha256": "e60b079fe3c82936640099df3e712b9ca34bbcce7de98833bed051db4857deed",
+      "observed_at": "2026-12-16T18:26:11.423415+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "NQvMyU-YKHI",
+      "title": "Music Production | TVC | Abu Dhabi Film Festival",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/NQvMyU-YKHI/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "e2a8c52664e29ce30ee209afd0a7767d2c7493078b1013edbcf8c1a3c60d2da9",
+      "source_bytes": 7637,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/NQvMyU-YKHI.webp",
+      "web_bytes": 5596,
+      "web_sha256": "8b7f86a70123bdd4aaef5340cb46cb3d3c45778347bc36f21421b97537f74d42",
+      "observed_at": "2026-12-16T18:26:11.422682+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "f2MsyVSDaU0",
+      "title": "Music Production | TVC | GoldGym",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/f2MsyVSDaU0/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "c111463005981eb7dec984a00013fdf630900a963c8f83def5cc8499539e1dfb",
+      "source_bytes": 18559,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/f2MsyVSDaU0.webp",
+      "web_bytes": 15934,
+      "web_sha256": "519be615d27cc6ddfe7ab497740eab3d4726abc567600ce9605e41877912acfb",
+      "observed_at": "2026-12-16T18:26:11.436359+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "XgEKYnPPq-A",
+      "title": "TVC Music | ElBarake Bel Chabeb",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/XgEKYnPPq-A/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "d355f8caea8e1ed097415a6a44ee20262fb8ee655174268880f7900f63d3551f",
+      "source_bytes": 13884,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/XgEKYnPPq-A.webp",
+      "web_bytes": 12042,
+      "web_sha256": "e6e920ecdde2c679ce290d554ab9427aec3de4c13480806f2be41937e30d9e71",
+      "observed_at": "2026-12-16T18:26:11.433447+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "nQ3aY56tM1A",
+      "title": "Smint | TVC Music",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/nQ3aY56tM1A/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "6344889553bcc35b50b9bb71c2feb25bd8c01104ad505ec6d95f23824238fb64",
+      "source_bytes": 10335,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/nQ3aY56tM1A.webp",
+      "web_bytes": 6572,
+      "web_sha256": "d475bcd14f953e1a1c2cd92b8505900227be1858f706c49cc7cb3eef3cca3093",
+      "observed_at": "2026-12-16T18:26:11.427359+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    },
+    {
+      "id": "tQ6Ah68jS3w",
+      "title": "Milco Yogurt | Where Is Milco? TVC | Music & Sound Design",
+      "collections": [
+        "campaigns"
+      ],
+      "source_url": "https://i.ytimg.com/vi/tQ6Ah68jS3w/hqdefault.jpg",
+      "http_status": 200,
+      "source_content_type": "image/jpeg",
+      "source_sha256": "72567e95b5d9f059d432cf68deed40faf9319719613936a02ec11cf4d304141e",
+      "source_bytes": 16576,
+      "width": 480,
+      "height": 360,
+      "path": "/assets/media-thumbnails/tQ6Ah68jS3w.webp",
+      "web_bytes": 14222,
+      "web_sha256": "ddc902ef71676235962ba14e6aba1001a4a26003cb95d36665394625e8081f23",
+      "observed_at": "2026-12-16T18:26:11.424525+02:00",
+      "web_size": [
+        480,
+        270
+      ],
+      "framing": "cover"
+    }
+  ]
+}

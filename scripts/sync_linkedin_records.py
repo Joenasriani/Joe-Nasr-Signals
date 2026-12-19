@@ -53,41 +53,51 @@ def sync_role_section(text, current_roles, previous_roles, source_url, name):
 
 
 def sync_faq_schema(html):
-    # The visible FAQ is the source for its hidden search metadata.
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
     questions = []
-    for summary, answer in re.findall(
-        r'<details[^>]*><summary>(.*?)</summary><div class="faq-answer">(.*?)</div></details>',
-        html, re.S,
-    ):
-        summary = re.sub(r'<span>Q\d+</span>', '', summary)
-        questions.append({"@type": "Question", "name": plain(summary),
-                          "acceptedAnswer": {"@type": "Answer", "text": plain(answer)}})
+    for card in soup.select("details.faq-item"):
+        summary = card.select_one("summary")
+        for decoration in summary.select(".faq-number, [aria-hidden]"):
+            decoration.decompose()
+        questions.append({"@type": "Question", "name": plain(str(summary)),
+                          "acceptedAnswer": {"@type": "Answer", "text": plain(str(card.select_one(".faq-answer")))}})
     if not questions:
         raise ValueError("Expected visible FAQ entries")
+    matches = list(re.finditer(r'(<script type="application/ld\+json">)(.*?)(</script>)', html, re.S))
+    faq = [m for m in matches if json.loads(m.group(2)).get("@type") == "FAQPage"]
+    if len(faq) != 1:
+        raise ValueError("Expected one FAQPage node on the FAQ page")
+    match = faq[0]
+    schema = json.loads(match.group(2))
+    comparable = [{"@type": q["@type"], "name": plain(q["name"]), "acceptedAnswer": {"@type": q["acceptedAnswer"]["@type"], "text": plain(q["acceptedAnswer"]["text"])}} for q in schema["mainEntity"]]
+    if comparable == questions:
+        return html
+    schema["mainEntity"] = questions
+    return html[:match.start(2)] + json.dumps(schema, ensure_ascii=False, indent=2) + html[match.end(2):]
 
-    def update_schema(match):
-        raw = match.group(2)
-        schema = json.loads(raw)
-        faq_nodes = [node for node in schema["@graph"] if node.get("@type") == "FAQPage"]
-        if len(faq_nodes) != 1:
-            raise ValueError("Expected one FAQPage node")
-        locations = list(re.finditer(r'\{\s*"@type"\s*:\s*"FAQPage"', raw))
-        if len(locations) != 1:
-            raise ValueError("Expected one FAQPage source object")
-        start = locations[0].start()
-        node, end = json.JSONDecoder().raw_decode(raw, start)
-        node["mainEntity"] = questions
-        indent = raw[:start].rsplit("\n", 1)[-1]
-        if indent.strip():
-            raise ValueError("Expected FAQPage on its own line")
-        rendered = json.dumps(node, ensure_ascii=False, indent=2).replace("\n", "\n" + indent)
-        # Preserve every other JSON-LD node and all HTML outside this object.
-        return match.group(1) + raw[:start] + rendered + raw[end:] + match.group(3)
 
-    return replace_once(
-        r'(<script type="application/ld\+json">\s*)(.*?)(\s*</script>)',
-        update_schema, html, "homepage JSON-LD block", flags=re.S,
-    )
+def sync_visible_roles(html, selector, roles, source_url):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    blocks = soup.select(selector)
+    if len(blocks) != 1:
+        raise ValueError("Expected one role summary: " + selector)
+    block = blocks[0]
+    lists = block.select("ul")
+    if len(lists) != 2:
+        raise ValueError("Expected current and previous role lists")
+    for listing, expected in zip(lists, roles):
+        actual = [li.get_text(" ", strip=True) for li in listing.select("li")]
+        if actual != expected:
+            original = str(listing)
+            # Only replace the exact role list, never its surrounding design.
+            if original not in html:
+                raise ValueError("Role list formatting requires manual synchronization")
+            html = html.replace(original, "<ul>" + "".join("<li>" + escape(t) + "</li>" for t in expected) + "</ul>", 1)
+    if not block.select_one('a[href="' + source_url + '"]'):
+        raise ValueError("LinkedIn role source URL mismatch")
+    return html
 
 
 def render_files():
@@ -96,24 +106,11 @@ def render_files():
     current_roles = [role for role in roles if role["end"] == "Present"]
     previous_roles = [role for role in roles if role["end"] != "Present"]
     source_url = identity["linkedin_aligned_work_experience"]["source_url"]
-    career_html = (
-        '<details id="linkedin-experience"><summary><span>Q02</span>What professional experience is represented here?</summary>'
-        '<div class="faq-answer"><p><strong>Current roles:</strong></p><ul>'
-        + "".join("<li>" + escape(role["title"]) + "</li>" for role in current_roles)
-        + '</ul><p><strong>Previous roles:</strong></p><ul>'
-        + "".join("<li>" + escape(role["title"]) + " – " + escape(year_range(role))
-                  + "</li>" for role in previous_roles)
-        + '</ul><p><a href="' + escape(source_url, quote=True)
-        + '" target="_blank" rel="noopener noreferrer">Role details on LinkedIn</a>.</p></div></details>'
-    )
-    html = (ROOT / "index.html").read_text()
-    html = replace_once(
-        r'<details id="linkedin-experience"><summary><span>Q02</span>.*?</details>',
-        lambda _: career_html, html, "Q07 LinkedIn Experience entry", flags=re.S,
-    )
-    # Q04 is a curated synthesis of education and recovered institutional evidence.
-    # This role synchronizer must never append or replace its teaching narrative.
-    outputs = {"index.html": sync_faq_schema(html)}
+    labels = [[r["title"] for r in current_roles],
+              [r["title"] + " – " + year_range(r) for r in previous_roles]]
+    homepage = sync_visible_roles((ROOT / "index.html").read_text(), "#linkedin-experience", labels, source_url)
+    faq = sync_visible_roles((ROOT / "faq/index.html").read_text(), "#question-2 .faq-answer", labels, source_url)
+    outputs = {"index.html": homepage, "faq/index.html": sync_faq_schema(faq)}
     for name in ("README.md", "llms.txt"):
         outputs[name] = sync_role_section(
             (ROOT / name).read_text(), current_roles, previous_roles, source_url, name,
