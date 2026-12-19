@@ -1,6 +1,6 @@
 # Music platform marks
 
-Original platform-provided assets retrieved 2026-12-19; used only as navigational links to the verified Joe Nasr artist profiles. The assets retain the platform artwork; Apple Music's badge is the official English “Listen on” badge; the owner requested SoundCloud first in the shared card collection.
+Original platform-provided assets retrieved 2026-12-19; used only as navigational links to the verified Joe Nasr artist profiles. The assets retain the platform artwork; Apple Music's badge is the official English “Listen on” badge; the owner requested ordering the card collection by public audio catalogue size. Observed 2026-12-19: SoundCloud 35 tracks, ReverbNation 10 public audio tracks (55 separate videos excluded), Anghami 4 distinct titles plus a separate Farewell single (5 entries), Apple Music, Spotify and Deezer one credited track each; the three tied services retain their prior relative order.
 
 | File | Original source |
 |---|---|
