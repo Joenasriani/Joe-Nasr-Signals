@@ -77,7 +77,7 @@ Confirm the saved source, CI results, deployment and live production response as
 
 The homepage publication shelf and reading-room continuation display all eleven archive entries in matching order. Keep the two ICF-AI records distinctly keyed; use the same research cover assets as the Publications page. Publications display sequence: Books & research volumes: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems; ICF-AI; Mamdani: From Zero to Hero. Research papers & protocols: MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI protocol; Tongue as Trackpad.
 
-Generative Music Systems (J. Nasr, 41 pages) has a verified [Google Books preview](https://books.google.com/books/about?id=sAZCEgAAQBAJ) (volume sAZCEgAAQBAJ, public listing checked 2026-12-19). The Publications page places Google Books first and View Edition second; retain the original edition and existing non-DOI research-study identity. This is a preview source, not a retail listing or an additional work.
+Generative Music Systems (J. Nasr, 41 pages) has a verified [Google Books preview](https://books.google.com/books/about?id=sAZCEgAAQBAJ) (volume sAZCEgAAQBAJ, public listing checked 2026-12-19). The Publications page places Google Books first and View Edition second; retain the original edition and existing non-DOI research-study identity. This is a preview source, not a retail listing or an additional work. For every publication with a Google Books or Google Play Books link, keep that link first as the primary action in the Publications archive and homepage reading room; existing reading or edition links remain secondary.
 
 ## Canonical domain and discovery maintenance – 2026-11-30
 

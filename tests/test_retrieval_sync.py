@@ -61,6 +61,28 @@ class RetrievalSyncTests(unittest.TestCase):
         self.assertIsNone(fields['doi'])
         self.assertIn(preview, (ROOT / 'llms.txt').read_text())
 
+    def test_google_books_primary_actions(self):
+        archive = (ROOT / 'publications/index.html').read_text()
+        homepage = (ROOT / 'index.html').read_text()
+        google_url = r'https://(?:books\.google\.com/books/|play\.google\.com/store/books/)'
+        for html, pattern, action, primary, secondary in [
+            (archive, r'<article class="pub"[^>]*>.*?</article>', 'actions', 'oj-btn--primary', 'oj-btn--secondary'),
+            (homepage, r'<article class="nw-publication-detail"[^>]*>.*?</article>', 'nw-pub-actions', 'nw-pub-action-primary', 'nw-pub-action-secondary'),
+        ]:
+            found = 0
+            for card in re.findall(pattern, html, re.S):
+                actions = re.search(r'<div class="' + action + r'">(.*?)</div>', card, re.S).group(1)
+                links = re.findall(r'<a\b[^>]*>', actions)
+                if not any(re.search(google_url, link) for link in links):
+                    continue
+                found += 1
+                self.assertRegex(links[0], google_url)
+                self.assertIn(primary, links[0])
+                self.assertEqual(sum(bool(re.search(google_url, link)) for link in links), 1)
+                for other in links[1:]:
+                    self.assertIn(secondary, other)
+            self.assertEqual(found, 5)
+
     def test_homepage_publication_shelf(self):
         homepage = (ROOT / 'index.html').read_text()
         archive = (ROOT / 'publications/index.html').read_text()
