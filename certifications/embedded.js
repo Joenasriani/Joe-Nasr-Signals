@@ -1,21 +1,53 @@
-/* Same-origin homepage popup integration; standalone certificates are unchanged. */
+/* Credential startup and same-origin homepage popup integration. */
 (() => {
   'use strict';
 
-  if (window.parent === window || new URLSearchParams(location.search).get('view') !== 'popup') return;
+  const root = document.documentElement;
+  // Run before the first paint, but only when JavaScript is available. The
+  // complete static list remains the no-JS and failed-enhancement fallback.
+  root.dataset.credentialArchiveState = 'pending';
+  if (location.hash !== '#records') root.classList.add('ca-booting');
+  let embedded = window.parent !== window && new URLSearchParams(location.search).get('view') === 'popup';
   try {
-    if (window.parent.location.origin !== location.origin) return;
+    embedded = embedded && window.parent.location.origin === location.origin;
   } catch {
-    return;
+    embedded = false;
   }
+  if (embedded) root.classList.add('ca-embedded');
 
-  document.documentElement.classList.add('ca-embedded');
+  const send = (type, extra = {}) => {
+    if (embedded) window.parent.postMessage({ type, ...extra }, location.origin);
+  };
+  let bootTimer;
+  function settle(mode) {
+    if (root.dataset.credentialArchiveState !== 'pending') return;
+    root.dataset.credentialArchiveState = mode;
+    clearTimeout(bootTimer);
+    root.classList.remove('ca-booting');
+    // A timed-out or failed enhancement is a final list fallback, not an
+    // invitation to replace that list later with a tardy gallery.
+    // The archive has already been laid out synchronously. A hidden iframe
+    // may have throttled animation frames, so the readiness handshake must
+    // not depend on one before the parent can reveal it.
+    const announce = () => send('onejoe:certifications-ready', { mode });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', announce, { once: true });
+    else announce();
+  }
+  window.addEventListener('onejoe:credential-archive-settled', event => {
+    if (event.detail === 'ready' || event.detail === 'fallback') settle(event.detail);
+  });
+  window.addEventListener('hashchange', () => {
+    if (root.dataset.credentialArchiveState === 'pending' && location.hash === '#records') root.classList.remove('ca-booting');
+  });
+  // The manifest request has a shorter deadline; this also covers a missing
+  // enhancement script. Do not leave a slow or failing connection blocked.
+  bootTimer = setTimeout(() => settle('fallback'), 10000);
+  if (!embedded) return;
 
   let observedDialog = null;
   let lastDetailOpen = null;
   let dialogObserver = null;
   let discoveryObserver = null;
-  const send = (type, extra = {}) => window.parent.postMessage({ type, ...extra }, location.origin);
   const getDetail = () => document.querySelector('.ca-dialog');
 
   function reportDetail() {
@@ -53,14 +85,13 @@
     send('onejoe:certifications-close');
   }, true);
 
-  function ready() {
-    send('onejoe:certifications-ready');
+  function observeArchive() {
     discoveryObserver = new MutationObserver(observeDetail);
     discoveryObserver.observe(document.body, { childList: true, subtree: true });
     observeDetail();
     reportDetail();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
-  else ready();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observeArchive, { once: true });
+  else observeArchive();
 })();
