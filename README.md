@@ -23,13 +23,13 @@ Person ID:
 
 `https://joenasr.me/#joe-nasr`
 
-## Website directory
+## Current production and website directory
 
-The prepared newwebsite release contains ten indexable routes. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
+The approved redesign was merged and published on 19 December 2026 in [PR #105](https://github.com/Joenasriani/Joe-Nasr-Signals/pull/105), with the accepted release baseline commit `958628ce6475aebfa4e7c6df52d2e999c32ae131`. The canonical site runs from `main`; the retained `newwebsite` branch is historical release evidence, not the current working target. Verify the current remote main and production deployment before any future authorized change. The ten indexable routes were verified against live production on 19 December. Earlier eight-route checks are historical.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
-| Signals | https://joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
+| Signals | https://joenasr.me/ | Professional identity, curated creative work, linked collections and FAQ access |
 | Training, Workshops & Lectures | https://joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
 | Research & Publications | https://joenasr.me/publications/ | 11 catalogue entries: six DOI records and five non-DOI editions |
 | Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
@@ -37,10 +37,10 @@ The prepared newwebsite release contains ten indexable routes. The eight-route i
 | Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 78 brand campaign viewer entries; 196 source video records in the public catalogue (201 historically recorded) |
 | Animation & CGI | https://joenasr.me/animation-cgi/ | 36 animation, CGI and motion source videos |
 | FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
-| Music & Performance | https://joenasr.me/music/ | 80 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
+| Music & Performance | https://joenasr.me/music/ | A lifelong hobby expressed through original compositions, guitar interpretations and recorded performances; 80 videos on the page (57 in the list), 82 source records |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The live sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 Credential catalog: https://joenasr.me/certifications/credentials.json
 
@@ -218,7 +218,7 @@ https://joenasr.me/
 
 ## Public data
 
-`identity.json` records LinkedIn-listed roles and dates alongside separately classified teaching and project evidence. LinkedIn provides professional profile information; teaching and project records provide their respective source context. The homepage FAQ schema is derived from its visible answers.
+`identity.json` records LinkedIn-listed roles and dates alongside separately classified teaching and project evidence. LinkedIn provides professional profile information; teaching and project records provide their respective source context. The standalone FAQ page at https://joenasr.me/faq/ contains structured data derived from its visible answers.
 
 ## Canonical games routes
 
@@ -228,7 +228,7 @@ https://joenasr.me/
 
 Current public identity, game evidence catalogues, and preview assets are maintained at their canonical root paths. Older game HTML entry points are directed to the integrated Interactive Projects collection. Canonical validation checks use the active root records and routes.
 
-The development archive has its own 20-record preview. IndexNow waits until public file bytes match the checked-out revision and the configured Vercel redirects return their expected 307 or 308 status and preserve the query string. Publication readiness requires matching deployed files, redirect checks and release verification.
+The separate historical root games-development.json snapshot contains 20 records; the current Interactive Projects page has 24 showcase entries and 37 development archive entries. IndexNow waits until public file bytes match the checked-out revision and the configured Vercel redirects return their expected 307 or 308 status and preserve the query string. Publication readiness requires matching deployed files, redirect checks and release verification.
 
 ## Direct discovery and public evidence
 
@@ -238,11 +238,11 @@ The project index and detail shards share names, aliases, evidence classes and r
 
 `python scripts/sync_archive.py --check` checks initial HTML against the interactive archive records. `python scripts/validate_public_graph.py` checks discovery, counts, evidence projections and public-content boundaries. Run these with the existing checks and `python -m unittest discover -s tests -v`.
 
-Source validation, deployment, indexing, search ranking and AI citation are distinct verification stages.
+Source validation, deployment, live HTTP verification, indexing, search ranking and AI citation are distinct verification stages. Maintain metadata, structured data, identity and retrieval documents from the actual published website; do not change the approved visual design or public content to satisfy an SEO target. Preserve the existing Search Console property and monitoring history. Indexing and AI citation performance remain separately monitored.
 
 The canonical integrated interactive collection is https://joenasr.me/interactive-projects/ (canonical integrated collection). The old games.html page remains deleted. Historical JSON catalogs retain original project evidence and identifiers; the integrated collection provides the distinct-project count.
 
-## Interactive and Research classifications (2026-11-02)
+## Interactive and Research classifications (current inventory: 2026-12-19; classification evidence: 2026-11-02)
 
 The integrated Interactive Projects page contains **24 visible entries** (plus a 37-entry development archive) and the related machine-readable collection stores **68 records** (including the related RoboSim / RoboWebSim release). Nine records are classified under conceptual, research, publication and tutorial documentation: Quest VR / Brain, Quest KET, AURA Olfactory XR, Quest EagleEye, Quest MFTS, Quest-XSA, DaVinci Resolve Student Tutorial, Aether3D, and Quest-4D. Their documented research and publication evidence is retained; DOI identifiers and build status follow each individual source record. The 51-entry `projects.json` evidence registry is a separate collection.
 
@@ -260,7 +260,7 @@ The canonical origin is https://joenasr.me/. Existing public links using https:/
 
 ## Website analytics – 2026-11-30
 
-Google Analytics 4 is deployed on all eight canonical pages at https://joenasr.me/. The shared `signals-analytics.js` script uses measurement ID `G-PRKKDNTL93` and loads Google Analytics only after visitor opt-in on the canonical host. A discreet Terms & Privacy footer link opens `/terms/`, where visitors can manage optional analytics. No automatic consent modal is displayed; analytics remains disabled until explicitly enabled. Advertising personalization signals are disabled. The legal utility page is `noindex,follow` and is outside the eight canonical archive pages. Maintain one shared script reference per canonical page and preserve the existing identity graph and discovery metadata.
+At the 30 November baseline, Google Analytics 4 was deployed on eight canonical pages. As of the 19 December release, the same consent-gated shared script is referenced once on all ten canonical pages at https://joenasr.me/. The shared `signals-analytics.js` script uses measurement ID `G-PRKKDNTL93` and loads Google Analytics only after visitor opt-in on the canonical host. A discreet Terms & Privacy footer link opens `/terms/`, where visitors can manage optional analytics. No automatic consent modal is displayed; analytics remains disabled until explicitly enabled. Advertising personalization signals are disabled. The legal utility page is `noindex,follow` and is outside the ten current canonical archive pages. Maintain one shared script reference per canonical page and preserve the existing identity graph and discovery metadata.
 
 Implementation PR #101 merged as `11f40bca5011e81eb247f0cce8816b0ad0a87466`. Canonical, training and navigation CI checks passed; the matching production deployment was READY and all eight pages and the shared script returned HTTP 200. The footer-only consent revision was implemented in `5f3033781947b1f97843cd2d1fb3d4b7a864ee91`. Browser preference behavior and GA4 Realtime event receipt remain separate verification steps. Detailed evidence is maintained in the ONEJOE living register.
 
@@ -282,14 +282,14 @@ Run `python scripts/validate_site_integrity.py` alongside the existing synchroni
 
 Search Console live homepage test succeeded and read https://joenasr.me/ as the declared canonical, with crawl and indexing allowed. The saved Google Index report still uses the November 30 redirect crawl; a new homepage indexing request was accepted, not proof of indexing. Google detected one valid ProfilePage and one valid Dataset. The optional day-only ProfilePage `dateModified` value was removed because Google expects a DateTime; no historical clock time was invented. The original date remains in prior source history. Dataset optional `creator` and `license` warnings remain pending authoritative attribution/licensing evidence; do not invent them.
 
-## Release preparation – 17 December 2026
+## Historical release preparation – 17 December 2026
 
-Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation now has 36 entries and the brand campaign selection has 78 (curated 19 December; see below). The source video catalogue has 196 records; the original 201-record snapshot is retained in Git history. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+The initial preparation was isolated to newwebsite; this historical stage was superseded by the approved production merge of PR #105 on 19 December. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation now has 36 entries and the brand campaign selection has 78 (curated 19 December; see below). The source video catalogue has 196 records; the original 201-record snapshot is retained in Git history. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
 
-## Curation and footer – 19 December 2026
+## Historical curation and footer – 19 December 2026
 
-Prepared on newwebsite only. Earlier curation snapshot (before the final owner-directed removals and duplicate correction): Campaigns 78 (13 working files hidden; one additional owner-directed video removal; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` then held 200 records (now 196; all five owner-removed entries remain only in Git history); `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`). For release, `sitemap.xml` gives all ten routes `lastmod` 2026-12-19, and the unlinked `preview-responsive.html` review utility was removed so it is not published.
+Before the approved production merge, curation was performed on newwebsite. Earlier curation snapshot (before the final owner-directed removals and duplicate correction): Campaigns 78 (13 working files hidden; one additional owner-directed video removal; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` then held 200 records (now 196; all five owner-removed entries remain only in Git history); `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. At that release preparation stage, every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`). For release, `sitemap.xml` gives all ten routes `lastmod` 2026-12-19, and the unlinked `preview-responsive.html` review utility was removed so it is not published.
 
 **Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.
 
-**Animation selection update (19 December 2026):** four owner-selected videos were removed from Animation & CGI and the active video catalogue (now 36 and 196 entries respectively). Two specified project titles no longer contain “Personal”. The original records remain in Git history; the campaign selection remains 78 and music is unchanged.
+**Animation selection update (19 December 2026):** four owner-selected videos were removed from Animation & CGI and the active video catalogue (now 36 and 196 entries respectively). Two specified project titles no longer contain “Personal”. The original records remain in Git history; the campaign selection remains 78 and music is unchanged. The approved live inventory is 194 distinct active video IDs (78 campaign, 36 animation, 80 music wall).

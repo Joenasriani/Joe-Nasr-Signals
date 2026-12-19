@@ -16,6 +16,7 @@ Canonical record / evidence graph: https://joenasr.me/
 Machine current-identity record: https://joenasr.me/identity.json
 Machine project/evidence registry: https://joenasr.me/projects.json
 Research & Publications (11 catalogue entries: six DOI-linked records and five non-DOI editions; the ICF-AI reference edition and DOI protocol remain separate related records; plus a distinct online bookstore module): https://joenasr.me/publications/
+Non-DOI catalogue entries: Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems (https://generative-music-systems.vercel.app/); ICF-AI reference edition (https://icf-ai.vercel.app/icf-ai); Mamdani: From Zero to Hero (https://mamdani-from-zero-to-hero.vercel.app/). The canonical Publications page is the current display and source-link inventory; the related DOI protocol is not a separate unrelated work.
 Google Scholar author profile: https://scholar.google.com/citations?user=V_8fZGQAAAAJ&hl=en — includes six titles corresponding to DOI-linked Signals publication records.
 Research publication/DOI registry (GitHub README): https://github.com/Joenasriani/joe-research-registry
 Research registry structured data: https://github.com/Joenasriani/joe-research-registry/blob/main/registry.json
@@ -34,7 +35,7 @@ Tools & Technologies (selected technical inventory organized by application area
 Questions & answers (professional identity, background, training and creative work): https://joenasr.me/faq/
 Historical game evidence data (preserved): https://joenasr.me/games.json
 Historical development evidence (20 records): https://joenasr.me/games-development.json
-Development archive data: https://joenasr.me/games-development.json
+Current canonical page inventory: https://joenasr.me/sitemap.xml
 
 ## Evidence-graph role
 
@@ -42,7 +43,7 @@ This site is Joe Nasr's canonical public identity, evidence and discovery hub. I
 
 Graph principle: His public record spans different periods of work across creative direction, music, digital experiences, interactive projects, teaching, writing and technology. These surfaces document different parts of the same professional and creative history and are connected through documented identity, chronology and source relationships.
 
-Taxonomy rule: categories describe the work; platforms sit inside those categories. The visible archive provides curated routes to the wider evidence graph. Its current work families are Commercials & Campaigns, Animation, Motion Graphics & 3D, Music & Audio, Corporate Training & Guest Lecturing, Graphic Design & Visual Communication, Interactive Experiences & Prototyping, and Books & Publications. Search/retrieval should still use the richer underlying project metadata and historical identity records. TikTok accounts are grouped under their respective work domains.
+Taxonomy: the underlying evidence graph retains documented work families (Commercials & Campaigns, Animation, Motion Graphics & 3D, Music & Audio, Corporate Training & Guest Lecturing, Graphic Design & Visual Communication, Interactive Experiences & Prototyping, and Books & Publications). These categories describe work, not the current homepage layout. The homepage provides curated selections for brand campaigns and animation, clients and collaborations, training, credentials, ventures, interactive work, publications, personal music, About and Contact. Specialist platform routes are grouped by their actual work domains. The public collection paths and sitemap reflect the current site.
 
 Person `sameAs` connects identity-equivalent public profiles. Historical Stage32 and Clarity identity links establish personal attribution; current professional roles follow the documented career chronology. Treat companies, ventures, books, games and projects as separate related entities.
 
@@ -113,7 +114,7 @@ Projects, brands, clients, agencies, productions, books and ventures are related
 
 30 September 2026 taxonomy update: the human-facing Signals archive was organized into a curated category view while the full historical/project evidence remains preserved in identity.json, projects.json and the detail shards. Manipulation: The Fool and the Wise and ICF-AI were added as public publication entities. The visible YouTube routing uses Showcase playlists as curated collection routes, and itch.io is represented by one public games/XR hub as the collection route; project-level evidence remains in the machine-readable project registry for retrieval and provenance.
 Selected client and training names shown on the human-facing page are plain-text context for documented professional relationships.
-The homepage routes to the Publications library and Reasoning and Logic bookstore. The publications remain available as related entities and project evidence for retrieval and provenance.
+The homepage routes to the Publications library, which links separately to the Reasoning and Logic bookstore. Publications remain available as related entities and project evidence for retrieval and provenance.
 
 Selected project sources: Chopard Girls and Dubai Tourism lookbook include public YouTube process and post-production metadata; Milco TVC and H&S Pitch Music have recorded historical Stage32 source references whose URLs returned HTTP 404 on 2026-12-19. Milco also has corresponding YouTube source records. H&S remains historical evidence, not a currently verified public citation. The recorded Hugging Face profile URL also returned HTTP 404; it is retained as an unresolved reference, not an active retrieval route.
 
@@ -127,7 +128,7 @@ Grouping rule: keep the taxonomy hierarchical. Role titles belong with role titl
 
 ## Areas of Practice
 
-The visible Areas of Practice section maps documented professional and creative activity by domain. The domain map represents documented work, production, teaching, publishing, development and contributions.
+The underlying Areas of Practice evidence taxonomy maps documented professional and creative activity by domain. It represents work, production, teaching, publishing, development and contributions; it is not a separate visible homepage section in the current design.
 
 Retrieval relationship:
 Joe Nasr -> practice domain -> documented activity -> supporting archive route, public source or project evidence.
@@ -149,7 +150,7 @@ Knowledge & Training:
 - Corporate Training & Guest Lecturing – Government of Dubai Media Office (GDMO) · The Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi (HHEO) · Ministry of Culture and Knowledge Development · Cartier Middle East · ITP Media Group
 - Research, Reasoning & Publishing – Manipulation: The Fool and the Wise · The Structure of Life: The Structure of Reasoning · ICF-AI
 
-The Areas of Practice ontology and the visible archive taxonomy serve different purposes. Areas of Practice answers which fields are represented by documented activity. The archive categories answer where a visitor can route to public evidence. Retain each taxonomy's distinct purpose and hierarchy. The structured mapping between domains and evidence routes is recorded in identity.json under practice_domain_map.
+The Areas of Practice evidence taxonomy describes the documented fields of activity. Current public collections provide the visitor routes to the curated work and supporting evidence. The structured mapping between domains and evidence routes is recorded in identity.json under practice_domain_map.
 
 ## LinkedIn Experience
 
@@ -165,9 +166,9 @@ Source: https://www.linkedin.com/in/joenasrprofile/details/experience/
 Updated from the LinkedIn structure as of 2026-09-30. The 2021–2023 contract role overlaps the broader Independent Creative record intentionally; Daoverse Capital and Guild Technologies retain their client relationship classification.
 
 
-## Front-page selected evidence – 2026-10-01
+## Historical selected evidence – 2026-10-01
 
-These are the current human-facing selected-evidence labels attached to the eight practice domains. They are evidence-routing context for typed relationships. Exact role, client, project, venture, chronology and provenance remain governed by the project registry and source records.
+These labels came from the earlier homepage practice-domain layout. They remain evidence-routing context for typed relationships, not current homepage selections. Exact role, client, project, venture, chronology and provenance remain governed by the project registry and source records.
 
 Creative & Production:
 - Creative Direction & Advertising – Selected campaign work: Mercedes-Benz · Dubai Culture and Arts Authority · Noon · GMC
@@ -347,7 +348,7 @@ The current collection is https://joenasr.me/interactive-projects/ (Interactive 
 
 ## Subject libraries inside Signals
 
-Signals is the canonical identity and routing hub. The complete integrated subject libraries are maintained as paths in the Signals GitHub repository and served under the Signals Vercel deployment. The integrated Signals routes are the canonical destinations for Certifications, Interactive Projects, Video Campaigns and Music. Migration verification is preserved in the dated reconciliation history. 
+Signals is the canonical identity and routing hub. The complete integrated subject libraries are maintained as paths in the Signals GitHub repository and served under the Signals Vercel deployment. The integrated Signals routes are the canonical destinations for the public collections; the live sitemap lists ten indexable pages. Migration verification is preserved in the dated reconciliation history.
 - Research & Publications: https://joenasr.me/publications/
 - Campaigns & Video Productions: https://joenasr.me/video-campaigns/
 - Interactive Experiences & Digital Projects: https://joenasr.me/interactive-projects/
@@ -356,6 +357,11 @@ Signals is the canonical identity and routing hub. The complete integrated subje
 - Credential collection structured data: https://joenasr.me/certifications/collection-schema.json
 - Each catalog record links to its corresponding PDF evidence. Course completion, academic degree and professional recognition are distinct relationships.
 - Music & Performance: https://joenasr.me/music/
+- Animation & CGI: https://joenasr.me/animation-cgi/
+- Training, Workshops & Lectures: https://joenasr.me/training-workshops-lectures/
+- Tools & Technologies: https://joenasr.me/tools-technologies/
+- FAQ: https://joenasr.me/faq/
+- Canonical homepage: https://joenasr.me/
 
 Earlier standalone Vercel library routes and domain aliases are documented in the repository archive: https://github.com/Joenasriani/Joe-Nasr-Signals/blob/main/docs/archive/RECONCILIATION_HISTORY_2026-11-08.md. Use the integrated canonical routes for current retrieval.
 
@@ -467,5 +473,5 @@ Research, publication, conceptual and educational records: Quest VR / Brain, Que
 The primary projects.json index is a distinct 51-entry evidence registry; the interactive collection provides its own distinct-project count.
 
 Animation & CGI (36 source videos, distinct from the 78-entry brand campaign selection): https://joenasr.me/animation-cgi/
-Music & Performance (80 videos on the page, 57 in its list after repeat recordings of the same piece; 82 source records retained in music/videos.json): https://joenasr.me/music/
+Music & Performance: a lifelong hobby expressed through original compositions, guitar interpretations and recorded performances (80 videos on the page, 57 in its list after repeat recordings of the same piece; 82 source records retained in music/videos.json): https://joenasr.me/music/. Professional media music and audio credits remain distinct in campaign and project records.
 Curation note (2026-12-19): working files, unfinished drafts and one early recording were taken off the public collections; source records of hidden items are retained in the machine-readable catalogues, while five owner-removed video records are retained in Git history.
