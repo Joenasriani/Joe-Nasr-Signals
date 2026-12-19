@@ -99,11 +99,11 @@
         if (artwork) {
           const figure = node('figure', 'nw-experience-screenshot');
           const image = node('img');
-          image.src = '/' + artwork.path;
           image.alt = artwork.alt || record.title + ' project artwork';
           image.loading = 'lazy';
           image.decoding = 'async';
           if (artwork.size) [image.width, image.height] = artwork.size;
+          image.src = '/' + artwork.path;
           image.addEventListener('error', () => figure.remove(), { once: true });
           figure.append(image);
           if (artwork.caption && !/^published .*cover[.]?$/i.test(artwork.caption)) figure.append(node('figcaption', '', artwork.caption));

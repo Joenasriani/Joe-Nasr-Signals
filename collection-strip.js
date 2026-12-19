@@ -72,7 +72,10 @@
       art.append(fallback);
       if (url) {
         const image = node('img');
-        image.src = url; image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
+        image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
+        // Set loading before src so a detached shelf does not start every request.
+        if (new URL(url).pathname.startsWith('/assets/media-thumbnails/')) { image.width = 480; image.height = 270; }
+        image.src = url;
         fallback.hidden = true;
         image.addEventListener('error', () => { image.remove(); fallback.hidden = false; }, { once: true });
         art.append(image);

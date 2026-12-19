@@ -66,10 +66,12 @@ class NavigationTests(unittest.TestCase):
     def test_archive_boundaries_and_navigation(self):
         page=self.browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
         page.goto(BASE+'/video-campaigns/')
-        page.wait_for_function('document.querySelectorAll(".cinema-thumb").length > 0')
+        page.wait_for_function('document.querySelector("button.cinema-thumb") !== null')
         # 12 videos at a time, Show more reveals the rest (Joe, 18 Dec 2026).
         self.assertEqual(page.locator('.video-card').count(),12)
+        page.locator('.video-card').first.evaluate("el=>el.dataset.testKeep='yes'")
         while page.locator('.list-more button').is_visible():page.locator('.list-more button').click()
+        self.assertEqual(page.locator('.video-card').first.get_attribute('data-test-keep'),'yes')
         self.assertEqual(page.locator('.video-card').count(),page.evaluate("fetch('/video-campaigns/videos.json').then(r=>r.json()).then(d=>d.campaignArchiveIds.length)"))
         self.assertEqual(page.locator('.video-card .number').evaluate_all(
             "(els)=>els.map(e=>e.firstChild.textContent.trim())"),
@@ -98,5 +100,24 @@ class NavigationTests(unittest.TestCase):
         page.wait_for_function('document.querySelector("#music-featured").getBoundingClientRect().top < innerHeight')
         self.assertGreaterEqual(page.locator('#music-featured').bounding_box()['y'],-2)
         page.close()
+
+    def test_campaign_loading_and_fallback(self):
+        context = self.browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True)
+        page = context.new_page()
+        held = []
+        page.route("**/video-campaigns/videos.json", lambda route: held.append(route))
+        page.goto(BASE+'/video-campaigns/', wait_until='domcontentloaded')
+        page.wait_for_function("document.documentElement.classList.contains('campaign-pending') && document.querySelectorAll('.video-card').length > 12")
+        self.assertEqual(page.locator('.video-card:visible').count(),12)
+        self.assertTrue(held)
+        held[0].continue_()
+        page.wait_for_function("document.querySelector('button.cinema-thumb') !== null")
+        self.assertEqual(page.locator('.video-card:visible').count(),12)
+        context.close()
+        context = self.browser.new_context(viewport={'width':390,'height':844}, java_script_enabled=False)
+        page = context.new_page()
+        page.goto(BASE+'/video-campaigns/')
+        self.assertEqual(page.locator('.video-card:visible').count(),78)
+        context.close()
 
 if __name__ == '__main__': unittest.main()

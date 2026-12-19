@@ -157,6 +157,9 @@
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           observer.unobserve(entry.target);
+          const touchCard = !finePointerQuery.matches &&
+            entry.target.matches('.nw-work, .nw-animation-work');
+          if (touchCard) return; // Keep scrolling thumbnail cards at their settled geometry.
           animate(entry.target, [
             { opacity: .7, transform: 'translateY(18px)' },
             { opacity: 1, transform: 'translateY(0)' }
@@ -372,11 +375,11 @@
             const source = detail && safeURL(detail.src);
             if (!source) return;
             const image = document.createElement('img');
-            image.src = source;
             image.alt = typeof detail.alt === 'string' ? detail.alt : '';
             image.decoding = 'async';
             image.loading = 'lazy';
             image.className = 'nw-dialog-image nw-dialog-detail';
+            image.src = source;
             media.append(image);
           });
         }

@@ -138,3 +138,6 @@ body.onejoe-library .cinema-strip > button > img {
 /* Show more under the list: 12 videos at a time (Joe, 18 Dec). */
 .list-more{display:flex;justify-content:center;margin:32px 0}
 .list-more[hidden]{display:none}
+
+/* Keep the first page stable while the interactive catalogue loads. */
+html.campaign-pending #video-list>.video-card:nth-child(n+13){display:none}

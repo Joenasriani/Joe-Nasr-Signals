@@ -7,15 +7,18 @@
   const desktop = matchMedia('(min-width: 901px) and (pointer: fine)');
   const visible = new Set();
   let frame = 0;
+  let hasOffsets = false;
   const enabled = () => !reduced.matches && desktop.matches && !document.hidden && !document.querySelector('dialog[open]');
   function reset() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    scenes.forEach(scene => scene.style.setProperty('--portrait-offset', '0px'));
+    if (hasOffsets) scenes.forEach(scene => scene.style.setProperty('--portrait-offset', '0px'));
+    hasOffsets = false;
   }
   function render() {
     frame = 0;
-    if (!enabled()) { reset(); return; }
+    if (!enabled()) { if (frame || hasOffsets) reset(); return; }
+    hasOffsets = true;
     visible.forEach(scene => {
       const image = scene.querySelector('[data-portrait-image]');
       const viewport = image.parentElement.getBoundingClientRect();
@@ -26,7 +29,7 @@
     });
   }
   function schedule() {
-    if (!enabled()) { reset(); return; }
+    if (!enabled()) { if (frame || hasOffsets) reset(); return; }
     if (!frame && visible.size) frame = requestAnimationFrame(render);
   }
   if (!('IntersectionObserver' in window)) return; // Static composition is the fallback.
