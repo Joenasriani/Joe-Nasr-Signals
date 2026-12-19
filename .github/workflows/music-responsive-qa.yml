@@ -1,0 +1,80 @@
+name: Isolated music responsive QA
+on:
+  push:
+    branches:
+      - qa/music-streaming-responsive-121
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Test responsive artist cards on exact source
+        run: |
+          mkdir -p /tmp/music-qa
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/signals-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          expected = [
+              'https://music.apple.com/us/artist/joe-nasr/833542898',
+              'https://open.spotify.com/artist/0bp9ZPSn1eqTzAU39Ekw15',
+              'https://play.anghami.com/artist/12198154',
+              'https://www.deezer.com/us/artist/10776990',
+              'https://soundcloud.com/joenasrmusic',
+          ]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for w in (320,390,768,1440):
+                  for popup in (True,False):
+                      page=browser.new_page(viewport={'width':w,'height':900},device_scale_factor=1,is_mobile=w<600,has_touch=w<600)
+                      page.route('**/*',lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1:8765') else r.abort())
+                      url='http://127.0.0.1:8765/' + ('#panel=music&item=PQgbUvz5Q0M' if popup else 'music/')
+                      page.goto(url,wait_until='domcontentloaded')
+                      root=page.frame_locator('#music-gallery iframe') if popup else page
+                      nav=root.locator('.music-streaming')
+                      nav.wait_for(state='visible',timeout=20000)
+                      for i in range(5):
+                          nav.locator('img').nth(i).evaluate('(img)=>img.decode()')
+                      vals=nav.evaluate("""n=>({bounds:n.getBoundingClientRect().toJSON(),docWidth:n.ownerDocument.documentElement.clientWidth,cards:[...n.querySelectorAll('a')].map(a=>({name:a.getAttribute('aria-label'),href:a.href,rect:a.getBoundingClientRect().toJSON(),text:a.innerText,img:a.querySelector('img').getBoundingClientRect().toJSON(),loaded:a.querySelector('img').naturalWidth>0})),previous:n.previousElementSibling.id||n.previousElementSibling.className,contrast:getComputedStyle(n.ownerDocument.querySelector('#video-list .video-links > a')).color})""")
+                      rows=[]
+                      for c in vals['cards']:
+                          assert c['loaded'] and not c['text'].strip() and c['name'] and c['rect']['height']>=44 and c['rect']['width']>=44
+                          assert c['rect']['left']>=-1 and c['rect']['right']<=vals['docWidth']+1,(w,popup,c)
+                          assert c['img']['width']<=c['rect']['width'] and c['img']['height']<=c['rect']['height']
+                          if not rows or abs(rows[-1][0]['rect']['top']-c['rect']['top'])>2: rows.append([])
+                          rows[-1].append(c)
+                      counts=list(map(len,rows))
+                      assert counts==([2,2,1] if w<=600 else [3,2] if w<=900 else [5]),(w,popup,counts)
+                      assert [c['href'] for c in vals['cards']]==expected
+                      nr=vals['bounds']
+                      if len(rows)>1:
+                          last=rows[-1];mid=(last[0]['rect']['left']+last[-1]['rect']['right'])/2
+                          assert abs(mid-(nr['left']+nr['right'])/2)<2,(w,popup,mid,nr)
+                      assert vals['previous']==('music-wall' if popup else 'nw-featured'),vals['previous']
+                      if popup: assert vals['contrast']=='rgb(255, 210, 31)',vals['contrast']
+                      nav.screenshot(path=f'/tmp/music-qa/{w}-{"popup" if popup else "standalone"}.png')
+                      print(json.dumps({'width':w,'popup':popup,'rows':counts,'cardHeight':vals['cards'][0]['rect']['height'],'previous':vals['previous'],'linkColor':vals['contrast'],'allLoaded':True}),flush=True)
+                      page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: music-responsive-screenshots
+          path: /tmp/music-qa/
+          retention-days: 3
