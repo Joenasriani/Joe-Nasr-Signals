@@ -9,6 +9,10 @@
     const root=document.getElementById('music-popup-intro');
     const archive=document.getElementById('video-list');
     if(!root||!archive)return;
+    // Keep the original gallery first and reuse the archive's one streaming card row.
+    const streaming=document.querySelector('.music-streaming');
+    const gallery=document.getElementById('music-wall');
+    if(streaming&&gallery)gallery.after(streaming);
     const heading=root.querySelector('[data-music-title]');
     const kind=root.querySelector('[data-music-type]');
     const description=root.querySelector('[data-music-desc]');

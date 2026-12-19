@@ -155,8 +155,10 @@ class RetrievalSyncTests(unittest.TestCase):
                 self.assertIn(url, source)
         for asset in re.findall(r'src="/(assets/music-platforms/[^"]+)"', strip.group(1)):
             self.assertTrue((ROOT / asset).is_file(), asset)
-        self.assertLess(music.index('id="music-wall-heading"'), strip.start())
-        self.assertLess(strip.end(), music.index('class="music-wall-shell"'))
+        self.assertLess(music.index('class="music-wall-shell"'), strip.start())
+        self.assertLess(music.index('class="nw-featured"'), strip.start())
+        popup = (ROOT / 'music/popup-mode.js').read_text()
+        self.assertIn('gallery.after(streaming)', popup)
 
     def test_canonical_documentation_directory(self):
         sitemap = ET.parse(ROOT / 'sitemap.xml').findall('./{*}url/{*}loc')
