@@ -50,12 +50,22 @@
   direct.target='_blank';
   direct.rel='noopener noreferrer';
   controls.append(direct);
-  if(document.fullscreenEnabled && frame.requestFullscreen){
-   const full=node('button','','Fullscreen');
-   full.type='button';
-   full.addEventListener('click',()=>frame.requestFullscreen().catch(()=>direct.focus()));
-   controls.append(full);
+  const full=node('button','','Fullscreen');
+  full.type='button';
+  function updateLabel(){
+   full.textContent=document.fullscreenElement===player || player.classList.contains('is-expanded')?'Exit fullscreen':'Fullscreen';
   }
+  player.addEventListener('fullscreenchange',updateLabel);
+  full.addEventListener('click',async()=>{
+   if(document.fullscreenElement===player)await document.exitFullscreen();
+   else if(player.classList.contains('is-expanded'))player.classList.remove('is-expanded');
+   else {
+    try { await player.requestFullscreen(); }
+    catch { player.classList.add('is-expanded'); }
+   }
+   updateLabel();
+  });
+  controls.append(full);
   player.append(frame,controls);
   return player;
  }
@@ -64,9 +74,9 @@
  if(gallery){
   let current;
   function syncGame(){
-   const article=gallery.open && gallery.querySelector('[data-experience-detail]:not([hidden])');
+   const article=gallery.open ? gallery.querySelector('[data-experience-detail]:not([hidden])') : null;
    if(current===article)return;
-   current?.querySelector?.('.oj-game-player')?.remove();
+   current?.querySelector('.oj-game-player')?.remove();
    current=article || null;
    if(!article)return;
    const key=article.dataset.experienceDetail;
