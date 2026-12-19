@@ -1551,28 +1551,11 @@ body.compact .record-url-wrap { margin-top: 8px; }
   </dialog>
 
   <dialog id="training-gallery" class="nw-training-dialog" aria-labelledby="nw-training-title" >
-    <div class="oj-popup-bar nw-training-bar"><span>Training / Selected photographs</span><button class="nw-dialog-close" type="button" data-training-close autofocus aria-label="Close training photographs">Close <span aria-hidden="true">×</span></button></div>
+    <div class="oj-popup-bar nw-training-bar"><span>Training / Workshops / Lectures</span><button class="nw-dialog-close" type="button" data-training-close autofocus aria-label="Close training gallery">Close <span aria-hidden="true">×</span></button></div>
     <header class="nw-training-header">
       <div><span class="nw-kicker">Training / Workshops / Lectures</span><h2 id="nw-training-title">Training, workshops &amp; lectures.</h2></div>
     </header>
-    <section class="nw-training-photos" aria-labelledby="nw-training-photos-title">
-      <div class="nw-training-photo-header">
-        <h3 id="nw-training-photos-title">Selected photographs</h3>
-      </div>
-    <div class="nw-training-stage" id="nw-training-stage" data-training-stage role="group" aria-roledescription="photo gallery" aria-label="Training photographs" aria-describedby="nw-training-help" aria-busy="true" tabindex="0">
-      <p class="nw-training-loading" data-training-loading role="status">Loading photographs…</p>
-    </div>
-    <footer class="nw-training-footer">
-      <div class="nw-training-caption" aria-live="polite" aria-atomic="true"><h3 data-training-caption>Selected training photographs</h3><p data-training-description></p></div>
-      <div class="nw-training-navigation" role="group" aria-label="Browse photographs">
-        <button type="button" data-training-previous aria-label="Previous photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6M8 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="nw-training-count" data-training-count>01 / 04</span>
-        <button type="button" data-training-next aria-label="Next photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M4 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <div class="nw-training-index" data-training-index role="group" aria-label="Select a photograph"></div>
-    </footer>
-    <div class="nw-training-bottom"><p id="nw-training-help">Drag, swipe or use the arrows to explore.</p><a href="/training-workshops-lectures/">Full training history <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:middle"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-    </section><details class="training-organizations-disclosure"><summary>Organizations &amp; training background <span aria-hidden="true">+</span></summary>    <section class="nw-training-organizations" id="nw-training-organizations" aria-labelledby="nw-training-organizations-title">
+    <section class="nw-training-organizations" id="nw-training-organizations" aria-labelledby="nw-training-organizations-title">
       <div class="section-head">
         <div>
           <div class="section-label">COMPANIES / ORGANIZATIONS</div>
@@ -1635,7 +1618,24 @@ body.compact .record-url-wrap { margin-top: 8px; }
         </ul>
       </div>
     </section>
-</details>
+    <section class="nw-training-photos" aria-labelledby="nw-training-photos-title">
+      <div class="nw-training-photo-header">
+        <h3 id="nw-training-photos-title">Selected photographs</h3>
+      </div>
+    <div class="nw-training-stage" id="nw-training-stage" data-training-stage role="group" aria-roledescription="photo gallery" aria-label="Training photographs" aria-describedby="nw-training-help" aria-busy="true" tabindex="0">
+      <p class="nw-training-loading" data-training-loading role="status">Loading photographs…</p>
+    </div>
+    <footer class="nw-training-footer">
+      <div class="nw-training-caption" aria-live="polite" aria-atomic="true"><h3 data-training-caption>Selected training photographs</h3><p data-training-description></p></div>
+      <div class="nw-training-navigation" role="group" aria-label="Browse photographs">
+        <button type="button" data-training-previous aria-label="Previous photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6M8 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="nw-training-count" data-training-count>01 / 38</span>
+        <button type="button" data-training-next aria-label="Next photograph" aria-controls="nw-training-stage" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M4 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="nw-training-index" data-training-index role="group" aria-label="Select a photograph"></div>
+    </footer>
+    <div class="nw-training-bottom"><p id="nw-training-help">Drag, swipe or use the arrows to explore.</p><a href="/training-workshops-lectures/">Full training history <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:middle"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </section>
   </dialog>
 
   <dialog class="nw-project-dialog" aria-labelledby="nw-project-title">

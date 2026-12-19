@@ -24,8 +24,11 @@ with sync_playwright() as p:
    page.locator(trigger).first.click();page.wait_for_function('(s)=>document.querySelector(s)?.open',arg=selector)
    page.wait_for_function('(name)=>location.hash.includes("panel="+name)',arg=name)
    if name=='training':
-    assert not page.locator('.training-organizations-disclosure').evaluate('e=>e.open')
-    assert page.locator('.nw-training-photos').bounding_box()['y']<page.locator('.training-organizations-disclosure').bounding_box()['y']
+    organizations=page.locator('#nw-training-organizations')
+    photos=page.locator('.nw-training-photos')
+    assert organizations.is_visible() and organizations.locator('.company-list li:visible').count()==34
+    assert page.locator('.training-organizations-disclosure').count()==0
+    assert organizations.bounding_box()['y']+organizations.bounding_box()['height']<=photos.bounding_box()['y']
     assert page.locator('.nw-training-scrubber').count()==0
    page.go_back();page.wait_for_function('(s)=>!document.querySelector(s)?.open',arg=selector)
    page.go_forward();page.wait_for_function('(s)=>document.querySelector(s)?.open',arg=selector)
@@ -34,7 +37,7 @@ with sync_playwright() as p:
   page.locator('.library-reader-pick').nth(5).click();page.wait_for_function("document.querySelector('.library-reader').dataset.phase==='open'&&location.hash.includes('icf-ai')")
   page.reload();page.wait_for_function("document.querySelector('.library-reader')?.dataset.phase==='open'");assert 'ICF-AI' in page.locator('#library-title').inner_text()
   page.go_back();page.wait_for_function("!document.querySelector('.library-reader').open")
-  page.locator('[data-training-open]').click();page.wait_for_function("document.querySelector('[data-training-stage]').getAttribute('aria-busy')==='false'");page.screenshot(path=str(out/f'training-{width}.png'))
+  page.locator('[data-training-open]').click();page.wait_for_function("document.querySelector('[data-training-stage]').getAttribute('aria-busy')==='false'");page.locator('.nw-training-photos').scroll_into_view_if_needed();page.screenshot(path=str(out/f'training-{width}.png'))
   page.go_back();page.wait_for_function("!document.querySelector('.nw-training-dialog').open")
   page.locator('[data-faq-open]').first.click();page.frame_locator('.faq-modal iframe').locator('.faq-end a').click();page.wait_for_function("!document.querySelector('.faq-modal').open&&location.hash==='#about'")
   page.goto(f'http://127.0.0.1:{s.server_port}/interactive-projects/');page.locator('.spatial-open').first.click();page.wait_for_function("location.hash.includes('panel=project')")
