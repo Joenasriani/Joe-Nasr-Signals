@@ -336,7 +336,8 @@
       "disciplines": [
         "XR & Immersive",
         "Simulations"
-      ]
+      ],
+      "visible_in_collection": false
     },
     {
       "id": "cosmic-velocity-gyro-control",
@@ -1588,6 +1589,6 @@
     "Simulations",
     "Interactive Tools"
   ],
-  "visible_count": 27,
-  "display_policy": "27 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Jumpy Jumperson the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "visible_count": 26,
+  "display_policy": "26 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Jumpy Jumperson and 4D Tesseract Simulator the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
 }
