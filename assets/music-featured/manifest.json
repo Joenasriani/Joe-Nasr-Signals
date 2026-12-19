@@ -37,7 +37,7 @@
       "frameSHA": "faf9640bf0aef8d71480cede75d42c5f595ab10f",
       "timestampApproxSeconds": 8,
       "youtube": "https://www.youtube.com/watch?v=PQgbUvz5Q0M",
-      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); leftover player search bar and menu dots also removed"
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe); leftover player search bar and menu dots also removed"
     },
     {
       "videoId": "1h2or1EDB7Q",
@@ -47,7 +47,7 @@
       "frameSHA": "a0a562bbc62d6e6b615096a611257b9b89183245",
       "timestampApproxSeconds": 9,
       "youtube": "https://www.youtube.com/watch?v=1h2or1EDB7Q",
-      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
     },
     {
       "videoId": "xmd8KSJTr0o",
@@ -57,17 +57,17 @@
       "frameSHA": "2c6d7c420096a78fb764a42bb5884003fe308410",
       "timestampApproxSeconds": 8,
       "youtube": "https://www.youtube.com/watch?v=xmd8KSJTr0o",
-      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
     },
     {
       "videoId": "HxQyLwk3R-w",
       "title": "Painted on My Heart",
       "type": "Guitar cover of The Cult",
       "frame": "assets/music-featured/painted.jpg",
-      "frameSHA": "d9a1f9d99af798f19fae05e84684a82c9f91253b",
+      "frameSHA": "45faa6812133d7640e0f10fce742455fc389f8ab",
       "timestampApproxSeconds": 8,
       "youtube": "https://www.youtube.com/watch?v=HxQyLwk3R-w",
-      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged)"
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
     }
   ],
   "creativeDirection": "Dark performance stage with angled visual arrangement; abstract CSS sound-spectrum graphic does not simulate or reproduce musical notes. Four authentic source frames. Native full-screen popup displays the original same-origin music collection, a selected piece and all 82 archived videos. Playback is by explicit interaction only. No duplicate music archive data, no automatic audio.",
