@@ -4374,15 +4374,21 @@
           "category": "Commercial / Sound"
         }
       ],
-      "additionalSources": [
-        {
-          "label": "Milco TVC on Stage32",
-          "url": "https://www.stage32.com/media/1064925419263762486"
-        }
-      ],
+      "additionalSources": [],
       "displayTitle": "Milco Yogurt | Where Is Milco? TVC | Music & Sound Design",
       "editorialOrder": 189,
-      "publicDescription": "Milco 'Where Is Milco?' TV commercial."
+      "publicDescription": "Milco 'Where Is Milco?' TV commercial.",
+      "historicalUnavailableSources": [
+        {
+          "label": "Historical Milco TVC Stage32 reference",
+          "url": "https://www.stage32.com/media/1064925419263762486",
+          "availability": {
+            "checked_on": "2026-12-19",
+            "http_status": 404,
+            "scope": "Historical source; not a current playback route."
+          }
+        }
+      ]
     },
     {
       "videoId": "0HWa-PjZwWA",
@@ -4636,15 +4642,21 @@
           "category": "Commercial / Sound"
         }
       ],
-      "additionalSources": [
-        {
-          "label": "Milco TVC on Stage32",
-          "url": "https://www.stage32.com/media/1064925419263762486"
-        }
-      ],
+      "additionalSources": [],
       "displayTitle": "Milco Yogurt | Where Is Milco? TVC | Music & Sound Design",
       "editorialOrder": 200,
-      "publicDescription": "Milco 'Where Is Milco?' TV commercial."
+      "publicDescription": "Milco 'Where Is Milco?' TV commercial.",
+      "historicalUnavailableSources": [
+        {
+          "label": "Historical Milco TVC Stage32 reference",
+          "url": "https://www.stage32.com/media/1064925419263762486",
+          "availability": {
+            "checked_on": "2026-12-19",
+            "http_status": 404,
+            "scope": "Historical source; not a current playback route."
+          }
+        }
+      ]
     }
   ],
   "inventorySummary": {

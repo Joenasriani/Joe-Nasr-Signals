@@ -1,6 +1,6 @@
 {
   "schema": "onejoe.animation-cgi.catalog.v1",
-  "generatedOn": "2026-12-17",
+  "generatedOn": "2026-12-19",
   "sourcePath": "video-campaigns/videos.json",
   "sourceScope": "Curated animation, CGI and motion selection from source records tagged 3D, Animation or Motion Graphics. Excludes music-composition contributions and owner-selected omissions; original video source records are retained.",
   "count": 40,
@@ -8,7 +8,7 @@
     "mhVmc-3_lEc",
     "FEZA6HcCqPM",
     "NEK6PraNqpg",
-    "I4TlqhBYJiU"
+    "1YsqT05TZsM"
   ],
   "items": [
     {
@@ -176,7 +176,7 @@
         "3D"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=1YsqT05TZsM",
-      "featured": false,
+      "featured": true,
       "recordedRole": null
     },
     {
@@ -314,20 +314,6 @@
     },
     {
       "position": 26,
-      "id": "Wm_q07dzAJE",
-      "title": "#NoMoreSouq | Saudi Arabia Campaign | Campaign Edit",
-      "description": "",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "3D"
-      ],
-      "youtubeUrl": "https://www.youtube.com/watch?v=Wm_q07dzAJE",
-      "featured": false,
-      "recordedRole": null
-    },
-    {
-      "position": 27,
       "id": "HVhPOXfT2ZU",
       "title": "Bluebeams | Social Media Promo | Motion Graphics",
       "description": "Motion Graphics by Media Valley www.mediavalley.ae Bluebeams service now in Dubai Transform GLASS FACADES into HIGH DEFINITION Projector Screens For more information, email info@mediavalley.ae Dubai, United Arab…",
@@ -340,7 +326,7 @@
       "recordedRole": null
     },
     {
-      "position": 28,
+      "position": 27,
       "id": "iTx-FjPgvV8",
       "title": "Bluebeams | Louis V Hotel Beirut | LED Simulation",
       "description": "",
@@ -353,7 +339,7 @@
       "recordedRole": null
     },
     {
-      "position": 29,
+      "position": 28,
       "id": "GWdWHs0Kfr4",
       "title": "Bluebeams | Maserati Lebanon | Projection Simulation",
       "description": "",
@@ -366,7 +352,7 @@
       "recordedRole": null
     },
     {
-      "position": 30,
+      "position": 29,
       "id": "DuDUKOUJANo",
       "title": "Bluebeams | Ferrari Beirut | Projection Simulation",
       "description": "",
@@ -379,7 +365,7 @@
       "recordedRole": null
     },
     {
-      "position": 31,
+      "position": 30,
       "id": "KyhTnXoIf6o",
       "title": "Smart Dubai | Infographics | Infographic Animation",
       "description": "",
@@ -392,7 +378,7 @@
       "recordedRole": null
     },
     {
-      "position": 32,
+      "position": 31,
       "id": "NQ7WfiRgq_g",
       "title": "Leejam | Stats Infographics | Infographic Animation",
       "description": "",
@@ -405,7 +391,7 @@
       "recordedRole": null
     },
     {
-      "position": 33,
+      "position": 32,
       "id": "9iKmIDVAaq4",
       "title": "Red Friday | Saudi Arabia Campaign | Campaign Edit",
       "description": "",
@@ -418,7 +404,7 @@
       "recordedRole": null
     },
     {
-      "position": 34,
+      "position": 33,
       "id": "YFKLmkTwvWA",
       "title": "All Will P | Unveiled June 3 | Teaser Animation",
       "description": "",
@@ -431,7 +417,7 @@
       "recordedRole": null
     },
     {
-      "position": 35,
+      "position": 34,
       "id": "OmCLp9PBBd0",
       "title": "Personal Project | NFT Collection Visual Design | NFT Design",
       "description": "",
@@ -443,7 +429,7 @@
       "recordedRole": null
     },
     {
-      "position": 36,
+      "position": 35,
       "id": "Jrclu08YnjU",
       "title": "Personal Project | First NFT Collection | NFT Design",
       "description": "",
@@ -455,7 +441,7 @@
       "recordedRole": null
     },
     {
-      "position": 37,
+      "position": 36,
       "id": "_oF6aTfQDR0",
       "title": "Personal Project | 170910 Documentary Vertical Cut | Editing & Animation",
       "description": "",
@@ -467,7 +453,7 @@
       "recordedRole": null
     },
     {
-      "position": 38,
+      "position": 37,
       "id": "fwQiQ8eFt9o",
       "title": "Personal Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
       "description": "Inspiration sparks one thought.",
@@ -479,7 +465,7 @@
       "recordedRole": null
     },
     {
-      "position": 39,
+      "position": 38,
       "id": "I4TlqhBYJiU",
       "title": "Personal Project | Astronaut Loop | Character Animation & VFX",
       "description": "3D astronaut animation loop exploring character motion, cinematic lighting, reflective materials and space-based visual effects.",
@@ -493,7 +479,7 @@
       "playbackEvidence": "YouTube embed displayed: Playback on other websites has been disabled by the video owner. Observed 2026-12-16."
     },
     {
-      "position": 40,
+      "position": 39,
       "id": "zNnk-JdwpiY",
       "title": "Nadex | Animated Video | Motion Graphics",
       "description": "",
@@ -502,6 +488,20 @@
         "Motion Graphics"
       ],
       "youtubeUrl": "https://www.youtube.com/watch?v=zNnk-JdwpiY",
+      "featured": false,
+      "recordedRole": null
+    },
+    {
+      "position": 40,
+      "id": "Wm_q07dzAJE",
+      "title": "#NoMoreSouq | Saudi Arabia Campaign | Campaign Edit",
+      "description": "",
+      "categories": [
+        "Animation",
+        "Motion Graphics",
+        "3D"
+      ],
+      "youtubeUrl": "https://www.youtube.com/watch?v=Wm_q07dzAJE",
       "featured": false,
       "recordedRole": null
     }

@@ -111,7 +111,7 @@ Updated from the LinkedIn structure as of 2026-09-30. The 2021–2023 contract r
 - GitHub: https://github.com/Joenasriani
 - Interactive work / games: https://joenasr.itch.io/
 - Research / DOI Registry (GitHub README): https://github.com/Joenasriani/joe-research-registry
-- Current Research & Publications page (eight entries, including six Zenodo works and two retail books, with related ResearchGate and Dataverse evidence): https://joenasr.me/publications/
+- Current Research & Publications page (11 catalogue entries: six DOI records and five non-DOI editions, with related ResearchGate and Dataverse evidence): https://joenasr.me/publications/
 - Research source records for Quest-XSA and Quest-MFTS: https://github.com/Joenasriani/joe-research-registry/blob/main/registry.json
 - YouTube / audiovisual work archive: https://youtube.com/@joenasr
 

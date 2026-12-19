@@ -481,10 +481,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://deep-course-creator.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/deep-course-creator"
         }
@@ -494,7 +490,16 @@
       "disciplines": [
         "Interactive Tools"
       ],
-      "visible_in_collection": false
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
+        {
+          "label": "Public project / demo",
+          "url": "https://deep-course-creator.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
+        }
+      ]
     },
     {
       "id": "rubber-river-cam",
@@ -723,10 +728,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://shoptopost.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/shoptopost"
         }
@@ -736,7 +737,16 @@
       "disciplines": [
         "Interactive Tools"
       ],
-      "visible_in_collection": false
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
+        {
+          "label": "Public project / demo",
+          "url": "https://shoptopost.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
+        }
+      ]
     },
     {
       "id": "jit-erp-generator",
@@ -767,10 +777,6 @@
       "type": "Application prototype",
       "links": [
         {
-          "label": "Public project / demo",
-          "url": "https://personafolio-one.vercel.app"
-        },
-        {
           "label": "View on GitHub",
           "url": "https://github.com/Joenasriani/personafolio"
         }
@@ -780,7 +786,16 @@
       "disciplines": [
         "Interactive Tools"
       ],
-      "visible_in_collection": false
+      "visible_in_collection": false,
+      "historical_unavailable_sources": [
+        {
+          "label": "Public project / demo",
+          "url": "https://personafolio-one.vercel.app",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Former demonstration URL; source repository remains the reference."
+        }
+      ]
     },
     {
       "id": "the-creative-hub",

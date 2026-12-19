@@ -115,7 +115,7 @@ Projects, brands, clients, agencies, productions, books and ventures are related
 Selected client and training names shown on the human-facing page are plain-text context for documented professional relationships.
 The homepage routes to the Publications library and Reasoning and Logic bookstore. The publications remain available as related entities and project evidence for retrieval and provenance.
 
-Selected project sources: Chopard Girls and Dubai Tourism lookbook include public YouTube process and post-production metadata; Milco TVC and H&S Pitch Music are documented in Joe Ribal Nasr’s Stage32 reel.
+Selected project sources: Chopard Girls and Dubai Tourism lookbook include public YouTube process and post-production metadata; Milco TVC and H&S Pitch Music have recorded historical Stage32 source references whose URLs returned HTTP 404 on 2026-12-19. Milco also has corresponding YouTube source records. H&S remains historical evidence, not a currently verified public citation. The recorded Hugging Face profile URL also returned HTTP 404; it is retained as an unresolved reference, not an active retrieval route.
 
 ## Current professional frame
 
