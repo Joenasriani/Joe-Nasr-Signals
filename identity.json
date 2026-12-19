@@ -2552,6 +2552,8 @@
         "type": "Book",
         "credit_as_displayed": "J. Nasr",
         "url": "https://mamdani-from-zero-to-hero.vercel.app/",
+        "google_books": "https://books.google.com/books/about?id=bvxBEgAAQBAJ",
+        "google_books_volume_id": "bvxBEgAAQBAJ",
         "doi": null,
         "description": "Through the Eyes of a Doomscroller. An evidence-led study of media narratives.",
         "publication_type": "Digital book",
