@@ -31,9 +31,7 @@ class Consolidation(unittest.TestCase):
  def test_source_links_preserved(self):
   old={a['href'] for a in self.old.select('main a[href]') if not a['href'].startswith('#')}
   new={a['href'] for d in self.docs for a in d.select('a[href]')}
-  # The Composer's Prompt shows only Google Play Books, like Manipulation (Joe, 18-19 Dec 2026); its DOI stays in the page data.
-  retired={'https://doi.org/10.5281/zenodo.23689714'}
-  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new}-retired)
+  self.assertFalse({u.rstrip('/') for u in old}-{u.rstrip('/') for u in new})
  def test_no_duplicate_ids(self):
   for doc in self.docs:
    ids=Counter(el['id'] for el in doc.select('[id]'))

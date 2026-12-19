@@ -132,7 +132,7 @@ assert publication_list["numberOfItems"] == len(items), "Publication JSON-LD cou
 publication_cards = re.findall(r'<article class="pub"(?:\s[^>]*)?>(.*?)</article>', publication_html, re.S)
 assert len(publication_cards) == len(items), "Visible and JSON-LD publication counts differ"
 doi_seen = set()
-GOOGLE_PLAY_ONLY = {'10.5281/zenodo.23689714'}
+GOOGLE_PLAY_PRIMARY = {'10.5281/zenodo.23689714'}
 non_doi_titles = []
 for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     item = entry["item"]
@@ -150,16 +150,20 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     assert item["author"]["@id"] == "https://joenasr.me/#joe-nasr"
 
     if item.get("identifier"):
-        doi = re.search(r'<div class="doi">DOI:\s*([^<]+)</div>', card)
+        doi = re.search(r'<div class="doi">DOI:\s*(?:<a [^>]+>)?([^<]+)', card)
         assert doi, f"Incomplete DOI publication card {index}"
         doi_value = doi.group(1).strip()
         assert doi_value == item["identifier"], f"Publication {index} DOI mismatch"
         assert doi_value not in doi_seen, f"Duplicate publication DOI: {doi_value}"
         doi_seen.add(doi_value)
-        if doi_value in GOOGLE_PLAY_ONLY:
-            # The Composer's Prompt shows only its Google Play Books link, like Manipulation (Joe, 18-19 Dec 2026).
-            links = re.findall(r'<a href="([^"]+)"', card)
-            assert len(links) == 1 and links[0].startswith('https://play.google.com/store/books/'), f"Publication {index} must show only Google Play Books"
+        if doi_value in GOOGLE_PLAY_PRIMARY:
+            # Keep the book's retail CTA primary; verified research destinations are
+            # accessible as inline citation links, not additional primary buttons.
+            actions = re.search(r'<div class="actions">(.*?)</div>', card, re.S)
+            links = re.findall(r'href="([^"]+)"', actions.group(1))
+            assert len(links) == 1 and links[0].startswith('https://play.google.com/store/books/'), f"Publication {index} must retain its sole Google Play Books CTA"
+            assert f'href="{item["url"]}"' in card, f"Publication {index} DOI link missing"
+            assert 'href="https://www.researchgate.net/publication/417607181_The_Composer%27s_Prompt_Music_Theory_and_Harmony_for_Computational_Music_Prompting"' in card, f"Publication {index} ResearchGate citation missing"
             continue
         link = re.search(r'<a href="([^"]+)"[^>]*>VIEW PUBLICATION', card)
         button = re.search(r'<button data-doi="([^"]+)"', card)
