@@ -1607,5 +1607,7 @@
     "Interactive Tools"
   ],
   "visible_count": 24,
-  "display_policy": "24 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Zip It! (cover reads LinkedIn Game Practice) removed from the page. Jumpy Jumperson, 4D Tesseract Simulator and Eureka the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "display_policy": "24 curated showcase entries plus 37 earlier experiments and prototypes in the development archive (61 public page records). The machine-readable catalogue retains all 68 records, including seven not presented as independent entries on the page: Visual Framework Application, Zip It! (cover reads LinkedIn Game Practice), Jumpy Jumperson, 4D Tesseract Simulator and Eureka (owner-directed exclusions, 19 Dec 2026); Mario Merge (fan work on third-party IP); and RoboSim (related itch.io release under the RoboWebSim showcase entry).",
+  "development_archive_count": 37,
+  "public_page_item_count": 61
 }

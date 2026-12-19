@@ -1,0 +1,104 @@
+"""Cross-check the published collection inventory against retrieval projections."""
+import json
+from pathlib import Path
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_data(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def read_schema(path):
+    text = (ROOT / path).read_text()
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    return json.loads(match.group(1))
+
+
+class RetrievalSyncTests(unittest.TestCase):
+    def test_publication_identity_projection(self):
+        schema = read_schema('publications/index.html')['mainEntity']
+        items = [entry['item'] for entry in schema['itemListElement']]
+        ref = read_data('identity.json')['research_publication_references']
+        self.assertEqual(ref['publications_page_visible_entries'], len(items))
+        dois = {item['identifier'] for item in items if 'identifier' in item}
+        self.assertEqual({entry['doi'] for entry in ref['doi_catalogue']}, dois)
+        self.assertEqual(ref['zenodo_doi_publications'], len(dois))
+        non_doi = {item['name']: item for item in items if 'identifier' not in item}
+        projected = ref['non_doi_books'] + ref['non_doi_research_publications']
+        self.assertEqual(ref['non_doi_publication_count'], len(non_doi))
+        self.assertEqual(len(projected), len(non_doi))
+        for item in projected:
+            self.assertEqual(item['type'], non_doi[item['title']]['@type'])
+            self.assertIsNone(item['doi'])
+            self.assertEqual(item.get('url', item.get('google_play_books')), non_doi[item['title']]['url'])
+        self.assertEqual(ref['publication_page_display_order'], [item['name'] for item in items])
+
+    def test_interactive_projection(self):
+        catalogue = read_data('interactive-projects/projects.json')
+        schema = read_schema('interactive-projects/index.html')['mainEntity']
+        records = catalogue['projects']
+        visible = {item['title'] for item in records if item.get('visible_in_collection', True)}
+        public = {entry.get('name', entry.get('item', {}).get('name')) for entry in schema['itemListElement']}
+        self.assertTrue(visible <= public)
+        self.assertTrue(public <= {item['title'] for item in records})
+        self.assertEqual(catalogue['visible_count'], len(visible))
+        self.assertEqual(catalogue['development_archive_count'], len(public - visible))
+        self.assertEqual(catalogue['public_page_item_count'], len(public))
+        self.assertEqual(schema['numberOfItems'], len(public))
+        self.assertEqual(catalogue['count'], len(records))
+        projection = read_data('identity.json')['interactive_research_classification_2026_11_02']
+        self.assertEqual(projection['interactive_visible_entries'], len(visible))
+        self.assertEqual(projection['development_archive_entries'], len(public - visible))
+        self.assertEqual(projection['interactive_public_page_schema_items'], len(public))
+        self.assertEqual(projection['interactive_catalog_records'], len(records))
+
+    def test_media_inventory_and_music_scope(self):
+        libraries = {i['name']: i for i in read_data('identity.json')['external_libraries']['libraries']}
+        campaign = read_data('video-campaigns/videos.json')
+        animation = read_data('animation-cgi/catalog.json')
+        music = read_data('music/videos.json')
+        campaign_ids = campaign['campaignArchiveIds']
+        animation_ids = [x['id'] for x in animation['items']]
+        music_ids = music['pageVideoIds']
+        self.assertEqual(len(campaign_ids + animation_ids + music_ids), len(set(campaign_ids + animation_ids + music_ids)))
+        self.assertEqual(libraries['Campaigns & Video Productions']['viewer_entry_count'], len(campaign_ids))
+        self.assertEqual(libraries['Animation & CGI']['displayed_video_count'], len(animation_ids))
+        self.assertEqual(libraries['Music & Performance']['page_video_count'], len(music_ids))
+        self.assertEqual(libraries['Music & Performance']['searchable_list_count'], len(music['listedVideoIds']))
+        self.assertEqual(libraries['Music & Performance']['source_record_count'], len(music['videos']))
+        for path, count in [('video-campaigns/index.html', len(campaign_ids)), ('animation-cgi/index.html', len(animation_ids)), ('music/index.html', len(music_ids))]:
+            self.assertEqual(read_schema(path)['mainEntity']['numberOfItems'], count)
+        hobby = libraries['Music & Performance']['description'].casefold()
+        self.assertIn(hobby.rstrip('.'), read_schema('music/index.html')['description'].casefold())
+        self.assertIn(hobby.rstrip('.'), (ROOT / 'llms.txt').read_text().casefold())
+
+    def test_canonical_documentation_directory(self):
+        sitemap = ET.parse(ROOT / 'sitemap.xml').findall('./{*}url/{*}loc')
+        routes = {entry.text for entry in sitemap}
+        for name in ('README.md', 'AI_HANDOFF_CURRENT.md'):
+            doc = (ROOT / name).read_text()
+            table_routes = set(re.findall(r'^\| [^|]+ \| (https://joenasr\.me/[^| ]*) \|', doc, re.M))
+            self.assertEqual(table_routes, routes, name)
+            for stale in ('Prepared on newwebsite only; not merged to main.', 'PR #105 (newwebsite → main) stays a draft', 'The prepared newwebsite release contains'):
+                self.assertNotIn(stale, doc, name)
+        guide = (ROOT / 'llms.txt').read_text()
+        for route in routes:
+            self.assertIn(route, guide)
+        self.assertNotIn('The visible Areas of Practice section', guide)
+        self.assertNotIn('These are the current human-facing selected-evidence labels', guide)
+
+    def test_modified_dates_match_sitemap(self):
+        sitemap = {entry.find('{*}loc').text: entry.find('{*}lastmod').text
+                   for entry in ET.parse(ROOT / 'sitemap.xml').findall('./{*}url')}
+        for path in ('publications/index.html', 'interactive-projects/index.html'):
+            schema = read_schema(path)
+            self.assertEqual(schema['dateModified'], sitemap[schema['url']], path)
+
+
+if __name__ == '__main__':
+    unittest.main()

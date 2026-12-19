@@ -291,7 +291,8 @@
           }
         ]
       }
-    ]
+    ],
+    "front_page_selected_evidence_scope": "Previously displayed selections from the historical practice-domain layout; evidence relationships are retained, but these labels do not define the current homepage or its curated media, interactive, training, ventures, publication and music selections."
   },
   "career_foundation": "15+ years across advertising, creative direction, visual communication, multimedia, motion graphics, 3D and production, with a long-standing professional history in the UAE/GCC.",
   "linkedin_aligned_work_experience": {
@@ -699,7 +700,7 @@
     ]
   },
   "schema_relationship_rule": "Person sameAs identifies Joe Nasr himself. Historical Stage32 and Clarity identity links establish personal attribution; current professional roles follow the documented career chronology. Companies, ventures, books, games and projects connect through typed relationships.",
-  "updated_on": "2026-11-25",
+  "updated_on": "2026-12-19",
   "current_identity_summary": "Joe Nasr (Joseph Ribal Nasr) is a Lebanese Creative Director professionally based in the United Arab Emirates, with 15+ years across advertising, visual communication, multimedia, motion graphics, 3D and production, and current work in digital experiences and interactive prototyping.",
   "current_summary": "The public record covers creative direction, art direction, advertising, multimedia production, digital experiences and interactive prototyping. Multimedia production in this record includes motion graphics, 3D, video and audio work. It also documents commercial and institutional projects, independent products, teaching, music and experimental interactive work from different periods.",
   "disambiguating_description": "Lebanese Creative Director professionally based in the United Arab Emirates, with 15+ years across advertising, multimedia, motion, 3D, digital experiences and interactive prototyping.",
@@ -2421,15 +2422,20 @@
     "libraries": [
       {
         "name": "Animation & CGI",
-        "url": "https://joenasr.me/animation-cgi/"
+        "url": "https://joenasr.me/animation-cgi/",
+        "displayed_video_count": 36
       },
       {
         "name": "Campaigns & Video Productions",
-        "url": "https://joenasr.me/video-campaigns/"
+        "url": "https://joenasr.me/video-campaigns/",
+        "viewer_entry_count": 78
       },
       {
         "name": "Interactive Experiences & Digital Projects",
-        "url": "https://joenasr.me/interactive-projects/"
+        "url": "https://joenasr.me/interactive-projects/",
+        "showcase_count": 24,
+        "development_archive_count": 37,
+        "source_record_count": 68
       },
       {
         "name": "Certifications & Credentials",
@@ -2444,7 +2450,12 @@
       },
       {
         "name": "Music & Performance",
-        "url": "https://joenasr.me/music/"
+        "url": "https://joenasr.me/music/",
+        "description": "A lifelong hobby expressed through original compositions, guitar interpretations and recorded performances.",
+        "scope": "Personal music and performance; professional campaign/media music and audio credits remain distinct.",
+        "page_video_count": 80,
+        "searchable_list_count": 57,
+        "source_record_count": 82
       }
     ]
   },
@@ -2510,7 +2521,7 @@
         "verification_note": "Publication DOI and resource type confirmed by official Zenodo API on 2026-11-06 according to the separate research registry; verification scope: DOI and resource type."
       }
     ],
-    "publications_page_visible_entries": 8,
+    "publications_page_visible_entries": 11,
     "zenodo_doi_publications": 6,
     "non_doi_books": [
       {
@@ -2535,6 +2546,17 @@
         "doi": null,
         "evidence": "author-provided Google Play Books screenshot, 2026-11-15",
         "relationship": "separate_retail_book"
+      },
+      {
+        "title": "Mamdani: From Zero to Hero",
+        "type": "Book",
+        "credit_as_displayed": "J. Nasr",
+        "url": "https://mamdani-from-zero-to-hero.vercel.app/",
+        "doi": null,
+        "description": "Through the Eyes of a Doomscroller. An evidence-led study of media narratives.",
+        "publication_type": "Digital book",
+        "evidence": "Published canonical Publications page and matching structured data, 2026-12-19; external source claims retain their own verification scope.",
+        "relationship": "separate_non_doi_publication"
       }
     ],
     "related_distribution_relationships": {
@@ -2542,8 +2564,47 @@
       "harvard_dataverse": "Published dataset 10.7910/DVN/STHUVV is listed separately and linked from the Publications page.",
       "google_play_books": "Retail listings provide additional distribution routes to their respective books."
     },
-    "layer_updated_on": "2026-11-21",
-    "verification_scope": "Six Zenodo DOI records and Google Play Books listings for Dorking and Manipulation are documented in the publication catalogue."
+    "layer_updated_on": "2026-12-19",
+    "verification_scope": "Six Zenodo DOI records retain their original source verification evidence. Five non-DOI publications reflect the current public catalogue; retail or external website links retain their individual source and verification scopes.",
+    "non_doi_publication_count": 5,
+    "non_doi_research_publications": [
+      {
+        "title": "Generative Music Systems",
+        "type": "Report",
+        "credit_as_displayed": "J. Nasr",
+        "url": "https://generative-music-systems.vercel.app/",
+        "doi": null,
+        "description": "Model Architectures, Audio Engineering, and Creative Control. How generative music systems represent audio, learn musical patterns, and respond to creative instructions.",
+        "publication_type": "Research study",
+        "evidence": "Published canonical Publications page and matching structured data, 2026-12-19; external source claims retain their own verification scope.",
+        "relationship": "separate_non_doi_publication"
+      },
+      {
+        "title": "ICF-AI",
+        "type": "Report",
+        "credit_as_displayed": "J. Nasr",
+        "url": "https://icf-ai.vercel.app/icf-ai",
+        "doi": null,
+        "description": "Integrative Causal Framework for Research on AI Systems. A framework for tracing AI phenomena across system conditions, model formation, deployment, interaction, outcomes and feedback.",
+        "publication_type": "Research framework",
+        "evidence": "Published canonical Publications page and matching structured data, 2026-12-19; external source claims retain their own verification scope.",
+        "relationship": "related_non_doi_reference_edition_of_icf_ai_protocol"
+      }
+    ],
+    "non_doi_catalogue_scope": "Five non-DOI catalogue entries, comprising three books and two research/reference publications. The ICF-AI reference edition and DOI protocol are related records, not two unrelated works.",
+    "publication_page_display_order": [
+      "The Composer’s Prompt",
+      "Manipulation: The Fool & The Wise: A study of influence, deception, power and AI",
+      "Dorking: The Art of Search Intelligence",
+      "Generative Music Systems",
+      "ICF-AI",
+      "Mamdani: From Zero to Hero",
+      "MPI-AIR: Multidisciplinary Professional Identity in AI Retrieval: A Bounded Review of Relevant Prior Art",
+      "Quest-MFTS: A Proposed Multimodal XR Simulation Architecture Using Consumer Headsets and Physical Controls",
+      "Quest-XSA: Thermal and UV Sensory Augmentation for Meta Quest",
+      "ICF-AI: An Evidence-Status-Aware Protocol for Documenting Causal Claims in AI Systems",
+      "Tongue as Trackpad: Conceptual Design and Proposed Validation of an Intraoral Capacitive Human–Computer Interface"
+    ]
   },
   "tools_technologies_library": {
     "url": "https://joenasr.me/tools-technologies/",
@@ -2655,7 +2716,7 @@
   },
   "interactive_research_classification_2026_11_02": {
     "interactive_collection_url": "https://joenasr.me/interactive-projects/",
-    "interactive_visible_entries": 67,
+    "interactive_visible_entries": 24,
     "interactive_catalog_records": 68,
     "non_showcase_release": "RoboSim is a related itch.io release under the RoboWebSim showcase entry.",
     "research_and_educational_records": [
@@ -2671,6 +2732,11 @@
     ],
     "classification": "Research, publication, conceptual and educational documentation",
     "research_route": "https://joenasr.me/publications/",
-    "boundary": "Research and educational records retain their documented sources and individually established DOI identifiers. The 51-entry evidence registry is a separate collection."
+    "boundary": "Research and educational records retain their documented sources and individually established DOI identifiers. The 51-entry evidence registry is a separate collection.",
+    "previous_recorded_visible_entries": 67,
+    "development_archive_entries": 37,
+    "interactive_public_page_schema_items": 61,
+    "current_inventory_updated_on": "2026-12-19",
+    "inventory_scope": "24 curated showcase entries and 37 development archive entries on the page; 68 machine-readable records, including hidden and related release records."
   }
 }
