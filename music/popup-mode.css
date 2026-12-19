@@ -160,9 +160,12 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 60px;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 88px;
     min-width: 0;
-    padding: 8px;
+    padding: 10px 8px;
+    color: var(--oj-text-light);
     background: var(--oj-ink-900);
     border: 1px solid var(--oj-line-dark);
     text-decoration: none;
@@ -174,10 +177,23 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
   .music-streaming-link img {
     display: block;
     width: 112px;
-    height: auto;
+    height: 34px;
     max-width: 100%;
     object-fit: contain;
   }
+  .music-streaming-title {
+    font: 700 var(--oj-text-small)/1.3 var(--oj-font-sans);
+    text-align: center;
+  }
   .music-streaming-apple img { width: 118px; }
   .music-streaming-soundcloud img { width: 143px; }
+}
+
+@layer pages {
+  /* In dark popup mode override the paper-surface record-action colour only. */
+  html.music-popup #video-list .video-links > a,
+  html.music-popup #video-list .video-links > a:is(:hover, :focus-visible) {
+    color: var(--oj-accent);
+    border-bottom-color: var(--oj-accent);
+  }
 }
