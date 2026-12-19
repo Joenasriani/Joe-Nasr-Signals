@@ -55,9 +55,9 @@
 
 #interactive-featured .nw-experience-number{display:none}
 
-/* Artwork determines its own thumbnail proportions: no empty surround. */
-#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art{display:block;aspect-ratio:auto!important;height:auto!important;padding:0;background:transparent}
-#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+/* Keep exploring: square project thumbnails, one size, aligned, with no empty surround (Joe, 19 Dec). */
+#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art{display:block;aspect-ratio:1!important;height:auto!important;padding:0;background:transparent;overflow:hidden}
+#experience-continuation .oj-collection-item[data-format=artwork] .oj-collection-art img{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
 #experience-continuation .oj-collection-position,#experience-continuation .oj-collection-current{display:none}
 
 

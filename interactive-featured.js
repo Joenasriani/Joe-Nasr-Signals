@@ -126,8 +126,10 @@
       article.append(source);
       return {
         id: key, title: record.title, meta: record.category,
-        image: article.querySelector('img')?.getAttribute('src'),
-        href: '/interactive-projects/', format: article.querySelector('img') ? 'artwork' : 'landscape'
+        // Keep exploring uses each project's square thumbnail, the same one the archive page shows,
+        // so every cover is square, the same size and aligned (Joe, 19 Dec). The popup keeps the original artwork.
+        image: '/assets/interactive-thumbs/' + record.id + '-512.webp',
+        href: '/interactive-projects/', format: 'artwork'
       };
     }
 
