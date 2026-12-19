@@ -153,7 +153,7 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
   }
   .music-streaming-links {
     display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 8px;
   }
   .music-streaming-link {
@@ -189,16 +189,20 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
   .music-streaming-anghami img { width: 138px; }
   .music-streaming-deezer img { width: 150px; }
   .music-streaming-soundcloud img { width: 176px; height: 44px; }
-  @media (max-width: 900px) {
+  .music-streaming-reverbnation { gap: 6px; font: 600 15px/1.15 var(--oj-font-sans); white-space: nowrap; }
+  .music-streaming-reverbnation img { flex: 0 0 22px; width: 22px; height: 23px; }
+  @media (max-width: 1100px) {
     .music-streaming-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .music-streaming-link:nth-child(4) { grid-column: 2 / span 2; }
-    .music-streaming-link:nth-child(5) { grid-column: 4 / span 2; }
   }
   @media (max-width: 600px) {
     .music-streaming-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .music-streaming-link { min-height: 64px; padding: 8px 10px; }
-    .music-streaming-link:nth-child(4) { grid-column: span 2; }
-    .music-streaming-link:nth-child(5) { grid-column: 2 / span 2; }
+    .music-streaming-reverbnation { font-size: 13px; gap: 5px; }
+    .music-streaming-reverbnation img { flex-basis: 18px; width: 18px; height: 19px; }
+  }
+  @media (max-width: 360px) {
+    .music-streaming-reverbnation { font-size: 11px; gap: 4px; }
+    .music-streaming-reverbnation img { flex-basis: 16px; width: 16px; height: 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .music-streaming-link { transition: none; }

@@ -148,10 +148,12 @@ class RetrievalSyncTests(unittest.TestCase):
         self.assertNotIn('aria-labelledby="streaming-heading"', music)
         urls = re.findall(r'href="([^"]+)"', strip.group(1))
         self.assertEqual(urls, read_schema('music/index.html')['about']['sameAs'])
-        self.assertEqual(len(urls), 5)
+        self.assertEqual(len(urls), 6)
+        self.assertEqual(music.count('href="https://www.reverbnation.com/joenasr"'), 1)
+        self.assertEqual(urls[-1], 'https://www.reverbnation.com/joenasr')
         self.assertEqual(urls[0], 'https://soundcloud.com/joenasrmusic')
         self.assertNotIn('music-streaming-title', strip.group(1))
-        self.assertEqual(len(re.findall(r'aria-label="Joe Nasr on [^"]+"', strip.group(1))), 5)
+        self.assertEqual(len(re.findall(r'aria-label="Joe Nasr on [^"]+"', strip.group(1))), 6)
         identity = (ROOT / 'identity.json').read_text()
         for url in urls:
             for source in (identity, (ROOT / 'llms.txt').read_text(), (ROOT / 'README.md').read_text()):
