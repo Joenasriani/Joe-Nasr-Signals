@@ -1,0 +1,149 @@
+@layer legacy{
+/* Ventures share the homepage's paper, type and expanding detail treatment. */
+.nw-ventures,
+.nw-ventures *,
+.nw-venture-dialog,
+.nw-venture-dialog * { box-sizing: border-box; }
+.nw-ventures {
+  margin: 0; padding: clamp(56px, 6vw, 88px) var(--nw-gutter, 32px);
+  scroll-margin-top: 78px;
+}
+.nw-ventures-heading {
+  display: grid; gap: 16px; margin-bottom: clamp(28px, 3vw, 40px);
+}
+.nw-ventures-heading .nw-kicker {
+  display: inline-block; padding: 6px 10px;
+  background: var(--nw-yellow, var(--oj-accent)); color: var(--nw-dark, var(--oj-ink-800));
+}
+.nw-ventures h2 {
+  max-width: 12ch; margin: 0; color: inherit;
+  font: 700 clamp(42px, 5.6vw, 84px)/1.02 var(--oj-font-sans);
+  letter-spacing: -.06em;
+}
+.nw-ventures-heading > p {
+  max-width: 62ch; margin: 0; color: var(--oj-muted-light);
+  font: 400 14px/1.65 var(--oj-font-sans);
+}
+.nw-venture-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 40px); margin: 0; padding: 0; list-style: none;
+}
+.nw-venture-grid > li { min-width: 0; }
+.nw-venture-card { display: block; color: inherit; text-decoration: none; }
+.nw-venture-card figure { margin: 0; }
+.nw-venture-card-image {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: contain;
+  background: #fff; border: 1px solid var(--nw-yellow, var(--oj-accent));
+}
+.nw-venture-card[data-venture-open="apex-innovate"] .nw-venture-card-image {
+  background: #0a0c0b;
+}
+.nw-venture-card-label {
+  display: grid; grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: start; gap: 12px; margin-top: 20px;
+}
+.nw-venture-card h3 {
+  margin: 0; color: inherit; font: 700 clamp(24px, 2.2vw, 34px)/1.12 var(--oj-font-sans);
+  letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+.nw-venture-card p {
+  margin: 9px 0 0; color: var(--oj-muted-light);
+  font: 400 13px/1.55 var(--oj-font-sans);
+}
+.nw-venture-card svg {
+  width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 240ms ease;
+}
+.nw-venture-card::after {
+  content: ''; display: block; height: 3px; margin-top: 22px;
+  background: var(--nw-yellow, var(--oj-accent)); transform: scaleX(0);
+  transform-origin: left; transition: transform 280ms var(--oj-ease-out);
+}
+.nw-venture-card:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.nw-venture-card:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+.nw-venture-card:focus-visible { outline: 3px solid var(--oj-accent-deep); outline-offset: 6px; }
+
+.nw-venture-dialog {
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: var(--oj-ink-900); color: var(--nw-light, var(--oj-text-light));
+  font-family: var(--oj-font-sans); overscroll-behavior: contain;
+}
+.nw-venture-dialog[open] { display: grid; grid-template-rows:auto minmax(0,1fr); }
+.nw-venture-dialog [hidden] { display: none !important; }
+.nw-venture-dialog::backdrop { background: #080d13ed; }
+.nw-venture-dialog[data-transition="opening"]::backdrop { animation: nw-venture-backdrop-in 440ms ease both; }
+.nw-venture-dialog[data-transition="closing"]::backdrop { animation: nw-venture-backdrop-out 340ms ease both; }
+.nw-venture-dialog[data-transition="closing"] > * { pointer-events: none; }
+
+.nw-venture-dialog :is(a, button):focus-visible { outline: 2px solid var(--nw-yellow, var(--oj-accent)); outline-offset: 4px; }
+.nw-venture-content {
+  min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  padding: clamp(32px, 4.5vw, 72px) var(--nw-gutter, 32px) clamp(40px, 5vw, 80px);
+  scrollbar-gutter: stable;
+}
+.nw-venture-detail { width: 100%; max-width: 1600px; margin: 0 auto; }
+.nw-venture-intro {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start; gap: clamp(28px, 4.5vw, 76px);
+}
+.nw-venture-copy .nw-kicker { color: var(--nw-yellow, var(--oj-accent)); }
+.nw-venture-copy h2 {
+  margin: 0 0 24px; color: inherit;
+  font: 700 clamp(42px, 5.2vw, 82px)/1.02 var(--oj-font-sans);
+  letter-spacing: -.06em; overflow-wrap: anywhere;
+}
+.nw-venture-copy > p { max-width: 44ch; margin: 0 0 20px; color: var(--oj-legacy-bac5ce); font: 400 16px/1.65 var(--oj-font-sans); }
+.nw-venture-copy .nw-venture-role { padding-top: 20px; margin-top: 26px; border-top: 1px solid var(--oj-line-dark-strong); font-size: 12px; }
+.nw-venture-site {
+  display: inline-flex; align-items: center; gap: 20px; min-height: 44px;
+  margin-top: 8px; padding-block: 8px; border-bottom: 1px solid #ffd21f80;
+  color: var(--nw-yellow, var(--oj-accent)); text-decoration: none; font: 600 14px/1.5 var(--oj-font-sans);
+}
+.nw-venture-site:hover { border-bottom-color: var(--nw-yellow, var(--oj-accent)); }
+.nw-venture-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+.nw-venture-screenshot { min-width: 0; margin: 0; }
+.nw-venture-screenshot img { display: block; width: 100%; height: auto; object-fit: contain; border: 1px solid var(--oj-line-dark-strong); background: #fff; }
+.nw-venture-screenshot figcaption { margin-top: 12px; color: var(--oj-muted-dark); font: 400 11px/1.5 var(--oj-font-sans); }
+.nw-venture-sections {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px);
+  padding-top: 30px; border-top: 1px solid var(--oj-line-dark-strong);
+}
+.nw-venture-sections h3 { margin: 0 0 14px; color: var(--nw-light, var(--oj-text-light)); font: 600 18px/1.3 var(--oj-font-sans); letter-spacing: -.02em; }
+.nw-venture-sections p { margin: 0; color: var(--oj-legacy-bac5ce); font: 400 14px/1.7 var(--oj-font-sans); }
+.nw-venture-sections a { color: inherit; text-underline-offset: 4px; }
+@keyframes nw-venture-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nw-venture-backdrop-out { from { opacity: var(--venture-backdrop-opacity, 1); } to { opacity: 0; } }
+@media (max-width: 1000px) {
+  .nw-venture-card h3 { font-size: 25px; }
+  .nw-venture-intro { grid-template-columns: minmax(0, 1fr); }
+  .nw-venture-copy > p { max-width: 65ch; }
+  .nw-venture-screenshot { width: 100%; max-width: 1000px; }
+}
+@media (max-width: 760px) {
+  .nw-ventures-heading { display: block; }
+  .nw-ventures-heading > p { max-width: 40ch; margin-top: 20px; }
+  .nw-venture-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .nw-venture-card h3 { font-size: clamp(26px, 6vw, 34px); }
+  .nw-venture-card-label { margin-top: 16px; }
+  .nw-venture-card::after { margin-top: 16px; }
+  .nw-venture-dialog[open] { grid-template-rows:auto minmax(0,1fr); }
+  
+  .nw-venture-content { padding: 30px 20px 44px; }
+  .nw-venture-copy h2 { font-size: clamp(40px, 9vw, 64px); }
+  .nw-venture-copy > p { font-size: 15px; }
+  .nw-venture-sections { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nw-ventures *, .nw-venture-dialog, .nw-venture-dialog::backdrop { animation: none !important; transition: none !important; }
+}
+
+/* Compact supporting context beneath the venture banners. */
+.nw-ventures .nw-venture-background { margin:24px 0 0; padding:0; border:0; max-width:none; }
+.nw-ventures .nw-venture-background > summary { justify-content:flex-start; gap:12px; width:fit-content; padding:10px 0; min-height:44px; color:var(--oj-muted-light); font-size:13px; font-weight:500; }
+.nw-ventures .nw-venture-background > summary span { font-size:18px; line-height:1; }
+.nw-ventures .nw-venture-background[open] > summary span { transform:rotate(45deg); }
+.nw-ventures .nw-venture-background .nw-detail-body { padding-top:16px; padding-bottom:0; }
+}/* end legacy layer */

@@ -16,8 +16,31 @@ def validate(root=ROOT):
     identity = read('identity.json')
     registry = read('projects.json')
     guide = (root / 'llms.txt').read_text()
-    assert html == render(html), 'Initial archive differs from interactive records'
-    assert 'aria-label="Search work, role or discipline"' in html, 'Search accessible label missing'
+    if '<body class="nw-home">' in html:
+        # Approved consolidation moved the thirteen source notes into collections.
+        # Validate their actual destinations and usable source evidence, rather
+        # than requiring the removed duplicate homepage catalogue/search UI.
+        from bs4 import BeautifulSoup
+        navigation = (root / 'homepage-navigation.js').read_text()
+        destinations = json.loads(re.search(r'const destinations = (\{.*?\});', navigation, re.S).group(1))
+        note_routes = ('video-campaigns', 'animation-cgi', 'interactive-projects', 'music', 'training-workshops-lectures')
+        source_notes = {}
+        for route in note_routes:
+            document = BeautifulSoup((root / route / 'index.html').read_text(), 'html.parser')
+            for note in document.select('article.source-note[id^="signal-"]'):
+                note_id = note['id']
+                assert note_id not in source_notes, 'Duplicate relocated source record: ' + note_id
+                source_notes[note_id] = route
+                assert note.h3 and note.h3.get_text(strip=True) and note.p and note.p.get_text(strip=True), 'Incomplete relocated source record: ' + note_id
+                links = note.select('a[href]')
+                assert len(links) == 1 and links[0]['href'].startswith('https://'), 'Missing relocated source evidence: ' + note_id
+                assert destinations.get(note_id) == '/' + route + '/#' + note_id, 'Relocated source navigation mismatch: ' + note_id
+        assert set(source_notes) == {f'signal-{i:03}' for i in range(1, 14)}, 'Relocated source inventory mismatch'
+        collection_html = (root / 'interactive-projects/index.html').read_text()
+        assert 'aria-label="Search projects"' in collection_html, 'Search accessible label missing'
+    else:
+        assert html == render(html), 'Initial archive differs from interactive records'
+        assert 'aria-label="Search work, role or discipline"' in html, 'Search accessible label missing'
     assert 'editorial_notability_status' not in identity['public_evidence_update_2026_10_04'], 'Internal editorial audit status in public identity'
     assert 'Independent-editorial status:' not in guide, 'Internal editorial audit status in machine guide'
     assert 'ReverbNation is historical in time but remains a high-value route' not in guide, 'Unavailable historical site promoted to active route'
@@ -34,7 +57,7 @@ def validate(root=ROOT):
         assert node and title in node['name'] and node['author']['@id'] == ORIGIN + '#joe-nasr', 'Missing supported book schema: ' + title
     interactive = ORIGIN + 'interactive-projects/'
     assert not (root / 'games.html').exists(), 'Retired games.html must remain deleted'
-    assert interactive in html and interactive in guide and interactive in json.dumps(identity), 'Missing integrated canonical interactive collection'
+    assert (interactive in html or 'href="/interactive-projects/"' in html) and interactive in guide and interactive in json.dumps(identity), 'Missing integrated canonical interactive collection'
     for path in ('games.json', 'games-development.json'):
         url = ORIGIN + path
         assert url in guide and url in json.dumps(identity), 'Missing direct catalog route: ' + path
@@ -84,12 +107,14 @@ def validate(root=ROOT):
     for text in ('audit_state', 'pending_fix', 'Correct the native', 'Working native-platform audit'):
         assert text not in native_text, 'Private correction instructions in public snapshot'
     assert 'HISTORICAL_NATIVE_PLATFORM_SNAPSHOT' in native_text
-    # Wording revised in 950a156 ("reduce redundant identity mentions"); the
-    # evidence boundary must stay identical in the visible page and identity.json.
+    # Preserve the precise machine-readable provenance while allowing concise public
+    # credit copy. A production reference is not independent verification of the editor credit.
     editor_boundary = 'Editor credit recorded in project documentation; Navigation Films sources provide production context.'
     assert 'evidence_boundary' in identity['selected_historical_work'][0]
     assert identity['selected_historical_work'][0]['evidence_boundary'] == editor_boundary, 'Editor evidence boundary drift in identity.json'
-    assert html.count(editor_boundary) == 2, 'Editor evidence boundary missing from visible HTML or JSON-LD'
+    visible_credit_html = (root / 'video-campaigns/index.html').read_text() if '<body class="nw-home">' in html else html
+    visible_boundary = 'Editor credit: project records. Production references: Navigation Films.' if '<body class="nw-home">' in html else editor_boundary
+    assert visible_boundary in visible_credit_html and editor_boundary in json.dumps(graph, ensure_ascii=False), 'Editor evidence boundary missing from visible HTML or JSON-LD'
     assert 'The editor credit is recorded in project documentation.' in guide, 'Editor evidence boundary missing from AI guide'
     surface = next(s for s in identity['public_surface_registry'] if s['id'] == 'reverbnation')
     assert surface['temporal_state'] == 'HISTORICAL' and surface['retrieval_state'] == 'ACTIVE_QUERY_SPECIFIC'

@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-12-08
+**Updated:** 2026-12-19
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -15,39 +15,32 @@ Joe Nasr (Joseph Ribal Nasr) maintains a canonical identity and work archive lin
 - Project catalogue: `projects.json` and the five detail files in `data/`
 - AI-readable identity guide: `llms.txt`
 - Credential evidence catalog: `certifications/credentials.json`; collection schema: `certifications/collection-schema.json`
-- Public collections: `training-workshops-lectures/`, `publications/`, `certifications/`, `interactive-projects/`, `video-campaigns/`, `music/`, `tools-technologies/`
+- Public collections: `training-workshops-lectures/`, `publications/`, `certifications/`, `interactive-projects/`, `video-campaigns/`, `music/`, `tools-technologies/`, `animation-cgi/`, `faq/`
 - Canonical discovery: `sitemap.xml` and `robots.txt`
 - Repository directory and inventory: `README.md`
 
 ## Website directory
 
-The canonical Signals website contains eight indexable pages. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
+The prepared newwebsite release contains ten indexable routes. The eight-route inventory was checked during the December 8 canonical migration; all eight returned HTTP 200. Earlier November 30 checks used the then-canonical www host.
 
 | Page | Canonical URL | Content |
 | --- | --- | --- |
 | Signals | https://joenasr.me/ | Professional identity, practice domains, selected references and FAQ |
 | Training, Workshops & Lectures | https://joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
-| Research & Publications | https://joenasr.me/publications/ | Eight publication entries: six Zenodo works and two retail books |
+| Research & Publications | https://joenasr.me/publications/ | 11 catalogue entries: six DOI records and five non-DOI editions |
 | Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
-| Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 200 viewer entries and 201 source records |
-| Music & Performance | https://joenasr.me/music/ | 82 video records and music platform routes |
+| Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 24 showcase entries and a 37-entry development archive; 68 machine-readable records including a related release |
+| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 78 brand campaign viewer entries; 196 source video records in the public catalogue (201 historically recorded) |
+| Animation & CGI | https://joenasr.me/animation-cgi/ | 36 animation, CGI and motion source videos |
+| FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
+| Music & Performance | https://joenasr.me/music/ | 80 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The sitemap enumerates the eight canonical indexable pages. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
-| Canonical URL | Source lastmod |
-| --- | --- |
-| https://joenasr.me/ | 2026-12-08 |
-| https://joenasr.me/training-workshops-lectures/ | 2026-11-30 |
-| https://joenasr.me/publications/ | 2026-11-30 |
-| https://joenasr.me/certifications/ | 2026-11-30 |
-| https://joenasr.me/interactive-projects/ | 2026-11-30 |
-| https://joenasr.me/video-campaigns/ | 2026-11-30 |
-| https://joenasr.me/music/ | 2026-11-30 |
-| https://joenasr.me/tools-technologies/ | 2026-11-30 |
+`sitemap.xml` lists the ten canonical indexable routes, each with `lastmod` 2026-12-19, the date the curated newwebsite release was prepared: https://joenasr.me/, /training-workshops-lectures/, /publications/, /certifications/, /interactive-projects/, /video-campaigns/, /music/, /tools-technologies/, /faq/ and /animation-cgi/. If the merge happens on a later day after further content changes, update `lastmod` to that day. Earlier production source checks were 2026-12-08 for the homepage and 2026-11-30 for the other original eight pages.
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
@@ -69,15 +62,15 @@ Confirm the saved source, CI results, deployment and live production response as
 
 - 25 canonical delivered-training organization records.
 - 51 broader project evidence records.
-- 67 interactive showcase entries and 68 interactive machine-readable collection records.
-- Eight publication entries: six Zenodo DOI works and two separately listed books.
+- 24 interactive showcase entries, a 37-entry development archive, and 68 interactive machine-readable collection records.
+- 11 publication entries: six DOI records and five non-DOI editions; the ICF-AI edition and protocol are related records.
 - 65 documented credential records across nine disciplines.
-- 200 campaign viewer entries and 201 video source records.
-- 82 music video records.
+- 78 campaign viewer entries and 36 animation entries; 196 video records in the public source catalogue (201 historically recorded).
+- 82 music source records; 80 videos on the page, 57 in the list after repeat recordings.
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
 
-Publications display sequence: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI; Tongue as Trackpad.
+Publications display sequence: Books & research volumes: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems; ICF-AI; Mamdani: From Zero to Hero. Research papers & protocols: MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI protocol; Tongue as Trackpad.
 
 ## Canonical domain and discovery maintenance – 2026-11-30
 
@@ -106,3 +99,28 @@ Run `python scripts/validate_site_integrity.py` alongside the existing synchroni
 ### Google live inspection follow-up – 2026-12-08
 
 Search Console live homepage test succeeded and read https://joenasr.me/ as the declared canonical, with crawl and indexing allowed. The saved Google Index report still uses the November 30 redirect crawl; a new homepage indexing request was accepted, not proof of indexing. Google detected one valid ProfilePage and one valid Dataset. The optional day-only ProfilePage `dateModified` value was removed because Google expects a DateTime; no historical clock time was invented. The original date remains in prior source history. Dataset optional `creator` and `license` warnings remain pending authoritative attribution/licensing evidence; do not invent them.
+
+## Release preparation – 17 December 2026
+
+Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation now has 36 entries and the brand campaign selection has 78 (curated 19 December; see below). The source video catalogue has 196 records; the original 201-record snapshot is retained in Git history. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+
+## Curation and footer – 19 December 2026
+
+Prepared on newwebsite only. Earlier curation snapshot (before the final owner-directed removals and duplicate correction): Campaigns 78 (13 working files hidden; one additional owner-directed video removal; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` then held 200 records (now 196; all five owner-removed entries remain only in Git history); `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`). For release, `sitemap.xml` gives all ten routes `lastmod` 2026-12-19, and the unlinked `preview-responsive.html` review utility was removed so it is not published.
+
+## Design system migration – 18 December 2026 (in progress, newwebsite only)
+
+The site is being consolidated into the ONEJOE design system without changing its approved look. Read `docs/design-system/README.md` before editing any style; the decision register is in `docs/design-system/PHASE1_BASELINE_AND_PROPOSAL.md` §10 and progress in `docs/design-system/PHASE3_LOG.md`.
+
+- Tokens and layer order: `design-system/tokens.css`, loaded first on every page. Shared components: `design-system/components/`; module rules: `design-system/modules/`.
+- All earlier CSS sits in the lowest layer, `@layer legacy`. Never add a new override or “fix” stylesheet: change the component or module that owns the element and delete the legacy rules it replaces.
+- The header is identical on all 12 pages and the collection footer has one structure; see the README for the markup.
+- Visual baseline: branch `design-baseline`, set `2026-12-17-v2` (254 captures, 9 widths). Capture and compare with `scripts/capture_design_baseline.py` and `scripts/compare_design_baseline.py`.
+- Checks: `python scripts/validate_design_system.py` (ratchet: counts may only fall; CI workflow “Design system”), `python scripts/design_system/test_shell_browser.py`, plus the existing validators and tests above.
+- Protected creative experiences (Joe, 18 Dec): never redesign, simplify, replace or remove Three.js scenes, homepage strips, popup pages and media, bookshelf/book opening, music wall, training photography, ventures presentations, games/AR/VR/gestures, hero artwork, signature animations or footer typography. Run `scripts/design_system/test_experiences.py` before and after any shared change.
+- Progress: step 0 (legacy layer), group 1 (shared header and footer, approved) group 2 (surfaces: homepage module surfaces in `design-system/modules/home.css`, page hero band, D4/D5/D5a) and group 3 (typography: JetBrains Mono, Inter everywhere else, D7 floors, section index and collection notes components, footer readability) group 4 (popup bars, buttons, record actions, filter bars, 24/44 px targets) and group 5 (Interactive square matte + typographic plates + row alignment; YouTube IDs hidden on records) and group 6 (one page edge on `--oj-gutter`, double insets removed, notes close collections, phone client rows, interface motion tokens) verified on 18 December. Group 7 is next. Open: Animation page gutter (58 px) left for Joe. A new Interactive record without artwork needs a `<figure class="project-plate" aria-hidden="true"><span>Category</span><strong>Name</strong></figure>` as its first child. New popups use `<div class="oj-popup-bar"><span>Label / Sub</span><button …>Close <span aria-hidden="true">×</span></button></div>`. Footer surface variant: add `data-surface="dark"` on pages that end on a dark field. D12 approved with refinements; D16 option B (square matte); D6 deferred; D1 unchanged.
+- PR #105 (newwebsite → main) stays a draft with auto-merge disabled until Joe signs off the whole system.
+
+**Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.
+
+**Animation selection update (19 December 2026):** four owner-selected videos were removed from Animation & CGI and the active video catalogue (now 36 and 196 entries respectively). Two specified project titles no longer contain “Personal”. The original records remain in Git history; the campaign selection remains 78 and music is unchanged.

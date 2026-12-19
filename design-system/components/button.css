@@ -1,0 +1,24 @@
+/* Buttons (D8, D10): one filled primary and one outline secondary; the text-arrow action is
+   in record-actions.css. 44 px targets, Inter 600 11 px capitals, lightly tracked.
+   Primary is the strongest fill for its surface: ink with accent text on light pages, accent
+   with ink text on dark pages (set --oj-btn-surface: dark on the page or module). */
+@layer components {
+  .oj-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-sizing: border-box; min-height: 44px; margin: 0; padding: 0 12px;
+    border: 1px solid; border-radius: 0; box-shadow: none; cursor: pointer;
+    font: 600 var(--oj-text-meta)/1.2 var(--oj-font-sans); letter-spacing: .02em; text-transform: uppercase;
+    text-decoration: none; white-space: normal; text-align: center;
+  }
+  .oj-btn--primary { background: var(--oj-ink-800); color: var(--oj-accent); border-color: var(--oj-ink-800); }
+  .oj-btn--primary:hover { background: var(--oj-accent); color: var(--oj-ink-800); border-color: var(--oj-accent); }
+  .oj-btn--secondary { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+  .oj-btn--secondary:hover { border-color: currentColor; }
+  .oj-btn:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 3px; }
+  .oj-btn:disabled, .oj-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+  @media (max-width: 1100px) { .oj-btn { padding: 0 10px; } }
+
+  .oj-on-dark .oj-btn--primary { background: var(--oj-accent); color: var(--oj-ink-800); border-color: var(--oj-accent); }
+  .oj-on-dark .oj-btn--primary:hover { background: var(--oj-accent-hover); border-color: var(--oj-accent-hover); }
+}

@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install HTML validation dependency
+        run: python -m pip install beautifulsoup4==4.13.4
       - name: Check LinkedIn summaries and visible FAQ schema
         run: python scripts/sync_linkedin_records.py --check
       - name: Validate published structured data and category records

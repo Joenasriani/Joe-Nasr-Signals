@@ -1,0 +1,108 @@
+{
+  "version": "1.1",
+  "created": "2026-12-15",
+  "branch": "newwebsite",
+  "module": "Featured Publications / Spatial Reading Room",
+  "anchor": "#featured-publications",
+  "sourceArchive": "/publications/",
+  "sectionBackground": "#F1EFEA",
+  "previousStripBackground": "#151E25",
+  "reviewedMotionReferences": [
+    {
+      "file": "02_selected_reference_b_1000578170.mp4",
+      "drive": "https://drive.google.com/file/d/16w-x1VJ-McpF5aFrtv0ob6JsRhlitwGR/view",
+      "duration_s": 19.3,
+      "observed": "A varied front-facing archive field; selecting one item expands to a full-page detail with title/meta and side index; item switching and reverse-close.",
+      "adaptation": "Modal reading-room expansion; persistent index with four publications; preserve referential scope and accessibility."
+    },
+    {
+      "file": "01_reference_a_1000578238.mp4",
+      "drive": "https://drive.google.com/file/d/1N_nBBvpBtd4qtzuUSlQsVvYBJ27Nswd-/view",
+      "duration_s": 7.871,
+      "observed": "Spaced images floating with different rotations around an open center; scene drifts and switches focus.",
+      "adaptation": "Deliberately irregular book placement, slight perspective lift, small pointer parallax and staggered reveal."
+    }
+  ],
+  "unavailableOlderVideos": "Eight older reference videos were described in docs/NEWWEBSITE_DESIGN.md but their original bytes were not present in the newwebsite/reference folder. Do not claim a fresh frame-by-frame review of them.",
+  "entries": [
+    {
+      "key": "composers",
+      "title": "The Composer’s Prompt",
+      "category": "Book",
+      "id": "10.5281/zenodo.23689714",
+      "primaryUrl": "https://play.google.com/store/books/details/Joe_Nasr_The_Composer_s_Prompt?id=w3QmEgAAQBAJ",
+      "image": "assets/publications-featured/composers.jpg",
+      "imageBlob": "fc08e217e7248bc8ffcff02ba0956e5d5c2dd22f",
+      "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/w3QmEgAAQBAJ?fife=w480-h690",
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Homepage shows only the Google Play Books link, like Manipulation (Joe, 18 Dec). The Zenodo DOI in id refers to the same book; do not present as separate publications",
+      "previousBlob": "5e3b4f3a826518c5cc83db82bbe7f0114f74466b",
+      "imageDimensions": [
+        480,
+        690
+      ]
+    },
+    {
+      "key": "manipulation",
+      "title": "Manipulation: The Fool & The Wise",
+      "category": "Ebook",
+      "primaryUrl": "https://play.google.com/store/books/details/J_Nasr_Manipulation_The_Fool_The_Wise?id=26EuEgAAQBAJ",
+      "image": "assets/publications-featured/manipulation.jpg",
+      "imageBlob": "eacc8cbe6abe518d8d58abdafd12198a5b07641d",
+      "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/26EuEgAAQBAJ?fife=w480-h690",
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Non-DOI retail book listing; 404 pages from existing ONEJOE public record",
+      "previousBlob": "86a65736da3a8d60f3f819d9f31681142348bfee",
+      "imageDimensions": [
+        480,
+        690
+      ]
+    },
+    {
+      "key": "dorking",
+      "title": "Dorking: The Art of Search Intelligence",
+      "category": "Ebook",
+      "primaryUrl": "https://dorking-mu.vercel.app/",
+      "image": "assets/publications-featured/dorking.jpg",
+      "imageBlob": "915cfd49069bccefefefa4b0967b3c0e71915c9f",
+      "originalImage": "https://play.google.com/books/publisher/content/images/frontcover/cy4nEgAAQBAJ?fife=w480-h690",
+      "imageType": "original publisher frontcover image displayed as a full-bleed 480x690 faithful centered crop with no artificial strips",
+      "note": "Existing online reading edition and retail listing of the same book, 66 pages in public collection",
+      "previousBlob": "c33169ec7c53a04d1f5686b36f8b61d5f9d1f2b7",
+      "imageDimensions": [
+        480,
+        690
+      ]
+    },
+    {
+      "key": "quest-xsa",
+      "title": "Quest-XSA: Thermal and UV Sensory Augmentation for Meta Quest",
+      "category": "Technical report",
+      "id": "10.5281/zenodo.23538919",
+      "primaryUrl": "https://doi.org/10.5281/zenodo.23538919",
+      "image": "assets/publications-featured/quest-xsa.webp",
+      "imageType": "the site's own constructed typographic cover (same design as the former on-page HTML/CSS sheet), rendered to an image on 2026-12-18 so the report sits on the book shelf; not the original report cover",
+      "note": "Report is proposed research, not a shipped consumer device",
+      "imageDimensions": [
+        960,
+        1380
+      ]
+    }
+  ],
+  "preservation": [
+    "Existing 8 publication rows, schema and links under /publications/ untouched",
+    "Original 3 cover images faithfully reproduced from author-published retail covers",
+    "No unpublished research claims or invented metrics",
+    "Selected four not duplicates within the homepage",
+    "No production/main, Arabic or canonical identity changes"
+  ],
+  "verificationPlanned": [
+    "Source JS parse",
+    "Four opener→details mapping",
+    "Native dialog close/Escape and indexed switch",
+    "Responsive 360/390/768/desktop layout",
+    "Protected preview rendering via authorized browser",
+    "Unverified if no authenticated browser available"
+  ],
+  "imageFitPolicy": "All three authentic publisher book cover images recaptured as 480x690 object-fit:cover, centered, with no containment padding/letterboxing. Covers and their placeholders share exact dimensions. White content intrinsic to Dorking cover is preserved. Removed cover-frame borders; no redesign or invented artwork."
+}

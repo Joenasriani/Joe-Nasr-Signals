@@ -52,6 +52,15 @@ if __name__ == '__main__':
     args = parser.parse_args()
     path = ROOT / 'index.html'
     current = path.read_text()
+    if '<body class="nw-home">' in current:
+        # There is no duplicate homepage archive to regenerate in the new layout.
+        # Check the relocated source notes and their navigation against the graph.
+        if not args.check:
+            raise SystemExit('Consolidated layout: use --check; no archive rewrite is needed.')
+        from validate_public_graph import validate
+        validate(ROOT)
+        print('Consolidated archive destinations and source records are aligned.')
+        raise SystemExit(0)
     expected = render(current)
     if args.check and current != expected:
         raise SystemExit('Initial archive HTML differs from the interactive records')

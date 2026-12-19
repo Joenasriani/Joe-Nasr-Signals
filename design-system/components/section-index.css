@@ -1,0 +1,7 @@
+/* Section index: the in-page and sibling-collection navigation under a collection hero
+   (Training, Certifications, Interactive, Publications). One type treatment everywhere,
+   matching the header navigation: Inter 600 13 px, sentence case. Placement stays with the page. */
+@layer components {
+  .nw-section-index { font: 600 13px/1.5 var(--oj-font-sans); }
+  .nw-section-index a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; font: inherit; letter-spacing: normal; text-transform: none; }
+}

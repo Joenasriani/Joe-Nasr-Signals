@@ -161,8 +161,7 @@
       "deliverable": "Main music theme.",
       "evidence_summary": "Joe Nasr composed the main music theme for Le2ouna 3al Se7a, directed by Gino Aoun with production executive Hasan Kabani. His published video and historical professional biography document the credit. Source date labels span 2007–2009.",
       "public_urls": [
-        "https://www.youtube.com/watch?v=6clXuMZ_ft0",
-        "https://www.reverbnation.com/joenasr/song/2569067-le2ouna-3al-se7a--tv-show-intro"
+        "https://www.youtube.com/watch?v=6clXuMZ_ft0"
       ],
       "boundaries": [
         "Source dates refer to the respective historical metadata records."
@@ -176,7 +175,15 @@
       "update_note": "Professional role and source record updated on 2026-11-02.",
       "public_retrieval_status": "PUBLICLY_SUPPORTED",
       "evidence_class": "PUBLIC",
-      "public_source_available": true
+      "public_source_available": true,
+      "historical_unavailable_sources": [
+        {
+          "url": "https://www.reverbnation.com/joenasr/song/2569067-le2ouna-3al-se7a--tv-show-intro",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Previously recorded public artifact; current URL returned HTTP 404."
+        }
+      ]
     },
     {
       "id": "SYN-0264",
@@ -253,12 +260,9 @@
       "production_or_agency": null,
       "period": "Historical",
       "joe_role": "Documentary music / introduction cue; broader Stage32 identity: Composer, Sound Designer, Sound Mixer",
-      "deliverable": "ReverbNation artifact titled 'The Battlefield | TV Production - Documentary | Introduction'; Stage32 preserves 'Contemporary Classical - The Battlefield.mp3'.",
-      "evidence_summary": "ReverbNation direct Joe artifact. Stage32 Joe Ribal Nasr media archive contains The Battlefield track and historical documentary/commercial composing context.",
-      "public_urls": [
-        "https://www.reverbnation.com/collection/6299-split-hand-boys",
-        "https://www.stage32.com/media/1064934443476590923"
-      ],
+      "deliverable": "Historical ReverbNation artifact titled 'The Battlefield | TV Production - Documentary | Introduction'; recorded Stage32 artifact titled 'Contemporary Classical - The Battlefield.mp3'.",
+      "evidence_summary": "Historical ReverbNation and Stage32 media records document The Battlefield track and documentary/commercial composing context.",
+      "public_urls": [],
       "boundaries": [
         "Documentary and television production portfolio record."
       ],
@@ -270,9 +274,23 @@
         "ReverbNation"
       ],
       "update_note": null,
-      "public_retrieval_status": "PUBLICLY_SUPPORTED",
-      "evidence_class": "PUBLIC",
-      "public_source_available": true
+      "public_retrieval_status": "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE",
+      "evidence_class": "ESTABLISHED_RECORD",
+      "public_source_available": false,
+      "historical_unavailable_sources": [
+        {
+          "url": "https://www.reverbnation.com/collection/6299-split-hand-boys",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Previously recorded public artifact; current URL returned HTTP 404."
+        },
+        {
+          "url": "https://www.stage32.com/media/1064934443476590923",
+          "checked_on": "2026-12-19",
+          "http_status": 404,
+          "scope": "Previously recorded public artifact; current URL returned HTTP 404."
+        }
+      ]
     },
     {
       "id": "SYN-0257",
@@ -338,7 +356,12 @@
           "url": "https://www.capitald.studio/",
           "checked_on": "2026-10-12",
           "http_status": 404,
-          "scope": "Historical production-company context; individual credit follows separate attribution evidence."
+          "scope": "Historical production-company context; individual credit follows separate attribution evidence.",
+          "latest_observation": {
+            "checked_on": "2026-12-19",
+            "http_status": 503,
+            "scope": "Current availability remains unresolved."
+          }
         }
       ]
     }

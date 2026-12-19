@@ -1,96 +1,224 @@
+"""Navigation and archive boundaries for the approved homepage and release routes.
+External players are not playback-tested by this suite.
+"""
 import os
 import re
 import unittest
+import functools
+import http.server
+import threading
+from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
-BASE = os.environ.get("SIGNALS_TEST_URL", "http://127.0.0.1:8765").rstrip("/")
-ROUTES = ["training-workshops-lectures", "certifications", "tools-technologies", "music", "publications", "interactive-projects", "video-campaigns"]
+BASE = os.environ.get('SIGNALS_TEST_URL', 'http://127.0.0.1:8765').rstrip('/')
+ROUTES = ['training-workshops-lectures', 'certifications', 'tools-technologies', 'music', 'publications', 'interactive-projects', 'video-campaigns', 'animation-cgi', 'faq']
 
 class NavigationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        global BASE
+        cls.server = None
+        if 'SIGNALS_TEST_URL' not in os.environ:
+            class QuietHandler(http.server.SimpleHTTPRequestHandler):
+                def log_message(self, *args): pass
+            cls.server = http.server.ThreadingHTTPServer(('127.0.0.1',0), functools.partial(QuietHandler, directory=str(Path(__file__).resolve().parents[1])))
+            threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+            BASE = f'http://127.0.0.1:{cls.server.server_port}'
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch()
+        options = {'args': ['--no-sandbox']}
+        if os.environ.get('CHROMIUM_EXECUTABLE'):
+            options['executable_path'] = os.environ['CHROMIUM_EXECUTABLE']
+        cls.browser = cls.pw.chromium.launch(**options)
 
     @classmethod
     def tearDownClass(cls):
         cls.browser.close()
         cls.pw.stop()
+        if cls.server:
+            cls.server.shutdown()
+            cls.server.server_close()
 
-    def assert_target(self, page, fragment):
-        self.assertTrue(fragment.startswith("#"))
-        target = page.locator(fragment)
-        self.assertEqual(target.count(), 1)
-        self.assertTrue(target.is_visible())
-        page.wait_for_function("""hash => {
-            const el = document.getElementById(hash.slice(1));
-            const header = document.querySelector('.site-header');
-            if (!el || !header) return false;
-            const marker = el.querySelector('.section-label') || el.querySelector('h2') || el;
-            const rect = marker.getBoundingClientRect();
-            return rect.top >= header.getBoundingClientRect().bottom - 2 && rect.top < innerHeight;
-        }""", arg=fragment, timeout=8000)
-
-    def test_navigation_and_returns(self):
-        for width in (1440, 375):
+    def test_routes_and_return_anchors(self):
+        for width in [360, 390, 768, 1440]:
             with self.subTest(width=width):
-                page = self.browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                # Keep canonical same-origin navigation local in CI.
-                page.route("https://joenasr.me/**", lambda route: route.fulfill(status=302, headers={"Location": BASE + urlsplit(route.request.url).path + ("?" + urlsplit(route.request.url).query if urlsplit(route.request.url).query else "")}))
-                try:
-                    page.goto(BASE + "/", wait_until="load")
-                    nav = page.locator(".header-nav")
-                    self.assertTrue(nav.evaluate("(e) => e.scrollWidth <= e.clientWidth + 1"))
-                    self.assertEqual(page.locator("#methodTitle").inner_text(), "Collections & Resources")
-                    sizes = page.locator("#practiceTitle, #archiveTitle, #faqTitle, #client-bank-title, #methodTitle").evaluate_all("(els) => els.map(e => getComputedStyle(e).fontSize)")
-                    self.assertEqual(len(sizes), 5)
-                    self.assertEqual(len(set(sizes)), 1, "Section heading sizes differ")
-                    self.assertEqual(page.locator(".method-copy a").count(), 7)
-                    count = int(re.search(r"\d+", page.locator("#heroCount").inner_text()).group())
-                    self.assertEqual(page.locator("#heroIndex").inner_text(), f"JN / 001-{count:03d}")
-                    for link in nav.locator("a").all():
-                        if not link.is_visible():
-                            continue
-                        fragment = link.get_attribute("href")
-                        link.click()
-                        self.assert_target(page, fragment)
-                    for route in ROUTES:
-                        page.goto(f"{BASE}/{route}/", wait_until="load")
-                        link = page.get_by_role("link", name=re.compile("Back to Signals", re.I)).first
-                        href = link.get_attribute("href")
-                        self.assertEqual(href, "/")
-                        self.assertTrue(page.locator(".site-header").get_by_role("link", name=re.compile("Back to Signals", re.I)).is_visible())
-                        link.click()
-                        page.wait_for_url(BASE + "/")
-                        page.wait_for_function("window.scrollY <= 2 && !location.hash")
-                        self.assertEqual(urlsplit(page.url).fragment, "")
-                    self.assertEqual(errors, [])
-                finally:
-                    page.close()
+                page = self.browser.new_page(viewport={'width':width,'height':900}, reduced_motion='reduce')
+                errors=[]
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.goto(BASE + '/')
+                homepage_ids = set(page.locator('[id]').evaluate_all('(els)=>els.map(e=>e.id)'))
+                for route in ROUTES:
+                    response = page.goto(f'{BASE}/{route}/')
+                    self.assertEqual(response.status, 200, route)
+                    page.evaluate('document.fonts.ready')
+                    self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'), route)
+                    self.assertEqual(page.locator('link[rel="canonical"]').get_attribute('href'), f'https://joenasr.me/{route}/')
+                    links = page.locator('a[href^="/#"]').evaluate_all('(els)=>els.map(e=>e.getAttribute("href"))')
+                    self.assertTrue(links, route)
+                    for link in links:
+                        self.assertIn(urlsplit(link).fragment, homepage_ids, (route,link))
+                    return_link = page.get_by_role('link', name='Back to Signals', exact=False)
+                    if return_link.count():
+                        href=return_link.first.get_attribute('href')
+                        self.assertTrue(href.startswith('/#'), (route, href))
+                self.assertFalse(errors, errors)
+                page.close()
 
-    def test_collection_filter_controls(self):
-        for width in (1440, 375):
+    def test_archive_boundaries_and_navigation(self):
+        page=self.browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+        page.goto(BASE+'/video-campaigns/')
+        page.wait_for_function('document.querySelector("button.cinema-thumb") !== null')
+        # 12 videos at a time, Show more reveals the rest (Joe, 18 Dec 2026).
+        self.assertEqual(page.locator('.video-card').count(),12)
+        page.locator('.video-card').first.evaluate("el=>el.dataset.testKeep='yes'")
+        while page.locator('.list-more button').is_visible():page.locator('.list-more button').click()
+        self.assertEqual(page.locator('.video-card').first.get_attribute('data-test-keep'),'yes')
+        self.assertEqual(page.locator('.video-card').count(),page.evaluate("fetch('/video-campaigns/videos.json').then(r=>r.json()).then(d=>d.campaignArchiveIds.length)"))
+        self.assertEqual(page.locator('.video-card .number').evaluate_all(
+            "(els)=>els.map(e=>e.firstChild.textContent.trim())"),
+            [f'{i:03d}' for i in range(1,79)])
+        page.locator('#search').fill('Have You Met Nele')
+        self.assertEqual(page.locator('.video-card').count(), 0)
+        page.locator('#search').fill('Adidas')
+        self.assertGreater(page.locator('.cinema-thumb').count(),0)
+        page.goto(BASE+'/animation-cgi/')
+        self.assertEqual(page.locator('[data-anim-tile]').count(),36)
+        self.assertEqual(page.locator('[data-anim-tile] .anim-tile-image span').all_text_contents(),
+                         [f'{i:02d}' for i in range(1, 37)])
+        for term in ('Ferrari Beirut', 'Social Media Promo', 'Stats Infographics', 'Red Friday'):
+            page.locator('[data-anim-search]').fill(term)
+            self.assertEqual(page.locator('[data-anim-tile]:visible').count(), 0, term)
+        page.locator('[data-anim-search]').fill('First NFT Collection')
+        self.assertEqual(page.locator('[data-anim-tile]:visible h3').all_text_contents(),
+                         ['Project | First NFT Collection | NFT Design'])
+
+        page.locator('[data-anim-search]').fill('Astronaut')
+        self.assertEqual(page.locator('[data-anim-tile]:visible').count(),1)
+        page.locator('[data-anim-tile]:visible').first.click()
+        # Joe restored embedded playback; test its UI without depending on YouTube streaming.
+        self.assertTrue(page.locator('[data-anim-play]').is_visible())
+        self.assertIn('youtube.com',page.locator('[data-anim-original]').get_attribute('href'))
+        page.route('https://www.youtube-nocookie.com/embed/**', lambda route: route.fulfill(body='Player test fixture'))
+        page.locator('[data-anim-play]').click()
+        iframe = page.locator('[data-anim-player] iframe')
+        self.assertTrue(iframe.is_visible())
+        self.assertIn('/embed/I4TlqhBYJiU?', iframe.get_attribute('src'))
+        page.locator('[data-anim-player-close]').click()
+        self.assertFalse(page.locator('[data-anim-player]').is_visible())
+        self.assertEqual(iframe.count(), 0)
+        page.goto(BASE+'/#music-featured')
+        page.wait_for_function('document.querySelector("#music-featured").getBoundingClientRect().top < innerHeight')
+        self.assertGreaterEqual(page.locator('#music-featured').bounding_box()['y'],-2)
+        page.close()
+
+    def test_campaign_loading_and_fallback(self):
+        context = self.browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True)
+        page = context.new_page()
+        held = []
+        page.route("**/video-campaigns/videos.json", lambda route: held.append(route))
+        page.goto(BASE+'/video-campaigns/', wait_until='domcontentloaded')
+        page.wait_for_function("document.documentElement.classList.contains('campaign-pending') && document.querySelectorAll('.video-card').length > 12")
+        self.assertEqual(page.locator('.video-card:visible').count(),12)
+        self.assertTrue(held)
+        held[0].continue_()
+        page.wait_for_function("document.querySelector('button.cinema-thumb') !== null")
+        self.assertEqual(page.locator('.video-card:visible').count(),12)
+        context.close()
+        context = self.browser.new_context(viewport={'width':390,'height':844}, java_script_enabled=False)
+        page = context.new_page()
+        page.goto(BASE+'/video-campaigns/')
+        self.assertEqual(page.locator('.video-card:visible').count(),78)
+        context.close()
+
+    def test_public_copy_in_interactive_states(self):
+        # Visible copy gate: exclude backing JSON, scripts, technical comments and iframe provider content.
+        # Actual editorial findings, rather than banning legitimate "AI", "source" or "instruction" words.
+        slips = re.compile(r'if embedding is unavailable|continue exploring|choose a performance|select a frame to watch|selected from the existing music archive|author-provided screenshot|verified via official api|publication verification history|as confirmed by Joe Nasr|desktop previews do not verify|verification scope:|headset runtime testing is a separate step|prototype / source documented|public itch\.io listing|music-composition records are kept outside|typographic editorial representation made for this site|trace the sequence\. check the evidence|source archive for quiz studio prototype', re.I)
+        def clean(text, state):
+            self.assertIsNone(slips.search(text), (state, slips.search(text)))
+        for width in (390, 1440):
             with self.subTest(width=width):
-                page = self.browser.new_page(viewport={"width": width, "height": 900})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                try:
-                    for route, query, expected in (("music", "Painted on My Heart", "3 of 82 music videos"),
-                                                   ("video-campaigns", "zzzz-no-matching-video", "0 of 200 videos")):
-                        page.goto(f"{BASE}/{route}/", wait_until="load")
-                        page.wait_for_function("document.querySelector('#inventory-summary').textContent.includes('of')")
-                        self.assertEqual(page.locator('link[href="/onejoe-library-v1.2.css"]').count(), 1)
-                        self.assertEqual(page.locator('script[src*="vercel.live"]').count(), 0)
-                        page.locator("#search").fill(query)
-                        self.assertEqual(page.locator("#inventory-summary").inner_text(), expected)
-                        page.locator("#clear").click()
-                        self.assertTrue(page.locator("#inventory-summary").inner_text().startswith("82 of 82" if route == "music" else "200 of 200"))
-                    self.assertEqual(errors, [])
-                finally:
-                    page.close()
+                context = self.browser.new_context(viewport={'width':width,'height':844}, has_touch=width<768, reduced_motion='reduce')
+                page = context.new_page()
+                page.set_default_timeout(7000)
+                page.route('https://**/*', lambda route: route.abort())
+                errors=[]
+                page.on('pageerror', lambda error:errors.append(str(error)))
+                for path in ['',*ROUTES,'terms','games/itchio']:
+                    page.goto(f'{BASE}/{path}/' if path else BASE+'/')
+                    page.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+                    clean(page.locator('body').inner_text(),path or '/')
+                # The remaining shared popup types also need a visible-copy pass.
+                page.goto(BASE+'/')
+                for opener,dialog_selector in [
+                    ('[data-venture-open]','#venture-gallery'),
+                    ('[data-training-open]','#training-gallery'),
+                    ('#learning a','#certifications-gallery'),
+                ]:
+                    page.locator(opener).first.click()
+                    panel=page.locator(dialog_selector)
+                    panel.wait_for()
+                    if dialog_selector=='#certifications-gallery':
+                        frame=panel.frame_locator('iframe')
+                        frame.locator('#search').wait_for(state='attached')
+                        clean(frame.locator('body').inner_text(),'credential popup')
+                    elif dialog_selector=='#training-gallery':
+                        panel.locator('[data-training-next]:enabled').wait_for()
+                        clean(panel.inner_text(),'training popup')
+                        panel.locator('[data-training-next]').click()
+                        clean(panel.inner_text(),'next photograph')
+                    else:
+                        clean(panel.text_content(),'venture popup')
+                    page.keyboard.press('Escape')
+                    panel.wait_for(state='hidden')
+                page.locator('[data-faq-open]').first.click()
+                faq=page.locator('dialog[open]')
+                faq.wait_for()
+                frame=faq.frame_locator('iframe')
+                frame.locator('#faq-expand').click()
+                clean(frame.locator('body').inner_text(),'FAQ popup expanded')
+                page.keyboard.press('Escape')
+                faq.wait_for(state='hidden')
+                # Populated project catalogue: inspect every generated detail, including collapsed evidence.
+                page.goto(BASE+'/')
+                page.locator('[data-experience-open]').first.click()
+                page.locator('#experience-continuation [data-collection-item]').first.wait_for()
+                dialogue=page.locator('#experience-gallery')
+                clean(dialogue.text_content(),'all populated project details')
+                self.assertIn('Project details & links', dialogue.text_content())
+                self.assertIn('Mixed reality (MR) using passthrough', dialogue.text_content())
+                page.keyboard.press('Escape')
+                page.locator('#experience-gallery').wait_for(state='hidden')
+                # Campaign shelf and shared collection labels.
+                page.locator('[data-project]').first.click()
+                page.locator('#brand-film-collection').wait_for()
+                clean(page.locator('.nw-project-dialog').inner_text(),'campaign popup')
+                page.keyboard.press('Escape')
+                # All seven homepage books use the same source-backed reader.
+                page.locator('[data-publication-open]').first.click()
+                reader=page.locator('#library-reader')
+                reader.wait_for()
+                clean(reader.inner_text(),'book reader')
+                page.keyboard.press('Escape')
+                reader.wait_for(state='hidden')
+                page.wait_for_function("!location.hash.includes('panel=book')")
+                # Music is a standalone document reused within a homepage popup.
+                page.goto(BASE+'/music/?view=popup&video=PQgbUvz5Q0M',wait_until='domcontentloaded')
+                page.locator('[data-music-wall-video]').first.wait_for(state='attached')
+                clean(page.locator('body').inner_text(),'music visual index')
+                self.assertEqual(page.locator('[data-music-wall-video]').count(),80)
+                self.assertEqual(page.locator('[data-music-wall-count]').text_content(),'80 VIDEOS')
+                page.locator('[data-music-wall-video]').first.evaluate('el=>el.click()')
+                focus=page.locator('[data-music-wall-focus]')
+                focus.wait_for()
+                clean(focus.inner_text(),'music player')
+                self.assertEqual(focus.locator('a[data-music-wall-source]').count(),1)
+                self.assertIn('youtube.com/watch',focus.locator('a[data-music-wall-source]').get_attribute('href'))
+                self.assertIn('/embed/',focus.locator('iframe').get_attribute('src'))
+                self.assertEqual(focus.locator('.oj-collection-title').text_content(),'More performances')
+                focus.locator('[data-music-wall-close]').click()
+                focus.wait_for(state='hidden')
+                self.assertFalse(errors,errors)
+                context.close()
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__': unittest.main()

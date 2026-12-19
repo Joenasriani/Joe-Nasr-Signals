@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "venture": "apex-innovate",
+  "kind": "brand_banner",
+  "created_at": "2026-12-15T15:38:32.869417+02:00",
+  "method": "Image generation using the official Apex Innovate logo artwork as reference and current brand colors. This is a new portfolio banner, not a screenshot of the company website. WebP exports preserve the complete generated composition without cropping.",
+  "source_logo": {
+    "name": "apex-og.png",
+    "url": "https://apexinnovate.ae/apex-og.png",
+    "final_url": "https://apexinnovate.ae/apex-og.png",
+    "status": 200,
+    "bytes": 29068,
+    "sha256": "67032a11be11f2b292e31148cd781080b04859c0ad807701a97b2df7846aee45"
+  },
+  "source_pages": [
+    "https://apexinnovate.ae/",
+    "https://apexinnovate.ae/services",
+    "https://apexinnovate.ae/portfolio"
+  ],
+  "brand_colors": {
+    "background": "#0a0c0b",
+    "ink": "#eceee9",
+    "copper": "#c88760"
+  },
+  "headline": "Ideas with forward intent.",
+  "generated_master_sha256": "178b5a24260dd16c24a42dcaa575d73c1c63439077678dcfec15d2d1728b5335",
+  "variants": [
+    {
+      "path": "/assets/ventures/apex-innovate.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 74866,
+      "sha256": "c697226850dcefef78fbde566a48d185ec0ac4235ef83e7de1463e6232215b93"
+    },
+    {
+      "path": "/assets/ventures/apex-innovate-small.webp",
+      "dimensions": [
+        720,
+        480
+      ],
+      "bytes": 18602,
+      "sha256": "8e48d1200d4e6f11d67d886aeab316d0d784e7bdfe2a4ddfa861e497d1f54a30"
+    }
+  ]
+}

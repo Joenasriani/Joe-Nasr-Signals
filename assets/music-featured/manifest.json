@@ -1,0 +1,115 @@
+{
+  "schema": "onejoe.music.featured.v1",
+  "date": "2026-12-15",
+  "status": "EXPERIMENTAL_PREVIEW_ONLY",
+  "branch": "newwebsite",
+  "homeAnchor": "#music-featured",
+  "popupId": "music-gallery",
+  "popupReuse": "/music/?view=popup&video=<videoId>",
+  "standaloneArchive": "/music/",
+  "source": {
+    "path": "music/videos.json",
+    "blobSHA": "117a60734d4952e223c434b0334e3080588bf4bd",
+    "videoRecords": 82,
+    "playlists": [
+      {
+        "title": "Showcase: Some of My Guitar Originals and Covers",
+        "publicEntriesInspected": 81,
+        "reportedCount": 82,
+        "note": "Inventory reflects the accessible playlist entries at the recorded inspection date; YouTube hid one additional entry."
+      }
+    ],
+    "inventory": {
+      "playlistEntries": 81,
+      "uniquePlaylistVideoIds": 81,
+      "supplementalVideoIds": 1,
+      "publicUniqueVideos": 82,
+      "duplicateVideoIdsRemoved": 0
+    },
+    "rule": "Exactly 4 curated homepage entries; all 82 records originate from the existing music archive, which is reused in a same-origin full-screen popup iframe. Covers remain covers; originals remain explicitly original compositions."
+  },
+  "items": [
+    {
+      "videoId": "PQgbUvz5Q0M",
+      "title": "The Madman and the King",
+      "type": "Original composition",
+      "frame": "assets/music-featured/madman.jpg",
+      "frameSHA": "faf9640bf0aef8d71480cede75d42c5f595ab10f",
+      "timestampApproxSeconds": 8,
+      "youtube": "https://www.youtube.com/watch?v=PQgbUvz5Q0M",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe); leftover player search bar and menu dots also removed"
+    },
+    {
+      "videoId": "1h2or1EDB7Q",
+      "title": "Adjust",
+      "type": "Original composition",
+      "frame": "assets/music-featured/adjust.jpg",
+      "frameSHA": "a0a562bbc62d6e6b615096a611257b9b89183245",
+      "timestampApproxSeconds": 9,
+      "youtube": "https://www.youtube.com/watch?v=1h2or1EDB7Q",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
+    },
+    {
+      "videoId": "xmd8KSJTr0o",
+      "title": "Victory",
+      "type": "Guitar cover / interpretation of Two Steps from Hell",
+      "frame": "assets/music-featured/victory.jpg",
+      "frameSHA": "2c6d7c420096a78fb764a42bb5884003fe308410",
+      "timestampApproxSeconds": 8,
+      "youtube": "https://www.youtube.com/watch?v=xmd8KSJTr0o",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
+    },
+    {
+      "videoId": "HxQyLwk3R-w",
+      "title": "Painted on My Heart",
+      "type": "Guitar cover of The Cult",
+      "frame": "assets/music-featured/painted.jpg",
+      "frameSHA": "45faa6812133d7640e0f10fce742455fc389f8ab",
+      "timestampApproxSeconds": 8,
+      "youtube": "https://www.youtube.com/watch?v=HxQyLwk3R-w",
+      "cleanup": "2026-12-18: corner channel watermark removed from the still (player overlay only; frame content unchanged); 2026-12-19: black bars removed, left panel of the split-screen frame used at 16:9 (Joe)"
+    }
+  ],
+  "creativeDirection": "Dark performance stage with angled visual arrangement; abstract CSS sound-spectrum graphic does not simulate or reproduce musical notes. Four authentic source frames. Native full-screen popup displays the original same-origin music collection, a selected piece and all 82 archived videos. Playback is by explicit interaction only. No duplicate music archive data, no automatic audio.",
+  "referenceContext": "Three earlier user-uploaded website motion references (01_reference_a,02_selected_reference_b,03_reference_c) are registered in ONEJOE Drive reference folder; this module applies their spatial/editorial motion-level principles, without claiming fresh playback in this task.",
+  "verificationBoundary": [
+    "Existing standalone music archive (82 video cards) retains original data",
+    "No production/main changes, canonical schema or SEO redirects",
+    "Restricted view=popup only changes presentation and opens original archive",
+    "Original main /music/ remains unchanged in visible presentation"
+  ],
+  "files": [
+    "index.html",
+    "music-featured.css",
+    "music-featured.js",
+    "music/index.html",
+    "music/popup-mode.css",
+    "music/popup-mode.js",
+    "assets/music-featured/*.jpg",
+    "assets/music-featured/manifest.json",
+    "docs/MUSIC_FEATURED.md",
+    "music/wall-motion.js"
+  ],
+  "version": "1.2",
+  "curved_wall": {
+    "referenceFilename": "1000579129.mp4",
+    "referenceType": "Original user-uploaded clip, directly inspected with frame sampling",
+    "referenceProperties": "1600×1200, 25 fps, duration 13.48 seconds",
+    "observed": "A dark, cylindrical/curved poster wall composed of many small artwork/video tiles, navigated horizontally; selecting a poster expands into a focused center screen and then returns to the wall.",
+    "adaptation": "Shared-perspective cylindrical surface with each of the 82 source entries represented once. Pointer drag with inertia and vertical movement on desktop; horizontal touch drag, keyboard and arrow navigation; circular column traversal without duplicated source records. The original landscape thumbnail is fully visible with its original title beneath. Selecting its image animates from the tile into the embedded player; closing returns the image to the same tile. Reduced motion removes inertia and zoom. Four homepage entries and the full searchable source archive remain unchanged.",
+    "copyright": "The UI is adapted from the visual language. No source video pixels, posters, logos or music are copied into the website. Poster images are from the actual original user-published YouTube video IDs; playback via YouTube's official iframe only on user click.",
+    "scope": [
+      "music/index.html",
+      "music/popup-mode.js",
+      "music/popup-mode.css",
+      "docs/MUSIC_FEATURED.md",
+      "assets/music-featured/manifest.json",
+      "music/wall-motion.js",
+      "scripts/test_music_wall.py"
+    ],
+    "previewOnly": true,
+    "needsVisualAcceptance": true,
+    "embed_limitations": "Direct browser inspection at mobile showed that the Adjust video displayed YouTube's 'Playback on other websites has been disabled by the video owner' message. Separate direct /embed tests returned Error 153 in this environment for all four featured IDs, which is inconclusive for their owner-side embed settings. Do not claim every recording can embed. The wall always offers the original YouTube link and a visible fallback below the player; individual YouTube settings may require user action to enable embedding.",
+    "correction": "The earlier v1.1 treatment only applied individual tile tilts to a flat scrolling grid, cropped source images into portrait cards, and used a generic overlay fade. Joe rejected that fidelity. v1.2 corrects geometry and interaction rather than claiming the earlier approximation matched the reference."
+  }
+}

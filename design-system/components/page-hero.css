@@ -1,0 +1,18 @@
+/* Collection page hero: the dark title band under the shared header.
+   The band always reaches both edges of the window, whatever container the page puts it in;
+   the extension is painted with border-image outset, which neither moves the content nor
+   creates horizontal scrolling. The content keeps the page's own column. Typography of the
+   title, intro and meta stays with the pages until group 3. */
+@layer components {
+  .oj-page-hero {
+    margin: 0;
+    padding: clamp(40px, 7vw, 110px) var(--oj-gutter);
+    border: 0;
+    border-radius: 0;
+    background: var(--oj-ink-800);
+    color: var(--oj-text-light);
+    border-image: linear-gradient(var(--oj-ink-800), var(--oj-ink-800)) fill 0 / 0 / 0 100vw;
+  }
+  .oj-page-hero::before { display: none; }
+  .oj-page-hero .wrap { padding: 0; }
+}

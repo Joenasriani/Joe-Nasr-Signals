@@ -1,0 +1,8 @@
+/* Directional icon — arrows shipped in the markup, so they render without a script and keep the
+   label's kerning (the runtime replacement split labels into one text node per character). */
+@layer components {
+  .nw-icon {
+    display: inline-block; flex: none; width: 14px; height: 14px; vertical-align: middle;
+    fill: none; stroke: currentColor; stroke-width: 1.5;
+  }
+}

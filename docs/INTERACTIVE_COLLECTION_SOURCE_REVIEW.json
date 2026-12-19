@@ -1,0 +1,539 @@
+{
+  "observed_date": "2026-12-15",
+  "timezone": "Asia/Beirut",
+  "exact_time": "TIME_NOT_RECORDED",
+  "method": "GitHub connector recursive HEAD tree and root README reads; direct public HTTP metadata for explicit catalogue demos. This is not browser runtime verification.",
+  "records": [
+    {
+      "repo": "studiosim",
+      "url": "https://github.com/Joenasriani/studiosim",
+      "tree_sha": "e4a0cfc7489369f9301c7b2840f37c12fc1b128a",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "studiosim"
+      ]
+    },
+    {
+      "repo": "4d-tesseract-simulator",
+      "url": "https://github.com/Joenasriani/4d-tesseract-simulator",
+      "tree_sha": "e64a0760451f31f16f4f9459e78e18f88b90d6ae",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "4d-tesseract-simulator"
+      ]
+    },
+    {
+      "repo": "facial-gesture-interpretation-engine",
+      "url": "https://github.com/Joenasriani/facial-gesture-interpretation-engine",
+      "tree_sha": "9bcb76e0409383455275e3aaea2e8a55e7132416",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "facial-gesture-interpretation-engine-aeon"
+      ]
+    },
+    {
+      "repo": "deep-course-creator",
+      "url": "https://github.com/Joenasriani/deep-course-creator",
+      "tree_sha": "ff2fa51b57d1b2748c9b17d0c840de488165a72f",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "intellicourse-creator"
+      ]
+    },
+    {
+      "repo": "rubber-river-cam",
+      "url": "https://github.com/Joenasriani/rubber-river-cam",
+      "tree_sha": "cf5b10622565c5682e90f24ccc24627ac6d4153a",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "rubber-river-cam"
+      ]
+    },
+    {
+      "repo": "quantum-game-engine",
+      "url": "https://github.com/Joenasriani/quantum-game-engine",
+      "tree_sha": "f321683d646983e0d895e0505d14d803d42691db",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "quantum-game-engine"
+      ]
+    },
+    {
+      "repo": "one-hub-media",
+      "url": "https://github.com/Joenasriani/one-hub-media",
+      "tree_sha": "2ba64fe1b129205201dd34124c3ce92a3cb57316",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "one-hub-media"
+      ]
+    },
+    {
+      "repo": "neo-link",
+      "url": "https://github.com/Joenasriani/neo-link",
+      "tree_sha": "4dbd083c785d417b82276b9f6135599712164903",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "neo-link"
+      ]
+    },
+    {
+      "repo": "eureka-v3",
+      "url": "https://github.com/Joenasriani/eureka-v3",
+      "tree_sha": "c21ec5c3e11921119931a0eaa4703338a1bf4abc",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "eureka"
+      ]
+    },
+    {
+      "repo": "dealfindr-ai-compass",
+      "url": "https://github.com/Joenasriani/dealfindr-ai-compass",
+      "tree_sha": "79a4d62e1f30b1e78a12ee383af169b80c6f144d",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [
+        "public/placeholder.svg"
+      ],
+      "readme": [],
+      "project_ids": [
+        "dealfindr-compass"
+      ]
+    },
+    {
+      "repo": "vibedeal",
+      "url": "https://github.com/Joenasriani/vibedeal",
+      "tree_sha": "f8d5e5f9151232e84eb24fd6ddd9dcfe6a3f2f6f",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "vibedeal"
+      ]
+    },
+    {
+      "repo": "shoptopost",
+      "url": "https://github.com/Joenasriani/shoptopost",
+      "tree_sha": "77f438ef3c498ef306aedb77046ee4b01c25b159",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "project_ids": [
+        "shoptopost"
+      ]
+    },
+    {
+      "repo": "jit-erp-ai",
+      "url": "https://github.com/Joenasriani/jit-erp-ai",
+      "tree_sha": "8251c42e6bf1c7f2a7f8815d269f224867907083",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "jit-erp-generator"
+      ]
+    },
+    {
+      "repo": "personafolio",
+      "url": "https://github.com/Joenasriani/personafolio",
+      "tree_sha": "eb23fa524388cea37cea608f6617582e20127b25",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "personafolio"
+      ]
+    },
+    {
+      "repo": "the-creative-hub",
+      "url": "https://github.com/Joenasriani/the-creative-hub",
+      "tree_sha": "2a1428b297c856b46b8efa8fcfd00f1700d63a93",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "the-creative-hub"
+      ]
+    },
+    {
+      "repo": "aicourses",
+      "url": "https://github.com/Joenasriani/aicourses",
+      "tree_sha": "da70fc6e0d75422756145fc28fbeacbf5e111a73",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [
+        "public/courses/ai-content-systems.webp",
+        "public/courses/ai-seniors-daily.webp",
+        "public/courses/ai-workflows.webp",
+        "public/courses/automate-business-ai.webp",
+        "public/courses/build-ai-no-code.webp",
+        "public/courses/chatgpt-seniors.webp",
+        "public/courses/chatgpt-start.webp",
+        "public/courses/claude-seniors.webp",
+        "public/courses/claude-start.webp",
+        "public/courses/design-web-ai.webp",
+        "public/courses/figma-to-ai.webp",
+        "public/courses/gemini-seniors.webp",
+        "public/courses/gemini-start.webp"
+      ],
+      "readme": [],
+      "project_ids": [
+        "ai-courses"
+      ]
+    },
+    {
+      "repo": "training-days",
+      "url": "https://github.com/Joenasriani/training-days",
+      "tree_sha": "0b535d10b473713955140b52f2a956100a8aa8df",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [
+        "<img width=\"1200\" height=\"475\" alt=\"GHBanner\" src=\"https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6\" />"
+      ],
+      "excluded_image_reason": "README GHBanner is a Google AI Studio template banner, not Training Days project artwork.",
+      "project_ids": [
+        "training-days"
+      ]
+    },
+    {
+      "repo": "robo-hpa-lab",
+      "url": "https://github.com/Joenasriani/robo-hpa-lab",
+      "tree_sha": "4263644d61920bc76db1d269bdf08d607f230df1",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "robo-hpa-lab"
+      ]
+    },
+    {
+      "repo": "robo-rag-apps",
+      "url": "https://github.com/Joenasriani/robo-rag-apps",
+      "tree_sha": "35f2c5314e4e46e41e5f9065273e0e09ec7a4d97",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "robo-rag-apps"
+      ]
+    },
+    {
+      "repo": "threadbound-game",
+      "url": "https://github.com/Joenasriani/threadbound-game",
+      "tree_sha": "e78956753f93bc8438eff6f198b98be84434a36d",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "threadbound"
+      ]
+    },
+    {
+      "repo": "cam-city",
+      "url": "https://github.com/Joenasriani/cam-city",
+      "tree_sha": "fc5bce6cdc0f07c175dfd704f40f12b8615d3c2d",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "signal-cities"
+      ]
+    },
+    {
+      "repo": "geo-force-vr",
+      "url": "https://github.com/Joenasriani/geo-force-vr",
+      "tree_sha": "5177064ba76f70d200951f193d2c499a3721ffed",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "flyby"
+      ]
+    },
+    {
+      "repo": "ai-garden-vr",
+      "url": "https://github.com/Joenasriani/ai-garden-vr",
+      "tree_sha": "5a61a8ae9fd1eeccc40767ad557aebd7f6f2c157",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "ai-garden-vr"
+      ]
+    },
+    {
+      "repo": "punch-game",
+      "url": "https://github.com/Joenasriani/punch-game",
+      "tree_sha": "d1d93e4d672f03263c5f2dbcb9a0eba92dffc017",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [
+        "img/altman.jpg",
+        "img/bezos.jpg",
+        "img/cook.jpg",
+        "img/elon.jpeg",
+        "img/gates.jpg",
+        "img/trump.jpg",
+        "img/zuckerberg.jpg"
+      ],
+      "readme": [],
+      "project_ids": [
+        "stress-buster-3000"
+      ]
+    },
+    {
+      "repo": "life-and-origins-game",
+      "url": "https://github.com/Joenasriani/life-and-origins-game",
+      "tree_sha": "c51f748fe71db19eb72f9106b782f0300d0e1092",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "life-and-origins"
+      ]
+    },
+    {
+      "repo": "kids-word-finder",
+      "url": "https://github.com/Joenasriani/kids-word-finder",
+      "tree_sha": "fa0216b7747608dca81d78b5e051370b1c55620c",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "word-finder"
+      ]
+    },
+    {
+      "repo": "kids-match",
+      "url": "https://github.com/Joenasriani/kids-match",
+      "tree_sha": "a54ac9600dbbad452351ab39e61baf30c66d2ac5",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [
+        "frontend/public/cards/ECD 2025 Elements-01.svg",
+        "frontend/public/cards/ECD 2025 Elements-02.svg",
+        "frontend/public/cards/ECD 2025 Elements-03.svg",
+        "frontend/public/cards/ECD 2025 Elements-04.svg",
+        "frontend/public/cards/ECD 2025 Elements-05.svg",
+        "frontend/public/cards/ECD 2025 Elements-06.svg",
+        "frontend/public/cards/ECD 2025 Elements-07.svg",
+        "frontend/public/cards/ECD 2025 Elements-08.svg",
+        "frontend/public/cards/ECD 2025 Elements-09.svg",
+        "frontend/public/cards/ECD 2025 Elements-10.svg",
+        "frontend/public/cards/ECD 2025 Elements-11.svg",
+        "frontend/public/cards/ECD 2025 Elements-12.svg",
+        "frontend/public/cards/ECD 2025 Elements-13.svg",
+        "frontend/public/logo192.png",
+        "frontend/public/logo512.png"
+      ],
+      "readme": [],
+      "project_ids": [
+        "kids-memory-match"
+      ]
+    },
+    {
+      "repo": "kids-memory-game",
+      "url": "https://github.com/Joenasriani/kids-memory-game",
+      "tree_sha": "f563871ffcaab8e2f31a9a4db7d032e570a6648b",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "the-memory-game-tap-n-in-order"
+      ]
+    },
+    {
+      "repo": "kids-no-to-drugs",
+      "url": "https://github.com/Joenasriani/kids-no-to-drugs",
+      "tree_sha": "59f7e21aa64d92d60881ee31588b62aef37c4749",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "hero-mission-the-healthy-choice"
+      ]
+    },
+    {
+      "repo": "kids-find-your-destiny",
+      "url": "https://github.com/Joenasriani/kids-find-your-destiny",
+      "tree_sha": "d88991db104e8afdff198249b58e4e01491e0633",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "find-your-destiny"
+      ]
+    },
+    {
+      "repo": "kids-safety-champion",
+      "url": "https://github.com/Joenasriani/kids-safety-champion",
+      "tree_sha": "36cabb54505716bdcf2dc0363c261a7688d390e5",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "safety-champion-adventure"
+      ]
+    },
+    {
+      "repo": "kids-hero-plate",
+      "url": "https://github.com/Joenasriani/kids-hero-plate",
+      "tree_sha": "6639eba9ab4f15d0e67248fa47989d796e979713",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "hero-academy-healthy-plate"
+      ]
+    },
+    {
+      "repo": "kids-kindness-drive",
+      "url": "https://github.com/Joenasriani/kids-kindness-drive",
+      "tree_sha": "6e57061974eba23d34b932fb275df947cd2542b8",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "kindness-drive"
+      ]
+    },
+    {
+      "repo": "kids-a-smarter-me",
+      "url": "https://github.com/Joenasriani/kids-a-smarter-me",
+      "tree_sha": "ab7a20297a5dccbb36913d8cd696f0d3904a7c26",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [
+        "emojis.com belt.png"
+      ],
+      "readme": [],
+      "project_ids": [
+        "a-smarter-me"
+      ]
+    },
+    {
+      "repo": "bmx-xtreme",
+      "url": "https://github.com/Joenasriani/bmx-xtreme",
+      "tree_sha": "89f9dd2ff3af41ccf27fc940d63aea13f6780b1b",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "bmx-xtreme-3d"
+      ]
+    },
+    {
+      "repo": "kids-ergo-matic",
+      "url": "https://github.com/Joenasriani/kids-ergo-matic",
+      "tree_sha": "77e6df0d737c481913f290dfc04f5db35d539471",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "ergo-matic"
+      ]
+    },
+    {
+      "repo": "hangman",
+      "url": "https://github.com/Joenasriani/hangman",
+      "tree_sha": "cbe3fd6ce08855c5ea14d91acfa0dad25d4a7da2",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "hangman"
+      ]
+    },
+    {
+      "repo": "wwtbam-ai-edition",
+      "url": "https://github.com/Joenasriani/wwtbam-ai-edition",
+      "tree_sha": "4a52b6231b385c85b5349c60f4ca8537df52f2ac",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "ai-millionaire-studio"
+      ]
+    },
+    {
+      "repo": "stickmans-homework",
+      "url": "https://github.com/Joenasriani/stickmans-homework",
+      "tree_sha": "45a7992e28f58a516c2f4c681597ad75af23053d",
+      "artwork_status": "No verified project cover or screenshot in repository tree or README",
+      "excluded_images": [],
+      "readme": [],
+      "project_ids": [
+        "stickman-s-homework"
+      ]
+    }
+  ],
+  "existing_reusable_artwork": {
+    "id": "visual-framework-system-app",
+    "image": "/assets/ventures/visual-framework.webp",
+    "source": "https://visual-framework-system.vercel.app/",
+    "provenance": "assets/ventures/screenshots.json; browser capture on 2026-12-11; complete screenshot preserved"
+  },
+  "public_demo_metadata": [
+    {
+      "id": "4d-tesseract-simulator",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "visual-framework-system-app",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "facial-gesture-interpretation-engine-aeon",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "one-hub-media",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "neo-link",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "eureka",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "training-days",
+      "http_status": 200,
+      "image_metadata": "none"
+    },
+    {
+      "id": "intellicourse-creator",
+      "url": "https://deep-course-creator.vercel.app",
+      "http_status": 404
+    },
+    {
+      "id": "shoptopost",
+      "url": "https://shoptopost.vercel.app",
+      "http_status": 404
+    },
+    {
+      "id": "personafolio",
+      "url": "https://personafolio-one.vercel.app",
+      "http_status": 404
+    }
+  ]
+}

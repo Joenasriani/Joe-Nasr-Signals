@@ -1,0 +1,86 @@
+/* Interactive Projects collection grid (Joe, 18 Dec).
+   Records with artwork open with a dedicated square thumbnail (assets/interactive-thumbs,
+   512 and 1024 px WebP, composed per project from the original artwork); the popup shows the
+   original artwork (data-full, spatial-modules.js). Records without artwork are compact
+   text-only cards with the yellow top rule. Each grid row shares one set of subgrid rows, so
+   numbers, titles, metadata, descriptions and actions line up across a row whatever the title
+   length; a text-only card's box starts level with the foot of its neighbours' thumbnails, and
+   a row without artwork collapses to its text. Same treatment on desktop and phones. */
+@layer modules {
+  .onejoe-library #projects.project-grid { row-gap: 0; grid-auto-rows: auto; }
+  .onejoe-library #projects.project-grid > .record {
+    display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr);
+    row-gap: 0; align-content: start; margin-bottom: 32px;
+    border: 1px solid var(--oj-line-light);
+  }
+  .onejoe-library #projects.project-grid > .record[hidden] { display: none; }
+  .onejoe-library #projects.project-grid > .record > * { grid-column: 1; min-width: 0; }
+  .onejoe-library #projects.project-grid > .record > .project-art { grid-row: 1; }
+  .onejoe-library #projects.project-grid > .record > .num { grid-row: 2; padding-top: 0; }
+  .onejoe-library #projects.project-grid > .record > div:not(.num):not(.record-links) { grid-row: 3; }
+  .onejoe-library #projects.project-grid > .record > p { grid-row: 4; }
+  .onejoe-library #projects.project-grid > .record > .record-links { grid-row: 5; align-self: end; margin-top: 0; }
+  .onejoe-library #projects.project-grid > .record > .spatial-text-open { grid-row: 6; align-self: start; }
+
+  /* Square thumbnail, edge to edge: no matte. */
+  .onejoe-library #projects.project-grid .project-art {
+    box-sizing: border-box; aspect-ratio: 1; width: 100%; margin: 0 0 22px; padding: 0;
+    background: var(--oj-ink-800); border-bottom: 1px solid var(--oj-line-light); overflow: hidden;
+  }
+  .onejoe-library #projects.project-grid .project-art .spatial-open { display: block; width: 100%; height: 100%; }
+  .onejoe-library #projects.project-grid .project-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Text-only records: compact card drawn from the number row down. */
+  .onejoe-library #projects.project-grid > .record:not(:has(> .project-art)) { border: 0; }
+  .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::after {
+    content: ""; grid-row: 1; grid-column: 1; height: 22px;
+  }
+  .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::before {
+    content: ""; grid-row: 2 / 7; grid-column: 1; margin: -22px 0 -20px; pointer-events: none;
+    border: 1px solid var(--oj-line-light); border-top: 2px solid var(--oj-accent);
+  }
+
+  /* Phones: one column, so no row to align. A small square beside the number and title keeps
+     each card compact; description and actions run full width below. */
+  @media (max-width: 600px) {
+    .onejoe-library #projects.project-grid > .record {
+      grid-row: auto; grid-template-rows: none; grid-template-columns: 122px minmax(0, 1fr);
+      align-content: start; margin-bottom: 20px;
+    }
+    .onejoe-library #projects.project-grid > .record > * { grid-column: 1 / -1; grid-row: auto; }
+    .onejoe-library #projects.project-grid > .record > .project-art {
+      grid-column: 1; grid-row: 1 / span 2; width: 104px; height: 104px; align-self: start; margin: 18px 0 0 18px; border-bottom: 0;
+    }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > .num { grid-column: 2; grid-row: 1; padding: 18px 0 0; margin-left: 16px; }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > div:not(.num):not(.record-links) { grid-column: 2; grid-row: 2; margin-left: 16px; margin-right: 18px; }
+    .onejoe-library #projects.project-grid > .record:has(> .project-art) > p { margin-top: 18px; }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art)) { border: 1px solid var(--oj-line-light); border-top: 2px solid var(--oj-accent); }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art)) > .num { padding-top: 18px; }
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::before,
+    .onejoe-library #projects.project-grid > .record:not(:has(> .project-art))::after { content: none; }
+  }
+
+  /* Development archive: earlier experiments listed compactly below the grid, closed by default. */
+  .onejoe-library .project-archive { margin: 8px 0 0; border-top: 1px solid currentColor; color: var(--oj-ink-800); }
+  .onejoe-library .project-archive > summary {
+    display: flex; align-items: center; gap: 0; min-height: 44px; padding: 14px 0;
+    cursor: pointer; list-style: none; font: 600 15px/1.5 var(--oj-font-sans);
+  }
+  .onejoe-library .project-archive > summary::-webkit-details-marker { display: none; }
+  .onejoe-library .project-archive > summary::after { content: "+"; margin-left: auto; font: 400 22px/1 var(--oj-font-sans); }
+  .onejoe-library .project-archive[open] > summary::after { content: "−"; }
+  .onejoe-library .project-archive .archive-count { margin-left: 10px; color: var(--oj-muted-light); font: 700 var(--oj-text-meta)/1 var(--oj-font-mono); letter-spacing: .1em; }
+  .onejoe-library .project-archive > p { margin: 0 0 12px; color: var(--oj-muted-light); font: 400 15px/1.6 var(--oj-font-sans); }
+  .onejoe-library .project-archive ul { margin: 0 0 24px; padding: 0; list-style: none; columns: 2 360px; column-gap: 40px; }
+  .onejoe-library .project-archive li {
+    break-inside: avoid; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--oj-line-light);
+  }
+  .onejoe-library .project-archive .archive-title { font: 600 15px/1.4 var(--oj-font-sans); }
+  .onejoe-library .project-archive .archive-meta { color: var(--oj-muted-light); font: 400 var(--oj-text-meta)/1.4 var(--oj-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .onejoe-library .project-archive li a {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 24px;
+    color: inherit; font: 700 var(--oj-text-meta)/1 var(--oj-font-sans); letter-spacing: .09em; text-transform: uppercase;
+    text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--oj-accent) 70%, var(--oj-ink-800));
+  }
+}

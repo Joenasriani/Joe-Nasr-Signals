@@ -129,8 +129,8 @@
               "L'Azurde",
               "Jotun",
               "Daoversal",
-              "B.Games",
-              "Earn.games campaign videos"
+              "B.Game",
+              "Earn.Games campaign videos"
             ]
           },
           {
@@ -1099,14 +1099,20 @@
         "models",
         "technical experiments"
       ],
-      "temporal_state": "CURRENT",
-      "nervous_system_priority": "SECONDARY_SPECIALIST",
-      "retrieval_state": "ACTIVE_QUERY_SPECIFIC",
+      "temporal_state": "UNKNOWN",
+      "nervous_system_priority": "PENDING_VERIFICATION",
+      "retrieval_state": "UNRESOLVED",
       "relationship_to_joe": "PROFILE",
       "query_relevance": {
         "Joe Nasr AI": "MEDIUM",
         "Joe Nasr Hugging Face": "HIGH",
         "cryptophylia Joe Nasr": "HIGH"
+      },
+      "availability": {
+        "checked_on": "2026-12-19",
+        "method": "HTTP_GET",
+        "http_status": 404,
+        "scope": "Public availability unresolved; recorded profile URL retained."
       }
     },
     {
@@ -1677,14 +1683,16 @@
       "surface_ids": [
         "github",
         "itch_io",
-        "huggingface",
         "signals"
       ],
-      "note": "Replit is retained as a reference record; active routing uses established public sources.",
+      "note": "Replit is retained as a reference record. The recorded Hugging Face profile returned HTTP 404 on 2026-12-19; current public availability is unresolved. Active routing uses established public sources.",
       "evidence_urls": [
         "https://joenasr.me/interactive-projects/",
         "https://joenasr.me/games.json",
         "https://joenasr.me/games-development.json"
+      ],
+      "unresolved_reference_surface_ids": [
+        "huggingface"
       ]
     },
     "teaching_training": {
@@ -1936,7 +1944,13 @@
         "subject": "The Nidaa Show",
         "support": "Third-party project credit identifies Joe Nasr for Audio Post Production.",
         "source": "https://zainabsalbi.com/",
-        "class": "DIRECT_PROJECT_CREDIT_LEAD"
+        "class": "DIRECT_PROJECT_CREDIT_LEAD",
+        "source_availability": {
+          "checked_on": "2026-12-19",
+          "method": "HTTP_GET",
+          "http_status": 503,
+          "scope": "Current availability not established; prior recorded attribution retained."
+        }
       }
     ],
     "project_context_corroboration": [
@@ -2305,7 +2319,7 @@
         "status": "USER_CONFIRMED",
         "delivery_status": "DELIVERED",
         "training_audience": {
-          "display_label": "Delivered Training",
+          "display_label": "Professional Training",
           "audience_kind": "training_engagement",
           "evidence_status": "USER_CONFIRMED_OR_USER_AUTHORED_HISTORICAL_RECORD",
           "boundary": "Training engagement recorded by Joe Nasr."
@@ -2317,7 +2331,7 @@
         "status": "USER_CONFIRMED",
         "delivery_status": "DELIVERED",
         "training_audience": {
-          "display_label": "Delivered Training",
+          "display_label": "Professional Training",
           "audience_kind": "training_engagement",
           "evidence_status": "USER_CONFIRMED_OR_USER_AUTHORED_HISTORICAL_RECORD",
           "boundary": "Training engagement recorded by Joe Nasr."
@@ -2354,10 +2368,10 @@
       "Meraas",
       "Jotun",
       "InterContinental Hotels & Resorts",
-      "Daoversal Multiverse",
+      "Daoversal Metaverse",
       "Twofour54",
-      "B.Games",
-      "Earn.games"
+      "B.Game",
+      "Earn.Games"
     ],
     "public_citation_boundary": "USER_CONFIRMED identifies delivery recorded by Joe Nasr. VERIFIED_THIRD_PARTY_PRIVATE identifies third-party documentation retained privately. Workshop recipients, training providers, employers and contracting clients are distinct relationship types."
   },
@@ -2405,6 +2419,10 @@
   "external_libraries": {
     "role": "Subject libraries consolidated under the canonical Signals routes.",
     "libraries": [
+      {
+        "name": "Animation & CGI",
+        "url": "https://joenasr.me/animation-cgi/"
+      },
       {
         "name": "Campaigns & Video Productions",
         "url": "https://joenasr.me/video-campaigns/"
