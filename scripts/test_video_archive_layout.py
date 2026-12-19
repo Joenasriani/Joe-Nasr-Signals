@@ -23,7 +23,11 @@ with sync_playwright() as p:
   page.goto(base+'/video-campaigns/')
   page.locator('.cinema-thumb').first.wait_for()
   page.evaluate('document.fonts.ready')
-  assert page.locator('.video-card').count()==len(json.loads((ROOT/'video-campaigns/videos.json').read_text())['campaignArchiveIds'])
+  # The list shows 12 videos at a time; Show more reveals the rest (Joe, 18 Dec 2026).
+  total=len(json.loads((ROOT/'video-campaigns/videos.json').read_text())['campaignArchiveIds'])
+  assert page.locator('.video-card').count()==min(12,total)
+  while page.locator('.list-more button').is_visible():page.locator('.list-more button').click()
+  assert page.locator('.video-card').count()==total
   problems=page.locator('.video-card').evaluate_all("""cards=>cards.flatMap((c,i)=>{
    const thumb=c.querySelector('.cinema-thumb').getBoundingClientRect();
    const content=c.children[1].getBoundingClientRect(), links=c.querySelector('.video-links').getBoundingClientRect();

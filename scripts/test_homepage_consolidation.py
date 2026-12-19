@@ -11,6 +11,8 @@ BASE = '2fb16325f630729d224c73ab129ed8e6e745fb09'
 ROUTES = ['video-campaigns','animation-cgi','interactive-projects','music','publications','training-workshops-lectures']
 def parse(text): return BeautifulSoup(text, 'html.parser')
 def normalized(text): return re.sub(r'\s+', ' ', text).strip().lower().replace('&','and')
+# Brand names Joe corrected on 18 Dec 2026: B.Game and Earn.Games, the same everywhere.
+def renamed(text): return text.replace('b.games','b.game')
 class Consolidation(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -21,7 +23,7 @@ class Consolidation(unittest.TestCase):
  def test_unique_facts_preserved(self):
   for selector in ['#practice article p','#archive .record-description','#work-credits article p','#client-bank li']:
    for el in self.old.select(selector):
-    self.assertIn(normalized(el.get_text(' ',strip=True)),self.text)
+    self.assertIn(renamed(normalized(el.get_text(' ',strip=True))),self.text)
   for i,el in enumerate(self.old.select('#questions .faq-answer')):
    text=el.get_text(' ',strip=True)
    pieces=text.split('Formal education includes ') if i==3 else [text]
@@ -44,8 +46,12 @@ class Consolidation(unittest.TestCase):
   before=json.loads(self.old.select_one('script[type="application/ld+json"]').text)
   before['@graph']=[x for x in before['@graph'] if x.get('@type')!='FAQPage']
   self.assertEqual(before,json.loads(self.home.select_one('script[type="application/ld+json"]').text))
+  # Video titles follow one Brand | Project | Work structure since 18 Dec 2026 (Joe); every other field must stay the same.
+  untitled=lambda text:[{k:v for k,v in item.items() if k!='title'} for item in json.loads(text)]
   for x in self.old.select('script[type="application/json"]'):
-   self.assertEqual(x.text,self.home.find('script',id=x.get('id')).text)
+   now=self.home.find('script',id=x.get('id')).text
+   if x.get('id') in ('nw-brand-playlist-data','nw-brand-archive-data'):self.assertEqual(untitled(x.text),untitled(now))
+   else:self.assertEqual(x.text,now)
   source=json.loads((ROOT/'video-campaigns/videos.json').read_text())
   shelf=json.loads(self.home.select_one('#nw-brand-archive-data').text)
   self.assertEqual({x['videoId'] for x in shelf},set(source['campaignArchiveIds']))

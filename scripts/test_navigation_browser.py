@@ -67,7 +67,10 @@ class NavigationTests(unittest.TestCase):
         page=self.browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
         page.goto(BASE+'/video-campaigns/')
         page.wait_for_function('document.querySelectorAll(".cinema-thumb").length > 0')
-        self.assertEqual(page.locator('.video-card').count(),91)
+        # 12 videos at a time, Show more reveals the rest (Joe, 18 Dec 2026).
+        self.assertEqual(page.locator('.video-card').count(),12)
+        while page.locator('.list-more button').is_visible():page.locator('.list-more button').click()
+        self.assertEqual(page.locator('.video-card').count(),page.evaluate("fetch('/video-campaigns/videos.json').then(r=>r.json()).then(d=>d.campaignArchiveIds.length)"))
         page.locator('#search').fill('Adidas')
         self.assertGreater(page.locator('.cinema-thumb').count(),0)
         page.goto(BASE+'/animation-cgi/')
