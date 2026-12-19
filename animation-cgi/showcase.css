@@ -117,3 +117,8 @@ button:disabled{cursor:default}
 .anim-play[hidden]{display:none!important}
 .anim-stage-actions>a.anim-play{color:var(--ink);border-color:var(--yellow)}
 }/* end legacy layer */
+
+/* Stage title: one line per part, no bars; the kind of work is a smaller line (Joe, 19 Dec). */
+.anim-stage h2 .anim-title-line{display:block}
+.anim-stage h2 .anim-title-sep{display:none}
+.anim-stage h2 .anim-title-kind{margin-top:.45em;font-size:.42em;font-weight:600;line-height:1.2;letter-spacing:-.02em;opacity:.72}

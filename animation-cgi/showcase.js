@@ -42,7 +42,20 @@
       if (!tile) return;
       stopVideo();
       currentId = key;
-      title.textContent = tile.dataset.animTitle || 'Selected film';
+      // One line per title part, no bars at line ends; the kind of work sits smaller underneath (Joe, 19 Dec).
+      const titleText = tile.dataset.animTitle || 'Selected film';
+      const parts = titleText.split(' | ');
+      title.replaceChildren(...parts.flatMap((part, index) => {
+        const line = document.createElement('span');
+        line.className = index === parts.length - 1 && parts.length > 2 ? 'anim-title-line anim-title-kind' : 'anim-title-line';
+        line.textContent = part;
+        if (!index) return [line];
+        const bar = document.createElement('span');
+        bar.className = 'anim-title-sep';
+        bar.textContent = ' | ';
+        return [bar, line];
+      }));
+      title.setAttribute('aria-label', parts.join(', '));
       description.textContent = tile.dataset.animDescription || '';
       description.hidden = !tile.dataset.animDescription; // no filler line when a film has no description (Joe, 18 Dec)
       category.textContent = tile.dataset.animCategories || 'Video';
@@ -57,7 +70,7 @@
       image.src = authenticFrames[key]
         ? '/assets/animation-cgi/' + authenticFrames[key] + '.jpg'
         : '/assets/media-thumbnails/' + encodeURIComponent(key) + '.webp';
-      image.alt = 'Published video thumbnail for ' + title.textContent;
+      image.alt = 'Published video thumbnail for ' + titleText;
       original.href = tile.href;
       const externalOnly = tile.dataset.animPlayback === 'external';
       playButton.hidden = externalOnly;
@@ -91,7 +104,7 @@
       stopVideo();
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(currentId) + '?autoplay=1&rel=0';
-      iframe.title = 'Video player – ' + title.textContent;
+      iframe.title = 'Video player – ' + (byId.get(currentId)?.dataset.animTitle || 'Selected film');
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
