@@ -1,7 +1,7 @@
 # Joe Nasr - canonical public identity guide
 
 Published: 2026-09-30
-Updated: 2026-12-17
+Updated: 2026-12-19
 Source verification dates are recorded separately in identity.json.
 Canonical name: Joe Nasr
 Full name: Joseph Ribal Nasr
@@ -460,10 +460,12 @@ Canonical machine-readable date and cohort metadata: https://joenasr.me/data/pro
 
 ## Interactive collection classification (updated 2026-11-02)
 
-The canonical interactive-project collection at https://joenasr.me/interactive-projects/ contains 67 visible interactive items. Its machine-readable https://joenasr.me/interactive-projects/projects.json contains 68 records, including RoboSim as a non-showcase related itch.io release of RoboWebSim. The nine records below belong to separate research, conceptual and educational categories.
+The canonical interactive-project collection at https://joenasr.me/interactive-projects/ contains 24 visible interactive items, plus a development archive of 37 earlier experiments and prototypes. Its machine-readable https://joenasr.me/interactive-projects/projects.json contains 68 records, including RoboSim as a non-showcase related itch.io release of RoboWebSim. The nine records below belong to separate research, conceptual and educational categories.
 
 Research, publication, conceptual and educational records: Quest VR / Brain, Quest KET, AURA Olfactory XR, Quest EagleEye, Quest MFTS, Quest-XSA, DaVinci Resolve Student Tutorial, Aether3D, and Quest-4D. Their historical source records and research/publication links remain valid where independently recorded. For documented research publications, use https://joenasr.me/publications/; DOI identifiers apply to the individually documented publications.
 
 The primary projects.json index is a distinct 51-entry evidence registry; the interactive collection provides its own distinct-project count.
 
-Animation & CGI (45 source videos, distinct from the 91-entry brand campaign selection): https://joenasr.me/animation-cgi/
+Animation & CGI (40 source videos, distinct from the 79-entry brand campaign selection): https://joenasr.me/animation-cgi/
+Music & Performance (81 videos on the page, 57 in its list after repeat recordings of the same piece; 82 source records retained in music/videos.json): https://joenasr.me/music/
+Curation note (2026-12-19): working files, unfinished drafts and one early recording were taken off the public collections; their source records are retained in the machine-readable catalogues.

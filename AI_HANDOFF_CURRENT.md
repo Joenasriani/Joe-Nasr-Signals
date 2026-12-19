@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-12-18
+**Updated:** 2026-12-19
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -29,16 +29,20 @@ The prepared newwebsite release contains ten indexable routes. The eight-route i
 | Training, Workshops & Lectures | https://joenasr.me/training-workshops-lectures/ | Training and teaching engagements |
 | Research & Publications | https://joenasr.me/publications/ | 11 catalogue entries: six DOI records and five non-DOI editions |
 | Certifications & Credentials | https://joenasr.me/certifications/ | 65 documented credential records across nine disciplines |
-| Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 67 showcase entries, 68 machine-readable records including a related release |
-| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 91 brand campaign viewer entries; 201 source video records retained |
-| Music & Performance | https://joenasr.me/music/ | 82 video records and music platform routes |
+| Interactive Experiences & Digital Projects | https://joenasr.me/interactive-projects/ | 24 showcase entries and a 37-entry development archive; 68 machine-readable records including a related release |
+| Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 79 brand campaign viewer entries; 201 source video records retained |
+| Animation & CGI | https://joenasr.me/animation-cgi/ | 40 animation, CGI and motion source videos |
+| FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
+| Music & Performance | https://joenasr.me/music/ | 81 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
 The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
-| Canonical URL | Source lastmod |
+`sitemap.xml` lists the ten canonical indexable routes and carries no `lastmod` values. The dates below are earlier source checks, kept as history.
+
+| Canonical URL | Earlier source check |
 | --- | --- |
 | https://joenasr.me/ | 2026-12-08 |
 | https://joenasr.me/training-workshops-lectures/ | 2026-11-30 |
@@ -48,6 +52,8 @@ The catalogue counts reflect the repository data. Historical itch.io listings ar
 | https://joenasr.me/video-campaigns/ | 2026-11-30 |
 | https://joenasr.me/music/ | 2026-11-30 |
 | https://joenasr.me/tools-technologies/ | 2026-11-30 |
+| https://joenasr.me/faq/ | not yet checked in production |
+| https://joenasr.me/animation-cgi/ | not yet checked in production |
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
@@ -69,15 +75,15 @@ Confirm the saved source, CI results, deployment and live production response as
 
 - 25 canonical delivered-training organization records.
 - 51 broader project evidence records.
-- 67 interactive showcase entries and 68 interactive machine-readable collection records.
+- 24 interactive showcase entries, a 37-entry development archive, and 68 interactive machine-readable collection records.
 - 11 publication entries: six DOI records and five non-DOI editions; the ICF-AI edition and protocol are related records.
 - 65 documented credential records across nine disciplines.
-- 91 campaign viewer entries and 45 animation entries; 201 original video source records retained.
-- 82 music video records.
+- 79 campaign viewer entries and 40 animation entries; 201 original video source records retained.
+- 82 music source records; 81 videos on the page, 57 in the list after repeat recordings.
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
 
-Publications display sequence: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI; Tongue as Trackpad.
+Publications display sequence: Books & research volumes: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems; ICF-AI; Mamdani: From Zero to Hero. Research papers & protocols: MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI protocol; Tongue as Trackpad.
 
 ## Canonical domain and discovery maintenance – 2026-11-30
 
@@ -109,7 +115,11 @@ Search Console live homepage test succeeded and read https://joenasr.me/ as the 
 
 ## Release preparation – 17 December 2026
 
-Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation has 45 entries; the brand campaign selection has 91. The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are separate canonical routes in the release sitemap. Animation now has 40 entries and the brand campaign selection has 79 (curated 19 December; see below). The 201-record source video catalogue remains intact. Publications contains 11 catalogue entries, including related ICF-AI edition and protocol records, not eleven distinct works. Historical production checks above remain dated evidence, not verification of this release.
+
+## Curation and footer – 19 December 2026
+
+Prepared on newwebsite only. On Joe's instruction the public collections were curated: Campaigns 79 (13 working files hidden; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` keeps all 201 records; `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`).
 
 ## Design system migration – 18 December 2026 (in progress, newwebsite only)
 
