@@ -153,34 +153,56 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
   }
   .music-streaming-links {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 8px;
   }
   .music-streaming-link {
+    grid-column: span 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 60px;
+    min-height: 72px;
     min-width: 0;
-    padding: 10px 8px;
+    padding: 10px 12px;
     color: var(--oj-text-light);
-    background: var(--oj-ink-900);
+    background: var(--oj-ink-800);
     border: 1px solid var(--oj-line-dark);
     text-decoration: none;
+    transition: border-color .16s var(--oj-ease-out), background-color .16s var(--oj-ease-out);
   }
   .music-streaming-link:is(:hover, :focus-visible) {
+    background: var(--oj-ink-900);
     border-color: var(--oj-accent);
+  }
+  .music-streaming-link:focus-visible {
+    outline: 2px solid var(--oj-accent);
     outline-offset: 2px;
   }
   .music-streaming-link img {
     display: block;
-    width: 112px;
-    height: 34px;
+    width: 142px;
+    height: 40px;
     max-width: 100%;
     object-fit: contain;
   }
-  .music-streaming-apple img { width: 118px; }
-  .music-streaming-soundcloud img { width: 143px; }
+  .music-streaming-apple img { width: 132px; }
+  .music-streaming-anghami img { width: 138px; }
+  .music-streaming-deezer img { width: 150px; }
+  .music-streaming-soundcloud img { width: 176px; height: 44px; }
+  @media (max-width: 900px) {
+    .music-streaming-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .music-streaming-link:nth-child(4) { grid-column: 2 / span 2; }
+    .music-streaming-link:nth-child(5) { grid-column: 4 / span 2; }
+  }
+  @media (max-width: 600px) {
+    .music-streaming-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .music-streaming-link { min-height: 64px; padding: 8px 10px; }
+    .music-streaming-link:nth-child(4) { grid-column: span 2; }
+    .music-streaming-link:nth-child(5) { grid-column: 2 / span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .music-streaming-link { transition: none; }
+  }
 }
 
 @layer pages {
