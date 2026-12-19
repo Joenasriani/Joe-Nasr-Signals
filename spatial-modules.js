@@ -13,6 +13,80 @@
   target.style.visibility='hidden';
   try{await img.animate([{transform:'none'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`}],{duration:reverse?280:480,easing:'cubic-bezier(.22,1,.36,1)'}).finished;}catch{}finally{img.remove();target.style.visibility='';}
  }
+ // The public itch.io player is versioned. Update its upload ID when replacing a build.
+ const games = new Map(Object.entries({
+  "brick-xr-builder": "https://legocraftvr.vercel.app/",
+  "diorama": "https://diorama-game.vercel.app/",
+  "ascension": "https://joenasriani.github.io/ascension-opt/",
+  "pathway": "https://itch.io/embed-upload/18127138",
+  "ar-tetris-xr": "https://artetris.vercel.app/",
+  "hand-drone-xs": "https://itch.io/embed-upload/17513223",
+  "paradigm-shift": "https://itch.io/embed-upload/15727777",
+  "cosmic-velocity-gyro-control": "https://itch.io/embed-upload/17634201",
+  "happy-collector-good-habits-adventure": "https://itch.io/embed-upload/17767554",
+  "routing-protocol": "https://itch.io/embed-upload/17618544",
+  "gibberlink-academy": "https://itch.io/embed-upload/17458957",
+  "cheese-maze-mouse": "https://itch.io/embed-upload/17610283",
+  "ball-sort-3d": "https://itch.io/embed-upload/17475745",
+  "klotski": "https://itch.io/embed-upload/17576696",
+  "cheese-heist-mouse": "https://itch.io/embed-upload/17528969",
+  "old-bounce": "https://itch.io/embed-upload/17597326",
+  "in-a-stickman-s-world": "https://itch.io/embed-upload/17802102",
+  "quantum-entanglement": "https://itch.io/embed-upload/17589821",
+  "sector-glow-cyber-extract": "https://itch.io/embed-upload/16564990"
+}));
+ function gamePlayer(id,title,link){
+  const url=games.get(id);
+  if(!url)return null;
+  const player=node('div','oj-game-player');
+  const frame=node('iframe');
+  frame.title=title+' game';
+  frame.allow='fullscreen; autoplay; gamepad; accelerometer; gyroscope; magnetometer; xr-spatial-tracking; camera';
+  frame.allowFullscreen=true;
+  frame.src=url;
+  const controls=node('div','oj-game-controls');
+  const direct=node('a','','Open in new tab ↗');
+  direct.href=link?.href || url;
+  direct.target='_blank';
+  direct.rel='noopener noreferrer';
+  controls.append(direct);
+  const full=node('button','','Fullscreen');
+  full.type='button';
+  function updateLabel(){
+   full.textContent=document.fullscreenElement===player || player.classList.contains('is-expanded')?'Exit fullscreen':'Fullscreen';
+  }
+  player.addEventListener('fullscreenchange',updateLabel);
+  full.addEventListener('click',async()=>{
+   if(document.fullscreenElement===player)await document.exitFullscreen();
+   else if(player.classList.contains('is-expanded'))player.classList.remove('is-expanded');
+   else {
+    try { await player.requestFullscreen(); }
+    catch { player.classList.add('is-expanded'); }
+   }
+   updateLabel();
+  });
+  controls.append(full);
+  player.append(frame,controls);
+  return player;
+ }
+ // Both direct links and the collection strip select an article by toggling hidden.
+ const gallery=document.getElementById('experience-gallery');
+ if(gallery){
+  let current;
+  function syncGame(){
+   const article=gallery.open ? gallery.querySelector('[data-experience-detail]:not([hidden])') : null;
+   if(current===article)return;
+   current?.querySelector('.oj-game-player')?.remove();
+   current=article || null;
+   if(!article)return;
+   const key=article.dataset.experienceDetail;
+   const id=({'brick-xr':'brick-xr-builder','spatial-tetris':'ar-tetris-xr'})[key] || key;
+   const player=gamePlayer(id,article.querySelector('h2').textContent,article.querySelector('.nw-experience-site'));
+   if(player)article.prepend(player);
+  }
+  new MutationObserver(syncGame).observe(gallery,{subtree:true,attributes:true,attributeFilter:['open','hidden']});
+  syncGame();
+ }
  // One dialog, original record content, explicit launch links, no preloaded games.
  const records=[...document.querySelectorAll('#projects.project-grid>.record')];
  if(records.length&&typeof HTMLDialogElement!=='undefined'){
@@ -46,7 +120,9 @@
   function open(record,button){
    const switching=dialog.open;if(!switching){selection=records.filter(item=>!item.hidden);if(!selection.includes(record))selection=[record];origin=button;y=scrollY;oldOverflow=document.body.style.overflow;}dialog.dataset.panelItem=record.id;sourceImage=record.querySelector('img');closing=false;serial++;
    art.replaceChildren();copy.replaceChildren();
-   if(sourceImage){const img=sourceImage.cloneNode();img.removeAttribute('loading');if(img.dataset.full){img.removeAttribute('srcset');img.removeAttribute('sizes');img.removeAttribute('width');img.removeAttribute('height');img.src=img.dataset.full;}art.append(img);}else art.append(node('span','',record.querySelector('h2,h3').textContent));
+   const player=gamePlayer(record.id,record.querySelector("h2,h3").textContent,record.querySelector(".record-links a"));
+   if(player)art.append(player);
+   else if(sourceImage){const img=sourceImage.cloneNode();img.removeAttribute('loading');if(img.dataset.full){img.removeAttribute('srcset');img.removeAttribute('sizes');img.removeAttribute('width');img.removeAttribute('height');img.src=img.dataset.full;}art.append(img);}else art.append(node('span','',record.querySelector('h2,h3').textContent));
    const title=node('h2','',record.querySelector('h2,h3').textContent);title.id='spatial-detail-title';copy.append(title);
    for(const e of record.querySelectorAll('.meta,.source-scope,.doi'))copy.append(e.cloneNode(true));
    const description=record.querySelector(':scope>p,.intro');if(description)copy.append(description.cloneNode(true));
