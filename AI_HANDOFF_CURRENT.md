@@ -33,7 +33,7 @@ The prepared newwebsite release contains ten indexable routes. The eight-route i
 | Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 79 brand campaign viewer entries; 201 source video records retained |
 | Animation & CGI | https://joenasr.me/animation-cgi/ | 40 animation, CGI and motion source videos |
 | FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
-| Music & Performance | https://joenasr.me/music/ | 81 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
+| Music & Performance | https://joenasr.me/music/ | 80 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
 The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
@@ -66,7 +66,7 @@ Confirm the saved source, CI results, deployment and live production response as
 - 11 publication entries: six DOI records and five non-DOI editions; the ICF-AI edition and protocol are related records.
 - 65 documented credential records across nine disciplines.
 - 79 campaign viewer entries and 40 animation entries; 201 original video source records retained.
-- 82 music source records; 81 videos on the page, 57 in the list after repeat recordings.
+- 82 music source records; 80 videos on the page, 57 in the list after repeat recordings.
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
 
@@ -120,3 +120,5 @@ The site is being consolidated into the ONEJOE design system without changing it
 - Protected creative experiences (Joe, 18 Dec): never redesign, simplify, replace or remove Three.js scenes, homepage strips, popup pages and media, bookshelf/book opening, music wall, training photography, ventures presentations, games/AR/VR/gestures, hero artwork, signature animations or footer typography. Run `scripts/design_system/test_experiences.py` before and after any shared change.
 - Progress: step 0 (legacy layer), group 1 (shared header and footer, approved) group 2 (surfaces: homepage module surfaces in `design-system/modules/home.css`, page hero band, D4/D5/D5a) and group 3 (typography: JetBrains Mono, Inter everywhere else, D7 floors, section index and collection notes components, footer readability) group 4 (popup bars, buttons, record actions, filter bars, 24/44 px targets) and group 5 (Interactive square matte + typographic plates + row alignment; YouTube IDs hidden on records) and group 6 (one page edge on `--oj-gutter`, double insets removed, notes close collections, phone client rows, interface motion tokens) verified on 18 December. Group 7 is next. Open: Animation page gutter (58 px) left for Joe. A new Interactive record without artwork needs a `<figure class="project-plate" aria-hidden="true"><span>Category</span><strong>Name</strong></figure>` as its first child. New popups use `<div class="oj-popup-bar"><span>Label / Sub</span><button …>Close <span aria-hidden="true">×</span></button></div>`. Footer surface variant: add `data-surface="dark"` on pages that end on a dark field. D12 approved with refinements; D16 option B (square matte); D6 deferred; D1 unchanged.
 - PR #105 (newwebsite → main) stays a draft with auto-merge disabled until Joe signs off the whole system.
+
+**Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.

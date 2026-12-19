@@ -36,6 +36,9 @@ class ReleaseAcceptance(unittest.TestCase):
         self.assertEqual(set(actual_featured),
                          {item["id"] for item in catalogue["items"] if item["featured"]})
         self.assertEqual(visible[-1], "Wm_q07dzAJE")
+        self.assertEqual(archive.select_one("[data-anim-original]")["href"], catalogue["items"][0]["youtubeUrl"])
+        self.assertEqual(archive.select_one("[data-anim-tile][aria-current=true]")["data-anim-tile"], visible[0])
+        self.assertFalse(archive.select("[data-anim-playback=external]"), "Do not impose outdated external-only playback restrictions.")
         self.assertEqual([item["position"] for item in catalogue["items"]], list(range(1,len(visible)+1)))
         structured = schema(archive)["mainEntity"]
         self.assertEqual(structured["numberOfItems"], len(visible))
@@ -57,6 +60,10 @@ class ReleaseAcceptance(unittest.TestCase):
         self.assertEqual(source["inventorySummary"]["listedAfterRepeatsHidden"], len(listed))
         self.assertEqual(source["inventorySummary"]["pageVideoCount"], len(page))
         self.assertEqual(set(source["inventorySummary"]["excludedFromPageVideoIds"]), {v["videoId"] for v in source["videos"]} - set(page))
+        duplicates = {v["videoId"]: v["duplicateUploadOf"] for v in source["videos"] if v.get("duplicateUploadOf")}
+        self.assertTrue(duplicates)
+        self.assertFalse(set(duplicates) & set(page))
+        self.assertTrue(set(duplicates.values()) <= set(page))
         campaigns = read_json("video-campaigns/videos.json")["campaignArchiveIds"]
         animation = [i["id"] for i in read_json("animation-cgi/catalog.json")["items"]]
         public_ids = campaigns + animation + page

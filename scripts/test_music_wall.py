@@ -50,10 +50,10 @@ def source_checks():
     previous = BeautifulSoup(baseline_file("music/index.html"), "html.parser")
     current_cards = current.select("#video-list .video-card")
     previous_cards = previous.select("#video-list .video-card")
-    assert len(current_cards) == len(previous_cards) == 81
+    assert len(current_cards) == len(previous_cards) == 80
     assert [str(c) for c in current_cards] == [str(c) for c in previous_cards], \
         "Original archive article content/links changed"
-    print("PASS unchanged 82-record catalogue and 81 archive articles/URLs (one retired 19 Dec 2026, Joe)", flush=True)
+    print("PASS unchanged 82-record catalogue and 80 archive articles/URLs (one retired, one duplicate upload omitted; source records retained)", flush=True)
     return source
 
 
@@ -97,7 +97,7 @@ def show_wall(page, base, reduced=False):
     page.emulate_media(reduced_motion="reduce" if reduced else "no-preference")
     page.goto(base + "/music/?view=popup&video=" + FEATURED[0],
               wait_until="domcontentloaded")
-    expect(page.locator(POSTERS)).to_have_count(81)
+    expect(page.locator(POSTERS)).to_have_count(80)
     page.locator(VIEWPORT).scroll_into_view_if_needed()
     settle(page)
 
@@ -138,18 +138,18 @@ def play_and_close(page, early=False, reduced=False):
 
 
 def responsive_checks(page, base, source):
-    retired = {"cJkEah6fB5k"}  # removed from the site 19 Dec 2026 (Joe); record kept in videos.json
+    retired = {v["videoId"] for v in source if v.get("visibleOnPage") is False}  # Retain source records; display follows the catalogue.
     expected_ids = {v["videoId"] for v in source} - retired
     expected_urls = {v["url"] for v in source if v["videoId"] not in retired}
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 1000})
         show_wall(page, base)
         ids = page.locator(POSTERS).evaluate_all("els=>els.map(el=>el.dataset.musicWallVideo)")
-        assert len(ids) == len(set(ids)) == 81 and set(ids) == expected_ids
-        expect(page.locator("#video-list .video-card")).to_have_count(81)
+        assert len(ids) == len(set(ids)) == 80 and set(ids) == expected_ids
+        expect(page.locator("#video-list .video-card")).to_have_count(80)
         urls = page.locator('#video-list .video-links a[href*="youtube.com/watch"]').evaluate_all(
             "els=>els.map(el=>el.getAttribute('href'))")
-        assert len(urls) == 81 and set(urls) == expected_urls
+        assert len(urls) == 80 and set(urls) == expected_urls
         expect(page.locator(FRAME)).to_have_count(0)
         camera = page.locator(VIEWPORT).evaluate("el=>getComputedStyle(el).perspective")
         assert camera != "none" and float(camera.removesuffix("px")) > 0, camera
@@ -159,7 +159,7 @@ def responsive_checks(page, base, source):
         assert len({t for t in transforms if t.startswith("matrix3d(")}) >= 3, transforms[:5]
         fits = page.locator(POSTERS + " img").evaluate_all(
             "els=>els.map(el=>getComputedStyle(el).objectFit)")
-        assert len(fits) == 81 and set(fits) == {"contain"}, set(fits)
+        assert len(fits) == 80 and set(fits) == {"contain"}, set(fits)
         content_overflow = page.locator(POSTERS).evaluate_all("""els=>els.flatMap(el=>{
             const image=el.querySelector('img'),caption=el.querySelector('.music-wall-poster-caption');
             return [image,caption].filter(child=>child.offsetTop < -1 || child.offsetLeft < -1 ||
@@ -257,7 +257,7 @@ def homepage_checks(page, base):
         outer_frame = page.locator("#music-gallery [data-music-frame]")
         assert outer_frame.get_attribute("src") == "/music/?view=popup&video=" + video_id
         room = outer_frame.content_frame
-        expect(room.locator(POSTERS)).to_have_count(81)
+        expect(room.locator(POSTERS)).to_have_count(80)
         expect(room.locator(FRAME)).to_have_count(0)
         expect(room.locator(f'[data-music-wall-video="{video_id}"]')).to_have_attribute("aria-current", "true")
         page.locator("[data-music-close]").click()

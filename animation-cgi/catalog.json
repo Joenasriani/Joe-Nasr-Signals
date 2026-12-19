@@ -475,8 +475,8 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=I4TlqhBYJiU",
       "featured": false,
       "recordedRole": null,
-      "playback": "external",
-      "playbackEvidence": "YouTube embed displayed: Playback on other websites has been disabled by the video owner. Observed 2026-12-16."
+      "playbackEvidence": "YouTube watch metadata: status OK, playableInEmbed true on 2026-12-19.",
+      "historicalPlaybackEvidence": "YouTube embed displayed: Playback on other websites has been disabled by the video owner. Observed 2026-12-16."
     },
     {
       "position": 39,

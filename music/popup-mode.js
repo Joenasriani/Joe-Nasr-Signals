@@ -44,7 +44,7 @@
       }
     }
 
-    // The poster wall is generated from the ORIGINAL 82 archive articles, so no
+    // The poster wall is generated from the current source-backed archive articles, so no
     // independent duplicate catalogue is created.
     const wall=document.querySelector('[data-music-wall]');
     const wallRail=wall?.querySelector('[data-music-wall-rail]');

@@ -1008,7 +1008,10 @@
       "publicDescription": "“Farewell,” an original composition from Acoustic Threshold.",
       "displayTitle": "Farewell | Acoustic Threshold | Guitar Solo",
       "performanceType": null,
-      "listRepeatOf": "ejGMXZRVSUY"
+      "listRepeatOf": "ejGMXZRVSUY",
+      "visibleOnPage": false,
+      "duplicateUploadOf": "zPz2HGxVPNw",
+      "duplicateUploadEvidence": "Same title, 103-second duration, and pixel-identical public sample frames 1, 2 and 3 on 2026-12-19; earlier upload retained in public wall. Source records preserved."
     },
     {
       "videoId": "_w3ogbGkdrM",
@@ -1686,10 +1689,12 @@
     "duplicateVideoIdsRemoved": 0,
     "listedAfterRepeatsHidden": 57,
     "sourceVideosAfterRepeatsHidden": 58,
-    "pageVideoCount": 81,
+    "pageVideoCount": 80,
     "excludedFromPageVideoIds": [
-      "cJkEah6fB5k"
-    ]
+      "cJkEah6fB5k",
+      "QbczhpinRUg"
+    ],
+    "duplicateUploadsHidden": 1
   },
   "streamingLinks": [
     {
@@ -1765,7 +1770,6 @@
     "kCe0cVRYm4Y",
     "8V0JVGTU8rU",
     "hvZ3sUaTfxo",
-    "QbczhpinRUg",
     "RRcNZgVKufE",
     "q6TAXpw5NPc",
     "zPz2HGxVPNw",

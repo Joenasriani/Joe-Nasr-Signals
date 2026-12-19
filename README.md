@@ -37,7 +37,7 @@ The prepared newwebsite release contains ten indexable routes. The eight-route i
 | Campaigns & Video Productions | https://joenasr.me/video-campaigns/ | Campaign and production library; 79 brand campaign viewer entries; 201 source video records retained |
 | Animation & CGI | https://joenasr.me/animation-cgi/ | 40 animation, CGI and motion source videos |
 | FAQ | https://joenasr.me/faq/ | Questions and answers about the work |
-| Music & Performance | https://joenasr.me/music/ | 81 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
+| Music & Performance | https://joenasr.me/music/ | 80 videos on the page (57 in the list after repeat recordings), 82 source records, and music platform routes |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
 The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The prepared sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
@@ -289,3 +289,5 @@ Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are sep
 ## Curation and footer – 19 December 2026
 
 Prepared on newwebsite only. On Joe's instruction the public collections were curated: Campaigns 79 (13 working files hidden; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` keeps all 201 records; `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`). For release, `sitemap.xml` gives all ten routes `lastmod` 2026-12-19, and the unlinked `preview-responsive.html` review utility was removed so it is not published.
+
+**Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.
