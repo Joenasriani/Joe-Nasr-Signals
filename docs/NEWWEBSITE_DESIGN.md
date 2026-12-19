@@ -39,6 +39,6 @@ Clips were examined through timestamped frame sequences and detailed stills. No 
 
 Hero: `/assets/newwebsite-hero(1).webp`, already established in this branch. Source provenance for additional actual project images is in `NEWWEBSITE_ASSETS.json`. The book cover has a WebP delivery copy at its original dimensions.
 
-`preview-responsive.html` is an unlinked, noindex review utility for inspecting real iframe viewports at 360, 390, 768, 1024 and 1280 CSS pixels. It does not change the site's canonical route inventory.
+`preview-responsive.html`, an unlinked, noindex review utility for iframe viewports, was removed on 19 December 2026 before release so it is not published on the canonical site.
 
 Source integrity and JavaScript syntax checks passed before preview publication. Live visual and interaction results will be recorded in the ONEJOE living register after checking the deployed commit. No production merge is authorized by this experiment.

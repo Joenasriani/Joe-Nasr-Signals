@@ -40,20 +40,7 @@ The catalogue counts reflect the repository data. Historical itch.io listings ar
 
 ## Sitemap inventory
 
-`sitemap.xml` lists the ten canonical indexable routes and carries no `lastmod` values. The dates below are earlier source checks, kept as history.
-
-| Canonical URL | Earlier source check |
-| --- | --- |
-| https://joenasr.me/ | 2026-12-08 |
-| https://joenasr.me/training-workshops-lectures/ | 2026-11-30 |
-| https://joenasr.me/publications/ | 2026-11-30 |
-| https://joenasr.me/certifications/ | 2026-11-30 |
-| https://joenasr.me/interactive-projects/ | 2026-11-30 |
-| https://joenasr.me/video-campaigns/ | 2026-11-30 |
-| https://joenasr.me/music/ | 2026-11-30 |
-| https://joenasr.me/tools-technologies/ | 2026-11-30 |
-| https://joenasr.me/faq/ | not yet checked in production |
-| https://joenasr.me/animation-cgi/ | not yet checked in production |
+`sitemap.xml` lists the ten canonical indexable routes, each with `lastmod` 2026-12-19, the date the curated newwebsite release was prepared: https://joenasr.me/, /training-workshops-lectures/, /publications/, /certifications/, /interactive-projects/, /video-campaigns/, /music/, /tools-technologies/, /faq/ and /animation-cgi/. If the merge happens on a later day after further content changes, update `lastmod` to that day. Earlier production source checks were 2026-12-08 for the homepage and 2026-11-30 for the other original eight pages.
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
@@ -119,7 +106,7 @@ Prepared on newwebsite only; not merged to main. Animation & CGI and FAQ are sep
 
 ## Curation and footer – 19 December 2026
 
-Prepared on newwebsite only. On Joe's instruction the public collections were curated: Campaigns 79 (13 working files hidden; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` keeps all 201 records; `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`).
+Prepared on newwebsite only. On Joe's instruction the public collections were curated: Campaigns 79 (13 working files hidden; social cutdowns grouped at the end), Animation 40 (4 unfinished or parody films hidden; 14 moved to the end), Music 57 in the list and 81 on the page (one early recording hidden; 8 moved to the end), Interactive 24 (Zip It! hidden; 8 lighter games moved to the end), and Mamdani moved to the end of the books. Hidden items stay as records: `campaignArchiveIds` drops them from the campaign view while `videos.json` keeps all 201 records; `animation-cgi/catalog.json` lists them under `retiredItems`; `music/videos.json` keeps all 82; `interactive-projects/projects.json` marks them `visible_in_collection: false`. Every page's footer index now has the same ten links, ending with FAQ and Contact (`mailto:joenasr@gmail.com`). For release, `sitemap.xml` gives all ten routes `lastmod` 2026-12-19, and the unlinked `preview-responsive.html` review utility was removed so it is not published.
 
 ## Design system migration – 18 December 2026 (in progress, newwebsite only)
 
