@@ -69,6 +69,32 @@ jobs:
                       assert vals['previous']==('music-wall' if popup else 'nw-featured'),vals['previous']
                       if popup: assert vals['contrast']=='rgb(255, 210, 31)',vals['contrast']
                       nav.screenshot(path=f'/tmp/music-qa/{w}-{"popup" if popup else "standalone"}.png')
+                      if popup:
+                          stage=root.locator('#music-popup-intro')
+                          wall_focus=root.locator('[data-music-wall-focus]')
+                          assert stage.is_visible() and not wall_focus.is_visible()
+                          for close_method in ('button', 'escape'):
+                              poster=root.locator('[data-music-wall-video][aria-current="true"]')
+                              poster.press('Enter')
+                              wall_focus.wait_for(state='visible',timeout=10000)
+                              stage.wait_for(state='hidden',timeout=10000)
+                              assert nav.is_visible()
+                              assert wall_focus.locator('[data-music-wall-player] iframe').count()==1
+                              assert root.locator('.music-focus-collection').is_visible()
+                              assert not root.locator('.music-stage-collection').is_visible()
+                              assert stage.get_attribute('data-wall-player-open') is not None
+                              if close_method=='button':
+                                  wall_focus.locator('[data-music-wall-close]').click()
+                              else:
+                                  wall_focus.locator('[data-music-wall-close]').press('Escape')
+                              wall_focus.wait_for(state='hidden',timeout=10000)
+                              stage.wait_for(state='visible',timeout=10000)
+                              assert stage.get_attribute('data-wall-player-open') is None
+                              assert root.locator('.music-stage-collection').is_visible()
+                              assert root.locator('[data-music-wall-player] iframe').count()==0
+                              assert nav.is_visible()
+                          print(json.dumps({'width':w,'dedup':'passed','closeMethods':['button','escape'],'galleryShelfPreserved':True}),flush=True)
+
                       print(json.dumps({'width':w,'popup':popup,'rows':counts,'cardHeight':vals['cards'][0]['rect']['height'],'previous':vals['previous'],'linkColor':vals['contrast'],'allLoaded':True}),flush=True)
                       page.close()
               browser.close()

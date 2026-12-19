@@ -210,6 +210,11 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
 }
 
 @layer pages {
+  /* The focus player has its own selected performance and collection. Do not render
+     the same stage or its collection beneath it while the focus dialog is open. */
+  html.music-popup #music-popup-intro[data-wall-player-open] {
+    display: none;
+  }
   /* In dark popup mode override the paper-surface record-action colour only. */
   html.music-popup #video-list .video-links > a,
   html.music-popup #video-list .video-links > a:is(:hover, :focus-visible) {
