@@ -20,6 +20,29 @@
   const head=node('header');head.append(node('span','','Interactive experiences / Project collection'));const close=node('button','spatial-close','Close ×');close.type='button';head.append(close);
   const detail=node('div','spatial-detail'),art=node('div','spatial-art'),copy=node('div','spatial-copy');detail.append(art,copy);dialog.append(head,detail);document.body.append(dialog);
   let origin=null,sourceImage=null,y=0,oldOverflow='',closing=false,serial=0,selection=[];
+  const picker=node('section','project-picker'),grid=node('div');
+  picker.append(node('h3','','Project index'),grid);
+  dialog.append(picker);
+  function showIndex(active,rebuild){
+   if(rebuild){
+    grid.replaceChildren(...selection.map(item=>{
+     const tile=node('button'),thumb=item.querySelector('img');
+     tile.type='button';
+     if(thumb){
+      const image=node('img');
+      image.alt='';image.loading='lazy';image.decoding='async';image.src=thumb.src;
+      tile.append(image);
+     }
+     tile.append(node('span','',item.querySelector('h2,h3').textContent));
+     tile.addEventListener('click',()=>open(item,item.querySelector('.spatial-open')));
+     return tile;
+    }));
+    picker.hidden=selection.length<2;
+   }
+   for(const tile of grid.children)tile.removeAttribute('aria-current');
+   grid.children[active]?.setAttribute('aria-current','true');
+   dialog.scrollTop=0;
+  }
   function open(record,button){
    const switching=dialog.open;if(!switching){selection=records.filter(item=>!item.hidden);if(!selection.includes(record))selection=[record];origin=button;y=scrollY;oldOverflow=document.body.style.overflow;}dialog.dataset.panelItem=record.id;sourceImage=record.querySelector('img');closing=false;serial++;
    art.replaceChildren();copy.replaceChildren();
@@ -29,6 +52,7 @@
    const description=record.querySelector(':scope>p,.intro');if(description)copy.append(description.cloneNode(true));
    const actions=node('div','spatial-actions');for(const a of record.querySelectorAll('.record-links>a,.actions>a'))actions.append(a.cloneNode(true));copy.append(actions);
    const nav=node('nav','panel-item-navigation');nav.setAttribute('aria-label','Browse projects');const index=selection.indexOf(record);nav.append(node('span','',`${index+1} / ${selection.length}`));for(const [label,step] of [['Previous project',-1],['Next project',1]]){const b=node('button','',label);b.type='button';b.disabled=index+step<0||index+step>=selection.length;b.addEventListener('click',()=>{const next=selection[index+step];open(next,next.querySelector('.spatial-open'));});nav.append(b);}copy.append(nav);
+   showIndex(index,!switching);
    if(!switching)dialog.showModal();document.body.style.overflow='hidden';close.focus({preventScroll:true});flight(sourceImage,art.querySelector('img'),dialog);
   }
   async function shut(){if(!dialog.open||closing)return;closing=true;const token=++serial;await flight(sourceImage,art.querySelector('img'),dialog,true);if(token===serial)dialog.close();}
