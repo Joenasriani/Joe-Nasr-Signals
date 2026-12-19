@@ -178,8 +178,7 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     gpu.retain(new Set(resident));
     resident.forEach(index => gpu.ensure(index, entries[index].image));
     entries.forEach(entry => {
-      if (gpu.has(entry.index)) entry.button.dataset.gpuReady = 'true';
-      else delete entry.button.dataset.gpuReady;
+      if (!gpu.has(entry.index) && entry.button.hasAttribute('data-gpu-ready')) delete entry.button.dataset.gpuReady;
     });
     stage.dataset.textureCount = String(gpu.size());
   }
@@ -262,7 +261,7 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     if (disposed || (!force && Math.abs(offset - lastResourceOffset) < 90)) return;
     lastResourceOffset = offset;
     const center = offset + layout.width / 2;
-    const radius = Math.max(380, layout.width * .7);
+    const radius = Math.max(600, layout.width * 1.2);
     priority = frames.map((frame, index) => {
       const distance = Math.max(offset - frame.x - frame.width, frame.x - offset - layout.width, 0);
       return { index, distance, score: index === active ? -1 : distance * 4 + Math.abs(frame.x + frame.width / 2 - center) * .01 };
@@ -313,7 +312,10 @@ export async function createTrainingScene(stage, photos, onSelect, isCurrent = (
     if (visible && document.visibilityState !== 'hidden') {
       updateResources();
       if (gpu && gpuAvailable) {
-        try { gpu.draw(frames, active, offset); }
+        try {
+          gpu.draw(frames, active, offset);
+          entries.forEach(entry => { if (gpu.has(entry.index) && entry.button.dataset.gpuReady !== 'true') entry.button.dataset.gpuReady = 'true'; });
+        }
         catch { contextLost(); }
       }
     }

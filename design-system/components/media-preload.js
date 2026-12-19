@@ -1,69 +1,109 @@
-/* Advance thumbnail requests without decoding an entire collection during a scroll.
-   Native lazy loading remains the fallback for every image. The viewport observer
-   looks ahead vertically; nearby horizontal shelves get their own small lookahead.
-   Never synchronously measure the ancestors of every thumbnail or decode a full rail. */
+/* Image arrival: reserve the existing image geometry, request ahead of scrolling,
+   and display a cold thumbnail only after its pixels have decoded. No scroll
+   handlers, repeated reveals, layout-changing placeholders or idle-time starvation.
+   Native lazy loading and normal image rendering remain the no-script fallback. */
 (() => {
   'use strict';
   if (!('IntersectionObserver' in window)) return;
 
+  const imageSelector = 'img[loading="lazy"], .music-wall-poster img, img[data-oj-media-state]';
   const railSelector = '.oj-collection-track, .cinema-strip, .nw-playlist-track, .anim-feature-reel.spatial-reel';
-  const seen = new WeakSet();
-  const owners = new WeakMap();
-  const rails = new Map();
-  const pending = new Set();
-  let scheduled = false;
-  const MAX_BATCH = 3;
-  const BATCH_GAP = 48;
+  const fieldSelector = '[data-music-wall-viewport], .ca-viewport';
+  const watched = new WeakMap();
+  const groups = new Map();
+  const requests = new Set();
+  const decodes = [];
+  let requestTimer = 0;
+  let decoding = 0;
+  const maxRequestsPerBatch = 6;
+  const maxDecodes = 4;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function schedule(delay = 0) {
-    if (scheduled || !pending.size) return;
-    scheduled = true;
-    setTimeout(() => {
-      if ('requestIdleCallback' in window) requestIdleCallback(flush, { timeout: 150 });
-      else flush();
-    }, delay);
+  function scheduleRequests() {
+    if (requestTimer || !requests.size) return;
+    requestTimer = setTimeout(() => {
+      requestTimer = 0;
+      let count = 0;
+      for (const img of requests) {
+        requests.delete(img);
+        if (!img.isConnected || img.loading !== 'lazy' || img.complete && img.naturalWidth) continue;
+        // Network work is paced, but is not dependent on a user stopping scrolling.
+        img.loading = 'eager';
+        if (++count >= maxRequestsPerBatch) break;
+      }
+      scheduleRequests();
+    }, 24);
   }
 
-  function flush() {
-    scheduled = false;
-    let promoted = 0;
-    for (const img of pending) {
-      pending.delete(img);
-      if (!img.isConnected || img.loading !== 'lazy' || (img.complete && img.naturalWidth)) continue;
-      // Leave asynchronous decoding to the browser; forcing decode() on offscreen
-      // images was causing avoidable contention with scrolling and rendering.
-      img.decoding = 'async';
-      img.loading = 'eager';
-      if (++promoted >= MAX_BATCH) break;
+  function queueRequest(img) {
+    if (img.loading === 'lazy' && !(img.complete && img.naturalWidth)) {
+      requests.add(img);
+      scheduleRequests();
     }
-    schedule(BATCH_GAP);
   }
 
-  function queue(img) {
-    if (img.loading !== 'lazy' || (img.complete && img.naturalWidth)) return;
-    pending.add(img);
-    schedule();
+  const visible = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const state = watched.get(entry.target);
+      if (state) state.visible = entry.isIntersecting;
+    }
+  });
+
+  function settle(img, state, ok) {
+    if (watched.get(img) !== state) return;
+    visible.unobserve(img);
+    viewport.unobserve(img);
+    requests.delete(img);
+    if (state.load) img.removeEventListener('load', state.load);
+    if (state.error) img.removeEventListener('error', state.error);
+    if (!ok || !img.isConnected || !img.naturalWidth) {
+      // Never conceal a failed image or leave a stale pending state.
+      delete img.dataset.ojMediaState;
+      return;
+    }
+    if (state.visible && !reducedMotion.matches) {
+      img.dataset.ojMediaState = 'arriving';
+      setTimeout(() => {
+        if (img.dataset.ojMediaState === 'arriving') delete img.dataset.ojMediaState;
+      }, 240);
+    } else delete img.dataset.ojMediaState;
   }
 
-  function registerRail(rail) {
-    if (rails.has(rail)) return rails.get(rail);
-    const state = { images: new Set(), active: false, observer: null };
-    rails.set(rail, state);
-    viewport.observe(rail);
-    return state;
+  function pumpDecodes() {
+    while (decoding < maxDecodes && decodes.length) {
+      // A visible image should not wait behind a long offscreen shelf.
+      const index = decodes.findIndex(item => item.state.visible);
+      const { img, state } = decodes.splice(index < 0 ? 0 : index, 1)[0];
+      if (!img.isConnected || watched.get(img) !== state) continue;
+      decoding++;
+      Promise.resolve().then(() => img.decode ? img.decode() : undefined)
+        .then(() => settle(img, state, true), () => settle(img, state, false))
+        .finally(() => { decoding--; pumpDecodes(); });
+    }
   }
 
-  function activateRail(rail, state) {
+  function onLoaded(img, state) {
+    if (state.queued) return;
+    state.queued = true;
+    decodes.push({ img, state });
+    pumpDecodes();
+  }
+
+  function activateGroup(group, state) {
     if (state.active) return;
     state.active = true;
-    // A few neighboring cards only, in both horizontal directions. This observer
-    // is activated near the page viewport, not on every hidden popup at startup.
+    if (state.field) {
+      // Transformed photo/certificate fields do not have a logical native
+      // horizontal scrollbar. Prepare their small local previews in batches.
+      state.images.forEach(queueRequest);
+      return;
+    }
     state.observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
         state.observer.unobserve(entry.target);
-        queue(entry.target);
+        queueRequest(entry.target);
       }
-    }, { root: rail, rootMargin: '0px 900px 0px 900px' });
+    }, { root: group, rootMargin: '0px 1400px 0px 1400px' });
     state.images.forEach(img => state.observer.observe(img));
   }
 
@@ -71,32 +111,56 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       viewport.unobserve(entry.target);
-      if (entry.target.tagName === 'IMG') queue(entry.target);
+      if (entry.target.tagName === 'IMG') queueRequest(entry.target);
       else {
-        const state = rails.get(entry.target);
-        if (state) activateRail(entry.target, state);
+        const state = groups.get(entry.target);
+        if (state) activateGroup(entry.target, state);
       }
     }
-  }, { rootMargin: '1600px 0px 1600px 0px' });
+  }, { rootMargin: '2800px 0px 2800px 0px' });
 
   function watch(root) {
-    const images = root.matches?.('img[loading="lazy"]')
-      ? [root] : root.querySelectorAll?.('img[loading="lazy"]') || [];
+    const images = root.matches?.(imageSelector) ? [root] : root.querySelectorAll?.(imageSelector) || [];
     for (const img of images) {
-      if (seen.has(img)) continue;
-      seen.add(img);
-      // The perspective wall controls its own poster priority and geometry.
-      if (img.closest('.music-wall-poster')) continue;
-      img.decoding = 'async';
-      const rail = img.closest(railSelector);
-      if (!rail) {
-        viewport.observe(img);
+      if (watched.has(img)) continue;
+      const state = { visible: false, queued: false, group: null };
+      watched.set(img, state);
+      // Do not hide a warm cache image that may already have been painted.
+      if (img.complete && img.naturalWidth) {
+        delete img.dataset.ojMediaState;
         continue;
       }
-      const state = registerRail(rail);
-      owners.set(img, state);
-      state.images.add(img);
-      if (state.active) state.observer.observe(img);
+      // A source-less clone or failed request retains its normal fallback.
+      if (!img.getAttribute('src') && !img.getAttribute('srcset')) {
+        delete img.dataset.ojMediaState;
+        continue;
+      }
+      if (img.complete && !img.naturalWidth) {
+        delete img.dataset.ojMediaState;
+        continue;
+      }
+      img.dataset.ojMediaState = 'pending';
+      img.decoding = 'async';
+      visible.observe(img);
+      state.load = () => onLoaded(img, state);
+      state.error = () => settle(img, state, false);
+      img.addEventListener('load', state.load, { once: true });
+      img.addEventListener('error', state.error, { once: true });
+      // The load event can have finished before the observer was installed.
+      if (img.complete && img.naturalWidth) onLoaded(img, state);
+      const group = img.closest(fieldSelector) || img.closest(railSelector);
+      if (!group) { viewport.observe(img); continue; }
+      state.group = group;
+      if (!groups.has(group)) {
+        groups.set(group, { images: new Set(), active: false, observer: null, field: group.matches(fieldSelector) });
+        viewport.observe(group);
+      }
+      const groupState = groups.get(group);
+      groupState.images.add(img);
+      if (groupState.active) {
+        if (groupState.field) queueRequest(img);
+        else groupState.observer.observe(img);
+      }
     }
   }
 
@@ -104,20 +168,24 @@
     const images = root.matches?.('img') ? [root] : root.querySelectorAll?.('img') || [];
     for (const img of images) {
       if (img.isConnected) continue;
+      const state = watched.get(img);
+      if (!state) continue;
       viewport.unobserve(img);
-      pending.delete(img);
-      seen.delete(img);
-      const state = owners.get(img);
-      state?.observer?.unobserve(img);
-      state?.images.delete(img);
-      owners.delete(img);
+      visible.unobserve(img);
+      requests.delete(img);
+      if (state.load) img.removeEventListener('load', state.load);
+      if (state.error) img.removeEventListener('error', state.error);
+      if (state.group) {
+        const groupState = groups.get(state.group);
+        groupState?.observer?.unobserve(img);
+        groupState?.images.delete(img);
+      }
+      watched.delete(img);
     }
   }
 
   function start() {
     watch(document);
-    // Dynamic collections may replace rows or append another shelf after the
-    // first intersection. Observe new images even if that rail is already active.
     new MutationObserver(records => {
       let removed = false;
       for (const record of records) {
@@ -127,10 +195,10 @@
         }
         for (const node of record.addedNodes) if (node.nodeType === 1) watch(node);
       }
-      if (removed) for (const [rail, state] of rails) if (!rail.isConnected) {
-        viewport.unobserve(rail);
+      if (removed) for (const [group, state] of groups) if (!group.isConnected) {
+        viewport.unobserve(group);
         state.observer?.disconnect();
-        rails.delete(rail);
+        groups.delete(group);
       }
     }).observe(document.body, { childList: true, subtree: true });
   }

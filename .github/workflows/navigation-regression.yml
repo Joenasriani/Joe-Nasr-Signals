@@ -36,3 +36,4 @@ jobs:
             sleep 1
           done
           python scripts/test_navigation_browser.py
+          python scripts/test_mobile_media_scroll.py

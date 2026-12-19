@@ -166,7 +166,8 @@
         button.setAttribute('aria-label','Play '+entry.title);
         const img=document.createElement('img');
         img.alt='';
-        img.loading=i<32?'eager':'lazy';
+        img.width=480;img.height=270;
+        img.loading=i<8?'eager':'lazy';
         img.decoding='async';
         img.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp';
         const label=document.createElement('span');

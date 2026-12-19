@@ -1,0 +1,16 @@
+@layer components {
+  /* Pending images retain their authored size and aspect ratio. Suppress the
+     browser's temporary image surface until decode is complete. */
+  img[data-oj-media-state="pending"] { visibility: hidden; opacity: 0; }
+  img[data-oj-media-state="arriving"] { animation: oj-media-arrive 220ms ease-in-out both; }
+  @keyframes oj-media-arrive { from { opacity: 0; } }
+
+  /* White credential paper is intentional in the final art, not as an empty
+     loading tile. Keep the neutral matte until the image arrival has finished. */
+  .ca-tile:has(> img[data-oj-media-state]) { background: var(--oj-paper-warm); }
+  .nw-venture-card figure:has(> img[data-oj-media-state]) { background: var(--oj-paper-warm); }
+
+  @media (prefers-reduced-motion: reduce) {
+    img[data-oj-media-state="arriving"] { animation: none; }
+  }
+}

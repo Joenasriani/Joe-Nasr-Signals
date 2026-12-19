@@ -20,7 +20,8 @@
 .nw-animation-shot::after{content:'';position:absolute;left:0;bottom:0;right:0;height:46%;background:linear-gradient(transparent,#071018b7);pointer-events:none}
 .nw-animation-frame{position:absolute;top:14px;left:14px;z-index:3;color:var(--oj-accent);background:#111820c9;font:700 10px/1.25 var(--oj-font-sans);letter-spacing:.1em;padding:7px 9px}
 .nw-animation-corner{position:absolute;right:13px;bottom:12px;z-index:3;color:var(--oj-accent);background:#111820aa;border:1px solid #61747d;font:700 19px/1 var(--oj-font-sans);width:34px;height:34px;display:grid;place-items:center;transition:transform .35s ease}
-.nw-animation-work:hover .nw-animation-shot img,.nw-animation-work:focus-visible .nw-animation-shot img{transform:scale(1.05);filter:saturate(1.03)}
+.nw-animation-work:focus-visible .nw-animation-shot img{transform:scale(1.05);filter:saturate(1.03)}
+@media(hover:hover) and (pointer:fine){.nw-animation-work:hover .nw-animation-shot img{transform:scale(1.05);filter:saturate(1.03)}}
 .nw-animation-work:hover .nw-animation-corner,.nw-animation-work:focus-visible .nw-animation-corner{transform:translate(3px,-3px)}
 .nw-animation-work:focus-visible{outline:3px solid #927100;outline-offset:6px}
 .nw-animation-label{display:block;padding:16px 2px 0}

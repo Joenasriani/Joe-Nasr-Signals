@@ -177,7 +177,7 @@
   pointer-events: none; user-select: none;
 }
 .nw-training-stage[data-renderer="three"] .nw-training-frame[data-gpu-ready="true"] img { visibility: hidden; }
-.nw-training-frame img:not([src]) { visibility: hidden; }
+.nw-training-frame:not([data-loaded="true"]) img { visibility: hidden; }
 .nw-training-image-status {
   position: absolute; inset: 0; display: grid; place-content: center;
   padding: 10px; color: #8d9aa4; background: #ffffff04;

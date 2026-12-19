@@ -288,12 +288,12 @@
       tile.setAttribute('aria-controls', 'ca-certificate-dialog');
       tile.tabIndex = record.id === focusId ? 0 : -1;
       const image = node('img');
-      image.src = record.thumbnail;
       image.alt = '';
       image.width = record.width;
       image.height = record.height;
       image.loading = 'lazy';
       image.decoding = 'async';
+      image.src = record.thumbnail;
       image.draggable = false;
       const label = node('span', 'ca-tile-label');
       label.append(node('strong', '', record.title), node('small', '', record.issuer));
