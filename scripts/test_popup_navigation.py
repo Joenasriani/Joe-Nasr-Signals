@@ -39,7 +39,7 @@ with sync_playwright() as p:
   page.go_back();page.wait_for_function("!document.querySelector('.library-reader').open")
   page.locator('[data-training-open]').click();page.wait_for_function("document.querySelector('[data-training-stage]').getAttribute('aria-busy')==='false'");page.locator('.nw-training-photos').scroll_into_view_if_needed();page.screenshot(path=str(out/f'training-{width}.png'))
   page.go_back();page.wait_for_function("!document.querySelector('.nw-training-dialog').open")
-  page.locator('[data-faq-open]').first.click();page.frame_locator('.faq-modal iframe').locator('.faq-end a').click();page.wait_for_function("!document.querySelector('.faq-modal').open&&location.hash==='#about'")
+  page.locator('[data-faq-open]').first.click();page.frame_locator('.faq-modal iframe').get_by_role('link',name='More about the work',exact=True).click();page.wait_for_function("!document.querySelector('.faq-modal').open&&location.hash==='#about'")
   page.goto(f'http://127.0.0.1:{s.server_port}/interactive-projects/');page.locator('.spatial-open').first.click();page.wait_for_function("location.hash.includes('panel=project')")
   page.get_by_role('button',name='Next project',exact=True).click();title=page.locator('#spatial-detail-title').inner_text();page.reload();page.wait_for_function("document.querySelector('.spatial-dialog')?.open");assert page.locator('#spatial-detail-title').inner_text()==title
   page.go_back();page.wait_for_function("!document.querySelector('.spatial-dialog').open")
