@@ -39,11 +39,13 @@
     }
 
     function publicationKey(row) {
+      const libraryKey = row.dataset.libraryAdded;
+      if (libraryKey) return libraryKey;
       const links = Array.from(row.querySelectorAll('a[href]'), link => decodeURIComponent(link.getAttribute('href'))).join(' ');
       const known = [
         ['23689714', 'composers'], ['26EuEgAAQBAJ', 'manipulation'], ['cy4nEgAAQBAJ', 'dorking'],
         ['23592679', 'mpi-air'], ['23552640', 'quest-mfts'], ['23538919', 'quest-xsa'],
-        ['23504055', 'icf-ai'], ['23622202', 'tongue-as-trackpad']
+        ['23504055', 'icf-ai-protocol'], ['23622202', 'tongue-as-trackpad']
       ];
       return known.find(([identifier]) => links.includes(identifier))?.[1];
     }
