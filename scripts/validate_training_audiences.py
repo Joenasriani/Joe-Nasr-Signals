@@ -54,14 +54,14 @@ visible_by_name = dict(visible)
 # not silently promoted into the canonical identity's 25 audience records.
 page_context = {
     "Abu Dhabi Culture": "National Theatre of Abu Dhabi Team",
-    "Abu Dhabi National Theatre": "Same Abu Dhabi Culture engagement",
+    "Abu Dhabi National Theatre": "National Theatre of Abu Dhabi Team",
     "Egyptian Ministry of Culture": "Media Department",
     "Emaar Properties": "Media Department",
     "Meraas": "Media Department",
     "Vida Hotels and Resorts": "Photography & Video Editing Participants",
     "The Address Hotels + Resorts": "Photography & Video Editing Participants",
     "A.W. Rostamani": "Media Production",
-    "SAE Institute Abu Dhabi / SAE Arabia": "Training Provider / Abu Dhabi Delivery Route",
+    "SAE Institute Abu Dhabi / SAE Arabia": "Training Partner in Abu Dhabi",
 }
 expected_names = {entry['name'] for entry in records}
 if '<body class="nw-home">' in page:
