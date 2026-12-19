@@ -32,11 +32,11 @@ jobs:
           import json
           expected = [
               'https://soundcloud.com/joenasrmusic',
+              'https://www.reverbnation.com/joenasr',
+              'https://play.anghami.com/artist/12198154',
               'https://music.apple.com/us/artist/joe-nasr/833542898',
               'https://open.spotify.com/artist/0bp9ZPSn1eqTzAU39Ekw15',
-              'https://play.anghami.com/artist/12198154',
               'https://www.deezer.com/us/artist/10776990',
-              'https://www.reverbnation.com/joenasr',
           ]
           with sync_playwright() as p:
               browser=p.chromium.launch(headless=True)
@@ -54,7 +54,7 @@ jobs:
                       vals=nav.evaluate("""n=>({bounds:n.getBoundingClientRect().toJSON(),docWidth:n.ownerDocument.documentElement.clientWidth,cards:[...n.querySelectorAll('a')].map(a=>({name:a.getAttribute('aria-label'),href:a.href,rect:a.getBoundingClientRect().toJSON(),text:a.innerText,img:a.querySelector('img').getBoundingClientRect().toJSON(),loaded:a.querySelector('img').naturalWidth>0})),previous:n.previousElementSibling.id||n.previousElementSibling.className,contrast:getComputedStyle(n.ownerDocument.querySelector('#video-list .video-links > a')).color})""")
                       rows=[]
                       for c in vals['cards']:
-                          assert c['loaded'] and c['text'].strip() == ('ReverbNation' if c['href']==expected[-1] else '') and c['name'] and c['rect']['height']>=44 and c['rect']['width']>=44
+                          assert c['loaded'] and c['text'].strip() == ('ReverbNation' if c['href']==expected[1] else '') and c['name'] and c['rect']['height']>=44 and c['rect']['width']>=44
                           assert c['rect']['left']>=-1 and c['rect']['right']<=vals['docWidth']+1,(w,popup,c)
                           assert c['img']['width']<=c['rect']['width'] and c['img']['height']<=c['rect']['height']
                           if not rows or abs(rows[-1][0]['rect']['top']-c['rect']['top'])>2: rows.append([])
