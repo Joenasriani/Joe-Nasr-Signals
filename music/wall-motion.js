@@ -211,6 +211,25 @@
       if (wasActive && !cancelled) requestFrame();
     }
 
+    // A transformed side poster can paint behind the rail's own hit plane.
+    // Resolve the visible card once, before focus or scrolling can move it.
+    function posterAt(event) {
+      const direct = event.target.closest('.music-wall-poster');
+      if (direct && buttons.includes(direct)) return direct;
+      let best = null;
+      let distance = Infinity;
+      for (const button of buttons) {
+        if (button.style.pointerEvents === 'none') continue;
+        const rect = button.getBoundingClientRect();
+        const dx = event.clientX - rect.left - rect.width / 2;
+        const dy = event.clientY - rect.top - rect.height / 2;
+        if (!rect.width || !rect.height || Math.abs(dx) > rect.width / 2 || Math.abs(dy) > rect.height / 2) continue;
+        const score = Math.hypot(dx / rect.width, dy / rect.height);
+        if (score < distance) { best = button; distance = score; }
+      }
+      return best;
+    }
+
     listen(viewport, 'pointerdown', event => {
       if (paused || !event.isPrimary || (event.pointerType !== 'touch' && event.button !== 0)) return;
       if (event.target.closest('a,input,select,textarea,[contenteditable="true"]')) return;
@@ -219,6 +238,7 @@
       targetPhase = phase;
       targetVertical = vertical;
       drag = {
+        poster: posterAt(event), tolerance: event.pointerType === 'touch' ? 12 : 7,
         id: event.pointerId, touch: event.pointerType === 'touch', active: false,
         x: event.clientX, y: event.clientY, startPhase: phase, startVertical: vertical,
         lastX: event.clientX, lastY: event.clientY, lastTime: performance.now()
@@ -230,7 +250,7 @@
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       if (!drag.active) {
-        if (Math.hypot(dx, dy) < 7) return;
+        if (Math.hypot(dx, dy) < drag.tolerance) return;
         if (drag.touch && Math.abs(dy) > Math.abs(dx)) {
           // Let the browser continue the page's normal vertical touch scroll.
           endDrag(true);
@@ -253,11 +273,20 @@
       requestFrame();
     }, { passive: false });
 
-    listen(window, 'pointerup', event => { if (event.pointerId === drag?.id) endDrag(); });
+    listen(window, 'pointerup', event => {
+      if (event.pointerId !== drag?.id) return;
+      const { poster, active, x, y, tolerance } = drag;
+      endDrag();
+      if (active || paused || !poster || Math.hypot(event.clientX - x, event.clientY - y) >= tolerance) return;
+      // Use the existing player within this user gesture. Ignore the subsequent
+      // compatibility click, but keep keyboard and assistive clicks available.
+      clickBlockedUntil = performance.now() + 450;
+      poster.click();
+    });
     listen(window, 'pointercancel', event => { if (event.pointerId === drag?.id) endDrag(true); });
     listen(viewport, 'dragstart', event => event.preventDefault());
     listen(viewport, 'click', event => {
-      if (performance.now() < clickBlockedUntil) {
+      if (event.detail !== 0 && performance.now() < clickBlockedUntil) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }
@@ -288,7 +317,7 @@
     listen(rail, 'focusin', event => {
       const button = event.target.closest('.music-wall-poster');
       if (!button || !buttons.includes(button)) return;
-      if (drag) {
+      if (drag || paused) {
         // Pointer focus must not start recentering underneath a click or drag.
         focusIndex = buttons.indexOf(button);
         draw();
