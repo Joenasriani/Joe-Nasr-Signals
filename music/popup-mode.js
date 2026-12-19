@@ -77,6 +77,9 @@
       focusFlight?.remove();focusFlight=null;
     }
     function lockFocusBackground(lock){
+      // The gallery focus already has the selected performance and its own collection.
+      // Hide the background stage until the focus player closes, without duplicating either.
+      root.toggleAttribute('data-wall-player-open', lock);
       if(lock){
         if(focusInert.length)return;
         const elements=[...wall.parentElement.children].filter(el=>el!==wall);
