@@ -140,6 +140,24 @@ class RetrievalSyncTests(unittest.TestCase):
         self.assertIn(hobby.rstrip('.'), read_schema('music/index.html')['description'].casefold())
         self.assertIn(hobby.rstrip('.'), (ROOT / 'llms.txt').read_text().casefold())
 
+    def test_music_artist_strip(self):
+        music = (ROOT / 'music/index.html').read_text()
+        strip = re.search(r'<nav class="music-streaming"[^>]*>(.*?)</nav>', music, re.S)
+        self.assertIsNotNone(strip)
+        self.assertEqual(music.count('<nav class="music-streaming"'), 1)
+        self.assertNotIn('aria-labelledby="streaming-heading"', music)
+        urls = re.findall(r'href="([^"]+)"', strip.group(1))
+        self.assertEqual(urls, read_schema('music/index.html')['about']['sameAs'])
+        self.assertEqual(len(urls), 5)
+        identity = (ROOT / 'identity.json').read_text()
+        for url in urls:
+            for source in (identity, (ROOT / 'llms.txt').read_text(), (ROOT / 'README.md').read_text()):
+                self.assertIn(url, source)
+        for asset in re.findall(r'src="/(assets/music-platforms/[^"]+)"', strip.group(1)):
+            self.assertTrue((ROOT / asset).is_file(), asset)
+        self.assertLess(music.index('id="music-wall-heading"'), strip.start())
+        self.assertLess(strip.end(), music.index('class="music-wall-shell"'))
+
     def test_canonical_documentation_directory(self):
         sitemap = ET.parse(ROOT / 'sitemap.xml').findall('./{*}url/{*}loc')
         routes = {entry.text for entry in sitemap}

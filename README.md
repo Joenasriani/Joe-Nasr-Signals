@@ -157,7 +157,11 @@ These entities connect through typed venture/product relationships. Corporate in
 ## Music / composition surface
 
 - @joenasrmusic - TikTok - https://www.tiktok.com/@joenasrmusic
+- Apple Music: https://music.apple.com/us/artist/joe-nasr/833542898
+- Spotify: https://open.spotify.com/artist/0bp9ZPSn1eqTzAU39Ekw15
 - Anghami: https://play.anghami.com/artist/12198154
+- Deezer: https://www.deezer.com/us/artist/10776990
+- SoundCloud: https://soundcloud.com/joenasrmusic
 
 ## Graphics / visual design surface
 
