@@ -160,9 +160,7 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 7px;
-    min-height: 88px;
+    min-height: 60px;
     min-width: 0;
     padding: 10px 8px;
     color: var(--oj-text-light);
@@ -180,10 +178,6 @@ html.music-popup #music-popup-intro{padding-top:44px;border-top:1px solid #4a596
     height: 34px;
     max-width: 100%;
     object-fit: contain;
-  }
-  .music-streaming-title {
-    font: 700 var(--oj-text-small)/1.3 var(--oj-font-sans);
-    text-align: center;
   }
   .music-streaming-apple img { width: 118px; }
   .music-streaming-soundcloud img { width: 143px; }
