@@ -1,6 +1,6 @@
 # Music platform marks
 
-Original platform-provided assets retrieved 2026-12-19; used only as navigational links to the verified Joe Nasr artist profiles. The assets retain the platform artwork; Apple Music's badge is the official English “Listen on” badge and is placed first per Apple's brand guidance.
+Original platform-provided assets retrieved 2026-12-19; used only as navigational links to the verified Joe Nasr artist profiles. The assets retain the platform artwork; Apple Music's badge is the official English “Listen on” badge; the owner requested SoundCloud first in the shared card collection.
 
 | File | Original source |
 |---|---|

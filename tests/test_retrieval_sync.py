@@ -149,6 +149,7 @@ class RetrievalSyncTests(unittest.TestCase):
         urls = re.findall(r'href="([^"]+)"', strip.group(1))
         self.assertEqual(urls, read_schema('music/index.html')['about']['sameAs'])
         self.assertEqual(len(urls), 5)
+        self.assertEqual(urls[0], 'https://soundcloud.com/joenasrmusic')
         self.assertNotIn('music-streaming-title', strip.group(1))
         self.assertEqual(len(re.findall(r'aria-label="Joe Nasr on [^"]+"', strip.group(1))), 5)
         identity = (ROOT / 'identity.json').read_text()
