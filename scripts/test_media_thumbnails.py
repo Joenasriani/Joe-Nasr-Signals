@@ -53,9 +53,9 @@ def main():
             page.locator('#animation-continuation [data-collection-item]').nth(8).click()
             loaded(page,'[data-anim-stage]',1)
             page.goto(base+'/music/?view=popup',wait_until='domcontentloaded')
-            loaded(page,'#music-stage-collection',82)
-            loaded(page,'#music-focus-collection',82)
-            loaded(page,'[data-music-wall-rail]',82)
+            loaded(page,'#music-stage-collection',81)
+            loaded(page,'#music-focus-collection',81)
+            loaded(page,'[data-music-wall-rail]',81)
             page.locator('#music-stage-collection [data-collection-item]').nth(8).click()
             # Intro contains its continuation shelf as well as the selected image.
             image=page.locator('[data-music-image]')

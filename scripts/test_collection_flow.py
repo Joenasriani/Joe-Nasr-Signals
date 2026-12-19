@@ -127,7 +127,7 @@ def standalone_check(page,base,width):
     width_check(page,'animation'+str(width))
     if width in [1440,390]: screenshot(page,f'animation-shelf-{width}.png','#animation-continuation')
     page.goto(base+'/music/?view=popup&video=PQgbUvz5Q0M',wait_until='domcontentloaded')
-    shelf=shelf_check(page,'#music-stage-collection',82)
+    shelf=shelf_check(page,'#music-stage-collection',81)
     target=shelf.locator('[data-collection-item]').nth(10);target.click()
     expect(page.locator('[data-music-player] iframe')).to_have_count(0)
     page.locator('[data-music-play]').click();expect(page.locator('[data-music-player] iframe')).to_have_count(1)
@@ -142,7 +142,7 @@ def standalone_check(page,base,width):
     poster=visible_poster(page)
     page.mouse.click(poster['x'],poster['y'])
     focus=page.locator('[data-music-wall-focus]');expect(focus).to_be_visible()
-    focused_shelf=shelf_check(page,'#music-focus-collection',82)
+    focused_shelf=shelf_check(page,'#music-focus-collection',81)
     expect(page.locator('[data-music-wall-player] iframe')).to_have_count(1)
     target=focused_shelf.locator('[data-collection-item]').nth(12)
     return_id=target.get_attribute('data-collection-item');target.click()
@@ -153,7 +153,7 @@ def standalone_check(page,base,width):
     page.keyboard.press('Escape');expect(focus).to_be_hidden()
     expect(page.locator('[data-music-wall-player] iframe')).to_have_count(0)
     expect(page.locator(f'[data-music-wall-video="{return_id}"]')).to_be_focused()
-    print(f'PASS animation73/music82 shelf selection, explicit playback, stop-on-switch {width}px',flush=True)
+    print(f'PASS animation73/music81 shelf selection, explicit playback, stop-on-switch {width}px',flush=True)
 
 def evidence_collections(page,base,width):
     page.goto(base+'/certifications/?view=popup',wait_until='domcontentloaded')
