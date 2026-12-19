@@ -52,14 +52,9 @@ def main():
             page.locator('#archive [data-anim-tile]').nth(8).click()
             loaded(page,'[data-anim-stage]',1)
             page.goto(base+'/music/?view=popup',wait_until='domcontentloaded')
-            loaded(page,'#music-stage-collection',80)
-            loaded(page,'#music-focus-collection',80)
             loaded(page,'[data-music-wall-rail]',80)
-            page.locator('#music-stage-collection [data-collection-item]').nth(8).click()
-            # Intro contains its continuation shelf as well as the selected image.
-            image=page.locator('[data-music-image]')
-            expect(image).to_be_visible()
-            page.wait_for_function("()=>{let i=document.querySelector('[data-music-image]');return i.complete&&i.naturalWidth>0}")
+            loaded(page,'.music-streaming',6)
+            expect(page.locator('#music-popup-intro, .music-stage-collection, .music-focus-collection')).to_have_count(0)
             assert not errors,errors
             browser.close()
     finally:server.shutdown()

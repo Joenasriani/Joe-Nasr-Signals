@@ -6,17 +6,12 @@
     const params = new URLSearchParams(location.search);
     if (params.get('view') !== 'popup') return;
     document.documentElement.classList.add('music-popup');
-    const root=document.getElementById('music-popup-intro');
     const archive=document.getElementById('video-list');
-    if(!root||!archive)return;
-    const heading=root.querySelector('[data-music-title]');
-    const kind=root.querySelector('[data-music-type]');
-    const description=root.querySelector('[data-music-desc]');
-    const image=root.querySelector('[data-music-image]');
-    const url=root.querySelector('[data-music-link]');
-    const player=root.querySelector('[data-music-player]');
-    const start=root.querySelector('[data-music-play]');
-    const stop=root.querySelector('[data-music-stop]');
+    const gallery=document.getElementById('music-wall');
+    if(!gallery||!archive)return;
+    // Keep the original gallery first and reuse the archive's one streaming card row.
+    const streaming=document.querySelector('.music-streaming');
+    if(streaming)gallery.after(streaming);
     const cards=[...archive.querySelectorAll('.video-card')];
     const entries=new Map();
     for(const card of cards){
@@ -27,8 +22,7 @@
       if(!id||entries.has(id))continue;
       entries.set(id,{
         card,link,title:title.textContent.trim(),
-        type:(()=>{const t=card.querySelector('.video-meta:last-child')?.textContent?.trim()||'';return t.startsWith('YouTube ID:')?'Music performance':t||'Music performance'})(),
-        description:card.querySelector('.video-description')?.textContent?.trim()||''
+        type:(()=>{const t=card.querySelector('.video-meta:last-child')?.textContent?.trim()||'';return t.startsWith('YouTube ID:')?'Music performance':t||'Music performance'})()
       });
       // Keep article semantics and original YouTube links. Add an independent
       // keyboard-accessible selection control rather than nesting interactive roles.
@@ -38,8 +32,11 @@
         preview.type='button';
         preview.className='music-popup-select';
         preview.textContent='Preview';
-        preview.setAttribute('aria-label','Select '+title.textContent.trim()+' in listening room');
-        preview.addEventListener('click',()=>select(id,true,true));
+        preview.setAttribute('aria-label','Play '+title.textContent.trim()+' in gallery');
+        preview.addEventListener('click',()=>{
+          gallery.scrollIntoView({behavior:'instant',block:'start'});
+          playWallVideo(id,preview);
+        });
         controls.prepend(preview);
       }
     }
@@ -63,8 +60,6 @@
     let focusAnimation=null;
     let focusToken=0;
     let focusInert=[];
-    let stageStrip=null;
-    let focusStrip=null;
     const reduced=matchMedia('(prefers-reduced-motion:reduce)');
     const safeImages={PQgbUvz5Q0M:'madman','1h2or1EDB7Q':'adjust','xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
     function cancelFlight(){
@@ -103,55 +98,43 @@
         wallFocus.hidden=true;wallFocus.removeAttribute('data-opening');
         lockFocusBackground(false);
         wallMotion?.pause(false);
-        if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:true});
+        if(restoreFocus&&opener?.isConnected)opener.focus({preventScroll:opener.matches('[data-music-wall-video]')});
         wallOpener=null;
       };
-      if(animate&&opener?.isConnected&&!reduced.matches){
-        const art=opener.querySelector('img');
+      const art=opener?.querySelector('img');
+      if(animate&&opener?.isConnected&&art&&!reduced.matches){
         wallFocus.dataset.opening='closing';
         flyImage(wallFocus.querySelector('[data-music-wall-player]').getBoundingClientRect(),art.getBoundingClientRect(),art.src,finish);
       }else finish();
     }
-    function playWallVideo(id,trigger,autoplay=true,returnTarget=trigger){
+    function playWallVideo(id,trigger){
       if(!wallFocus||!entries.has(id))return;
       const art=trigger?.querySelector('img');
       const from=art?.getBoundingClientRect();
-      stopPlayback();
       closeWallPlayer(false,false);
-      select(id,true,false);
-      wallOpener=returnTarget||null;
+      select(id,true);
+      wallOpener=trigger||null;
       wallFocusTitle.textContent=entries.get(id).title;
       if(wallSource)wallSource.href=entries.get(id).link.href;
       const focusPlayer=wallFocus.querySelector('[data-music-wall-player]');
-      const preview=document.createElement('img');
-      preview.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp';
-      preview.alt='Published music performance image for '+entries.get(id).title;
-      const play=document.createElement('button');
-      play.type='button';play.className='music-wall-preview-play';
-      play.dataset.musicWallPlay='';play.textContent='Play selected video';
-      const playSelected=()=>{
-        if(wallFrame){wallFrame.remove();wallFrame=null;}
-        const frame=document.createElement('iframe');
-        frame.title='Embedded music performance – '+entries.get(id).title;
-        frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
-        frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        frame.referrerPolicy='strict-origin-when-cross-origin';
-        frame.allowFullscreen=true;
-        frame.setAttribute('loading','eager');
-        preview.hidden=true;play.hidden=true;focusPlayer.append(frame);wallFrame=frame;
-        wallFocusClose.focus({preventScroll:true});
-      };
-      play.addEventListener('click',playSelected);
-      focusPlayer.replaceChildren(preview,play);
+      const frame=document.createElement('iframe');
+      frame.title='Embedded music performance – '+entries.get(id).title;
+      frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.allowFullscreen=true;
+      frame.setAttribute('loading','eager');
+      focusPlayer.replaceChildren(frame);
+      wallFrame=frame;
       wallFocus.hidden=false;
       wallFocus.scrollTop=0;
+      // An index Preview uses the very same gallery player and restores its own focus on close.
+      if(!art)wallMotion?.reveal(wallRail?.querySelector('[aria-current="true"]'),true);
       wallMotion?.pause(true);
-      if(returnTarget&&returnTarget!==trigger)wallMotion?.reveal(returnTarget,true);
       lockFocusBackground(true);
       cancelFlight();
-      if(autoplay)playSelected();
       wallFocus.dataset.opening='opening';
-      flyImage(from,focusPlayer.getBoundingClientRect(),art?.src||image.src,()=>wallFocus.removeAttribute('data-opening'));
+      flyImage(from,focusPlayer.getBoundingClientRect(),art?.src||'',()=>wallFocus.removeAttribute('data-opening'));
       wallFocusClose.focus({preventScroll:true});
     }
     if(wall&&wallRail&&wallViewport){
@@ -188,55 +171,22 @@
       wallFocus?.addEventListener('click',e=>{if(e.target===wallFocus)closeWallPlayer()});
     }
 
-    const originals=new Set(['PQgbUvz5Q0M','1h2or1EDB7Q']);
-    const stageImages={PQgbUvz5Q0M:'madman', '1h2or1EDB7Q':'adjust', 'xmd8KSJTr0o':'victory','HxQyLwk3R-w':'painted'};
-    let selected=null;
-    function stopPlayback(){
-      if(wallFrame)closeWallPlayer(false,false);
-      player.replaceChildren(stop);
-      player.hidden=true;
-      start.disabled=false;
-    }
-    function select(id, updateUrl, scrollUp){
+    function select(id,updateUrl){
       const safe=entries.has(id)?id:entries.keys().next().value;
       const entry=entries.get(safe);if(!entry)return;
-      stopPlayback();selected=safe;
-      heading.textContent=entry.title.split(' | ')[0];
-      kind.textContent=(originals.has(safe)||/original composition/i.test(entry.type))?'Original composition':entry.type==='Cover'?'Guitar interpretation':entry.type||'Music performance';
-      description.textContent=entry.description;description.hidden=!entry.description;
-      image.src=stageImages[safe]?'/assets/music-featured/'+stageImages[safe]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(safe)+'.webp';
-      image.alt='Published music performance image for '+entry.title;
-      url.href=entry.link.href;
       entries.forEach(v=>v.card.removeAttribute('data-music-active'));
       entry.card.setAttribute('data-music-active','true');
       wallRail?.querySelectorAll('[data-music-wall-video]').forEach(button=>{
         if(button.dataset.musicWallVideo===safe)button.setAttribute('aria-current','true');
         else button.removeAttribute('aria-current');
       });
-      stageStrip?.setActive(safe);
-      focusStrip?.setActive(safe);
       if(updateUrl){
         const u=new URL(location.href);u.searchParams.set('video',safe);
         history.replaceState(history.state,'',u.pathname+u.search+u.hash);
       }
-      if(scrollUp) root.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
     }
-    start.addEventListener('click',()=>{
-      if(!selected)return;
-      stopPlayback();
-      const frame=document.createElement('iframe');
-      frame.title='Music video: '+heading.textContent;
-      frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(selected)+'?autoplay=1&rel=0';
-      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.allowFullscreen=true;
-      frame.referrerPolicy='strict-origin-when-cross-origin';
-      player.prepend(frame);player.hidden=false;
-      stop.focus({preventScroll:true});
-    });
-    stop.addEventListener('click',()=>{stopPlayback();start.focus({preventScroll:true})});
     window.addEventListener('keydown',e=>{
-      if(e.key==='Escape'&&wallFocus&&!wallFocus.hidden){e.preventDefault();e.stopImmediatePropagation();closeWallPlayer();return;}
-      if(e.key==='Escape'&&!player.hidden){e.preventDefault();e.stopImmediatePropagation();stopPlayback();start.focus({preventScroll:true})}
+      if(e.key==='Escape'&&wallFocus&&!wallFocus.hidden){e.preventDefault();e.stopImmediatePropagation();closeWallPlayer();}
     },true);
     wallFocus?.addEventListener('keydown',e=>{
       if(e.key!=='Tab')return;
@@ -245,22 +195,7 @@
       if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
     });
-    if(window.OneJoeCollectionStrip){
-      const items=[...entries].map(([id,entry])=>({
-        id,title:entry.title,meta:entry.type,href:entry.link.href,format:'landscape',
-        image:safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp'
-      }));
-      const stageShelf=document.createElement('div');
-      stageShelf.className='music-stage-collection';root.append(stageShelf);
-      stageStrip=window.OneJoeCollectionStrip.mount({container:stageShelf,id:'music-stage-collection',title:'More performances',items,
-        onSelect:item=>select(item.id,true,false),archiveHref:'#catalog-heading',archiveLabel:'Search the full music archive'});
-      const focusShelf=document.createElement('div');
-      focusShelf.className='music-focus-collection';wallFocus?.querySelector('.music-wall-focus-inner').append(focusShelf);
-      focusStrip=window.OneJoeCollectionStrip.mount({container:focusShelf,id:'music-focus-collection',title:'More performances',items,
-        onSelect:(item,button)=>playWallVideo(item.id,button,false,wallRail?.querySelector('[data-music-wall-video="'+item.id+'"]')),
-        archiveHref:'/music/',archiveLabel:'Open full music archive'});
-    }
-    select(params.get('video'),false,false);
+    select(params.get('video'),false);
     if(wallViewport){
       const active=wallRail?.querySelector('.music-wall-poster[aria-current="true"]');
       if(active){
