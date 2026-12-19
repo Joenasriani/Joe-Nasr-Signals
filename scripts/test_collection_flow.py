@@ -97,7 +97,7 @@ def native_collection(page,base,width,opener,dialog_id,shelf_id,count,detail_att
 def brand_check(page,base,width):
     page.goto(base,wait_until='domcontentloaded')
     opener=page.locator('[data-project="adidas"]');opener.click()
-    shelf=shelf_check(page,'#brand-film-collection',79)
+    shelf=shelf_check(page,'#brand-film-collection',78)
     expect(page.locator('.nw-project-dialog iframe')).to_have_count(0)
     # Select a non-featured film so the source-backed fallback detail is covered.
     target=shelf.locator('[data-collection-item]').nth(5)
@@ -114,7 +114,7 @@ def brand_check(page,base,width):
     width_check(page,'brand'+str(width))
     if width in [1440,390]: screenshot(page,f'brand-shelf-{width}.png','#brand-film-collection')
     page.keyboard.press('Escape');expect(page.locator('.nw-project-dialog')).not_to_be_visible();expect(opener).to_be_focused()
-    print(f'PASS brand79 select/play/replace/stop/close {width}px (embed wiring only)',flush=True)
+    print(f'PASS brand78 select/play/replace/stop/close {width}px (embed wiring only)',flush=True)
 
 def standalone_check(page,base,width):
     page.goto(base+'/animation-cgi/?project=mhVmc-3_lEc',wait_until='domcontentloaded')

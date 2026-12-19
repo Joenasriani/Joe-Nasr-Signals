@@ -71,6 +71,11 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(page.locator('.video-card').count(),12)
         while page.locator('.list-more button').is_visible():page.locator('.list-more button').click()
         self.assertEqual(page.locator('.video-card').count(),page.evaluate("fetch('/video-campaigns/videos.json').then(r=>r.json()).then(d=>d.campaignArchiveIds.length)"))
+        self.assertEqual(page.locator('.video-card .number').evaluate_all(
+            "(els)=>els.map(e=>e.firstChild.textContent.trim())"),
+            [f'{i:03d}' for i in range(1,79)])
+        page.locator('#search').fill('Have You Met Nele')
+        self.assertEqual(page.locator('.video-card').count(), 0)
         page.locator('#search').fill('Adidas')
         self.assertGreater(page.locator('.cinema-thumb').count(),0)
         page.goto(BASE+'/animation-cgi/')

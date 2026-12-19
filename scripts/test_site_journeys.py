@@ -39,11 +39,11 @@ with sync_playwright() as p:
     page.locator('[data-anim-player-close]').click();assert page.locator('[data-anim-player] iframe').count()==0
     assert page.locator('[data-anim-search]').input_value()=='Earn.Games Academy'
    if slug=='':
-    page.locator('[data-project]').first.click();page.locator('#brand-film-collection .oj-collection-item').first.wait_for();assert page.locator('#brand-film-collection .oj-collection-item').count()==79
+    page.locator('[data-project]').first.click();page.locator('#brand-film-collection .oj-collection-item').first.wait_for();assert page.locator('#brand-film-collection .oj-collection-item').count()==78
     page.go_back();page.wait_for_function('!document.querySelector(".nw-project-dialog").open')
   page.route('**/video-campaigns/videos.json',lambda r:r.abort())
   page.goto(base+'/video-campaigns/');page.wait_for_function('document.querySelector("#inventory-summary").textContent.includes("temporarily")')
-  assert page.locator('.video-card').count()==79
+  assert page.locator('.video-card').count()==78
   if errors:issues.append([width,'JS',errors])
   print('Checked routes',width,flush=True);page.close()
  b.close()

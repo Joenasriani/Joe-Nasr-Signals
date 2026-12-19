@@ -20,7 +20,7 @@ The homepage is a curated introduction. Keep its approved four selections for ca
 
 | Collection | Source | Continuation inventory |
 | --- | --- | --- |
-| Brand films | `#nw-brand-playlist-data`, with metadata from `video-campaigns/videos.json` | 60 source playlist entries; the broader video archive remains linked |
+| Brand films | `#nw-brand-archive-data`, with metadata from `video-campaigns/videos.json` | 78 curated campaign entries; the retained playlist projection has 59 entries |
 | Animation / CGI | Existing source-backed showcase tile DOM, `animation-cgi/catalog.json` | 73 videos |
 | Interactive projects | `interactive-projects/projects.json` | 67 visible records; RoboSim remains a related release under RoboWebSim |
 | Publications | `publications/index.html` publication rows | 8 works; the bookstore is a separate destination |

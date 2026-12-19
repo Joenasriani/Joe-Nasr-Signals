@@ -840,29 +840,6 @@
       "framing": "cover"
     },
     {
-      "id": "9s5rKUH-bN0",
-      "title": "Have You Met Nele? | Visual Production Archive",
-      "collections": [
-        "brand"
-      ],
-      "source_url": "https://i.ytimg.com/vi/9s5rKUH-bN0/hqdefault.jpg",
-      "http_status": 200,
-      "source_content_type": "image/jpeg",
-      "source_sha256": "2381a19a1d5cd67cd2d304cbd6577443f60a54268083df2b65cde86363a150cc",
-      "source_bytes": 6189,
-      "width": 480,
-      "height": 360,
-      "path": "/assets/media-thumbnails/9s5rKUH-bN0.webp",
-      "web_bytes": 5428,
-      "web_sha256": "1a23449bbce0c1d66e604c1e3c84e40463385c97a638b925596458d4c398a70d",
-      "observed_at": "2026-12-15T16:02:22.827861+02:00",
-      "web_size": [
-        480,
-        270
-      ],
-      "framing": "cover"
-    },
-    {
       "id": "RPtuZf2MD2M",
       "title": "Estee Lauder First Edit",
       "collections": [

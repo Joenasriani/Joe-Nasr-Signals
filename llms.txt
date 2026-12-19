@@ -466,6 +466,6 @@ Research, publication, conceptual and educational records: Quest VR / Brain, Que
 
 The primary projects.json index is a distinct 51-entry evidence registry; the interactive collection provides its own distinct-project count.
 
-Animation & CGI (40 source videos, distinct from the 79-entry brand campaign selection): https://joenasr.me/animation-cgi/
+Animation & CGI (40 source videos, distinct from the 78-entry brand campaign selection): https://joenasr.me/animation-cgi/
 Music & Performance (80 videos on the page, 57 in its list after repeat recordings of the same piece; 82 source records retained in music/videos.json): https://joenasr.me/music/
 Curation note (2026-12-19): working files, unfinished drafts and one early recording were taken off the public collections; their source records are retained in the machine-readable catalogues.

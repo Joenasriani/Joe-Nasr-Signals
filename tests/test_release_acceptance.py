@@ -21,6 +21,37 @@ def video_id(card):
     return re.search(r"YouTube ID:\s*([\w-]{11})", card.get_text(" ", strip=True)).group(1)
 
 class ReleaseAcceptance(unittest.TestCase):
+    def test_campaign_removal_numbering_and_retrieval_parity(self):
+        removed = "9s5rKUH-bN0"
+        source = read_json("video-campaigns/videos.json")
+        active = source["campaignArchiveIds"]
+        self.assertEqual(len(active), 78)
+        self.assertEqual(len(active), len(set(active)))
+        videos = {v["videoId"]: v for v in source["videos"]}
+        self.assertNotIn(removed, videos)
+        self.assertEqual(len(videos), source["inventorySummary"]["publicUniqueVideos"])
+        self.assertEqual(len(active), source["inventorySummary"]["campaignArchiveCount"])
+        self.assertEqual([videos[v]["editorialOrder"] for v in active], list(range(len(active))))
+        archive = html("video-campaigns/index.html")
+        cards = archive.select(".video-card")
+        self.assertEqual([video_id(card) for card in cards], active)
+        self.assertEqual([card.select_one(".number").get_text(strip=True) for card in cards],
+                         [f"{n:03d}" for n in range(1, len(active)+1)])
+        self.assertEqual(archive.select_one("#inventory-summary").get_text(strip=True), "78 videos")
+        self.assertEqual(schema(archive)["mainEntity"]["numberOfItems"], len(active))
+        homepage = html("index.html")
+        shelf = json.loads(homepage.select_one("#nw-brand-archive-data").string)
+        self.assertEqual([v["videoId"] for v in shelf], active)
+        playlist = json.loads(homepage.select_one("#nw-brand-playlist-data").string)
+        projection = read_json("docs/NEWWEBSITE_PLAYLIST_SOURCE.json")
+        self.assertEqual([v["videoId"] for v in playlist], [v["videoId"] for v in projection["items"]])
+        self.assertEqual([v["position"] for v in playlist], list(range(1, 60)))
+        self.assertEqual(len(playlist), projection["websiteProjectedEntries"])
+        self.assertNotIn(removed, [v["videoId"] for v in playlist])
+        self.assertNotIn(removed, (ROOT / "video-campaigns/app.js").read_text())
+        self.assertNotIn(removed, {v["id"] for v in read_json("assets/media-thumbnails/manifest.json")["records"]})
+        self.assertFalse((ROOT / f"assets/media-thumbnails/{removed}.webp").exists())
+
     def test_animation_feature_order_and_count(self):
         homepage = html("index.html")
         actual_featured = [parse_qs(urlsplit(a["href"]).query)["project"][0]

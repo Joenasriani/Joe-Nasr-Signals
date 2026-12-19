@@ -44,7 +44,7 @@ def main():
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base,wait_until='domcontentloaded')
             page.locator('[data-project="adidas"]').click()
-            loaded(page,'#brand-film-collection',79)
+            loaded(page,'#brand-film-collection',78)
             page.locator('#brand-film-collection [data-collection-item="2lmn_UKAFds"]').click()
             loaded(page,'.nw-project-dialog [data-project-media]',1)
             page.goto(base+'/animation-cgi/',wait_until='domcontentloaded')
