@@ -40,7 +40,7 @@ The live approved release contains ten indexable routes, all verified against pr
 | Music & Performance | https://joenasr.me/music/ | A lifelong hobby expressed through original compositions, guitar interpretations and recorded performances; 80 videos on the page (57 in the list), 82 source records |
 | Tools & Technologies | https://joenasr.me/tools-technologies/ | 64 tools across seven categories |
 
-The catalogue counts reflect the repository data. Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The live sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
+The catalogue counts reflect the repository data. The training archive ends with 38 monochrome photos after its credits (PR #113). The four venture detail banners open their respective destinations in a new tab (PR #114). Game selection mounts an embedded player for supported records in the homepage and standalone interactive collection, with cleanup when switching or closing (PR #115); not every interactive project is a playable game. The homepage publication shelf now includes all eleven catalogue entries; the five DOI research cards use their approved cover artwork. The latest verified shelf release is [PR #118](https://github.com/Joenasriani/Joe-Nasr-Signals/pull/118), commit `6e02e5f7a8d3cf91a25547564d82a577c4246c1d` (19 December 2026). Historical itch.io listings are accessible at https://joenasr.me/games/itchio/ and use a historical snapshot indexing policy (`noindex,follow`). The live sitemap enumerates ten canonical indexable pages, including FAQ and Animation & CGI. Machine-readable discovery uses `identity.json`, `llms.txt`, `projects.json` and their linked catalogues.
 
 ## Sitemap inventory
 
@@ -75,7 +75,7 @@ Confirm the saved source, CI results, deployment and live production response as
 - 64 tools across seven categories.
 - Harvard Dataverse dataset and ResearchGate distribution records retain their separate source roles.
 
-Publications display sequence: Books & research volumes: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems; ICF-AI; Mamdani: From Zero to Hero. Research papers & protocols: MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI protocol; Tongue as Trackpad.
+The homepage publication shelf and reading-room continuation display all eleven archive entries in matching order. Keep the two ICF-AI records distinctly keyed; use the same research cover assets as the Publications page. Publications display sequence: Books & research volumes: The Composer's Prompt; Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems; ICF-AI; Mamdani: From Zero to Hero. Research papers & protocols: MPI-AIR; Quest-MFTS; Quest-XSA; ICF-AI protocol; Tongue as Trackpad.
 
 ## Canonical domain and discovery maintenance – 2026-11-30
 

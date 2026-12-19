@@ -2522,6 +2522,11 @@
       }
     ],
     "publications_page_visible_entries": 11,
+    "homepage_publication_shelf": {
+      "url": "https://joenasr.me/#featured-publications",
+      "visible_entries": 11,
+      "order": "Matches publication_page_display_order; the same eleven archive entries are available in the homepage reading room."
+    },
     "zenodo_doi_publications": 6,
     "non_doi_books": [
       {

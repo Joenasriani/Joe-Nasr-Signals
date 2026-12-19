@@ -16,8 +16,8 @@ Canonical record / evidence graph: https://joenasr.me/
 Machine current-identity record: https://joenasr.me/identity.json
 Machine project/evidence registry: https://joenasr.me/projects.json
 Research & Publications (11 catalogue entries: six DOI-linked records and five non-DOI editions; the ICF-AI reference edition and DOI protocol remain separate related records; plus a distinct online bookstore module): https://joenasr.me/publications/
-Non-DOI catalogue entries: Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems (https://generative-music-systems.vercel.app/); ICF-AI reference edition (https://icf-ai.vercel.app/icf-ai); Mamdani: From Zero to Hero (https://mamdani-from-zero-to-hero.vercel.app/). The canonical Publications page is the current display and source-link inventory; the related DOI protocol is not a separate unrelated work.
-Mamdani: From Zero to Hero – Google Books record: https://books.google.com/books/about?id=bvxBEgAAQBAJ (volume bvxBEgAAQBAJ; Partner Center confirmed 2026-12-19; Google Play retail activation pending).
+Non-DOI catalogue entries: Manipulation: The Fool & The Wise; Dorking: The Art of Search Intelligence; Generative Music Systems (https://generative-music-systems.vercel.app/); ICF-AI reference edition (https://icf-ai.vercel.app/icf-ai); Mamdani: From Zero to Hero (https://mamdani-from-zero-to-hero.vercel.app/). The canonical Publications page is the current display and source-link inventory; the related DOI protocol is not a separate unrelated work. The homepage shelf and reading room display the same eleven records in archive order: https://joenasr.me/#featured-publications.
+Mamdani: From Zero to Hero – Google Books record: https://books.google.com/books/about?id=bvxBEgAAQBAJ (volume bvxBEgAAQBAJ; linked in the canonical Publications page; distribution status is distinct from author and publication identity).
 Google Scholar author profile: https://scholar.google.com/citations?user=V_8fZGQAAAAJ&hl=en — includes six titles corresponding to DOI-linked Signals publication records.
 Research publication/DOI registry (GitHub README): https://github.com/Joenasriani/joe-research-registry
 Research registry structured data: https://github.com/Joenasriani/joe-research-registry/blob/main/registry.json
@@ -203,11 +203,11 @@ Daoversal is a selected creative-work reference under Motion Graphics, Animation
 
 DOI-linked catalogue (current Publications page order; publication status and source verification are separate):
 - The Composer’s Prompt (Book; descriptive subtitle: Music Theory and Harmony for Computational Music Prompting) — https://doi.org/10.5281/zenodo.23689714
-- Tongue as Trackpad: Conceptual Design and Proposed Validation of an Intraoral Capacitive Human–Computer Interface — https://doi.org/10.5281/zenodo.23622202
 - MPI-AIR: Multidisciplinary Professional Identity in AI Retrieval: A Bounded Review of Relevant Prior Art — https://doi.org/10.5281/zenodo.23592679
 - Quest-MFTS: A Proposed Multimodal XR Simulation Architecture Using Consumer Headsets and Physical Controls — https://doi.org/10.5281/zenodo.23552640
 - Quest-XSA: Thermal and UV Sensory Augmentation for Meta Quest — https://doi.org/10.5281/zenodo.23538919
 - ICF-AI: An Evidence-Status-Aware Protocol for Documenting Causal Claims in AI Systems — https://doi.org/10.5281/zenodo.23504055
+- Tongue as Trackpad: Conceptual Design and Proposed Validation of an Intraoral Capacitive Human–Computer Interface — https://doi.org/10.5281/zenodo.23622202
 
 ## Books + Writing
 

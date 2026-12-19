@@ -38,6 +38,24 @@ class RetrievalSyncTests(unittest.TestCase):
             self.assertEqual(item.get('url', item.get('google_play_books')), non_doi[item['title']]['url'])
         self.assertEqual(ref['publication_page_display_order'], [item['name'] for item in items])
 
+    def test_homepage_publication_shelf(self):
+        homepage = (ROOT / 'index.html').read_text()
+        archive = (ROOT / 'publications/index.html').read_text()
+        refs = read_data('identity.json')['research_publication_references']
+        shelf = re.search(r'<ul class="nw-pub-books".*?</ul>', homepage, re.S).group()
+        openers = re.findall(r'data-publication-open="([^"]+)"', shelf)
+        details = re.findall(r'data-publication-detail="([^"]+)"', homepage)
+        covers = re.findall(r'<img src="([^"]+)"', shelf)
+        archive_covers = [
+            re.search(r'<img src="([^"]+)"', card).group(1)
+            for card in re.findall(r'<article class="pub"[^>]*>.*?</article>', archive, re.S)
+        ]
+        self.assertEqual(openers, details)
+        self.assertEqual(len(openers), len(set(openers)))
+        self.assertEqual(covers, archive_covers)
+        self.assertEqual(len(openers), refs['publications_page_visible_entries'])
+        self.assertEqual(len(openers), refs['homepage_publication_shelf']['visible_entries'])
+
     def test_interactive_projection(self):
         catalogue = read_data('interactive-projects/projects.json')
         schema = read_schema('interactive-projects/index.html')['mainEntity']
