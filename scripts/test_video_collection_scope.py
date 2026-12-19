@@ -9,8 +9,8 @@ class Collections(unittest.TestCase):
   campaigns=set(source['campaignArchiveIds'])
   animation=json.loads((ROOT/'animation-cgi/catalog.json').read_text())
   animated={x['id'] for x in animation['items']}
-  self.assertEqual(len(source['videos']),200)
-  self.assertEqual(len(campaigns),78);self.assertEqual(len(animated),40)
+  self.assertEqual(len(source['videos']),196)
+  self.assertEqual(len(campaigns),78);self.assertEqual(len(animated),36)
   self.assertFalse(campaigns&animated)
   self.assertTrue({'ve9qRnIJEM4','9MpVWuh_A4c','srPc8aLN3zE'}<=campaigns)
   self.assertTrue({'mhVmc-3_lEc','FEZA6HcCqPM','I4TlqhBYJiU','NEK6PraNqpg'}<=animated)

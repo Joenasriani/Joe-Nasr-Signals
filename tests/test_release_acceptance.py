@@ -77,6 +77,44 @@ class ReleaseAcceptance(unittest.TestCase):
                           for item in structured["itemListElement"]], visible)
         self.assertEqual([item["position"] for item in structured["itemListElement"]], list(range(1,len(visible)+1)))
 
+    def test_animation_owner_removals_and_exact_title_parity(self):
+        removed = {"DuDUKOUJANo", "HVhPOXfT2ZU", "NQ7WfiRgq_g", "9iKmIDVAaq4"}
+        renamed = {
+            "fwQiQ8eFt9o": "Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
+            "Jrclu08YnjU": "Project | First NFT Collection | NFT Design",
+        }
+        source = read_json("video-campaigns/videos.json")
+        video_map = {v["videoId"]: v for v in source["videos"]}
+        catalog = read_json("animation-cgi/catalog.json")
+        items = {i["id"]: i for i in catalog["items"]}
+        archive = html("animation-cgi/index.html")
+        cards = {a["data-anim-tile"]: a for a in archive.select("[data-anim-tile]")}
+        structured = {parse_qs(urlsplit(i["url"]).query)["v"][0]: i["name"]
+                      for i in schema(archive)["mainEntity"]["itemListElement"]}
+        self.assertEqual(len(items), 36)
+        self.assertEqual(len(video_map), 196)
+        self.assertEqual(source["inventorySummary"]["ownerRemovedFromWebsite"], 5)
+        self.assertFalse(removed & (video_map.keys() | items.keys() | cards.keys() | structured.keys()))
+        manifest = {i["id"] for i in read_json("assets/media-thumbnails/manifest.json")["records"]}
+        self.assertFalse(removed & manifest)
+        for vid in removed:
+            self.assertFalse((ROOT / f"assets/media-thumbnails/{vid}.webp").exists())
+            self.assertNotIn(vid, (ROOT / "video-campaigns/app.js").read_text())
+        for vid, title in renamed.items():
+            self.assertEqual(video_map[vid]["displayTitle"], title)
+            self.assertEqual(items[vid]["title"], title)
+            self.assertEqual(cards[vid]["data-anim-title"], title)
+            self.assertEqual(cards[vid].select_one("h3").get_text(), title)
+            self.assertEqual(structured[vid], title)
+        self.assertEqual(items["OmCLp9PBBd0"]["title"], "Personal Project | NFT Collection Visual Design | NFT Design")
+        self.assertEqual([a.select_one(".anim-tile-image span").get_text() for a in cards.values()],
+                         [f"{n:02d}" for n in range(1, 37)])
+        self.assertEqual(archive.select_one("[data-anim-count]").get_text(), "36 of 36 videos")
+        self.assertEqual(archive.select_one("[data-anim-position]").get_text(), "01 / 36")
+        for selector in ('meta[name="description"]', 'meta[property="og:description"]',
+                         'meta[name="twitter:description"]'):
+            self.assertIn("36 source videos", archive.select_one(selector)["content"])
+
     def test_music_counts_order_and_duplicate_prevention(self):
         archive = html("music/index.html")
         source = read_json("music/videos.json")

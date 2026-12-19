@@ -137,7 +137,7 @@ def brand_check(page,base,width):
 def standalone_check(page,base,width):
     page.goto(base+'/animation-cgi/?project=mhVmc-3_lEc',wait_until='domcontentloaded')
     tiles=page.locator('#archive [data-anim-tile]')
-    expect(tiles).to_have_count(40)
+    expect(tiles).to_have_count(36)
     target=tiles.nth(10);id=target.get_attribute('data-anim-tile');title=target.get_attribute('data-anim-title')
     target.click();expect(page.locator('[data-anim-title]').first).to_have_attribute('aria-label', title.replace(' | ', ', '))
     expect(page.locator('[data-anim-player] iframe')).to_have_count(0)
@@ -172,7 +172,7 @@ def standalone_check(page,base,width):
     page.keyboard.press('Escape');expect(focus).to_be_hidden()
     expect(page.locator('[data-music-wall-player] iframe')).to_have_count(0)
     expect(page.locator(f'[data-music-wall-video="{return_id}"]')).to_be_focused()
-    print(f'PASS animation40/music80 shelf selection, explicit playback, stop-on-switch {width}px',flush=True)
+    print(f'PASS animation36/music80 shelf selection, explicit playback, stop-on-switch {width}px',flush=True)
 
 def evidence_collections(page,base,width):
     page.goto(base+'/certifications/?view=popup',wait_until='domcontentloaded')

@@ -2954,28 +2954,6 @@
       "publicDescription": ""
     },
     {
-      "videoId": "HVhPOXfT2ZU",
-      "title": "Bluebeams Social Media Motion Graphics",
-      "description": "Motion Graphics by Media Valley www.mediavalley.ae Bluebeams service now in Dubai Transform GLASS FACADES into HIGH DEFINITION Projector Screens For more information, email info@mediavalley.ae Dubai, United Arab\u2026",
-      "url": "https://www.youtube.com/watch?v=HVhPOXfT2ZU",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "Video Production"
-      ],
-      "playlistTitles": [
-        "Showcase: Animated Infographics on a Budget!"
-      ],
-      "publishedAt": "2018-06-08T03:52:30-07:00",
-      "status": "OK",
-      "professionalPriority": false,
-      "sourceRecords": [],
-      "additionalSources": [],
-      "displayTitle": "Bluebeams | Social Media Promo | Motion Graphics",
-      "editorialOrder": 122,
-      "publicDescription": ""
-    },
-    {
       "videoId": "KyhTnXoIf6o",
       "title": "Smart Dubai Infographics",
       "description": "",
@@ -2995,50 +2973,6 @@
       "additionalSources": [],
       "displayTitle": "Smart Dubai | Infographics | Infographic Animation",
       "editorialOrder": 123,
-      "publicDescription": ""
-    },
-    {
-      "videoId": "DuDUKOUJANo",
-      "title": "#Bluebeams Ferrari Beirut Simulation Video",
-      "description": "",
-      "url": "https://www.youtube.com/watch?v=DuDUKOUJANo",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "Video Production"
-      ],
-      "playlistTitles": [
-        "Showcase: Animated Infographics on a Budget!"
-      ],
-      "publishedAt": "2018-10-07T08:53:51-07:00",
-      "status": "OK",
-      "professionalPriority": false,
-      "sourceRecords": [],
-      "additionalSources": [],
-      "displayTitle": "Bluebeams | Ferrari Beirut | Projection Simulation",
-      "editorialOrder": 124,
-      "publicDescription": ""
-    },
-    {
-      "videoId": "NQ7WfiRgq_g",
-      "title": "LEEJAM - Animated Infograph",
-      "description": "LeeJam Stat Infographics",
-      "url": "https://www.youtube.com/watch?v=NQ7WfiRgq_g",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "Video Production"
-      ],
-      "playlistTitles": [
-        "Showcase: Animated Infographics on a Budget!"
-      ],
-      "publishedAt": "2018-05-14T20:52:42-07:00",
-      "status": "OK",
-      "professionalPriority": false,
-      "sourceRecords": [],
-      "additionalSources": [],
-      "displayTitle": "Leejam | Stats Infographics | Infographic Animation",
-      "editorialOrder": 125,
       "publicDescription": ""
     },
     {
@@ -3084,31 +3018,6 @@
       "displayTitle": "Instagram Video | Animated Infographic | #ILoveUAE43",
       "editorialOrder": 127,
       "publicDescription": "Instagram Vid / Animated Infograph / #iloveuae43 video."
-    },
-    {
-      "videoId": "9iKmIDVAaq4",
-      "title": "#SaudiArabia Red Friday",
-      "description": "",
-      "url": "https://www.youtube.com/watch?v=9iKmIDVAaq4",
-      "categories": [
-        "Animation",
-        "Motion Graphics",
-        "Video Production",
-        "Retouching",
-        "Post-production"
-      ],
-      "playlistTitles": [
-        "Showcase: Animated Infographics on a Budget!",
-        "BTS Showcase: My Ad Retouching Work"
-      ],
-      "publishedAt": "2019-03-11T05:55:07-07:00",
-      "status": "OK",
-      "professionalPriority": false,
-      "sourceRecords": [],
-      "additionalSources": [],
-      "displayTitle": "Red Friday | Saudi Arabia Campaign | Campaign Edit",
-      "editorialOrder": 128,
-      "publicDescription": ""
     },
     {
       "videoId": "GWdWHs0Kfr4",
@@ -3720,7 +3629,7 @@
       "professionalPriority": false,
       "sourceRecords": [],
       "additionalSources": [],
-      "displayTitle": "Personal Project | First NFT Collection | NFT Design",
+      "displayTitle": "Project | First NFT Collection | NFT Design",
       "editorialOrder": 158,
       "publicDescription": ""
     },
@@ -4040,7 +3949,7 @@
       "professionalPriority": false,
       "sourceRecords": [],
       "additionalSources": [],
-      "displayTitle": "Personal Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
+      "displayTitle": "Project | Inspiration: Sparkle, Thought, Ideas, Failure, Hope | 3D Animation",
       "editorialOrder": 174,
       "publicDescription": ""
     },
@@ -4641,10 +4550,10 @@
     "playlistEntries": 282,
     "uniquePlaylistVideoIds": 211,
     "supplementalVideoIds": 1,
-    "publicUniqueVideos": 200,
+    "publicUniqueVideos": 196,
     "duplicateVideoIdsRemoved": 71,
     "historicalSourceUniqueVideos": 201,
-    "ownerRemovedFromWebsite": 1,
+    "ownerRemovedFromWebsite": 5,
     "campaignArchiveCount": 78
   },
   "campaignArchiveIds": [
@@ -4727,5 +4636,5 @@
     "vfzIZSfu3fI",
     "QSuc_cpGdpc"
   ],
-  "campaignArchiveScope": "Branding and campaign records, excluding the separately presented animation/CGI/motion collection. Shared source inventory retained. 19 Dec 2026 (Joe): 13 working-file records hidden from the archive, records kept; social cutdowns moved to the end. One additional owner-directed video removal on 19 Dec 2026; original record preserved in prior revision, not in the public site catalogue."
+  "campaignArchiveScope": "Branding and campaign records, excluding the separately presented animation/CGI/motion collection. Shared source inventory retained. 19 Dec 2026 (Joe): 13 working-file records hidden from the archive, records kept; social cutdowns moved to the end. One campaign and four animation videos removed by the owner on 19 Dec 2026; original records preserved in Git history, not in the public site catalogue."
 }

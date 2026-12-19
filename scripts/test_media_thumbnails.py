@@ -48,7 +48,7 @@ def main():
             page.locator('#brand-film-collection [data-collection-item="2lmn_UKAFds"]').click()
             loaded(page,'.nw-project-dialog [data-project-media]',1)
             page.goto(base+'/animation-cgi/',wait_until='domcontentloaded')
-            loaded(page,'#archive',40)
+            loaded(page,'#archive',36)
             page.locator('#archive [data-anim-tile]').nth(8).click()
             loaded(page,'[data-anim-stage]',1)
             page.goto(base+'/music/?view=popup',wait_until='domcontentloaded')

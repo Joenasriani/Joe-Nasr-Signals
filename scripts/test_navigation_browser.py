@@ -82,7 +82,16 @@ class NavigationTests(unittest.TestCase):
         page.locator('#search').fill('Adidas')
         self.assertGreater(page.locator('.cinema-thumb').count(),0)
         page.goto(BASE+'/animation-cgi/')
-        self.assertEqual(page.locator('[data-anim-tile]').count(),40)
+        self.assertEqual(page.locator('[data-anim-tile]').count(),36)
+        self.assertEqual(page.locator('[data-anim-tile] .anim-tile-image span').all_text_contents(),
+                         [f'{i:02d}' for i in range(1, 37)])
+        for term in ('Ferrari Beirut', 'Social Media Promo', 'Stats Infographics', 'Red Friday'):
+            page.locator('[data-anim-search]').fill(term)
+            self.assertEqual(page.locator('[data-anim-tile]:visible').count(), 0, term)
+        page.locator('[data-anim-search]').fill('First NFT Collection')
+        self.assertEqual(page.locator('[data-anim-tile]:visible h3').all_text_contents(),
+                         ['Project | First NFT Collection | NFT Design'])
+
         page.locator('[data-anim-search]').fill('Astronaut')
         self.assertEqual(page.locator('[data-anim-tile]:visible').count(),1)
         page.locator('[data-anim-tile]:visible').first.click()

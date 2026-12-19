@@ -1576,29 +1576,6 @@
       "framing": "cover"
     },
     {
-      "id": "HVhPOXfT2ZU",
-      "title": "Bluebeams Social Media Motion Graphics",
-      "collections": [
-        "animation"
-      ],
-      "source_url": "https://i.ytimg.com/vi/HVhPOXfT2ZU/hqdefault.jpg",
-      "http_status": 200,
-      "source_content_type": "image/jpeg",
-      "source_sha256": "94018d6fbd1036dea736daabd4b3b0ce821f85fdf90ff9566126fd177e38e090",
-      "source_bytes": 19937,
-      "width": 480,
-      "height": 360,
-      "path": "/assets/media-thumbnails/HVhPOXfT2ZU.webp",
-      "web_bytes": 26996,
-      "web_sha256": "46332c68255080247227a61d9e2278cc74dc2d1f0a71a1663d54c5d6d7b14f1e",
-      "observed_at": "2026-12-15T16:02:35.594498+02:00",
-      "web_size": [
-        480,
-        270
-      ],
-      "framing": "blur-fill"
-    },
-    {
       "id": "KyhTnXoIf6o",
       "title": "Smart Dubai | Infographic Animation",
       "collections": [
@@ -1615,52 +1592,6 @@
       "web_bytes": 7766,
       "web_sha256": "01337116db8a24287bbe51cca8418e48be5c73d8147f847ad55355ac936a4ec8",
       "observed_at": "2026-12-15T16:02:35.521401+02:00",
-      "web_size": [
-        480,
-        270
-      ],
-      "framing": "cover"
-    },
-    {
-      "id": "DuDUKOUJANo",
-      "title": "#Bluebeams Ferrari Beirut Simulation Video",
-      "collections": [
-        "animation"
-      ],
-      "source_url": "https://i.ytimg.com/vi/DuDUKOUJANo/hqdefault.jpg",
-      "http_status": 200,
-      "source_content_type": "image/jpeg",
-      "source_sha256": "69ec5c0be2ce3ba7893d463921c021c9841a6139d5ae347150cef52c51451a68",
-      "source_bytes": 2011,
-      "width": 480,
-      "height": 360,
-      "path": "/assets/media-thumbnails/DuDUKOUJANo.webp",
-      "web_bytes": 1112,
-      "web_sha256": "c2f7a71e10ccc0692224e47881d112739ea4a373c50f47208795367f32949162",
-      "observed_at": "2026-12-15T16:02:35.079275+02:00",
-      "web_size": [
-        480,
-        270
-      ],
-      "framing": "cover"
-    },
-    {
-      "id": "NQ7WfiRgq_g",
-      "title": "Leejam | Animated Infograph",
-      "collections": [
-        "animation"
-      ],
-      "source_url": "https://i.ytimg.com/vi/NQ7WfiRgq_g/hqdefault.jpg",
-      "http_status": 200,
-      "source_content_type": "image/jpeg",
-      "source_sha256": "edb1af7ee832739e73adb36e0fdf931f01cba235250e509e7d82137997396256",
-      "source_bytes": 8038,
-      "width": 480,
-      "height": 360,
-      "path": "/assets/media-thumbnails/NQ7WfiRgq_g.webp",
-      "web_bytes": 6460,
-      "web_sha256": "35241d6f1bde872bba9225e7255b920289a319b22b1ddfbf44d5c2e7b7689ebf",
-      "observed_at": "2026-12-15T16:02:38.575694+02:00",
       "web_size": [
         480,
         270
@@ -1707,29 +1638,6 @@
       "web_bytes": 7096,
       "web_sha256": "467d756a0220650bbdb7e9199fe8926a7a6202e203d0dd919e1dac460fd23d24",
       "observed_at": "2026-12-15T16:02:38.515469+02:00",
-      "web_size": [
-        480,
-        270
-      ],
-      "framing": "cover"
-    },
-    {
-      "id": "9iKmIDVAaq4",
-      "title": "Saudi Arabia | Red Friday | Campaign Edit",
-      "collections": [
-        "animation"
-      ],
-      "source_url": "https://i.ytimg.com/vi/9iKmIDVAaq4/hqdefault.jpg",
-      "http_status": 200,
-      "source_content_type": "image/jpeg",
-      "source_sha256": "b9f06e0e9adf0c7d35c5c82a8e172579eecca4d10205392b507a9aa479093259",
-      "source_bytes": 7475,
-      "width": 480,
-      "height": 360,
-      "path": "/assets/media-thumbnails/9iKmIDVAaq4.webp",
-      "web_bytes": 7178,
-      "web_sha256": "2145da566b27b08ec8d8b0a1b900bb799b7d6e6484a2f4128d6e0d11feb4553b",
-      "observed_at": "2026-12-15T16:02:38.435721+02:00",
       "web_size": [
         480,
         270
