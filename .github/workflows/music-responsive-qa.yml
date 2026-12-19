@@ -70,30 +70,48 @@ jobs:
                       if popup: assert vals['contrast']=='rgb(255, 210, 31)',vals['contrast']
                       nav.screenshot(path=f'/tmp/music-qa/{w}-{"popup" if popup else "standalone"}.png')
                       if popup:
-                          stage=root.locator('#music-popup-intro')
                           wall_focus=root.locator('[data-music-wall-focus]')
-                          assert stage.is_visible() and not wall_focus.is_visible()
+                          frame=wall_focus.locator('[data-music-wall-player] iframe')
+                          assert root.locator('#music-popup-intro,.music-stage-collection,.music-focus-collection').count()==0
+                          visible=root.locator('main.wrap').evaluate("e=>[...e.children].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.id||x.getAttribute('aria-labelledby')||x.className)")
+                          assert visible==['music-wall','music-streaming','catalog-heading'],visible
+                          assert root.locator('[data-music-wall-video]').count()==80
+                          assert root.locator('#video-list .video-card').count()==80
+                          assert frame.count()==0 and not wall_focus.is_visible()
                           for close_method in ('button', 'escape'):
                               poster=root.locator('[data-music-wall-video][aria-current="true"]')
+                              vid=poster.get_attribute('data-music-wall-video')
                               poster.press('Enter')
                               wall_focus.wait_for(state='visible',timeout=10000)
-                              stage.wait_for(state='hidden',timeout=10000)
                               assert nav.is_visible()
-                              assert wall_focus.locator('[data-music-wall-player] iframe').count()==1
-                              assert root.locator('.music-focus-collection').is_visible()
-                              assert not root.locator('.music-stage-collection').is_visible()
-                              assert stage.get_attribute('data-wall-player-open') is not None
+                              assert frame.count()==1 and '/embed/'+vid+'?autoplay=1' in frame.get_attribute('src')
+                              assert root.locator('#music-popup-intro,.music-stage-collection,.music-focus-collection').count()==0
                               if close_method=='button':
                                   wall_focus.locator('[data-music-wall-close]').click()
                               else:
                                   wall_focus.locator('[data-music-wall-close]').press('Escape')
                               wall_focus.wait_for(state='hidden',timeout=10000)
-                              stage.wait_for(state='visible',timeout=10000)
-                              assert stage.get_attribute('data-wall-player-open') is None
-                              assert root.locator('.music-stage-collection').is_visible()
-                              assert root.locator('[data-music-wall-player] iframe').count()==0
-                              assert nav.is_visible()
-                          print(json.dumps({'width':w,'dedup':'passed','closeMethods':['button','escape'],'galleryShelfPreserved':True}),flush=True)
+                              assert frame.count()==0 and nav.is_visible()
+                              assert poster.evaluate('e=>e.ownerDocument.activeElement===e')
+                          search=root.locator('#search')
+                          search.fill('Remembrance')
+                          result=root.locator('#video-list .video-card:visible').first
+                          preview=result.locator('.music-popup-select')
+                          preview.click()
+                          wall_focus.wait_for(state='visible',timeout=10000)
+                          assert frame.count()==1 and '/embed/hvZ3sUaTfxo?autoplay=1' in frame.get_attribute('src')
+                          assert root.locator('[data-music-wall-player]').evaluate('e=>{const r=e.getBoundingClientRect();return r.top>=0 && r.bottom<=e.ownerDocument.defaultView.innerHeight+1}')
+                          wall_focus.locator('[data-music-wall-close]').click()
+                          wall_focus.wait_for(state='hidden',timeout=10000)
+                          assert frame.count()==0 and preview.evaluate('e=>e.ownerDocument.activeElement===e')
+                          root.locator('#clear').click()
+                          assert search.input_value()==''
+                          root.locator('.music-streaming').screenshot(path=f'/tmp/music-qa/{w}-cards.png')
+                          print(json.dumps({'width':w,'sectionOrder':visible,'galleryPosters':80,'indexPreview':'passed','closeMethods':['button','escape'],'singlePlayer':True}),flush=True)
+                      else:
+                          assert not root.locator('#music-wall').is_visible()
+                          assert root.locator('#related-profiles-heading').is_visible()
+                          assert root.locator('#practice-and-sources').is_visible()
 
                       print(json.dumps({'width':w,'popup':popup,'rows':counts,'cardHeight':vals['cards'][0]['rect']['height'],'previous':vals['previous'],'linkColor':vals['contrast'],'allLoaded':True}),flush=True)
                       page.close()

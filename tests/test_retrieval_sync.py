@@ -165,8 +165,11 @@ class RetrievalSyncTests(unittest.TestCase):
         self.assertLess(music.index('class="nw-featured"'), strip.start())
         popup = (ROOT / 'music/popup-mode.js').read_text()
         self.assertIn('gallery.after(streaming)', popup)
-        self.assertIn("root.toggleAttribute('data-wall-player-open', lock)", popup)
-        self.assertIn('#music-popup-intro[data-wall-player-open]', (ROOT / 'music/popup-mode.css').read_text())
+        self.assertNotIn('id="music-popup-intro"', music)
+        self.assertNotIn('OneJoeCollectionStrip', popup)
+        self.assertIn('playWallVideo(id,preview)', popup)
+        self.assertIn('playWallVideo(id,button)', popup)
+        self.assertEqual(popup.count("document.createElement('iframe')"), 1)
 
     def test_canonical_documentation_directory(self):
         sitemap = ET.parse(ROOT / 'sitemap.xml').findall('./{*}url/{*}loc')
