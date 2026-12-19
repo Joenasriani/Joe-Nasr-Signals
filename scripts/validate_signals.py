@@ -132,6 +132,7 @@ assert publication_list["numberOfItems"] == len(items), "Publication JSON-LD cou
 publication_cards = re.findall(r'<article class="pub"(?:\s[^>]*)?>(.*?)</article>', publication_html, re.S)
 assert len(publication_cards) == len(items), "Visible and JSON-LD publication counts differ"
 doi_seen = set()
+GOOGLE_PLAY_ONLY = {'10.5281/zenodo.23689714'}
 non_doi_titles = []
 for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
     item = entry["item"]
@@ -150,13 +151,20 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
 
     if item.get("identifier"):
         doi = re.search(r'<div class="doi">DOI:\s*([^<]+)</div>', card)
-        link = re.search(r'<a href="([^"]+)"[^>]*>VIEW PUBLICATION', card)
-        button = re.search(r'<button data-doi="([^"]+)"', card)
-        assert all((doi, link, button)), f"Incomplete DOI publication card {index}"
+        assert doi, f"Incomplete DOI publication card {index}"
         doi_value = doi.group(1).strip()
-        assert doi_value == item["identifier"] == button.group(1), f"Publication {index} DOI mismatch"
+        assert doi_value == item["identifier"], f"Publication {index} DOI mismatch"
         assert doi_value not in doi_seen, f"Duplicate publication DOI: {doi_value}"
         doi_seen.add(doi_value)
+        if doi_value in GOOGLE_PLAY_ONLY:
+            # The Composer's Prompt shows only its Google Play Books link, like Manipulation (Joe, 18-19 Dec 2026).
+            links = re.findall(r'<a href="([^"]+)"', card)
+            assert len(links) == 1 and links[0].startswith('https://play.google.com/store/books/'), f"Publication {index} must show only Google Play Books"
+            continue
+        link = re.search(r'<a href="([^"]+)"[^>]*>VIEW PUBLICATION', card)
+        button = re.search(r'<button data-doi="([^"]+)"', card)
+        assert all((link, button)), f"Incomplete DOI publication card {index}"
+        assert doi_value == button.group(1), f"Publication {index} DOI mismatch"
         assert urlparse(unquote(link.group(1))).geturl() == item["url"], f"Publication {index} DOI link mismatch"
     else:
         # Dorking is a separate book with no established DOI, not a seventh Zenodo record.
