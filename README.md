@@ -156,6 +156,8 @@ These entities connect through typed venture/product relationships. Corporate in
 
 ## Music / composition surface
 
+The homepage music gallery lets visitors select any visible video, including those at the edges. Click or tap to open the player, drag to rotate the gallery, and close the player to return to the same position. Six streaming profile cards and the searchable Music Video Index follow the gallery. The index opens videos in the same player.
+
 - @joenasrmusic - TikTok - https://www.tiktok.com/@joenasrmusic
 - Apple Music: https://music.apple.com/us/artist/joe-nasr/833542898
 - Spotify: https://open.spotify.com/artist/0bp9ZPSn1eqTzAU39Ekw15
