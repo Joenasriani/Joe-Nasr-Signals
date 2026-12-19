@@ -69,7 +69,11 @@ body.nw-certifications :is(input, select, button, a, [tabindex]):focus-visible {
   outline: 2px solid var(--oj-accent-deep); outline-offset: 4px;
 }
 #ca-archive, #ca-archive *, .ca-dialog, .ca-dialog * { box-sizing: border-box; }
-#ca-archive[hidden], #ca-archive [hidden], .ca-dialog [hidden] { display: none !important; }
+html:not(.ca-booting) #ca-archive[hidden], #ca-archive [hidden], .ca-dialog [hidden] { display: none !important; }
+/* Reserve the gallery space during enhancement without flashing the source list.
+   The early startup class is never present without JavaScript, or in List mode. */
+html.ca-booting #records { display: none; }
+html.ca-booting #ca-archive[hidden] { display: block; visibility: hidden; min-height: clamp(500px, calc(100svh - 340px), 820px); }
 #ca-archive { position: relative; margin-top: 8px; font-family: var(--oj-font-sans); }
 #ca-archive button, .ca-dialog button {
   font-family: inherit; color: inherit; cursor: pointer; border-radius: 0;
@@ -260,6 +264,7 @@ body.nw-certifications #records { padding-top: 24px; }
   .ca-zoom-controls .ca-reset { padding-inline: 8px; font-size: var(--oj-text-small); }
   .ca-hint { max-width: 48ch; margin-bottom: 10px; font-size: var(--oj-text-small); }
   .ca-viewport { height: clamp(420px, 66svh, 680px); }
+  html.ca-booting #ca-archive[hidden] { min-height: clamp(420px, 66svh, 680px); }
   .ca-intro strong { font-size: clamp(50px, 11vw, 88px); }
   .ca-detail-shell { display: flex; flex-direction: column; gap: 24px; padding-top: 76px; }
   .ca-dialog .ca-close { top: 16px; }

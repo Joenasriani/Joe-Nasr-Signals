@@ -3,6 +3,7 @@
   'use strict';
 
   async function init() {
+    if (document.documentElement.dataset.credentialArchiveState === 'fallback') return false;
     const host = document.getElementById('ca-archive');
     const recordsList = document.getElementById('records');
     const search = document.getElementById('search');
@@ -37,10 +38,13 @@
     };
 
     let records;
+    const manifestRequest = new AbortController();
+    const manifestTimer = setTimeout(() => manifestRequest.abort(), 8000);
     try {
-      const response = await fetch('/certifications/archive-manifest.json', { credentials: 'same-origin' });
+      const response = await fetch('/certifications/archive-manifest.json', { credentials: 'same-origin', signal: manifestRequest.signal });
       if (!response.ok) return;
       const manifest = await response.json();
+      if (document.documentElement.dataset.credentialArchiveState === 'fallback') return false;
       if (manifest.version !== 1 || !Array.isArray(manifest.records) || manifest.records.length !== cards.length) return;
       const usedCards = new Set();
       records = manifest.records.map((record, index) => {
@@ -52,7 +56,9 @@
       });
       if (new Set(records.map(record => record.id)).size !== records.length) return;
     } catch {
-      return; // The complete HTML list and its filters remain the fallback.
+      return false; // The complete HTML list and its filters remain the fallback.
+    } finally {
+      clearTimeout(manifestTimer);
     }
 
     const toolbar = node('div', 'ca-toolbar');
@@ -760,8 +766,23 @@
     setView(location.hash === '#records' ? 'list' : 'explore');
     if (location.hash === '#records') requestAnimationFrame(() => recordsList.scrollIntoView({ block: 'start', behavior: 'instant' }));
     document.body.dataset.credentialArchive = 'ready';
+    return true;
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  async function start() {
+    let enhanced = false;
+    try { enhanced = await init(); } catch { /* Preserve the original source-linked list. */ }
+    const mode = enhanced ? 'ready' : 'fallback';
+    if (!enhanced) {
+      const host = document.getElementById('ca-archive');
+      const records = document.getElementById('records');
+      if (host) host.hidden = true;
+      if (records) records.hidden = false;
+      document.body.dataset.credentialArchive = 'fallback';
+    }
+    window.dispatchEvent(new CustomEvent('onejoe:credential-archive-settled', { detail: mode }));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();

@@ -111,6 +111,88 @@ class NavigationTests(unittest.TestCase):
         self.assertGreaterEqual(page.locator('#music-featured').bounding_box()['y'],-2)
         page.close()
 
+    def test_certificate_gallery_loading_and_fallback(self):
+        manifest = '**/certifications/archive-manifest.json'
+        for width, motion in [(390, 'reduce'), (1440, 'no-preference')]:
+            with self.subTest(width=width, motion=motion):
+                context = self.browser.new_context(viewport={'width': width, 'height': 844},
+                                                   has_touch=width < 768, reduced_motion=motion)
+                page = context.new_page()
+                page.route('https://**/*', lambda route: route.abort())
+                held = []
+                page.route(manifest, lambda route: held.append(route))
+                page.goto(BASE + '/', wait_until='domcontentloaded')
+                page.locator('#learning a').first.click()
+                popup = page.locator('#certifications-gallery')
+                iframe = popup.locator('iframe')
+                frame = popup.frame_locator('iframe')
+                frame.locator('html[data-credential-archive-state="pending"] #records').wait_for(state='attached')
+                page.wait_for_timeout(250)
+                self.assertTrue(held, 'Manifest must actually be delayed')
+                self.assertEqual(iframe.get_attribute('aria-hidden'), 'true')
+                self.assertEqual(iframe.evaluate('(el) => getComputedStyle(el).visibility'), 'hidden')
+                self.assertTrue(popup.locator('[data-certifications-loading]').is_visible())
+                self.assertFalse(frame.locator('#records').is_visible())
+                self.assertFalse(frame.locator('body[data-credential-archive="ready"]').count())
+                held[0].continue_()
+                frame.locator('#ca-archive[data-view="explore"]').wait_for(state='visible')
+                self.assertEqual(frame.locator('.ca-tile').count(), 65)
+                self.assertFalse(frame.locator('#records').is_visible())
+                self.assertFalse(popup.locator('[data-certifications-loading]').is_visible())
+                self.assertIsNone(iframe.get_attribute('aria-hidden'))
+                # The gallery's List switch remains an intentional user action,
+                # and the retained iframe must reopen without a fresh load/flash.
+                frame.locator('button[data-mode="list"]').click()
+                self.assertTrue(frame.locator('#records').is_visible())
+                popup.locator('[data-certifications-close]').click()
+                popup.wait_for(state='hidden')
+                page.locator('#learning a').first.click()
+                frame.locator('#records').wait_for(state='visible')
+                self.assertFalse(popup.locator('[data-certifications-loading]').is_visible())
+                self.assertEqual(len(held), 1)
+                frame.locator('button[data-mode="explore"]').click()
+                frame.locator('.ca-viewport').wait_for(state='visible')
+                context.close()
+
+        # Standalone direct access also waits rather than switching from list
+        # to gallery. Explicit #records links and disabled JS keep the list.
+        context = self.browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+        page = context.new_page()
+        held = []
+        page.route(manifest, lambda route: held.append(route))
+        page.goto(BASE + '/certifications/', wait_until='domcontentloaded')
+        page.locator('html.ca-booting #records').wait_for(state='attached')
+        self.assertFalse(page.locator('#records').is_visible())
+        self.assertTrue(held)
+        held[0].continue_()
+        page.locator('#ca-archive[data-view="explore"]').wait_for(state='visible')
+        self.assertFalse(page.locator('#records').is_visible())
+        page.goto(BASE + '/certifications/#records')
+        page.locator('#ca-archive[data-view="list"]').wait_for(state='visible')
+        self.assertTrue(page.locator('#records').is_visible())
+        context.close()
+
+        # On a real request failure the static list is deliberately revealed.
+        context = self.browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+        page = context.new_page()
+        page.route('https://**/*', lambda route: route.abort())
+        page.route(manifest, lambda route: route.fulfill(status=503, body='Unavailable'))
+        page.goto(BASE + '/', wait_until='domcontentloaded')
+        page.locator('#learning a').first.click()
+        popup = page.locator('#certifications-gallery')
+        frame = popup.frame_locator('iframe')
+        frame.locator('html[data-credential-archive-state="fallback"] #records').wait_for(state='visible')
+        self.assertEqual(frame.locator('.credential-card:visible').count(), 65)
+        self.assertFalse(popup.locator('[data-certifications-loading]').is_visible())
+        self.assertFalse(frame.locator('#ca-archive').is_visible())
+        context.close()
+
+        context = self.browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
+        page = context.new_page()
+        page.goto(BASE + '/certifications/')
+        self.assertEqual(page.locator('.credential-card:visible').count(), 65)
+        context.close()
+
     def test_campaign_loading_and_fallback(self):
         context = self.browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True)
         page = context.new_page()
