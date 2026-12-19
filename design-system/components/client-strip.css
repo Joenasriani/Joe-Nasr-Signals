@@ -20,3 +20,9 @@
   padding: 0 0 clamp(24px, 3vw, 40px);
 }
 .nw-project-dialog .nw-client-strip + .nw-project-playlist { margin-top: 0; }
+
+/* The film dialog uses a dark surface. Preserve each mark's alpha. */
+.nw-project-dialog .nw-client-strip-set img {
+  filter: brightness(0) invert(1);
+  opacity: .68;
+}
