@@ -281,6 +281,7 @@
       // Use the existing player within this user gesture. Ignore the subsequent
       // compatibility click, but keep keyboard and assistive clicks available.
       clickBlockedUntil = performance.now() + 450;
+      focusIndex = buttons.indexOf(poster);
       poster.click();
     });
     listen(window, 'pointercancel', event => { if (event.pointerId === drag?.id) endDrag(true); });
@@ -317,7 +318,7 @@
     listen(rail, 'focusin', event => {
       const button = event.target.closest('.music-wall-poster');
       if (!button || !buttons.includes(button)) return;
-      if (drag || paused) {
+      if (drag || paused || buttons.indexOf(button) === focusIndex) {
         // Pointer focus must not start recentering underneath a click or drag.
         focusIndex = buttons.indexOf(button);
         draw();
