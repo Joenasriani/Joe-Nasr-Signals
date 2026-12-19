@@ -1,6 +1,6 @@
 # Joe Nasr Signals — Maintenance Guide
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-20
 
 **Canonical public identity:** https://joenasr.me/
 
@@ -11,6 +11,14 @@ Joe Nasr (Joseph Ribal Nasr) maintains a canonical identity and work archive lin
 ## Current release status
 
 The approved redesign was merged and deployed on 19 December 2026 via [PR #105](https://github.com/Joenasriani/Joe-Nasr-Signals/pull/105), accepted release baseline `958628ce6475aebfa4e7c6df52d2e999c32ae131`. Production is https://joenasr.me/ from `main`. The retained newwebsite branch and all pre-merge previews are historical release evidence; do not resume the old draft process. The current mode is maintenance. Before an authorized change, retrieve the actual current main and live Vercel production mapping, then work from that exact state. Preserve the approved design, media selections, identity relationships and publication sources. The internal SEO and AI retrieval layers reflect the published website, not the other way around.
+
+### Music gallery release
+
+[PR #121](https://github.com/Joenasriani/Joe-Nasr-Signals/pull/121) shipped on 20 December 2026 in Beirut (19 December UTC), commit `e1152d4536a9c949c67139f10ad30a13f9ff3230`. The homepage opens `/music/?view=popup` with one gallery player, six streaming profile cards and the searchable Music Video Index. Keep `/music/` as the canonical route.
+
+- In `music/wall-motion.js`, a tap selects the poster under the pointer. Dragging rotates the wall. Closing the player preserves the wall position. Test both edges and the center after changing gesture handling.
+- In `music/popup-mode.js`, gallery and index selections share one player. Avoid adding another performance panel or carousel.
+- Use `music/videos.json` to distinguish 82 source records, 80 gallery videos and 57 indexed listings. Keep the homepage iframe title descriptive and independent of these counts.
 
 ## Current source references
 
