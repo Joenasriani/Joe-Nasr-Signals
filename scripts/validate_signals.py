@@ -179,7 +179,7 @@ for index, (card, entry) in enumerate(zip(publication_cards, items), 1):
         non_doi_titles.append(item["name"])
 
 assert len(doi_seen) == 6, "Expected six unique Zenodo DOI works"
-assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence", "Mamdani: From Zero to Hero", "Generative Music Systems", "ICF-AI"], "Non-DOI publication inventory mismatch"
+assert non_doi_titles == ["Manipulation: The Fool & The Wise: A study of influence, deception, power and AI", "Dorking: The Art of Search Intelligence", "Generative Music Systems", "ICF-AI", "Mamdani: From Zero to Hero"], "Non-DOI publication inventory mismatch"
 assert len(items) == 11, "Expected eleven visible publications (six DOI works + five non-DOI publications)"
 assert [entry["item"]["name"] for entry in items][1].startswith("Manipulation: The Fool & The Wise"), "Manipulation must be second"
 assert [entry["item"]["name"] for entry in items][-1].startswith("Tongue as Trackpad"), "Tongue as Trackpad must be last"
