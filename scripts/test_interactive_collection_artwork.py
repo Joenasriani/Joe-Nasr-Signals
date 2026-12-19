@@ -25,7 +25,7 @@ for item in artwork:
     with Image.open(path) as image:
         assert list(image.size) == item['size']
         image.verify()
-assert len(visible) == 25  # Visual Framework Application, Jumpy Jumperson, 4D Tesseract Simulator and Eureka taken off the page (Joe, 19 Dec 2026)
+assert len(visible) == 24  # Visual Framework Application, Jumpy Jumperson, 4D Tesseract Simulator, Eureka and Zip It! taken off the page (Joe, 19 Dec 2026)
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass

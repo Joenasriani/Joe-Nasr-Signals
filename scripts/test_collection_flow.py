@@ -217,7 +217,7 @@ def main():
                 if width not in [1440,390]:
                     print(f'PASS homepage overflow and visible31 clients {width}px',flush=True)
                     continue
-                native_collection(page,base,width,'[data-experience-open="brick-xr"]','#experience-gallery','#experience-continuation',25,'data-experience-detail')
+                native_collection(page,base,width,'[data-experience-open="brick-xr"]','#experience-gallery','#experience-continuation',24,'data-experience-detail')
                 native_collection(page,base,width,'[data-publication-open="dorking"]','#publication-gallery','#publication-continuation',8,'data-publication-detail')
                 native_collection(page,base,width,'[data-venture-open]','#venture-gallery','#venture-continuation',4,'data-venture-detail')
                 brand_check(page,base,width)

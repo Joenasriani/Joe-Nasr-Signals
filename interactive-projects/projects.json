@@ -497,52 +497,6 @@
       "visible_in_collection": false
     },
     {
-      "id": "quantum-entanglement",
-      "title": "Quantum Entanglement",
-      "category": "Spatial & Puzzle",
-      "description": "Dual-control browser puzzle inspired by particle routing.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/quantum-entanglement"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/quantum-entanglement-game"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
-    },
-    {
-      "id": "ball-sort-3d",
-      "title": "Ball Sort 3D",
-      "category": "Spatial & Puzzle",
-      "description": "3D ball sorting game using constrained tube moves.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/ball-sort-3d"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/ball-sorting-puzzle"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
-    },
-    {
       "id": "rubber-river-cam",
       "title": "Rubber River Cam",
       "category": "Human-Computer Interaction",
@@ -603,29 +557,6 @@
       "visible_in_collection": false
     },
     {
-      "id": "klotski",
-      "title": "Klotski",
-      "category": "Spatial & Puzzle",
-      "description": "Three-dimensional presentation of the classic sliding-block puzzle.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/klotski"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/klotski-game"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
-    },
-    {
       "id": "one-hub-media",
       "title": "One Hub Media",
       "category": "Creative Digital Tools",
@@ -672,54 +603,6 @@
       ]
     },
     {
-      "id": "neo-link",
-      "title": "Neo-Link",
-      "category": "Creative Digital Tools",
-      "description": "Direct browser-to-browser file transfer application using WebRTC",
-      "status": "Prototype / source documented",
-      "type": "Web application",
-      "links": [
-        {
-          "label": "Public project / demo",
-          "url": "https://joenasriani.github.io/neo-link/"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/neo-link"
-        }
-      ],
-      "source_scope": "GitHub additional discovery",
-      "notes": "",
-      "disciplines": [
-        "Interactive Tools"
-      ]
-    },
-    {
-      "id": "cheese-heist-mouse",
-      "title": "Cheese Heist Mouse",
-      "category": "Games & Play",
-      "description": "Kitchen arcade challenge to collect cheese while avoiding a cat.",
-      "status": "In development / public itch.io listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/cheese-heist"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ],
-      "historical_itch_title_2026_09_22": "CheeSe HeiSt MouSe",
-      "alternate_titles": [
-        "CheeSe HeiSt MouSe"
-      ],
-      "itch_status_observed": "In development",
-      "itch_status_observed_on": "2026-10-14"
-    },
-    {
       "id": "eureka",
       "title": "Eureka",
       "category": "Creative Digital Tools",
@@ -762,25 +645,6 @@
         "Interactive Tools"
       ],
       "visible_in_collection": false
-    },
-    {
-      "id": "in-a-stickman-s-world",
-      "title": "In a Stickman’s World",
-      "category": "Games & Play",
-      "description": "Browser platform action game featuring movement, combat, hazards and collection.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/in-a-stickmans-world"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
     },
     {
       "id": "coloring-book-for-kids",
@@ -895,29 +759,6 @@
       "visible_in_collection": false
     },
     {
-      "id": "old-bounce",
-      "title": "Old Bounce",
-      "category": "Games & Play",
-      "description": "Compact platform game with touch-friendly movement.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/bounce"
-        },
-        {
-          "label": "View on GitHub",
-          "url": "https://github.com/Joenasriani/bounce-game"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
-    },
-    {
       "id": "personafolio",
       "title": "Personafolio",
       "category": "Creative Digital Tools",
@@ -940,25 +781,6 @@
         "Interactive Tools"
       ],
       "visible_in_collection": false
-    },
-    {
-      "id": "sector-glow-cyber-extract",
-      "title": "Sector Glow: Cyber-Extract",
-      "category": "Spatial & Puzzle",
-      "description": "Glowing-grid extraction and routing puzzle.",
-      "status": "Published / source listing",
-      "type": "Game",
-      "links": [
-        {
-          "label": "Demo on itch.io",
-          "url": "https://joenasr.itch.io/sector-glow"
-        }
-      ],
-      "source_scope": "itch.io",
-      "notes": "",
-      "disciplines": [
-        "Games & Play"
-      ]
     },
     {
       "id": "the-creative-hub",
@@ -1006,7 +828,8 @@
       "alternate_titles": [
         "ZIP IT! LinkedIn."
       ],
-      "name_clarification": "Independent puzzle project with a historical itch.io title referencing LinkedIn; attribution scope is independent creation."
+      "name_clarification": "Independent puzzle project with a historical itch.io title referencing LinkedIn; attribution scope is independent creation.",
+      "visible_in_collection": false
     },
     {
       "id": "ai-courses",
@@ -1582,6 +1405,184 @@
         "Games & Play"
       ],
       "visible_in_collection": false
+    },
+    {
+      "id": "ball-sort-3d",
+      "title": "Ball Sort 3D",
+      "category": "Spatial & Puzzle",
+      "description": "3D ball sorting game using constrained tube moves.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/ball-sort-3d"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/ball-sorting-puzzle"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "klotski",
+      "title": "Klotski",
+      "category": "Spatial & Puzzle",
+      "description": "Three-dimensional presentation of the classic sliding-block puzzle.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/klotski"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/klotski-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "cheese-heist-mouse",
+      "title": "Cheese Heist Mouse",
+      "category": "Games & Play",
+      "description": "Kitchen arcade challenge to collect cheese while avoiding a cat.",
+      "status": "In development / public itch.io listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/cheese-heist"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ],
+      "historical_itch_title_2026_09_22": "CheeSe HeiSt MouSe",
+      "alternate_titles": [
+        "CheeSe HeiSt MouSe"
+      ],
+      "itch_status_observed": "In development",
+      "itch_status_observed_on": "2026-10-14"
+    },
+    {
+      "id": "old-bounce",
+      "title": "Old Bounce",
+      "category": "Games & Play",
+      "description": "Compact platform game with touch-friendly movement.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/bounce"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/bounce-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "in-a-stickman-s-world",
+      "title": "In a Stickman’s World",
+      "category": "Games & Play",
+      "description": "Browser platform action game featuring movement, combat, hazards and collection.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/in-a-stickmans-world"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "quantum-entanglement",
+      "title": "Quantum Entanglement",
+      "category": "Spatial & Puzzle",
+      "description": "Dual-control browser puzzle inspired by particle routing.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/quantum-entanglement"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/quantum-entanglement-game"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "sector-glow-cyber-extract",
+      "title": "Sector Glow: Cyber-Extract",
+      "category": "Spatial & Puzzle",
+      "description": "Glowing-grid extraction and routing puzzle.",
+      "status": "Published / source listing",
+      "type": "Game",
+      "links": [
+        {
+          "label": "Demo on itch.io",
+          "url": "https://joenasr.itch.io/sector-glow"
+        }
+      ],
+      "source_scope": "itch.io",
+      "notes": "",
+      "disciplines": [
+        "Games & Play"
+      ]
+    },
+    {
+      "id": "neo-link",
+      "title": "Neo-Link",
+      "category": "Creative Digital Tools",
+      "description": "Direct browser-to-browser file transfer application using WebRTC",
+      "status": "Prototype / source documented",
+      "type": "Web application",
+      "links": [
+        {
+          "label": "Public project / demo",
+          "url": "https://joenasriani.github.io/neo-link/"
+        },
+        {
+          "label": "View on GitHub",
+          "url": "https://github.com/Joenasriani/neo-link"
+        }
+      ],
+      "source_scope": "GitHub additional discovery",
+      "notes": "",
+      "disciplines": [
+        "Interactive Tools"
+      ]
     }
   ],
   "discipline_options": [
@@ -1590,6 +1591,6 @@
     "Simulations",
     "Interactive Tools"
   ],
-  "visible_count": 25,
-  "display_policy": "25 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Jumpy Jumperson, 4D Tesseract Simulator and Eureka the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
+  "visible_count": 24,
+  "display_policy": "24 visible project entries; 38 earlier experiments and prototypes kept as records but not shown in the collection (listed in the page's development archive, except a fan work on third-party IP). Visual Framework Application kept as a record but taken off the page (Joe, 19 Dec 2026). Zip It! (cover reads LinkedIn Game Practice) removed from the page. Jumpy Jumperson, 4D Tesseract Simulator and Eureka the same. RoboSim preserved as a related itch.io release record under RoboWebSim, within the parent showcase entry."
 }
