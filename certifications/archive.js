@@ -171,7 +171,7 @@
       collectionShelf = window.OneJoeCollectionStrip.mount({
         container: shell,
         id: 'credential-collection',
-        title: 'Explore the credentials',
+        title: 'More credentials',
         items: records.map(record => ({
           id: record.id, title: record.title, meta: record.issuer,
           image: record.thumbnail, href: record.source, format: 'document'

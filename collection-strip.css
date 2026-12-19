@@ -5,7 +5,6 @@
 .oj-collection [hidden]{display:none!important}
 .oj-collection-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
 .oj-collection-heading{min-width:0}
-.oj-collection-eyebrow{display:block;color:var(--oj-yellow);font-size:10px;line-height:1.5;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
 .oj-collection .oj-collection-title{font:700 clamp(22px,2.6vw,36px)/1.12 var(--oj-font-sans);letter-spacing:-.045em;color:var(--oj-text-light);margin:0;text-transform:none;max-width:none}
 .oj-collection-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .oj-collection-count{font-size:10px;line-height:1.5;letter-spacing:.07em;white-space:nowrap;margin-right:12px;color:#b8c1c8}
@@ -47,7 +46,6 @@
 @media(max-width:650px){
   .oj-collection{padding:20px 16px;margin-top:28px}
   .oj-collection-header{display:block;margin-bottom:12px}
-  .oj-collection-eyebrow{margin-bottom:6px}
   .oj-collection-controls{margin-top:12px;justify-content:flex-end}
   .oj-collection-count{margin-right:auto}
   .oj-collection-search{display:block;margin-bottom:16px}

@@ -73,7 +73,7 @@
         sheet.append(node('span', 'nw-pub-report-kicker', 'RESEARCH / PUBLICATION'));
         sheet.append(node('strong', 'nw-pub-report-hero', title.split(':')[0]));
         sheet.append(node('span', 'nw-pub-report-footer', reference));
-        figure.append(sheet, node('figcaption', '', 'Publication index card. Open the linked DOI for the original work.'));
+        figure.append(sheet, node('figcaption', '', 'Publication index card.'));
         const copy = node('div', 'nw-pub-detail-copy');
         copy.append(node('p', 'nw-pub-overline', meta));
         const heading = node('h2', '', title);
@@ -126,7 +126,7 @@
           });
           catalogueHost.replaceChildren();
           collectionStrip = window.OneJoeCollectionStrip.mount({
-            container: catalogueHost, id: 'publication-continuation', title: 'Continue through the reading room.',
+            container: catalogueHost, id: 'publication-continuation', title: 'More publications',
             items, activeId: activeKey, archiveHref: '/publications/', archiveLabel: 'Complete publication archive',
             onSelect(item) {
               if (!dialog.open || phase === 'closing') return;

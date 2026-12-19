@@ -41,7 +41,7 @@
 
     if (window.OneJoeCollectionStrip) {
       collectionStrip = window.OneJoeCollectionStrip.mount({
-        container: content, id: 'venture-continuation', title: 'Explore the other ventures.',
+        container: content, id: 'venture-continuation', title: 'Other ventures',
         items: Array.from(details, ([id, article]) => ({
           id, title: article.querySelector('h2').textContent.trim(),
           meta: article.querySelector('.nw-kicker')?.textContent.trim() || 'Venture',

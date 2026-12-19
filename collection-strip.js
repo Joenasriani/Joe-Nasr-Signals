@@ -13,7 +13,7 @@
     return element;
   }
   function mount(options) {
-    const { container, id, title = 'Explore this collection', onSelect } = options;
+    const { container, id, title = 'Related works', onSelect } = options;
     if (!container || !id) return null;
     const items = options.items || [];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,7 +22,6 @@
     section.setAttribute('aria-labelledby', `${id}-title`);
     const header = node('div', 'oj-collection-header');
     const headingGroup = node('div', 'oj-collection-heading');
-    headingGroup.append(node('span', 'oj-collection-eyebrow', 'Continue exploring'));
     const heading = node('h2', 'oj-collection-title', title);
     heading.id = `${id}-title`;
     headingGroup.append(heading);
@@ -41,7 +40,7 @@
     status.setAttribute('role', 'status');
     if (items.length > 12) {
       const label = node('label', 'oj-collection-search');
-      label.append(node('span', '', 'Find in this collection'));
+      label.append(node('span', '', 'Search'));
       search = node('input');
       search.type = 'search';
       search.placeholder = 'Search titles';

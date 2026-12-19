@@ -285,14 +285,14 @@
         playlist.replaceChildren();
         playlist.classList.add('nw-project-collection-host');
         collection = window.OneJoeCollectionStrip.mount({
-          container: playlist, id: 'brand-film-collection', title: 'More brand films.',
+          container: playlist, id: 'brand-film-collection', title: 'More brand films',
           items: playlistVideos.map(video => ({
             id: video.videoId, title: video.title, image: featuredByVideo.get(video.videoId)?.image || `/assets/media-thumbnails/${video.videoId}.webp`,
             format: 'landscape', href: `https://www.youtube.com/watch?v=${video.videoId}`,
             meta: 'Creative Brand Advertising Projects', video
           })),
           onSelect: item => selectFilm(item.video),
-          archiveHref: '/video-campaigns/', archiveLabel: 'Explore all campaigns & video productions ↗'
+          archiveHref: '/video-campaigns/', archiveLabel: 'Campaigns & video productions ↗'
         });
         const source = document.createElement('a');
         source.href = 'https://www.youtube.com/playlist?list=PLA_K3WfiOwlcblEA_biSc1_CWyohy_d9h';

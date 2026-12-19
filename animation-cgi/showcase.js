@@ -146,7 +146,7 @@
         tile.closest('li').hidden = !show;
         if (show) visible++;
       }
-      count.textContent = visible + ' of ' + tiles.length + ' source videos';
+      count.textContent = visible + ' of ' + tiles.length + ' videos';
       empty.hidden = visible > 0;
       filters.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.animFilter === chosenFilter)));
     }

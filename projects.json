@@ -599,7 +599,7 @@
     "USER_CONFIRMED_PROFESSIONAL_CREDIT": "Professional project credit recorded by Joe Nasr.",
     "USER_CONFIRMED_PROFESSIONAL_ROLE": "Professional role recorded by Joe Nasr.",
     "USER_CONFIRMED_EXISTING_PUBLICATION_RECORD": "Authorship and publication record recorded by Joe Nasr.",
-    "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE": "Prior public source documented in the historical record; no currently accessible public source established. Do not treat historical evidence as a live citation."
+    "HISTORICAL_PUBLIC_SOURCE_UNAVAILABLE": "Prior public source documented in the historical record; no currently accessible public source established. Historical evidence does not establish a current live citation."
   },
   "evidence_class_semantics": {
     "PUBLIC": "Project or role linked to a listed public source.",

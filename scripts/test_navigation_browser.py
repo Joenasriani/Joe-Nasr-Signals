@@ -2,6 +2,7 @@
 External players are not playback-tested by this suite.
 """
 import os
+import re
 import unittest
 import functools
 import http.server
@@ -119,5 +120,96 @@ class NavigationTests(unittest.TestCase):
         page.goto(BASE+'/video-campaigns/')
         self.assertEqual(page.locator('.video-card:visible').count(),78)
         context.close()
+
+    def test_public_copy_in_interactive_states(self):
+        # Visible copy gate: exclude backing JSON, scripts, technical comments and iframe provider content.
+        # Actual editorial findings, rather than banning legitimate "AI", "source" or "instruction" words.
+        slips = re.compile(r'if embedding is unavailable|continue exploring|choose a performance|select a frame to watch|selected from the existing music archive|author-provided screenshot|verified via official api|publication verification history|as confirmed by Joe Nasr|desktop previews do not verify|verification scope:|headset runtime testing is a separate step|prototype / source documented|public itch\.io listing|music-composition records are kept outside|typographic editorial representation made for this site|trace the sequence\. check the evidence|source archive for quiz studio prototype', re.I)
+        def clean(text, state):
+            self.assertIsNone(slips.search(text), (state, slips.search(text)))
+        for width in (390, 1440):
+            with self.subTest(width=width):
+                context = self.browser.new_context(viewport={'width':width,'height':844}, has_touch=width<768, reduced_motion='reduce')
+                page = context.new_page()
+                page.set_default_timeout(7000)
+                page.route('https://**/*', lambda route: route.abort())
+                errors=[]
+                page.on('pageerror', lambda error:errors.append(str(error)))
+                for path in ['',*ROUTES,'terms','games/itchio']:
+                    page.goto(f'{BASE}/{path}/' if path else BASE+'/')
+                    page.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+                    clean(page.locator('body').inner_text(),path or '/')
+                # The remaining shared popup types also need a visible-copy pass.
+                page.goto(BASE+'/')
+                for opener,dialog_selector in [
+                    ('[data-venture-open]','#venture-gallery'),
+                    ('[data-training-open]','#training-gallery'),
+                    ('#learning a','#certifications-gallery'),
+                ]:
+                    page.locator(opener).first.click()
+                    panel=page.locator(dialog_selector)
+                    panel.wait_for()
+                    if dialog_selector=='#certifications-gallery':
+                        frame=panel.frame_locator('iframe')
+                        frame.locator('#search').wait_for(state='attached')
+                        clean(frame.locator('body').inner_text(),'credential popup')
+                    elif dialog_selector=='#training-gallery':
+                        panel.locator('[data-training-next]:enabled').wait_for()
+                        clean(panel.inner_text(),'training popup')
+                        panel.locator('[data-training-next]').click()
+                        clean(panel.inner_text(),'next photograph')
+                    else:
+                        clean(panel.text_content(),'venture popup')
+                    page.keyboard.press('Escape')
+                    panel.wait_for(state='hidden')
+                page.locator('[data-faq-open]').first.click()
+                faq=page.locator('dialog[open]')
+                faq.wait_for()
+                frame=faq.frame_locator('iframe')
+                frame.locator('#faq-expand').click()
+                clean(frame.locator('body').inner_text(),'FAQ popup expanded')
+                page.keyboard.press('Escape')
+                faq.wait_for(state='hidden')
+                # Populated project catalogue: inspect every generated detail, including collapsed evidence.
+                page.goto(BASE+'/')
+                page.locator('[data-experience-open]').first.click()
+                page.locator('#experience-continuation [data-collection-item]').first.wait_for()
+                dialogue=page.locator('#experience-gallery')
+                clean(dialogue.text_content(),'all populated project details')
+                self.assertIn('Project details & links', dialogue.text_content())
+                self.assertIn('Mixed reality (MR) using passthrough', dialogue.text_content())
+                page.keyboard.press('Escape')
+                page.locator('#experience-gallery').wait_for(state='hidden')
+                # Campaign shelf and shared collection labels.
+                page.locator('[data-project]').first.click()
+                page.locator('#brand-film-collection').wait_for()
+                clean(page.locator('.nw-project-dialog').inner_text(),'campaign popup')
+                page.keyboard.press('Escape')
+                # All seven homepage books use the same source-backed reader.
+                page.locator('[data-publication-open]').first.click()
+                reader=page.locator('#library-reader')
+                reader.wait_for()
+                clean(reader.inner_text(),'book reader')
+                page.keyboard.press('Escape')
+                reader.wait_for(state='hidden')
+                page.wait_for_function("!location.hash.includes('panel=book')")
+                # Music is a standalone document reused within a homepage popup.
+                page.goto(BASE+'/music/?view=popup&video=PQgbUvz5Q0M',wait_until='domcontentloaded')
+                page.locator('[data-music-wall-video]').first.wait_for(state='attached')
+                clean(page.locator('body').inner_text(),'music visual index')
+                self.assertEqual(page.locator('[data-music-wall-video]').count(),80)
+                self.assertEqual(page.locator('[data-music-wall-count]').text_content(),'80 VIDEOS')
+                page.locator('[data-music-wall-video]').first.evaluate('el=>el.click()')
+                focus=page.locator('[data-music-wall-focus]')
+                focus.wait_for()
+                clean(focus.inner_text(),'music player')
+                self.assertEqual(focus.locator('a[data-music-wall-source]').count(),1)
+                self.assertIn('youtube.com/watch',focus.locator('a[data-music-wall-source]').get_attribute('href'))
+                self.assertIn('/embed/',focus.locator('iframe').get_attribute('src'))
+                self.assertEqual(focus.locator('.oj-collection-title').text_content(),'More performances')
+                focus.locator('[data-music-wall-close]').click()
+                focus.wait_for(state='hidden')
+                self.assertFalse(errors,errors)
+                context.close()
 
 if __name__ == '__main__': unittest.main()

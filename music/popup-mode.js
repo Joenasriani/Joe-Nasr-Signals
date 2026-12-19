@@ -28,7 +28,7 @@
       entries.set(id,{
         card,link,title:title.textContent.trim(),
         type:(()=>{const t=card.querySelector('.video-meta:last-child')?.textContent?.trim()||'';return t.startsWith('YouTube ID:')?'Music performance':t||'Music performance'})(),
-        description:card.querySelector('.video-description')?.textContent?.trim()||'From the original music collection.'
+        description:card.querySelector('.video-description')?.textContent?.trim()||''
       });
       // Keep article semantics and original YouTube links. Add an independent
       // keyboard-accessible selection control rather than nesting interactive roles.
@@ -37,7 +37,7 @@
         const preview=document.createElement('button');
         preview.type='button';
         preview.className='music-popup-select';
-        preview.textContent='Select in listening room';
+        preview.textContent='Preview';
         preview.setAttribute('aria-label','Select '+title.textContent.trim()+' in listening room');
         preview.addEventListener('click',()=>select(id,true,true));
         controls.prepend(preview);
@@ -52,7 +52,6 @@
     const wallFocus=wall?.querySelector('[data-music-wall-focus]');
     const wallFocusTitle=wall?.querySelector('[data-music-wall-title]');
     const wallSource=wall?.querySelector('[data-music-wall-source]');
-    const wallSourceBottom=wall?.querySelector('[data-music-wall-source-bottom]');
     const wallFocusClose=wall?.querySelector('[data-music-wall-close]');
     const wallBack=wall?.querySelector('[data-music-wall-back]');
     const wallNext=wall?.querySelector('[data-music-wall-next]');
@@ -123,7 +122,6 @@
       wallOpener=returnTarget||null;
       wallFocusTitle.textContent=entries.get(id).title;
       if(wallSource)wallSource.href=entries.get(id).link.href;
-      if(wallSourceBottom)wallSourceBottom.href=entries.get(id).link.href;
       const focusPlayer=wallFocus.querySelector('[data-music-wall-player]');
       const preview=document.createElement('img');
       preview.src=safeImages[id]?'/assets/music-featured/'+safeImages[id]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(id)+'.webp';
@@ -183,7 +181,7 @@
         frag.append(button);
       });
       wallRail.append(frag);
-      wallCount.textContent=String(posterList.length).padStart(2,'0')+' SOURCE VIDEOS';
+      wallCount.textContent=String(posterList.length).padStart(2,'0')+' VIDEOS';
       wallMotion=window.OneJoeMusicWall?.(wallViewport,wallRail,{back:wallBack,next:wallNext});
       wallFocusClose?.addEventListener('click',()=>closeWallPlayer());
       wallFocus?.addEventListener('click',e=>{if(e.target===wallFocus)closeWallPlayer()});
@@ -204,7 +202,7 @@
       stopPlayback();selected=safe;
       heading.textContent=entry.title.split(' | ')[0];
       kind.textContent=(originals.has(safe)||/original composition/i.test(entry.type))?'Original composition':entry.type==='Cover'?'Guitar interpretation':entry.type||'Music performance';
-      description.textContent=entry.description;
+      description.textContent=entry.description;description.hidden=!entry.description;
       image.src=stageImages[safe]?'/assets/music-featured/'+stageImages[safe]+'.jpg':'/assets/media-thumbnails/'+encodeURIComponent(safe)+'.webp';
       image.alt='Published music performance image for '+entry.title;
       url.href=entry.link.href;
@@ -253,11 +251,11 @@
       }));
       const stageShelf=document.createElement('div');
       stageShelf.className='music-stage-collection';root.append(stageShelf);
-      stageStrip=window.OneJoeCollectionStrip.mount({container:stageShelf,id:'music-stage-collection',title:'More from the music collection',items,
+      stageStrip=window.OneJoeCollectionStrip.mount({container:stageShelf,id:'music-stage-collection',title:'More performances',items,
         onSelect:item=>select(item.id,true,false),archiveHref:'#catalog-heading',archiveLabel:'Search the full music archive'});
       const focusShelf=document.createElement('div');
       focusShelf.className='music-focus-collection';wallFocus?.querySelector('.music-wall-focus-inner').append(focusShelf);
-      focusStrip=window.OneJoeCollectionStrip.mount({container:focusShelf,id:'music-focus-collection',title:'More from the music collection',items,
+      focusStrip=window.OneJoeCollectionStrip.mount({container:focusShelf,id:'music-focus-collection',title:'More performances',items,
         onSelect:(item,button)=>playWallVideo(item.id,button,false,wallRail?.querySelector('[data-music-wall-video="'+item.id+'"]')),
         archiveHref:'/music/',archiveLabel:'Open full music archive'});
     }

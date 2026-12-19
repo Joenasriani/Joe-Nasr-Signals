@@ -57,16 +57,23 @@
         if (Array.isArray(value)) value = value.join(' · ');
         if (value) facts.append(node('dt', '', label), node('dd', '', value));
       };
-      if (record.status !== 'Published / source listing') fact('Project status', record.status);
+      const statusLabels = {
+        'In development / public itch.io listing': 'In development',
+        'Prototype / source documented': 'Prototype',
+        'Prototype / development archive': 'Prototype',
+        'Private-source / public demo': 'Public demo'
+      };
+      fact('Project status', statusLabels[record.status]);
       fact('Format', record.type);
       fact('Disciplines', record.disciplines);
       fact('Also listed as', record.alternate_titles);
-      fact('Development note', record.development_note);
-      fact('Related release', record.relationship_note);
-      fact('Naming note', record.naming_note || record.name_clarification);
-      fact('Notes', record.notes);
+      if (record.id === 'brick-xr-builder') fact('WebXR', 'Beta');
+      if (record.id === 'robosim') fact('Related project', 'RoboWebSim');
+      if (record.id === 'robowebsim') fact('Related release', 'RoboSim on itch.io');
+      if (record.id === 'zip-it') fact('Attribution', 'Independent puzzle project');
+      // Verification provenance stays in the catalogue; display only device and project facts.
       (record.platform_modes || []).forEach(mode => {
-        fact(mode.platform, [mode.experience, mode.technical_mode, mode.verification].filter(Boolean).join('. '));
+        fact(mode.platform, [mode.experience, mode.technical_mode].filter(Boolean).join('. '));
       });
       return facts;
     }
@@ -82,7 +89,7 @@
         copy.append(node('span', 'nw-kicker', record.category));
         const heading = node('h2', '', record.title);
         heading.id = 'experience-catalogue-' + key;
-        copy.append(heading, node('p', '', record.description));
+        copy.append(heading, node('p', '', record.id === 'ai-millionaire-studio' ? 'Quiz studio prototype.' : record.description));
         const links = record.links || [];
         const unavailableDemo = links.find(link => unavailableLinks.has(link.url));
         if (unavailableDemo) {
@@ -116,7 +123,7 @@
       // Rich selected project narratives and their approved artwork remain intact.
       // The source record adds the rest of its factual metadata and original links.
       const source = node('details', 'nw-experience-record');
-      source.append(node('summary', '', 'Project record & source links'));
+      source.append(node('summary', '', 'Project details & links'));
       source.append(recordFacts(record));
       const links = node('div', 'nw-experience-links');
       const displayed = new Set(Array.from(article.querySelectorAll('a[href]'), a => a.href.replace(/\/$/, '')));
@@ -168,7 +175,7 @@
           const items = records.map(addCatalogueDetail);
           catalogueHost.replaceChildren();
           collectionStrip = window.OneJoeCollectionStrip.mount({
-            container: catalogueHost, id: 'experience-continuation', title: 'Keep exploring interactive work.',
+            container: catalogueHost, id: 'experience-continuation', title: 'More projects',
             items, activeId: activeKey, archiveHref: '/interactive-projects/', archiveLabel: 'Complete project archive',
             onSelect(item) { if (dialog.open && phase !== 'closing') selectExperience(item.id, true); }
           });

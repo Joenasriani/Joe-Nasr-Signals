@@ -107,13 +107,14 @@ def validate(root=ROOT):
     for text in ('audit_state', 'pending_fix', 'Correct the native', 'Working native-platform audit'):
         assert text not in native_text, 'Private correction instructions in public snapshot'
     assert 'HISTORICAL_NATIVE_PLATFORM_SNAPSHOT' in native_text
-    # Wording revised in 950a156 ("reduce redundant identity mentions"); the
-    # evidence boundary must stay identical in the visible page and identity.json.
+    # Preserve the precise machine-readable provenance while allowing concise public
+    # credit copy. A production reference is not independent verification of the editor credit.
     editor_boundary = 'Editor credit recorded in project documentation; Navigation Films sources provide production context.'
     assert 'evidence_boundary' in identity['selected_historical_work'][0]
     assert identity['selected_historical_work'][0]['evidence_boundary'] == editor_boundary, 'Editor evidence boundary drift in identity.json'
     visible_credit_html = (root / 'video-campaigns/index.html').read_text() if '<body class="nw-home">' in html else html
-    assert editor_boundary in visible_credit_html and editor_boundary in json.dumps(graph, ensure_ascii=False), 'Editor evidence boundary missing from visible HTML or JSON-LD'
+    visible_boundary = 'Editor credit: project records. Production references: Navigation Films.' if '<body class="nw-home">' in html else editor_boundary
+    assert visible_boundary in visible_credit_html and editor_boundary in json.dumps(graph, ensure_ascii=False), 'Editor evidence boundary missing from visible HTML or JSON-LD'
     assert 'The editor credit is recorded in project documentation.' in guide, 'Editor evidence boundary missing from AI guide'
     surface = next(s for s in identity['public_surface_registry'] if s['id'] == 'reverbnation')
     assert surface['temporal_state'] == 'HISTORICAL' and surface['retrieval_state'] == 'ACTIVE_QUERY_SPECIFIC'
