@@ -1,3 +1,4 @@
+@layer components {
 /* Client logo strip: one ink shade at low opacity, optical sizes set per logo, slow loop (Joe, 18 Dec). */
 .nw-client-strip{padding:clamp(40px,5vw,72px) 0 clamp(8px,1.5vw,24px)}
 .nw-client-strip-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -25,4 +26,6 @@
 .nw-project-dialog .nw-client-strip-set img {
   filter: brightness(0) invert(1);
   opacity: .68;
+}
+
 }

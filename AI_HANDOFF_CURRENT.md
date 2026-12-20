@@ -139,3 +139,8 @@ The pre-release design system work preserved the approved visual design and was 
 **Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.
 
 **Animation selection update (19 December 2026):** four owner-selected videos were removed from Animation & CGI and the active video catalogue (now 36 and 196 entries respectively). Two specified project titles no longer contain “Personal”. The original records remain in Git history; the campaign selection remains 78 and music is unchanged.
+
+
+### Collection navigation and consistency
+
+Homepage navigation remains section-based. Dedicated collections link directly to other collection pages, identify the current page, and return to their corresponding homepage module via Back to home. Footer links expose both brand campaigns and Animation & CGI. Contact always leads to the homepage contact section; Email Joe is the separate email action. Directional arrows distinguish internal navigation from external destinations. The featured interactive shortcuts match the homepage selections; Klotski remains in the project collection. The independent music collection and popup intentionally have different presentation scopes; no catalogue counts changed.
