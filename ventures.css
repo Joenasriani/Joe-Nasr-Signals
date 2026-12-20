@@ -146,4 +146,6 @@
 .nw-ventures .nw-venture-background > summary span { font-size:18px; line-height:1; }
 .nw-ventures .nw-venture-background[open] > summary span { transform:rotate(45deg); }
 .nw-ventures .nw-venture-background .nw-detail-body { padding-top:16px; padding-bottom:0; }
+/* Keep the full linked venture banners block-level, as previously rendered. */
+.nw-venture-screenshot > a { display:block; }
 }/* end legacy layer */

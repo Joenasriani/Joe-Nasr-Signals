@@ -33,14 +33,14 @@
 /* Phone: every link here gets a 44px tall tap area. An invisible layer adds the height, so the links look the same (Joe, 18 Dec). */
 @media(max-width:600px){.onejoe-library .project-grid .record-links{row-gap:12px}.onejoe-library .project-grid .record-links a,.onejoe-library .project-archive li a,.onejoe-library .source-note>a,.onejoe-library #games-xr-hub a{position:relative}.onejoe-library .project-grid .record-links a::before,.onejoe-library .project-archive li a::before,.onejoe-library .source-note>a::before,.onejoe-library #games-xr-hub a::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}}
 
-.spatial-dialog .project-picker{box-sizing:border-box;max-width:1280px;margin:auto;padding:0 clamp(28px,5vw,72px) 64px;color:#e4edf2}
-.project-picker h3{margin:0 0 22px;border-top:1px solid #39454d;padding-top:24px;font-weight:700;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.spatial-dialog .project-picker{box-sizing:border-box;max-width:1280px;margin:auto;padding:0 clamp(28px,5vw,72px) 64px;color:var(--oj-project-picker-text)}
+.project-picker h3{margin:0 0 22px;border-top:1px solid var(--oj-project-picker-line);padding-top:24px;font-weight:700;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
 .project-picker>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px}
 .spatial-dialog .project-picker button{display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:flex-start;cursor:pointer;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere}
-.project-picker img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#19252e}
-.spatial-dialog .project-picker button:is(:hover,:focus-visible,[aria-current]){color:#ffd523}
-.project-picker button[aria-current] img{outline:3px solid #ffd523;outline-offset:-3px}
-.project-picker button:focus-visible{outline:2px solid #ffd523;outline-offset:4px}
+.project-picker img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--oj-project-picker-tile)}
+.spatial-dialog .project-picker button:is(:hover,:focus-visible,[aria-current]){color:var(--oj-project-picker-focus)}
+.project-picker button[aria-current] img{outline:3px solid var(--oj-project-picker-focus);outline-offset:-3px}
+.project-picker button:focus-visible{outline:2px solid var(--oj-project-picker-focus);outline-offset:4px}
 @media(max-width:1000px){.project-picker>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.spatial-dialog .project-picker{padding:0 20px 44px}.project-picker>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}}
 @media(max-width:520px){.project-picker>div{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -57,10 +57,15 @@ class NavigationTests(unittest.TestCase):
                     self.assertTrue(links, route)
                     for link in links:
                         self.assertIn(urlsplit(link).fragment, homepage_ids, (route,link))
-                    return_link = page.get_by_role('link', name='Back to Signals', exact=False)
-                    if return_link.count():
-                        href=return_link.first.get_attribute('href')
-                        self.assertTrue(href.startswith('/#'), (route, href))
+                    return_link = page.get_by_role('link', name='Back to home', exact=False)
+                    self.assertTrue(return_link.count(), route)
+                    href=return_link.first.get_attribute('href')
+                    self.assertTrue(href.startswith('/#'), (route, href))
+                    if width <= 768:
+                        page.locator('[data-menu-toggle]').click()
+                        self.assertTrue(page.locator('#nw-navigation').is_visible(), route)
+                        self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'), route)
+                        page.locator('[data-menu-toggle]').click()
                 self.assertFalse(errors, errors)
                 page.close()
 

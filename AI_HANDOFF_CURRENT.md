@@ -144,3 +144,5 @@ The pre-release design system work preserved the approved visual design and was 
 ### Collection navigation and consistency
 
 Homepage navigation remains section-based. Dedicated collections link directly to other collection pages, identify the current page, and return to their corresponding homepage module via Back to home. Footer links expose both brand campaigns and Animation & CGI. Contact always leads to the homepage contact section; Email Joe is the separate email action. Directional arrows distinguish internal navigation from external destinations. The featured interactive shortcuts match the homepage selections; Klotski remains in the project collection. The independent music collection and popup intentionally have different presentation scopes; no catalogue counts changed.
+
+The design-system repair centralizes existing project-picker/game-player colours without visual changes, removes redundant inline presentation styles, and moves the training photo strip rules into its own stylesheet. No ratchet baseline is raised and no existing exception is widened.

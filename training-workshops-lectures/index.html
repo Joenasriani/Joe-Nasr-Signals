@@ -400,7 +400,7 @@
 </style>
 <link rel="stylesheet" href="/collection-visual.css">
 <style id="training-visual-alignment">@layer legacy{
-main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
+main#top {max-width:var(--collection-max);padding-inline:0}
 }/* end legacy layer */
 </style>
 
@@ -431,16 +431,7 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
 }/* end legacy layer */
 </style>
 <link rel="stylesheet" href="/newwebsite.css"><link rel="stylesheet" href="/content-notes.css">
-<style>
-  .training-strip { margin-block: 36px; min-width: 0; }
-  .training-strip .photo-heading { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
-  .training-strip h2 { margin: 0 auto 0 0; font-weight: 700; line-height: 1.15; font-size: clamp(16px, 2vw, 24px); }
-  .training-strip button { width: 44px; height: 44px; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; font-size: 22px; }
-  .training-strip button:hover { background: #ffda23; }
-  #training-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; padding-bottom: 8px; }
-  #training-photos img { height: clamp(90px, 10vw, 144px); width: auto; max-width: none; flex: none; scroll-snap-align: start; }
-  @media (prefers-reduced-motion: no-preference) { #training-photos { scroll-behavior: smooth; } }
-</style>
+<link rel="stylesheet" href="/training-workshops-lectures/photo-strip.css">
 </head>
 <body>
   <a class="skip-link" href="#companies">Skip to training organizations</a>
