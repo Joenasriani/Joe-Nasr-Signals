@@ -62,7 +62,7 @@ class ReleaseAcceptance(unittest.TestCase):
         self.assertEqual(visible, [item["id"] for item in catalogue["items"]])
         self.assertEqual(len(visible), len(set(visible)))
         self.assertEqual(len(visible), catalogue["count"])
-        self.assertIn(f"{len(visible)} / FILMS", archive.select_one(".anim-serial").get_text())
+        self.assertIn(f"{len(visible)} VIDEOS", archive.select_one(".anim-serial").get_text())
         self.assertEqual(actual_featured, catalogue["featuredIds"])
         self.assertEqual(homepage.select_one(".nw-animation-bottom span").get_text(strip=True),
                          f"{len(actual_featured):02d} selected / {len(visible)} videos")
@@ -164,3 +164,25 @@ class ReleaseAcceptance(unittest.TestCase):
             for header in rule["headers"]:
                 if header["key"].lower() == "cache-control":
                     self.assertNotIn("stale-while-revalidate", header["value"])
+
+    def test_collection_navigation_consistency(self):
+        paths = {"music": "Music", "video-campaigns": "Media",
+                 "animation-cgi": "Media", "interactive-projects": "Interactive Projects",
+                 "publications": "Publications", "certifications": "Certifications & Credentials"}
+        home = html("index.html")
+        self.assertEqual(home.select_one('#nw-navigation a[href="/#music-featured"]').get_text(strip=True), "Music")
+        self.assertFalse(home.select(".nw-client-name-featured"))
+        for page, title in paths.items():
+            doc = html(page + "/index.html")
+            nav = doc.select_one("#nw-navigation")
+            active = nav.select_one('[aria-current="page"]')
+            self.assertEqual(active["href"], "/" + page + "/")
+            self.assertEqual(active.get_text(strip=True), title)
+            self.assertEqual(nav.select_one('a[href="/music/"]').get_text(strip=True), "Music")
+            self.assertTrue(doc.select_one('.nw-footer-index a[href="/#contact"]'))
+            self.assertIn("Back to home", doc.select_one(".signals-bottom-return").get_text(strip=True))
+            self.assertTrue(doc.select_one('.nw-footer-index a[href="/animation-cgi/"]'))
+        projects = html("interactive-projects/index.html")
+        shortcuts = [a["href"] for a in projects.select('nav[aria-label="Selected projects"] a')]
+        self.assertEqual(shortcuts, ["#diorama", "#ascension", "#ar-tetris-xr", "#brick-xr-builder", "#projects"])
+        self.assertIsNotNone(projects.select_one("#klotski"))

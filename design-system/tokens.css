@@ -79,6 +79,14 @@
     --oj-legacy-146c7e: #146c7e;
     --oj-legacy-d9ff4f: #d9ff4f;
 
+    /* Existing project-picker and game-player colours, moved from component literals without changing their appearance. */
+    --oj-project-picker-text: #e4edf2;
+    --oj-project-picker-line: #39454d;
+    --oj-project-picker-tile: #19252e;
+    --oj-project-picker-focus: #ffd523;
+    --oj-game-player-surface: #10191f;
+    --oj-photo-strip-hover: #ffda23;
+
     /* Type */
     --oj-font-sans: Inter, Arial, sans-serif;
     --oj-font-display: Anton, Impact, 'Arial Narrow', sans-serif;   /* hero signature */

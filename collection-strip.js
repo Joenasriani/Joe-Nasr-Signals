@@ -27,8 +27,8 @@
     headingGroup.append(heading);
     const controls = node('div', 'oj-collection-controls');
     const count = node('span', 'oj-collection-count', `${items.length} items`);
-    const previous = node('button', 'oj-collection-arrow', '←');
-    const next = node('button', 'oj-collection-arrow', '→');
+    const previous = node('button', 'oj-collection-arrow', '<-');
+    const next = node('button', 'oj-collection-arrow', '->');
     [previous, next].forEach(button => { button.type = 'button'; button.setAttribute('aria-controls', `${id}-track`); });
     previous.setAttribute('aria-label', `Previous items in ${title}`);
     next.setAttribute('aria-label', `Next items in ${title}`);
@@ -110,7 +110,7 @@
     section.append(track, status);
     if (options.archiveHref && safeURL(options.archiveHref)) {
       const footer = node('div', 'oj-collection-footer');
-      const archive = node('a', '', options.archiveLabel || 'Open the complete collection ↗');
+      const archive = node('a', '', options.archiveLabel || 'Open the complete collection ->');
       archive.href = safeURL(options.archiveHref);
       footer.append(archive); section.append(footer);
     }

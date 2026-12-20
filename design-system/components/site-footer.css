@@ -54,7 +54,7 @@
     color: inherit; font: 500 14px/1.4 var(--oj-font-sans); letter-spacing: normal; text-transform: none;
     text-decoration: none;
   }
-  .nw-footer-index a:hover { color: var(--oj-accent); }
+  .nw-footer-index a[aria-current="page"], .nw-footer-index a:hover { color: var(--oj-accent); }
   .nw-footer-index a:focus-visible { outline: 3px solid var(--oj-accent); outline-offset: 4px; }
 
   @media (max-width: 860px) {

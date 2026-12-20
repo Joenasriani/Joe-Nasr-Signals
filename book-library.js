@@ -18,7 +18,7 @@
    active=nearest;items.forEach((item,i)=>{item.classList.toggle('is-current',i===active);item.querySelector('a').setAttribute('aria-current',String(i===active));});status.textContent=`${active+1} / ${items.length} · Swipe or drag to browse`;prev.disabled=active===0;next.disabled=active===items.length-1;
   }
   selectShelf=(index,instant=false)=>{const item=items[Math.max(0,Math.min(items.length-1,index))];shelf.scrollTo({left:item.offsetLeft-parseFloat(getComputedStyle(shelf).paddingLeft),behavior:instant||reduced.matches?'instant':'smooth'});};
-  const prev=el('button','','←'),next=el('button','','→');prev.type=next.type='button';prev.setAttribute('aria-label','Previous book');next.setAttribute('aria-label','Next book');prev.addEventListener('click',()=>selectShelf(active-1));next.addEventListener('click',()=>selectShelf(active+1));controls.append(status,prev,next);stage.append(controls);
+  const prev=el('button','','<-'),next=el('button','','->');prev.type=next.type='button';prev.setAttribute('aria-label','Previous book');next.setAttribute('aria-label','Next book');prev.addEventListener('click',()=>selectShelf(active-1));next.addEventListener('click',()=>selectShelf(active+1));controls.append(status,prev,next);stage.append(controls);
   shelf.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});
   shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=items.findIndex(item=>item.contains(e.target));const n=Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowRight'?1:-1)));selectShelf(n);items[n].querySelector('a').focus({preventScroll:true});}});
   let drag=null,moved=false;
@@ -36,7 +36,7 @@
  const cover=el('div','library-turn-cover'),front=el('div','library-cover-front'),back=el('div','library-cover-back');cover.setAttribute('aria-hidden','true');cover.append(front,back);spread.append(left,right,cover);viewport.append(spread);dialog.append(header,viewport);document.body.append(dialog);
  const browse=el('section','library-reader-browse'),browseHead=el('div','library-browse-head'),rail=el('div','library-reader-shelf');
  browse.setAttribute('aria-label','Browse other books');browseHead.append(el('h3','','Keep reading'));
- const browsePrev=el('button','','←'),browseNext=el('button','','→');
+ const browsePrev=el('button','','<-'),browseNext=el('button','','->');
  for(const [b,label,dir] of [[browsePrev,'Browse previous books',-1],[browseNext,'Browse next books',1]]){b.type='button';b.setAttribute('aria-label',label);b.addEventListener('click',()=>rail.scrollBy({left:dir*rail.clientWidth*.75,behavior:reduced.matches?'instant':'smooth'}));browseHead.append(b);}
  rail.setAttribute('aria-label','Book covers');browse.append(browseHead,rail);viewport.append(browse);
  const choices=[];let selectedButton=null;

@@ -15,4 +15,6 @@
   }
   .oj-page-hero::before { display: none; }
   .oj-page-hero .wrap { padding: 0; }
+  /* A hero already inside a padded collection column must not add a second gutter. */
+  main.wrap > .oj-page-hero { padding-inline: 0; }
 }

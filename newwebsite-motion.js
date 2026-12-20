@@ -238,7 +238,7 @@
         control.className = className;
         if (className !== 'nw-playlist-play') {
           const label = document.createElement('span');
-          label.textContent = external ? 'Watch on YouTube ↗' : 'Play video';
+          label.textContent = external ? 'Watch on YouTube ->' : 'Play video';
           control.append(label);
         }
         if (external) {
@@ -265,7 +265,7 @@
           category: record?.categories?.join(' / ') || 'Creative Brand Advertising Projects',
           description: record?.description || '',
           href: record?.url || `https://www.youtube.com/watch?v=${video.videoId}`,
-          cta: 'Original video ↗',
+          cta: 'Original video ->',
           image: featuredByVideo.get(video.videoId)?.image || `/assets/media-thumbnails/${video.videoId}.webp`,
           alt: `${video.title} – original video thumbnail`,
           videoId: video.videoId,
@@ -292,12 +292,12 @@
             meta: 'Creative Brand Advertising Projects', video
           })),
           onSelect: item => selectFilm(item.video),
-          archiveHref: '/video-campaigns/', archiveLabel: 'Campaigns & video productions ↗'
+          archiveHref: '/video-campaigns/', archiveLabel: 'Campaigns & video productions ->'
         });
         const source = document.createElement('a');
         source.href = 'https://www.youtube.com/playlist?list=PLA_K3WfiOwlcblEA_biSc1_CWyohy_d9h';
         source.target = '_blank'; source.rel = 'noopener noreferrer';
-        source.textContent = 'Original brand playlist ↗';
+        source.textContent = 'Original brand playlist ->';
         collection.element.querySelector('.oj-collection-footer').prepend(source);
         fetch('/video-campaigns/videos.json').then(response => {
           if (!response.ok) throw new Error('Catalogue unavailable');

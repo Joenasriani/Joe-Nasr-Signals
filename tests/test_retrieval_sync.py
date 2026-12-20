@@ -46,8 +46,8 @@ class RetrievalSyncTests(unittest.TestCase):
         actions = re.search(r'<div class="actions">(.*?)</div>', card, re.S).group(1)
         self.assertEqual(re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener noreferrer" class="oj-btn (oj-btn--[^"]+)">', actions),
                          [(preview, 'oj-btn--primary'), (edition, 'oj-btn--secondary')])
-        self.assertEqual(actions.count('GOOGLE BOOKS ↗'), 1)
-        self.assertEqual(actions.count('VIEW EDITION ↗'), 1)
+        self.assertEqual(actions.count('GOOGLE BOOKS'), 1)
+        self.assertEqual(actions.count('VIEW EDITION'), 1)
         items = read_schema('publications/index.html')['mainEntity']['itemListElement']
         item = next(entry['item'] for entry in items if entry['item']['name'] == 'Generative Music Systems')
         self.assertEqual(item['@type'], 'Report')

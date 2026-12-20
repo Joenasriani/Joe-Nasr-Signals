@@ -400,7 +400,7 @@
 </style>
 <link rel="stylesheet" href="/collection-visual.css">
 <style id="training-visual-alignment">@layer legacy{
-main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
+main#top {max-width:var(--collection-max);padding-inline:0}
 }/* end legacy layer */
 </style>
 
@@ -431,22 +431,13 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
 }/* end legacy layer */
 </style>
 <link rel="stylesheet" href="/newwebsite.css"><link rel="stylesheet" href="/content-notes.css">
-<style>
-  .training-strip { margin-block: 36px; min-width: 0; }
-  .training-strip .photo-heading { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
-  .training-strip h2 { margin: 0 auto 0 0; font-weight: 700; line-height: 1.15; font-size: clamp(16px, 2vw, 24px); }
-  .training-strip button { width: 44px; height: 44px; color: inherit; background: transparent; border: 1px solid currentColor; cursor: pointer; font-size: 22px; }
-  .training-strip button:hover { background: #ffda23; }
-  #training-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; padding-bottom: 8px; }
-  #training-photos img { height: clamp(90px, 10vw, 144px); width: auto; max-width: none; flex: none; scroll-snap-align: start; }
-  @media (prefers-reduced-motion: no-preference) { #training-photos { scroll-behavior: smooth; } }
-</style>
-</head>
+<link rel="stylesheet" href="/training-workshops-lectures/photo-strip.css">
+<script src="/navigation-icons.js" defer></script></head>
 <body>
   <a class="skip-link" href="#companies">Skip to training organizations</a>
   
 
-  <header class="site-header nw-header"><a class="nw-brand" href="/" aria-label="Home">JOE NASR <b>SIGNALS</b></a><nav id="nw-navigation" class="header-nav nw-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Credentials</a><a class="nw-menu-contact" href="/#contact">Contact <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><button class="nw-menu-toggle" type="button" data-menu-toggle aria-controls="nw-navigation" aria-expanded="false">Menu</button><a class="nw-contact" href="/#contact">Get in Touch <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><span class="nw-scroll-progress" data-scroll-progress aria-hidden="true"></span></header>
+  <header class="site-header nw-header"><a class="nw-brand" href="/" aria-label="Home">JOE NASR <b>SIGNALS</b></a><nav id="nw-navigation" class="header-nav nw-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/video-campaigns/">Media</a><a href="/interactive-projects/">Interactive Projects</a><a href="/music/">Music</a><a href="/publications/">Publications</a><a href="/certifications/">Certifications &amp; Credentials</a><a class="nw-menu-contact" href="/#contact">Contact <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav><button class="nw-menu-toggle" type="button" data-menu-toggle aria-controls="nw-navigation" aria-expanded="false">Menu</button><a class="nw-contact" href="/#contact">Get in Touch <svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><span class="nw-scroll-progress" data-scroll-progress aria-hidden="true"></span></header>
 
   <main id="top">
     <section class="hero oj-page-hero" aria-labelledby="pageTitle">
@@ -458,7 +449,7 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
         <div><span class="meta-label">FORMATS</span><strong>Lectures · Courses · Workshops · Corporate Training</strong></div>
         <div><span class="meta-label">CONTEXT</span><strong>University · Government · Media · Corporate</strong></div>
       </div>
-    </section><nav class="nw-section-index" aria-label="Credential collections"><a href="/certifications/">Certifications</a><a href="/training-workshops-lectures/">Training, workshops &amp; lectures</a><a href="#companies">Organizations</a><a href="#chronology">Chronology</a></nav>
+    </section><nav class="nw-section-index" aria-label="Credential collections"><a href="/certifications/">Certifications &amp; Credentials</a><a href="/training-workshops-lectures/">Training, Workshops &amp; Lectures</a><a href="#companies">Organizations</a><a href="#chronology">Chronology</a></nav>
 
     <section class="companies" id="companies" aria-labelledby="companiesTitle">
       <div class="section-head">
@@ -528,7 +519,7 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
       <div class="section-head">
         <div>
           <div class="section-label">CHRONOLOGY</div>
-          <h2 id="chronologyTitle">2026 → 2016.</h2>
+          <h2 id="chronologyTitle">2026 -&gt; 2016.</h2>
         </div>
         <p>Dated courses and workshops, newest first.</p>
       </div>
@@ -895,12 +886,12 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
 <h3>Corporate Training &amp; Guest Lecturing</h3>
 <p>Professional training and guest lecturing across design, multimedia and creative technology, including corporate, academic and government engagements.</p>
 <p class="practice-evidence-line">Selected engagements: Government of Dubai Media Office (GDMO), The Executive Office of Her Highness Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi (HHEO), Ministry of Culture and Knowledge Development, Cartier Middle East and ITP Media Group.</p>
-</article><article class="source-note" id="signal-010"><h3>Professional Experience &amp; Teaching</h3><p>Professional experience, corporate training delivered and guest lecturing engagements.</p><a href="https://www.linkedin.com/in/joenasrprofile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></article><article class="source-note" id="training-background"><h3>Training background</h3><p>Guest lecturing and corporate training have been part of the professional record since May 2016. The documented institutional record establishes a recurring relationship with SAE Institute Dubai / SAE University College as lecturer, instructor, corporate trainer and course designer, with corporate and institutional programs extending through 2026. Documented delivered workshop and training relationships include Emaar Hospitality Group and Rove Hotels (2016), ITP Media Group, Department of Tourism and Commerce Marketing, and GEMS Education (2017), Vision Valley (2019), Cartier Middle East and Sharjah Department of Housing (2020), Reyada Learning &amp; Development / Reyada Center (2024–2026), Ministry of Interior, Abu Dhabi Police, Abu Dhabi City Municipality, Holy Quran Academy in Sharjah, and Supreme Council for Family Affairs, Sharjah. Delivered professional training for Abu Dhabi Police through SAE. Delivered eight DaVinci Resolve Mastery training sessions for the Holy Quran Academy in Sharjah in 2026. </p></article></div></details>
+</article><article class="source-note" id="signal-010"><h3>Professional Experience &amp; Teaching</h3><p>Professional experience, corporate training delivered and guest lecturing engagements.</p><a href="https://www.linkedin.com/in/joenasrprofile" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="nw-icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article><article class="source-note" id="training-background"><h3>Training background</h3><p>Guest lecturing and corporate training have been part of the professional record since May 2016. The documented institutional record establishes a recurring relationship with SAE Institute Dubai / SAE University College as lecturer, instructor, corporate trainer and course designer, with corporate and institutional programs extending through 2026. Documented delivered workshop and training relationships include Emaar Hospitality Group and Rove Hotels (2016), ITP Media Group, Department of Tourism and Commerce Marketing, and GEMS Education (2017), Vision Valley (2019), Cartier Middle East and Sharjah Department of Housing (2020), Reyada Learning &amp; Development / Reyada Center (2024–2026), Ministry of Interior, Abu Dhabi Police, Abu Dhabi City Municipality, Holy Quran Academy in Sharjah, and Supreme Council for Family Affairs, Sharjah. Delivered professional training for Abu Dhabi Police through SAE. Delivered eight DaVinci Resolve Mastery training sessions for the Holy Quran Academy in Sharjah in 2026. </p></article></div></details>
   <section class="training-strip" aria-labelledby="photo-title">
     <div class="photo-heading">
       <h2 id="photo-title">Selected photographs</h2>
-      <button type="button" aria-label="Previous photographs" aria-controls="training-photos" data-step="-1" hidden>←</button>
-      <button type="button" aria-label="Next photographs" aria-controls="training-photos" data-step="1" hidden>→</button>
+      <button type="button" aria-label="Previous photographs" aria-controls="training-photos" data-step="-1" hidden>&lt;-</button>
+      <button type="button" aria-label="Next photographs" aria-controls="training-photos" data-step="1" hidden>-&gt;</button>
     </div>
     <div id="training-photos" tabindex="0" role="group" aria-labelledby="photo-title">
       <img loading="lazy" src="/assets/training-monochrome/S53_monochrome_512_srgb.webp" width="861" height="451" alt="The full auditorium, with curved rows of seats, stage and theatre architecture.">
@@ -952,7 +943,7 @@ main#top {max-width:var(--collection-max);padding-inline:var(--collection-pad)}
       }
     })();
   </script>
-</main><footer class="signals-collection-footer"><div class="signals-footer-inner"><p class="signals-footer-credit">Joe Nasr&nbsp;· Training, Workshops &amp; Lectures</p><div class="signals-footer-links"><a class="signals-bottom-return" href="/#training"><svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back to Signals</a></div></div></footer><nav class="nw-footer-index" aria-label="Website index"><a href="/#about">About</a><a href="/#selected-work">Media</a><a href="/#interactive-featured">Interactivity</a><a href="/#music-featured">Music</a><a href="/#featured-publications">Publications</a><a href="/#learning">Certifications</a><a href="/#training">Training &amp; lectures</a><a href="/tools-technologies/">Tools &amp; technologies</a><a href="/faq/">FAQ</a><a href="mailto:joenasr@gmail.com">Contact</a></nav>
+</main><footer class="signals-collection-footer"><div class="signals-footer-inner"><p class="signals-footer-credit">Joe Nasr&nbsp;· Training, Workshops &amp; Lectures</p><div class="signals-footer-links"><a class="signals-bottom-return" href="/#training"><svg class="nw-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back to home</a></div></div></footer><nav class="nw-footer-index" aria-label="Website index"><a href="/#about">About</a><a href="/video-campaigns/">Media</a><a href="/animation-cgi/">Animation &amp; CGI</a><a href="/interactive-projects/">Interactive Projects</a><a href="/music/">Music</a><a href="/publications/">Publications</a><a href="/certifications/">Certifications &amp; Credentials</a><a href="/training-workshops-lectures/" aria-current="page">Training, Workshops &amp; Lectures</a><a href="/tools-technologies/">Tools &amp; Technologies</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a></nav>
 
   
 <script src="/newwebsite-motion.js" defer></script><script src="/collection-notes.js" defer></script></body>

@@ -301,3 +301,12 @@ Before the approved production merge, curation was performed on newwebsite. Earl
 **Current acceptance correction (19 December 2026):** the music wall retains 80 distinct displayed uploads, the searchable list 57, and the source catalogue all 82 records. A later Farewell duplicate upload is excluded from the wall; earlier publication and playlist evidence are retained.
 
 **Animation selection update (19 December 2026):** four owner-selected videos were removed from Animation & CGI and the active video catalogue (now 36 and 196 entries respectively). Two specified project titles no longer contain “Personal”. The original records remain in Git history; the campaign selection remains 78 and music is unchanged. The approved live inventory is 194 distinct active video IDs (78 campaign, 36 animation, 80 music wall).
+
+
+### Collection navigation and consistency
+
+Homepage navigation remains section-based. Dedicated collections link directly to other collection pages, identify the current page, and return to their corresponding homepage module via Back to home. Footer links expose both brand campaigns and Animation & CGI. Contact always leads to the homepage contact section; Email Joe is the separate email action. Directional arrows distinguish internal navigation from external destinations. The featured interactive shortcuts match the homepage selections; Klotski remains in the project collection. The independent music collection and popup intentionally have different presentation scopes; no catalogue counts changed.
+
+The design-system repair centralizes existing project-picker/game-player colours without visual changes, removes redundant inline presentation styles, and moves the training photo strip rules into its own stylesheet. No ratchet baseline is raised and no existing exception is widened.
+
+UI typography rule: no emoji or emoticons in authored navigation or controls, including iPhone/Safari. Use ASCII `->` and `<-` for horizontal navigation and inline SVG paths for external, vertical and playback symbols; no Unicode directional or emoji glyph fallback. Preserve original artwork and third-party player UI.

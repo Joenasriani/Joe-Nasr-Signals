@@ -184,7 +184,7 @@
         .catch(() => {
           collectionPromise = null;
           const message = node('p', 'nw-experience-collection-status', 'The project collection could not be loaded. ');
-          const link = node('a', '', 'Open the complete project archive ↗');
+          const link = node('a', '', 'Open the complete project archive ->');
           link.href = '/interactive-projects/';
           message.append(link);
           catalogueHost.replaceChildren(message);

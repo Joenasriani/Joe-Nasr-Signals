@@ -75,7 +75,7 @@
       const externalOnly = tile.dataset.animPlayback === 'external';
       playButton.hidden = externalOnly;
       original.classList.toggle('anim-play', externalOnly);
-      original.textContent = externalOnly ? 'Watch on YouTube ↗' : 'Original on YouTube ↗';
+      original.textContent = externalOnly ? 'Watch on YouTube ->' : 'Original on YouTube ->';
       selectedLinks.forEach(link => {
         if (link.dataset.animFeatured === key) link.setAttribute('aria-current','true');
         else link.removeAttribute('aria-current');

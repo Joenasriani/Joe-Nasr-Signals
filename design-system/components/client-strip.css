@@ -1,3 +1,4 @@
+@layer components {
 /* Client logo strip: one ink shade at low opacity, optical sizes set per logo, slow loop (Joe, 18 Dec). */
 .nw-client-strip{padding:clamp(40px,5vw,72px) 0 clamp(8px,1.5vw,24px)}
 .nw-client-strip-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -6,7 +7,8 @@
 .nw-client-strip-viewport:hover .nw-client-strip-track{animation-play-state:paused}
 .nw-client-strip-set{display:flex;align-items:center;gap:clamp(40px,4.6vw,68px);margin:0;padding:0 clamp(40px,4.6vw,68px) 0 0;list-style:none}
 .nw-client-strip-set li{flex:0 0 auto;display:flex;align-items:center;height:36px}
-.nw-client-strip-set img{display:block;max-width:none;opacity:.42;-webkit-user-select:none;user-select:none;pointer-events:none}
+.nw-client-strip-set img{display:block;max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.nw-client-strip-set img:not([data-oj-media-state="pending"]){opacity:.42}
 @keyframes nw-client-strip-loop{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
  .nw-client-strip-viewport{-webkit-mask-image:none;mask-image:none}
@@ -24,5 +26,7 @@
 /* The film dialog uses a dark surface. Preserve each mark's alpha. */
 .nw-project-dialog .nw-client-strip-set img {
   filter: brightness(0) invert(1);
-  opacity: .68;
+}
+.nw-project-dialog .nw-client-strip-set img:not([data-oj-media-state="pending"]) { opacity: .68; }
+
 }

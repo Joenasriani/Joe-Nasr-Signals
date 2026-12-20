@@ -1,17 +1,21 @@
-/* Font-independent directional icons. Approved music/training surfaces are excluded. */
+/* Keep directional text ASCII; draw external-link indicators without font glyphs. */
 (() => {
- const paths={'↗':'M5 19 19 5M5 5h14v14','↘':'M5 5l14 14M5 19h14V5','↓':'M12 4v16M5 13l7 7 7-7','↑':'M12 20V4M5 11l7-7 7 7','←':'M20 12H4m7-7-7 7 7 7','→':'M4 12h16m-7-7 7 7-7 7'};
- const excluded='#music-featured,#music-gallery,#training,#training-gallery,.nw-training-dialog,.nw-training-photos';
+ const ns='http://www.w3.org/2000/svg';
  let queued=false;
  function update(){
   queued=false;
-  for(const control of document.querySelectorAll('a,button,summary')){
-   if(control.closest(excluded))continue;
+  for(const control of document.querySelectorAll('a[href]')){
+   let destination;
+   try { destination=new URL(control.href,location.href); } catch { continue; }
+   if(!/^https?:$/.test(destination.protocol)||destination.origin===location.origin||destination.hostname==='joenasr.me'||destination.hostname==='www.joenasr.me')continue;
    const walk=document.createTreeWalker(control,NodeFilter.SHOW_TEXT);const nodes=[];let n;
-   while(n=walk.nextNode())if(/[↗↘↓↑←→]/.test(n.data)&&!n.parentElement.closest('svg'))nodes.push(n);
-   for(const text of nodes){const part=document.createDocumentFragment();for(const char of text.data){if(!paths[char]){part.append(document.createTextNode(char));continue;}
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('width','14');svg.setAttribute('height','14');svg.style.cssText='display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.5';const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[char]);svg.append(path);part.append(svg);
-   }text.replaceWith(part);}
+   while((n=walk.nextNode()))if(/(?:^| )->\s*$/.test(n.data)&&!n.parentElement.closest('svg'))nodes.push(n);
+   for(const label of nodes){
+    label.data=label.data.replace(/(?:^| )->\s*$/,' ');
+    const icon=document.createElementNS(ns,'svg');
+    for(const [name,value] of Object.entries({viewBox:'0 0 24 24',width:'14',height:'14','aria-hidden':'true',focusable:'false',fill:'none',stroke:'currentColor','stroke-width':'1.5',class:'nw-icon'}))icon.setAttribute(name,value);
+    const path=document.createElementNS(ns,'path');path.setAttribute('d','M5 19 19 5M5 5h14v14');icon.append(path);label.after(icon);
+   }
   }
  }
  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
