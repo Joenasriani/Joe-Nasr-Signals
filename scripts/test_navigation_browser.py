@@ -311,7 +311,11 @@ class NavigationTests(unittest.TestCase):
                 self.assertEqual(focus.locator('a[data-music-wall-source]').count(),1)
                 self.assertIn('youtube.com/watch',focus.locator('a[data-music-wall-source]').get_attribute('href'))
                 self.assertIn('/embed/',focus.locator('iframe').get_attribute('src'))
-                self.assertEqual(focus.locator('.oj-collection-title').text_content(),'More performances')
+                # PR #121 removed the repeated performance shelf. Keep the shared player only.
+                self.assertEqual(focus.locator('iframe').count(), 1)
+                self.assertEqual(focus.locator('.oj-collection-title').count(), 0)
+                self.assertEqual(page.locator('.music-streaming-link').count(), 6)
+                self.assertTrue(page.locator('#catalog-heading').is_visible())
                 focus.locator('[data-music-wall-close]').click()
                 focus.wait_for(state='hidden')
                 self.assertFalse(errors,errors)
