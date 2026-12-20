@@ -13,7 +13,7 @@
  }
  const triggers=[...document.querySelectorAll('[data-faq-open]')];if(!triggers.length)return;
  const dialog=document.createElement('dialog');dialog.className='faq-modal';dialog.setAttribute('aria-label','Questions and answers');
- dialog.innerHTML='<div class="faq-modal-bar"><span>WORK & BACKGROUND</span><a href="/faq/" target="_blank" rel="noopener">Full page ↗</a><button type="button" aria-label="Close questions and answers">Close ×</button></div><iframe title="Questions and answers about Joe Nasr"></iframe>';
+ dialog.innerHTML='<div class="faq-modal-bar"><span>WORK & BACKGROUND</span><a href="/faq/" target="_blank" rel="noopener">Full page -></a><button type="button" aria-label="Close questions and answers">Close ×</button></div><iframe title="Questions and answers about Joe Nasr"></iframe>';
  document.body.append(dialog);const frame=dialog.querySelector('iframe'),close=dialog.querySelector('button');let origin,overflow;
  triggers.forEach(a=>a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();origin=a;overflow=document.body.style.overflow;document.body.style.overflow='hidden';if(!frame.hasAttribute('src'))frame.src='/faq/';dialog.showModal();close.focus();}));
  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;origin?.focus({preventScroll:true});});

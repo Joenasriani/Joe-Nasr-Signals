@@ -45,7 +45,7 @@
   frame.allowFullscreen=true;
   frame.src=url;
   const controls=node('div','oj-game-controls');
-  const direct=node('a','','Open in new tab ↗');
+  const direct=node('a','','Open in new tab ->');
   direct.href=link?.href || url;
   direct.target='_blank';
   direct.rel='noopener noreferrer';
@@ -145,7 +145,7 @@
  const reel=document.querySelector('.anim-feature-reel');
  if(reel){
   reel.classList.add('spatial-reel');const items=[...reel.querySelectorAll('[data-anim-featured]')],controls=node('div','spatial-controls');
-  ['Previous film','Next film'].forEach((label,i)=>{const b=node('button','',i?'Next →':'← Previous');b.type='button';b.setAttribute('aria-label',label);b.addEventListener('click',()=>{let n=items.findIndex(x=>x.getAttribute('aria-current')==='true');const item=items[(n+(i?1:-1)+items.length)%items.length];item.click();reel.scrollTo({left:item.offsetLeft-reel.offsetLeft-(reel.clientWidth-item.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});});controls.append(b);});reel.after(controls);
+  ['Previous film','Next film'].forEach((label,i)=>{const b=node('button','',i?'Next ->':'<- Previous');b.type='button';b.setAttribute('aria-label',label);b.addEventListener('click',()=>{let n=items.findIndex(x=>x.getAttribute('aria-current')==='true');const item=items[(n+(i?1:-1)+items.length)%items.length];item.click();reel.scrollTo({left:item.offsetLeft-reel.offsetLeft-(reel.clientWidth-item.clientWidth)/2,behavior:reduced.matches?'instant':'smooth'});});controls.append(b);});reel.after(controls);
   let start=null,dragged=false;reel.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false;}},true);reel.addEventListener('dragstart',e=>e.preventDefault());reel.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType==='mouse')start={x:e.clientX,left:reel.scrollLeft};});reel.addEventListener('pointermove',e=>{if(start&&e.buttons===1){if(Math.abs(start.x-e.clientX)>6)dragged=true;reel.scrollLeft=start.left+start.x-e.clientX;}});window.addEventListener('pointerup',()=>{start=null;});
  }
 })();

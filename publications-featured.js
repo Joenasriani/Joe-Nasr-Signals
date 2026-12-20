@@ -96,7 +96,7 @@
         const href = source.getAttribute('href');
         const normalized = canonicalLink(href);
         if (!normalized || existing.has(normalized) || !/^https?:/.test(normalized)) return;
-        const label = normalized.includes('10.7910/DVN/') ? 'Related Harvard Dataverse dataset ↗' : source.textContent.trim();
+        const label = normalized.includes('10.7910/DVN/') ? 'Related Harvard Dataverse dataset ->' : source.textContent.trim() + ' ->';
         const link = node('a', actions.children.length ? 'nw-pub-action-secondary' : 'nw-pub-action-primary', label);
         link.href = href;
         link.target = '_blank';
@@ -143,7 +143,7 @@
         .catch(() => {
           collectionPromise = null;
           const message = node('p', 'nw-publication-collection-status', 'The publication collection could not be loaded. ');
-          const link = node('a', '', 'Open the complete publication archive ↗');
+          const link = node('a', '', 'Open the complete publication archive ->');
           link.href = '/publications/';
           message.append(link);
           catalogueHost.replaceChildren(message);

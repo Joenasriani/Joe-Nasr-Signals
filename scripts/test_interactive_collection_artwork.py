@@ -71,7 +71,7 @@ try:
             detail=page.locator(f'[data-experience-detail="{status["id"]}"]')
             expect(detail.locator('.nw-experience-availability')).to_contain_text('15 December 2026')
             assert detail.locator('.nw-experience-site').get_attribute('href').startswith('https://github.com/Joenasriani/')
-            assert detail.get_by_text('Recorded demo URL ↗',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
+            assert detail.get_by_text('Recorded demo URL',exact=True).get_attribute('href').rstrip('/') == status['url'].rstrip('/')
         print('PASS 31 catalogue artwork details, 24 shelf images decoded, 24 unique projects and three dated 404 fallbacks',flush=True)
         page.keyboard.press('Escape')
         expect(page.locator('[data-experience-open="diorama"]')).to_be_focused()

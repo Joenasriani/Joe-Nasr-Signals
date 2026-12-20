@@ -31,7 +31,7 @@ function draw(append=false){
      
      ${v.additionalSources.map(s=>`<div class="project-reference"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></div>`).join('')}
    </div>
-   <div class="video-links"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open on YouTube <span class="link-arrow" aria-hidden="true">↗</span></a></div>
+   <div class="video-links"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open on YouTube <span class="link-arrow" aria-hidden="true">-></span></a></div>
  </article>`).join('');
  if(append)list.insertAdjacentHTML('beforeend',markup);else list.innerHTML=markup;
  summary.textContent=`${items.length} of ${catalog.videos.filter(v=>catalog.campaignArchiveIds.includes(v.videoId)).length} videos`;
@@ -77,7 +77,7 @@ function screenFilm(id,origin){
 }
 function setupCinema(){
  cinemaReady=true;cinemaStage=document.createElement('section');cinemaStage.className='cinema-stage';cinemaStage.setAttribute('aria-label','Campaign screening room');
- cinemaStage.innerHTML='<div class="cinema-screen"><img alt=""><button type="button" class="cinema-play">Play film</button></div><div class="cinema-heading"><h2></h2><button type="button" class="cinema-close">Close player</button></div><p></p><a class="cinema-original cinema-return" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a><div class="cinema-strip" aria-label="Related films"></div><div class="spatial-controls"><button type="button" aria-label="Previous related films">←</button><button type="button" aria-label="Next related films">→</button></div>';
+ cinemaStage.innerHTML='<div class="cinema-screen"><img alt=""><button type="button" class="cinema-play">Play film</button></div><div class="cinema-heading"><h2></h2><button type="button" class="cinema-close">Close player</button></div><p></p><a class="cinema-original cinema-return" target="_blank" rel="noopener noreferrer">Open on YouTube -></a><div class="cinema-strip" aria-label="Related films"></div><div class="spatial-controls"><button type="button" aria-label="Previous related films"><-</button><button type="button" aria-label="Next related films">-></button></div>';
  document.querySelector('.nw-featured').after(cinemaStage);document.querySelector('.nw-featured').hidden=true;
  cinemaScreen=cinemaStage.querySelector('.cinema-screen');cinemaTitle=cinemaStage.querySelector('h2');cinemaDescription=cinemaStage.querySelector('p');cinemaStrip=cinemaStage.querySelector('.cinema-strip');cinemaPlay=cinemaStage.querySelector('.cinema-play');
  cinemaPlay.addEventListener('click',()=>{stopCinema();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(cinemaCurrent.videoId)+'?autoplay=1&rel=0';f.title=cinemaCurrent.displayTitle||cinemaCurrent.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';cinemaScreen.append(f);cinemaPlay.hidden=true;});

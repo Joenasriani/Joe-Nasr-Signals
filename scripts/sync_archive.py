@@ -37,7 +37,7 @@ def render(html):
             <div class="record-url-wrap"><a class="record-url" href="{url}" target="_blank" rel="noopener noreferrer">{url}</a></div>
           </div>
           <div class="record-source"><span>SOURCE</span><strong>{source}</strong></div>
-          <div class="record-actions"><button class="copy-button" type="button" aria-label="Copy direct URL" data-url="{url}">Copy URL</button><a class="open-button" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="Open {title} on {source}">Open ↗</a></div>
+          <div class="record-actions"><button class="copy-button" type="button" aria-label="Copy direct URL" data-url="{url}">Copy URL</button><a class="open-button" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="Open {title} on {source}">Open -&gt;</a></div>
         </article>''')
     pattern = r'(<div class="archive-list" id="archiveList">\n).*?(\n      </div>\n      <div class="empty-state")'
     result, count = re.subn(pattern, lambda m: m[1] + '\n'.join(rows) + m[2], html, flags=re.S)

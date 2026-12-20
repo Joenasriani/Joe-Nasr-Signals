@@ -113,7 +113,7 @@
     detailTitle.id = 'ca-detail-title';
     const issuer = node('p', 'ca-detail-issuer ca-issuer');
     const facts = node('dl', 'ca-detail-facts');
-    const source = node('a', 'ca-source', 'Open original PDF ↗');
+    const source = node('a', 'ca-source', 'Open original PDF ->');
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
     details.append(detailKicker, detailTitle, issuer, facts, source);
@@ -130,10 +130,10 @@
     documentViewport.append(detailImage);
     const caption = node('p', 'ca-detail-caption');
     const detailNavigation = node('div', 'ca-detail-navigation');
-    const previous = button('ca-previous', '← Previous', 'Previous certificate');
+    const previous = button('ca-previous', '<- Previous', 'Previous certificate');
     const position = node('output', 'ca-detail-position');
     position.setAttribute('aria-live', 'polite');
-    const next = button('ca-next', 'Next →', 'Next certificate');
+    const next = button('ca-next', 'Next ->', 'Next certificate');
     detailNavigation.append(previous, position, next);
     documentPanel.append(documentControls, documentViewport, caption, detailNavigation);
     const index = node('nav', 'ca-index');

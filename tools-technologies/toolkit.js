@@ -35,7 +35,7 @@
     [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(chosen===i)));
     groups.forEach((g,i)=>g.dataset.selected=String(chosen===i));
     related.hidden=chosen<0;related.replaceChildren();
-    if(chosen>=0){const text=document.createElement('span');text.textContent=labels[chosen];const link=document.createElement('a');link.href=paths[chosen];link.textContent='Explore the related collection ↗';related.append(text,link);}
+    if(chosen>=0){const text=document.createElement('span');text.textContent=labels[chosen];const link=document.createElement('a');link.href=paths[chosen];link.textContent='Explore the related collection ->';related.append(text,link);}
   }
   labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{chosen=chosen===i?-1:i;input.value='';updateSelection();filter();document.querySelector('.tool-search').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});nav.append(b);});orbit.append(nav);
 
