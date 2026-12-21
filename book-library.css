@@ -63,3 +63,17 @@
 .library-reader-pick[aria-pressed="true"]{border-color:var(--oj-accent);color:var(--oj-accent);background:#ffffff07}
 @media(max-width:700px){.library-reader-browse{margin-top:32px}.library-reader-shelf{gap:16px}.library-reader-pick{flex-basis:110px}.library-reader-pick img{height:124px}}
 }/* end legacy layer */
+
+@layer legacy{
+/* Desktop shelf: one stable row; the pointed-at book alone grows. */
+@media (hover:hover) and (pointer:fine){
+ #featured-publications .library-shelf{scrollbar-width:none;-ms-overflow-style:none}
+ #featured-publications .library-shelf::-webkit-scrollbar{display:none}
+ #featured-publications .library-shelf::after{content:none}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #featured-publications .library-shelf .nw-pub-book{transform:scale(.92)!important;transform-origin:center bottom;transition:transform .22s ease-out,opacity .2s}
+ #featured-publications .library-shelf:not(.is-dragging) .nw-pub-item:hover .nw-pub-book,
+ #featured-publications .library-shelf .nw-pub-book:focus-visible{transform:scale(1.04)!important;z-index:5}
+}
+}
