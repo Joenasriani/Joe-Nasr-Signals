@@ -409,6 +409,11 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
     margin-inline: auto;
     gap: clamp(12.8px, 1.6vw, 25.6px);
   }
+  .nw-home #interactive-featured .nw-experience-discipline { min-height: 2.8em; }
+  @media (max-width: 1279px) {
+    .nw-home #interactive-featured .nw-experience-discipline { min-height: 4.2em; }
+    .nw-home #interactive-featured .nw-experience-card h3 { min-height: 2.24em; }
+  }
   .nw-home .nw-music-featured { padding-block: var(--strip-space); }
   .nw-home #music-featured .nw-music-pieces {
     width: 75%;
