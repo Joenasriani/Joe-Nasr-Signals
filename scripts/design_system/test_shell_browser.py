@@ -22,7 +22,8 @@ PAGES = {'home': '/', 'training': '/training-workshops-lectures/', 'publications
          'certifications': '/certifications/', 'interactive': '/interactive-projects/', 'video': '/video-campaigns/',
          'music': '/music/', 'tools': '/tools-technologies/', 'animation': '/animation-cgi/', 'faq': '/faq/',
          'terms': '/terms/', 'itchio': '/games/itchio/'}
-NAV = ['/#about', '/#selected-work', '/#interactive-featured', '/#music-featured', '/#featured-publications', '/#learning', '/#contact']
+HOME_NAV = ["/#selected-work","/#animation-cgi-featured","/#client-bank","/#training","/#learning","/#ventures","/#interactive-featured","/#featured-publications","/#music-featured","/#about","/#contact"]
+COLLECTION_NAV = ["/video-campaigns/","/animation-cgi/","/#client-bank","/training-workshops-lectures/","/certifications/","/#ventures","/interactive-projects/","/publications/","/music/","/#about","/#contact"]
 failures = []
 
 
@@ -58,13 +59,13 @@ def main():
                 check(not errors, f'{where}: script errors {errors}')
                 check(pg.locator('header.nw-header').count() == 1, f'{where}: expected one shared header')
                 hrefs = pg.eval_on_selector_all('header.nw-header .nw-nav a', 'els => els.map(e => e.getAttribute("href"))')
-                check(hrefs == NAV, f'{where}: header links {hrefs}')
+                check(hrefs == (HOME_NAV if name == 'home' else COLLECTION_NAV), f'{where}: header links {hrefs}')
                 check(pg.locator('header.nw-header .nw-brand').get_attribute('href') == '/', f'{where}: brand link')
                 check(pg.locator('.nw-footer-index').count() == 1, f'{where}: expected one website index')
                 if name != 'home':
                     check(pg.locator('footer.signals-collection-footer .signals-bottom-return').count() == 1, f'{where}: return link')
                 toggle = pg.locator('[data-menu-toggle]')
-                if w < 860:
+                if w <= 1180:
                     check(toggle.is_visible(), f'{where}: menu toggle hidden')
                     check(not pg.locator('#nw-navigation').is_visible(), f'{where}: navigation visible before opening')
                     toggle.click(); pg.wait_for_timeout(150)

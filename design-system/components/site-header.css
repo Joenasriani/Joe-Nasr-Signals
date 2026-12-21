@@ -30,14 +30,14 @@
   }
 
   .nw-header .nw-nav {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: clamp(12px, 1.6vw, 28px); margin: 0; padding: 0;
+    display: flex; flex-wrap: nowrap; justify-content: center; align-items: center;
+    gap: clamp(10px, 1.05vw, 20px); margin: 0; padding: 0;
     font: inherit; letter-spacing: normal; text-transform: none;
   }
   .nw-header .nw-nav a {
     position: relative; display: block; margin: 0; padding: 8px 0;
     font: 600 13px/1.4 var(--oj-font-sans); letter-spacing: 0; text-transform: none;
-    color: inherit; text-decoration: none; white-space: normal; background: none; border: 0;
+    color: inherit; text-decoration: none; white-space: nowrap; background: none; border: 0;
   }
   .nw-header .nw-nav a::after {
     content: ''; position: absolute; inset: auto 0 1px; height: 2px;
@@ -76,10 +76,11 @@
     .nw-header .nw-contact { font-size: 12px; padding: 12px; }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1180px) {
     .nw-header.site-header { flex-wrap: wrap; min-height: 68px; padding: 14px 20px; }
     .nw-header .nw-nav {
-      width: 100%; order: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%; order: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-height: calc(100dvh - 90px); overflow-y: auto;
       text-align: center;
     }
     .nw-header .nw-nav a { padding: 12px 0; font-size: 13px; }
@@ -93,9 +94,10 @@
     }
     .nw-header .nw-menu-toggle::after { content: '+'; font-size: 22px; font-weight: 400; }
     .nw-header .nw-menu-toggle[aria-expanded="true"]::after { content: '−'; }
-    .nw-header.nw-menu-ready .nw-contact { display: none; }
+    .nw-header .nw-contact { display: none; }
     .nw-header .nw-nav .nw-menu-contact {
-      display: block; grid-column: 1 / -1; color: var(--oj-accent); border-top: 1px solid var(--oj-line-dark);
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      grid-column: 1 / -1; color: var(--oj-ink-800); background: var(--oj-accent); font-weight: 800;
     }
   }
 

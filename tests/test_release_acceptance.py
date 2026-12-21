@@ -167,10 +167,16 @@ class ReleaseAcceptance(unittest.TestCase):
 
     def test_collection_navigation_consistency(self):
         paths = {"music": "Music", "video-campaigns": "Media",
-                 "animation-cgi": "Media", "interactive-projects": "Interactive Projects",
-                 "publications": "Publications", "certifications": "Certifications & Credentials"}
+                 "animation-cgi": "Animation", "interactive-projects": "Interactive",
+                 "publications": "Publications", "certifications": "Credentials",
+                 "training-workshops-lectures": "Training"}
         home = html("index.html")
         self.assertEqual(home.select_one('#nw-navigation a[href="/#music-featured"]').get_text(strip=True), "Music")
+        expected = ["Media","Animation","Clients","Training","Credentials","Ventures","Interactive","Publications","Music","About","Contact"]
+        for page in ["index.html", "training-workshops-lectures/index.html", "publications/index.html", "certifications/index.html", "interactive-projects/index.html", "video-campaigns/index.html", "music/index.html", "tools-technologies/index.html", "animation-cgi/index.html", "faq/index.html", "terms/index.html", "games/itchio/index.html"]:
+            doc = html(page)
+            self.assertEqual([a.get_text(strip=True) for a in doc.select("#nw-navigation a")], expected, page)
+            self.assertEqual([a.get_text(strip=True) for a in doc.select(".nw-footer-index a")], expected + ["Tools", "FAQ"], page)
         self.assertFalse(home.select(".nw-client-name-featured"))
         for page, title in paths.items():
             doc = html(page + "/index.html")
