@@ -76,6 +76,7 @@
     }
     function cleanup(){
       ++token;cleanAnimations();
+      dialog.removeAttribute('data-detail-open');
       const b=document.body;
       b.style.overflow=position?.overflow||'';
       b.style.paddingRight=position?.padding||'';
@@ -111,6 +112,8 @@
         iframe.removeAttribute('inert');
         iframe.setAttribute('aria-hidden','false');
         iframe.tabIndex=0;
+      }else if(e.data?.type==='onejoe:music-detail'&&typeof e.data.open==='boolean'){
+        dialog.toggleAttribute('data-detail-open',e.data.open);
       }
     });
     function frameLoaded(){
