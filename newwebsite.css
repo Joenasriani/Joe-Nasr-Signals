@@ -422,3 +422,6 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
     max-width: 480px;
   }
 }
+
+/* Keep the existing book image layout while selecting original higher-resolution artwork on wide screens. */
+.nw-home .nw-pub-cover-frame > .nw-desktop-cover { display: contents; }
