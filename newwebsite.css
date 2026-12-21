@@ -304,3 +304,32 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
 .nw-about-source-links a:focus-visible { outline:2px solid #ac8000; outline-offset:3px; }
 @media(max-width:700px){.nw-about-source-links{gap:9px 20px;font-size:11px}}
 }/* end legacy layer */
+
+:root { --x: -999px; --y: -999px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nw-home :is(.nw-venture-grid .nw-venture-card, .nw-experience-grid .nw-experience-card) {
+    position: relative;
+  }
+
+  /* Transparent links. Mask out the interior and keep ::after for hover underlines. */
+  .nw-home :is(
+    .nw-gallery-grid .nw-work,
+    .nw-venture-grid .nw-venture-card,
+    .nw-experience-grid .nw-experience-card,
+    .nw-music-pieces .nw-music-card
+  )::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: radial-gradient(320px circle at var(--x) var(--y), var(--nw-yellow), transparent 70%) fixed border-box;
+    -webkit-mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(white 0 0) padding-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+  }
+}
