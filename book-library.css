@@ -11,6 +11,7 @@
 .library-shelf .nw-pub-cover-frame{aspect-ratio:auto;width:fit-content;max-width:100%;background:none}
 .library-shelf .nw-pub-cover-frame img{width:auto;max-width:100%;height:calc((var(--shelf-card) - 5px) / .786);object-fit:contain;pointer-events:none}
 .library-shelf .nw-pub-card-meta{margin-top:22px;padding:0}.library-shelf .is-current .nw-pub-card-number{color:var(--oj-accent)}
+.library-shelf.is-hover-rolling{scroll-snap-type:none}
 .library-shelf.is-dragging{cursor:grabbing;scroll-snap-type:none}.library-shelf.is-dragging a{cursor:grabbing}
 .library-stage .nw-pub-stage-floor{position:static;display:block;text-align:center;margin:10px 20px 0}
 .library-controls{display:flex;align-items:center;gap:12px;margin:18px 24px 0}.library-status{margin-right:auto;color:#b5c1c9;font:500 12px/1.5 var(--oj-font-sans)}.library-controls button{width:48px;height:44px;border:1px solid #77858d;background:transparent;color:var(--oj-accent);font-size:22px;cursor:pointer}.library-controls button:disabled{opacity:.3;cursor:default}
