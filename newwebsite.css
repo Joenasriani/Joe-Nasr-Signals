@@ -403,15 +403,28 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
   .nw-home #nw-pub-section-title { font-size: clamp(75px, 7.6vw, 116px); }
   .nw-home #nw-music-featured-title { font-size: clamp(60px, 6vw, 94px); }
   .nw-home #about #heroTitle { font-size: clamp(64px, 6.4vw, 98px); }
+  /* Smaller supporting portfolios, centered with the original grid geometry. */
+  .nw-home #interactive-featured .nw-experience-grid {
+    width: 80%;
+    margin-inline: auto;
+    gap: clamp(12.8px, 1.6vw, 25.6px);
+  }
   .nw-home .nw-music-featured { padding-block: var(--strip-space); }
-  .nw-home .nw-music-pieces li:nth-child(2) { margin-top: min(3.8vw, 64px); }
-  .nw-home .nw-music-pieces li:nth-child(4) { margin-top: min(3vw, 48px); }
+  .nw-home #music-featured .nw-music-pieces {
+    width: 75%;
+    margin-inline: auto;
+    column-gap: clamp(10.5px, 1.875vw, 30px);
+    row-gap: clamp(18px, 2.25vw, 33.75px);
+  }
+  .nw-home #music-featured .nw-music-pieces li:nth-child(2) { margin-top: min(2.85vw, 48px); }
+  .nw-home #music-featured .nw-music-pieces li:nth-child(3) { margin-top: -1.5vw; }
+  .nw-home #music-featured .nw-music-pieces li:nth-child(4) { margin-top: min(2.25vw, 36px); }
   .nw-home #featured-publications .library-stage { --shelf-card: clamp(195px, 15vw, 225px); }
   .nw-home #contact { padding-block: clamp(65px, 5.5vw, 100px); }
   .nw-home #contact h2 { font-size: clamp(72px, 7.6vw, 125px); }
   .nw-home .site-footer { padding: clamp(58px, 4.5vw, 82px) var(--nw-gutter); }
   .nw-home .footer-name {
-    font-size: clamp(108px, 10.184vw, 192px);
+    font-size: clamp(75.6px, 7.1288vw, 134.4px);
     -webkit-text-stroke-width: .012em;
   }
 }
