@@ -425,3 +425,5 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
 
 /* Keep the existing book image layout while selecting original higher-resolution artwork on wide screens. */
 .nw-home .nw-pub-cover-frame > .nw-desktop-cover { display: contents; }
+
+.nw-home .nw-animation-shot > .nw-desktop-cover { display: contents; }
