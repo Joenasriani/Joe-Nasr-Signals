@@ -368,4 +368,43 @@ class NavigationTests(unittest.TestCase):
                 music.wait_for(state='hidden')
                 context.close()
 
+    def test_disclosure_indicators(self):
+        for width in (390, 1440):
+            with self.subTest(width=width):
+                context = self.browser.new_context(viewport={'width':width,'height':844},
+                                                   has_touch=width<768, reduced_motion='reduce')
+                page = context.new_page()
+                page.route('https://**/*', lambda route: route.abort())
+                def check(summary):
+                    summary.wait_for(state='visible')
+                    def marker():
+                        return summary.evaluate("""el => getComputedStyle(el, '::after').content.replace(/"/g, '')""")
+                    self.assertFalse(summary.evaluate('el=>el.parentElement.open'))
+                    self.assertEqual(marker(), '+')
+                    summary.click()
+                    self.assertTrue(summary.evaluate('el=>el.parentElement.open'))
+                    self.assertEqual(marker(), '−')
+                    summary.click()
+                    self.assertFalse(summary.evaluate('el=>el.parentElement.open'))
+                    self.assertEqual(marker(), '+')
+                for route in ('interactive-projects','video-campaigns','animation-cgi',
+                              'training-workshops-lectures','publications','music'):
+                    page.goto(f'{BASE}/{route}/', wait_until='domcontentloaded')
+                    notes=page.locator('details.collection-notes > summary')
+                    check(notes)
+                    self.assertEqual(notes.locator('span[aria-hidden="true"]').evaluate('el=>getComputedStyle(el).display'),'none')
+                    if route=='interactive-projects':
+                        check(page.locator('details.project-archive > summary'))
+                    self.assertFalse(page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'),route)
+                page.goto(BASE+'/faq/', wait_until='domcontentloaded')
+                check(page.locator('.faq-item > summary').first)
+                page.goto(BASE+'/', wait_until='domcontentloaded')
+                for summary in page.locator('.nw-detail > summary').all():
+                    check(summary)
+                page.locator('[data-experience-open]').first.click()
+                check(page.locator('#experience-gallery .nw-experience-record > summary:visible'))
+                page.locator('[data-experience-close]').click()
+                page.locator('#experience-gallery').wait_for(state='hidden')
+                context.close()
+
 if __name__ == '__main__': unittest.main()
