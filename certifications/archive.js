@@ -105,7 +105,7 @@
     dialog.className = 'ca-dialog';
     dialog.setAttribute('aria-labelledby', 'ca-detail-title');
     const shell = node('div', 'ca-detail-shell');
-    const closeButton = button('ca-close', 'Close ×', 'Close certificate');
+    const closeButton = button('ca-close', 'Back to collection', 'Back to credentials collection');
     closeButton.autofocus = true;
     const details = node('aside', 'ca-details');
     const detailKicker = node('p', 'ca-detail-kicker ca-kicker');

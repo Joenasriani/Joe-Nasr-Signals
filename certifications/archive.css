@@ -295,6 +295,16 @@ html.ca-embedded body.nw-certifications { min-height: 100svh; }
 html.ca-embedded .nw-section-index, html.ca-embedded body::before, html.ca-embedded body::after { display: none !important; }
 html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: var(--oj-popup-gap) !important; }
 
+/* A visible, calm end to the embedded collection, without the full site index. */
+html.ca-embedded footer.signals-collection-footer { display: block !important; }
+html.ca-embedded footer.signals-collection-footer .signals-bottom-return {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+}
+@media (min-width: 761px) {
+  html.ca-embedded .ca-viewport { height: clamp(400px, calc(100svh - 400px), 760px); }
+  html.ca-embedded.ca-booting #ca-archive[hidden] { min-height: clamp(400px, calc(100svh - 400px), 760px); }
+}
+
 /* The complete collection follows the open document without repeating a text index. */
 .ca-detail-shell[data-collection-shelf] {
   grid-template-columns: minmax(190px, 1fr) minmax(0, 2.5fr);
