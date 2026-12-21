@@ -167,6 +167,7 @@
       const content = contentElements().map(element => ({ element, opacity: getComputedStyle(element).opacity }));
       postToArchive('onejoe:certifications-reset-detail');
       detailOpen = false;
+      dialog.removeAttribute('data-detail-open');
       clearTimeout(loadingTimer);
       clearTransitions();
       if (reduced.matches || typeof dialog.animate !== 'function') {
@@ -198,6 +199,7 @@
       clearTimeout(loadingTimer);
       phase = 'closed';
       detailOpen = false;
+      dialog.removeAttribute('data-detail-open');
       postToArchive('onejoe:certifications-reset-detail');
       if (origin) origin.setAttribute('aria-expanded', 'false');
       root.classList.remove('nw-dialog-open');
@@ -256,6 +258,7 @@
         frame.tabIndex = 0;
       } else if (event.data.type === 'onejoe:certifications-detail' && typeof event.data.open === 'boolean') {
         detailOpen = event.data.open;
+        dialog.toggleAttribute('data-detail-open', detailOpen);
       } else if (event.data.type === 'onejoe:certifications-close' && dialog.open) {
         close();
       }
