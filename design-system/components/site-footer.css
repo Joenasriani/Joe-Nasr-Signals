@@ -72,7 +72,7 @@
 
   /* Pages shown inside a homepage popup carry no site chrome of their own. */
   html.music-popup :is(.nw-footer-index, footer.signals-collection-footer),
-  html.ca-embedded :is(.nw-footer-index, footer.signals-collection-footer),
+  html.ca-embedded .nw-footer-index,
   .faq-embedded .nw-footer-index { display: none; }
   /* Inside the popup, Close is the return; the page's own return link would reload the homepage. */
   .faq-embedded footer.signals-collection-footer .signals-bottom-return { display: none; }

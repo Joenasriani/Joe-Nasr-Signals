@@ -78,6 +78,16 @@
     reportDetail();
   });
 
+  // The collection footer returns through the parent dialog, never by loading
+  // the homepage inside its iframe. Modified clicks preserve ordinary link behavior.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest('footer.signals-collection-footer .signals-bottom-return') : null;
+    if (!link) return;
+    event.preventDefault();
+    send('onejoe:certifications-close');
+  });
+
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || getDetail()?.open) return;
     event.preventDefault();

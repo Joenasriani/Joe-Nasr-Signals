@@ -155,3 +155,8 @@ The shared header and footer follow the homepage module order: Media, Animation,
 The design-system repair centralizes existing project-picker/game-player colours without visual changes, removes redundant inline presentation styles, and moves the training photo strip rules into its own stylesheet. No ratchet baseline is raised and no existing exception is widened.
 
 UI typography rule: no emoji or emoticons in authored navigation or controls, including iPhone/Safari. Use ASCII `->` and `<-` for horizontal navigation and inline SVG paths for external, vertical and playback symbols; no Unicode directional or emoji glyph fallback. Preserve original artwork and third-party player UI.
+
+
+### Nested popup navigation (21 December 2026)
+
+The Credentials popup has separate **Exit gallery** (homepage) and **Back to collection** (certificate detail) actions. The embedded collection restores its existing attribution and Back to home footer; the footer exits the parent dialog instead of navigating inside the iframe. Desktop gallery height is reduced for breathing room; mobile stage sizing is preserved. Legacy credential opening fragments normalize to the shared panel-history route. Music follows the same distinction: **Exit music** closes the homepage collection; **Back to gallery** stops the selected performance and returns to the music wall. When a nested detail is open, the first popup bar dims while its exit remains available; the embedded certificate backdrop is darkened and the desktop document panel has a narrow inset, while mobile sizing remains unchanged. Single-layer popups retain their existing Close action. No public routes, counts, identity, SEO metadata or retrieval catalogues change.

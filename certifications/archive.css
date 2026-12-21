@@ -172,6 +172,7 @@ body.nw-certifications #records { padding-top: 24px; }
   color: var(--ca-ink); background: var(--ca-paper); font-family: var(--oj-font-sans);
 }
 .ca-dialog::backdrop { background: transparent; }
+html.ca-embedded .ca-dialog::backdrop { background: color-mix(in srgb, var(--oj-ink-800) 65%, transparent); }
 .ca-detail-shell {
   position: relative; display: grid;
   grid-template-columns: minmax(180px, .8fr) minmax(0, 2.25fr) minmax(175px, .75fr);
@@ -294,6 +295,18 @@ html.ca-embedded { scroll-padding-top: 0; }
 html.ca-embedded body.nw-certifications { min-height: 100svh; }
 html.ca-embedded .nw-section-index, html.ca-embedded body::before, html.ca-embedded body::after { display: none !important; }
 html.ca-embedded body.nw-certifications.onejoe-library .hero { padding-top: var(--oj-popup-gap) !important; }
+
+/* A visible, calm end to the embedded collection, without the full site index. */
+html.ca-embedded footer.signals-collection-footer .signals-bottom-return {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+}
+@media (min-width: 761px) {
+  /* Show a narrow strip of the dimmed collection around the active document. */
+  html.ca-embedded .ca-dialog { width: calc(100% - 40px); height: calc(100dvh - 40px); margin: auto; }
+  html.ca-embedded .ca-dialog .ca-close { top: 40px; right: calc(var(--nw-gutter) + 20px); }
+  html.ca-embedded .ca-viewport { height: clamp(400px, calc(100svh - 400px), 760px); }
+  html.ca-embedded.ca-booting #ca-archive[hidden] { min-height: clamp(400px, calc(100svh - 400px), 760px); }
+}
 
 /* The complete collection follows the open document without repeating a text index. */
 .ca-detail-shell[data-collection-shelf] {
