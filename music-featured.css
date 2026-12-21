@@ -20,7 +20,7 @@
 .nw-music-card{display:block;color:inherit;text-decoration:none;position:relative;min-width:0}
 .nw-music-card figure{margin:0;width:100%;min-width:0}
 .nw-music-image{display:block;aspect-ratio:16/9;position:relative;overflow:hidden;background:#0b1016}
-.nw-music-image>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--oj-ease-out),filter .4s ease;filter:saturate(.84)}
+.nw-music-image>img,.nw-music-image>.nw-desktop-cover>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--oj-ease-out),filter .4s ease;filter:saturate(.84)}
 .nw-music-card:focus-visible .nw-music-image img{transform:scale(1.035);filter:saturate(1.08)}
 @media(hover:hover) and (pointer:fine){.nw-music-card:hover .nw-music-image img{transform:scale(1.035);filter:saturate(1.08)}}
 .nw-music-image:after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#05090d99);pointer-events:none}
