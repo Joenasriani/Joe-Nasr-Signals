@@ -5,4 +5,19 @@
     display: inline-block; flex: none; width: 14px; height: 14px; vertical-align: middle;
     fill: none; stroke: currentColor; stroke-width: 1.5;
   }
+
+  /* Disclosure is a state change, not a navigation direction. Keep one state indicator
+     across collection notes, homepage background, FAQ and project detail accordions. */
+  :is(.collection-notes, .nw-detail, .faq-item, .nw-experience-record, .project-archive) > summary {
+    list-style: none;
+  }
+  :is(.collection-notes, .nw-detail, .faq-item, .nw-experience-record, .project-archive) > summary::-webkit-details-marker { display: none; }
+  :is(.collection-notes, .nw-detail) > summary > span[aria-hidden="true"],
+  .faq-item > summary > .faq-plus { display: none; }
+  .nw-experience-record > summary { display: flex; align-items: center; gap: 12px; }
+  :is(.collection-notes, .nw-detail, .faq-item, .nw-experience-record, .project-archive) > summary::after {
+    content: "+"; flex: none; width: 24px; margin-left: auto; text-align: right;
+    font: 400 22px/1 var(--oj-font-sans);
+  }
+  :is(.collection-notes, .nw-detail, .faq-item, .nw-experience-record, .project-archive)[open] > summary::after { content: "−"; }
 }
