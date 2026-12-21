@@ -68,6 +68,8 @@
       focusFlight?.remove();focusFlight=null;
     }
     function lockFocusBackground(lock){
+      // The same-origin parent bar recedes with the active video player.
+      if(window.parent!==window) window.parent.postMessage({type:'onejoe:music-detail',open:lock},location.origin);
       if(lock){
         if(focusInert.length)return;
         const elements=[...wall.parentElement.children].filter(el=>el!==wall);
