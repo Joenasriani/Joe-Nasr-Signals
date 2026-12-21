@@ -370,11 +370,12 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
    All changes apply only to wide desktop viewports. */
 @media (min-width: 1200px) {
   .nw-home {
-    --nw-gutter: max(8vw, calc((100vw - 1500px) / 2));
+    --nw-gutter: max(12vw, calc((100vw - 1200px) / 2));
     --strip-space: clamp(62px, 4.8vw, 78px);
-    --desktop-content: min(84vw, 1500px);
+    --desktop-content: min(76vw, 1200px);
   }
-  /* Keep the approved hero artwork full bleed, at its native aspect ratio. */
+  /* Keep the approved hero artwork and its copy positioning unchanged. */
+  .nw-home .nw-hero { --nw-gutter: max(8vw, calc((100vw - 1500px) / 2)); }
   .nw-home .nw-hero-media { width: 100%; max-width: none; margin-inline: 0; }
   .nw-home .nw-hero-art { width: 100%; height: auto; max-width: none; }
   .nw-home .nw-hero h1 { font-size: clamp(76px, 7cqw, 125px); }
@@ -386,6 +387,7 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
     margin-inline: auto;
     row-gap: clamp(30px, 3.6vw, 62px);
   }
+  .nw-home .nw-gallery-grid .nw-work-label { padding-inline: 2px; }
   .nw-home .nw-work:nth-child(2) { margin-top: min(6.5vw, 105px); }
   .nw-home .nw-work:nth-child(4) { margin-top: min(3.5vw, 55px); }
   .nw-home .nw-gallery-footer { margin-top: clamp(30px, 4vw, 64px); }
@@ -404,7 +406,7 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
   .nw-home .nw-music-featured { padding-block: var(--strip-space); }
   .nw-home .nw-music-pieces li:nth-child(2) { margin-top: min(3.8vw, 64px); }
   .nw-home .nw-music-pieces li:nth-child(4) { margin-top: min(3vw, 48px); }
-  .nw-home #featured-publications .library-stage { --shelf-card: clamp(210px, 17vw, 250px); }
+  .nw-home #featured-publications .library-stage { --shelf-card: clamp(195px, 15vw, 225px); }
   .nw-home #contact { padding-block: clamp(65px, 5.5vw, 100px); }
   .nw-home #contact h2 { font-size: clamp(72px, 7.6vw, 125px); }
   .nw-home .site-footer { padding: clamp(58px, 4.5vw, 82px) var(--nw-gutter); }
