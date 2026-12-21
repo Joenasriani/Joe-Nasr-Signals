@@ -374,7 +374,9 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
     --strip-space: clamp(62px, 4.8vw, 78px);
     --desktop-content: min(84vw, 1500px);
   }
-  .nw-home .nw-hero-media { max-width: 1448px; margin-inline: auto; }
+  /* Keep the approved hero artwork full bleed, at its native aspect ratio. */
+  .nw-home .nw-hero-media { width: 100%; max-width: none; margin-inline: 0; }
+  .nw-home .nw-hero-art { width: 100%; height: auto; max-width: none; }
   .nw-home .nw-hero h1 { font-size: clamp(76px, 7cqw, 125px); }
   .nw-home .nw-hero p { font-size: clamp(16px, 1.35cqw, 21px); }
   .nw-home .nw-hero-copy { width: min(61%, 850px); }
@@ -407,8 +409,8 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
   .nw-home #contact h2 { font-size: clamp(72px, 7.6vw, 125px); }
   .nw-home .site-footer { padding: clamp(58px, 4.5vw, 82px) var(--nw-gutter); }
   .nw-home .footer-name {
-    font-size: clamp(135px, 12.73vw, 240px);
-    -webkit-text-stroke-width: clamp(1.8px, .1538vw, 3px);
+    font-size: clamp(108px, 10.184vw, 192px);
+    -webkit-text-stroke-width: .012em;
   }
 }
 /* A genuinely low-resolution cover must not be enlarged beyond its source pixels.
