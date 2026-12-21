@@ -270,10 +270,15 @@
     reduced.addEventListener('change', event => {
       if (event.matches) transitions.forEach(animation => { try { animation.finish(); } catch { /* Already completed. */ } });
     });
-    if (location.hash === '#certifications-gallery') openedFromFragment = open(null);
-    window.addEventListener('hashchange', () => {
-      if (location.hash === '#certifications-gallery' && !dialog.open) openedFromFragment = open(null);
-    });
+    function openLegacyFragment() {
+      if (location.hash !== '#certifications-gallery' || dialog.open) return;
+      // Normalize the old entry URL before dialog-navigation creates its history step.
+      // Otherwise Back returns to the legacy opening fragment and reopens the modal.
+      history.replaceState(history.state, '', `${location.pathname}${location.search}`);
+      open(null);
+    }
+    openLegacyFragment();
+    window.addEventListener('hashchange', openLegacyFragment);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
