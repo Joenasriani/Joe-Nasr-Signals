@@ -429,3 +429,6 @@ body .wrap:has(>.nw-featured) { --nw-featured-inset: var(--collection-pad,var(--
 .nw-home .nw-pub-cover-frame > .nw-desktop-cover { display: contents; }
 
 .nw-home .nw-animation-shot > .nw-desktop-cover { display: contents; }
+
+/* Desktop AI-enhanced picture variants retain the original media geometry and mobile fallbacks. */
+.nw-home :is(.nw-work-image,.nw-experience-image-wrap,.nw-music-image) > .nw-desktop-cover { display: contents; }
