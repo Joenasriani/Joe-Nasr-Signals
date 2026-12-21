@@ -15,6 +15,32 @@
       else if (query.addListener) query.addListener(listener);
     }
 
+    if (document.body.classList.contains('nw-home')) {
+      function trackGlow(e) {
+        if (e.pointerType === 'touch') return;
+        root.style.setProperty('--x', e.clientX + 'px');
+        root.style.setProperty('--y', e.clientY + 'px');
+      }
+      function clearGlow() {
+        root.style.removeProperty('--x');
+        root.style.removeProperty('--y');
+      }
+      function syncGlow() {
+        if (finePointerQuery.matches) {
+          window.addEventListener('pointermove', trackGlow, { passive: true });
+          document.addEventListener('pointerleave', clearGlow);
+          window.addEventListener('blur', clearGlow);
+        } else {
+          window.removeEventListener('pointermove', trackGlow);
+          document.removeEventListener('pointerleave', clearGlow);
+          window.removeEventListener('blur', clearGlow);
+          clearGlow();
+        }
+      }
+      listenToQuery(finePointerQuery, syncGlow);
+      syncGlow();
+    }
+
     function updateMotionPreference() {
       reducedMotion = motionQuery.matches;
       root.classList.toggle('nw-reduced-motion', reducedMotion);

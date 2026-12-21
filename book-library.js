@@ -12,19 +12,50 @@
   const stage=shelf.closest('.nw-publications-stage');stage.classList.add('library-stage');
   shelf.classList.add('library-shelf');shelf.setAttribute('aria-label','Book shelf. Swipe or use the arrow buttons to browse.');
   const items=[...shelf.children];let active=0,frame=0;
+  const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+  let hoverFrame=0,hoverSpeed=0,hoverPosition=0,hoverTime=0;
   const controls=el('div','library-controls'),status=el('span','library-status');status.setAttribute('aria-live','polite');
   function paint(){frame=0;const r=shelf.getBoundingClientRect(),center=r.left+parseFloat(getComputedStyle(shelf).paddingLeft)+items[0].offsetWidth/2;let nearest=0,distance=Infinity;
    items.forEach((item,i)=>{const box=item.getBoundingClientRect(),d=(box.left+box.width/2-center)/Math.max(box.width,1);if(Math.abs(d)<distance){distance=Math.abs(d);nearest=i;}item.style.setProperty('--book-turn',Math.max(-22,Math.min(22,-d*18))+'deg');item.style.setProperty('--book-depth',String(Math.max(.84,1-Math.abs(d)*.09)));});
-   active=nearest;items.forEach((item,i)=>{item.classList.toggle('is-current',i===active);item.querySelector('a').setAttribute('aria-current',String(i===active));});status.textContent=`${active+1} / ${items.length} · Swipe or drag to browse`;prev.disabled=active===0;next.disabled=active===items.length-1;
+   active=nearest;items.forEach((item,i)=>{item.classList.toggle('is-current',i===active);item.querySelector('a').setAttribute('aria-current',String(i===active));});status.textContent=`${active+1} / ${items.length} · ${finePointer.matches&&!reduced.matches?'Move cursor toward an edge or drag':'Swipe or drag to browse'}`;prev.disabled=active===0;next.disabled=active===items.length-1;
   }
-  selectShelf=(index,instant=false)=>{const item=items[Math.max(0,Math.min(items.length-1,index))];shelf.scrollTo({left:item.offsetLeft-parseFloat(getComputedStyle(shelf).paddingLeft),behavior:instant||reduced.matches?'instant':'smooth'});};
+  selectShelf=(index,instant=false)=>{stopHover();const item=items[Math.max(0,Math.min(items.length-1,index))];shelf.scrollTo({left:item.offsetLeft-parseFloat(getComputedStyle(shelf).paddingLeft),behavior:instant||reduced.matches?'instant':'smooth'});};
   const prev=el('button','','<-'),next=el('button','','->');prev.type=next.type='button';prev.setAttribute('aria-label','Previous book');next.setAttribute('aria-label','Next book');prev.addEventListener('click',()=>selectShelf(active-1));next.addEventListener('click',()=>selectShelf(active+1));controls.append(status,prev,next);stage.append(controls);
   shelf.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});
   shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=items.findIndex(item=>item.contains(e.target));const n=Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowRight'?1:-1)));selectShelf(n);items[n].querySelector('a').focus({preventScroll:true});}});
   let drag=null,moved=false;
-  shelf.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)drag={x:e.clientX,left:shelf.scrollLeft};});
-  shelf.addEventListener('pointermove',e=>{if(!drag||e.buttons!==1)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){moved=true;shelf.classList.add('is-dragging');}if(moved){e.preventDefault();shelf.scrollLeft=drag.left-dx;}});
-  window.addEventListener('pointerup',()=>{if(drag){drag=null;shelf.classList.remove('is-dragging');}});
+  // One shelf-level pointer handler: the outer quarters control direction and speed.
+  // The middle half is stationary so a visitor can inspect or click a book.
+  function stopHover(restoreSnap=true){
+   hoverSpeed=0;hoverTime=0;
+   if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;
+   if(restoreSnap)shelf.classList.remove('is-hover-rolling');
+  }
+  function roll(now){
+   hoverFrame=0;
+   if(!hoverSpeed||drag||!finePointer.matches||reduced.matches||document.querySelector('dialog[open]')){stopHover();return;}
+   const dt=hoverTime?Math.min((now-hoverTime)/1000,.05):0;hoverTime=now;
+   const limit=Math.max(0,shelf.scrollWidth-shelf.clientWidth);
+   hoverPosition=Math.max(0,Math.min(limit,hoverPosition+hoverSpeed*dt));
+   shelf.scrollTo({left:hoverPosition,behavior:'instant'});
+   if((hoverSpeed<0&&hoverPosition<=0)||(hoverSpeed>0&&hoverPosition>=limit)){stopHover(false);return;}
+   hoverFrame=requestAnimationFrame(roll);
+  }
+  function trackHover(e){
+   if(e.pointerType!=='mouse'||e.buttons||!finePointer.matches||reduced.matches||document.querySelector('dialog[open]')){stopHover();return;}
+   const box=shelf.getBoundingClientRect();if(!box.width)return;
+   const x=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width));
+   const edge=x<.25?(x-.25)/.25:x>.75?(x-.75)/.25:0;
+   if(!edge){stopHover(false);return;}
+   hoverSpeed=Math.sign(edge)*Math.pow(Math.abs(edge),1.35)*520;
+   if(!hoverFrame){hoverPosition=shelf.scrollLeft;hoverTime=0;shelf.classList.add('is-hover-rolling');hoverFrame=requestAnimationFrame(roll);}
+  }
+  shelf.addEventListener('pointerleave',()=>stopHover());
+  window.addEventListener('blur',()=>stopHover());
+  shelf.addEventListener('pointerdown',e=>{stopHover(false);moved=false;if(e.pointerType==='mouse'&&e.button===0)drag={x:e.clientX,left:shelf.scrollLeft};});
+  shelf.addEventListener('pointermove',e=>{if(!drag){trackHover(e);return;}if(e.buttons!==1)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){moved=true;shelf.classList.add('is-dragging');}if(moved){e.preventDefault();shelf.scrollLeft=drag.left-dx;}});
+  window.addEventListener('pointerup',()=>{if(drag){drag=null;shelf.classList.remove('is-dragging');if(moved)stopHover();}});
+  shelf.addEventListener('pointercancel',()=>{drag=null;shelf.classList.remove('is-dragging');stopHover();});
   shelf.addEventListener('dragstart',e=>e.preventDefault());
   shelf.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);
   new ResizeObserver(()=>{selectShelf(active,true);paint();}).observe(shelf);selectShelf(0,true);paint();

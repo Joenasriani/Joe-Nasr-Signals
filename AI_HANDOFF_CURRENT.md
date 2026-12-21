@@ -20,6 +20,11 @@ The approved redesign was merged and deployed on 19 December 2026 via [PR #105](
 - In `music/popup-mode.js`, gallery and index selections share one player. Avoid adding another performance panel or carousel.
 - Use `music/videos.json` to distinguish 82 source records, 80 gallery videos and 57 indexed listings. Keep the homepage iframe title descriptive and independent of these counts.
 
+
+### Homepage desktop refinement (21 December 2026)
+
+[PR #126](https://github.com/Joenasriani/Joe-Nasr-Signals/pull/126) contains the owner-approved homepage preview (`ce4bab514e02cf6e13fbab8125c581022ddd745b`): desktop layout proportions, uncropped full-width hero, smaller proportional footer signature, fine-pointer cursor border illumination, six original-source desktop thumbnail variants, and the publication shelf's cursor-edge scrolling and hovered-book enlargement. Desktop bookshelf arrows, dragging and book opening are retained; redundant desktop rails are hidden. Mobile fallback images and touch behavior are preserved in source; physical-device verification is separate. Media provenance and remaining source-resolution limits are documented in [docs/DESKTOP_MEDIA_PREVIEW.md](docs/DESKTOP_MEDIA_PREVIEW.md). The ten canonical routes, identity graph, publication catalogue, and AI retrieval content are unchanged by these visual refinements.
+
 ## Current source references
 
 - Homepage: `index.html`
@@ -52,7 +57,7 @@ The catalogue counts reflect the repository data. The training archive ends with
 
 ## Sitemap inventory
 
-`sitemap.xml` lists the ten canonical indexable routes, each with `lastmod` 2026-12-19, the date the curated release was published: https://joenasr.me/, /training-workshops-lectures/, /publications/, /certifications/, /interactive-projects/, /video-campaigns/, /music/, /tools-technologies/, /faq/ and /animation-cgi/. Update individual sitemap dates only for actual material page changes, not for documentation-only changes or monitoring. Earlier production source checks remain dated historical evidence.
+`sitemap.xml` lists the ten canonical indexable routes, each with `lastmod` 2026-12-21, as recorded by the current sitemap: https://joenasr.me/, /training-workshops-lectures/, /publications/, /certifications/, /interactive-projects/, /video-campaigns/, /music/, /tools-technologies/, /faq/ and /animation-cgi/. Update individual sitemap dates only for actual material page changes, not for documentation-only changes or monitoring. Earlier production source checks remain dated historical evidence.
 
 The sitemap covers canonical indexable HTML pages. Historical game entry points redirect to the integrated interactive collection. The public AI retrieval routes are `identity.json` and `llms.txt`; the maintenance guide route redirects to the homepage.
 
